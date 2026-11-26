@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estrategia San Camilo 2027</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Presentación Popcorn por slides: cada slide se ajusta sola al tamaño de la pantalla. */
+:root{
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-claro:#A262E5;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.68);
+  --w-45:rgba(255,255,255,.50);
+  --card:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.16);
+  --line-soft:rgba(255,255,255,.09);
+  --aqua-line:rgba(116,250,227,.40);
+  --t-80:rgba(18,18,18,.80);
+  --t-60:rgba(18,18,18,.64);
+  --t-line:rgba(18,18,18,.12);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--violeta-950);color:var(--white);font-family:var(--font-text);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:120;background:var(--violeta-900)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);margin:0;text-wrap:balance}
+p{margin:0}
+em,i{font-style:normal}
+b,strong{font-weight:700}
+
+/* ---------- chasis ---------- */
+.progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;width:0;background:var(--aqua);z-index:110}
+.topbar{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));transition:background .35s var(--ease)}
+.topbar.scrolled{background:rgba(26,3,47,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line-soft)}
+.topbar img{height:22px;width:auto}
+.topbar .tag{font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--w-80);display:flex;align-items:center;gap:8px;text-align:right}
+.topbar .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--aqua);flex:none}
+.dots{position:fixed;right:calc(20px + env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(0,0,0,.18);transition:transform .25s var(--ease),background .25s}
+.dots a.active{background:var(--aqua);transform:scale(1.35)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;
+  background:var(--violeta-900);color:var(--white);padding:4px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span,.dots a:focus-visible span{opacity:1}
+a:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+
+section{position:relative;overflow:hidden}
+.band{padding-block:clamp(72px,10vw,128px);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.s-violet{background:linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 48%,var(--violeta-grad-2) 100%)}
+.s-deep{background:linear-gradient(170deg,var(--violeta-900),var(--violeta-950))}
+.s-paper{background:var(--papel);color:var(--tinta)}
+.s-dark{background:radial-gradient(900px 500px at 85% 0%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.ghost{position:absolute;top:-.18em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(90px,17vw,240px);line-height:1;letter-spacing:-.03em;
+  color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);pointer-events:none;white-space:nowrap;z-index:1}
+.s-paper .ghost{-webkit-text-stroke-color:rgba(88,13,159,.09)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.s-paper .eyebrow{color:var(--violeta)}
+.h1{font-weight:800;font-size:clamp(2.5rem,6.4vw,5.2rem);line-height:1;letter-spacing:-.025em}
+.h2{font-weight:800;font-size:clamp(2rem,4.6vw,3.5rem);line-height:1.02;letter-spacing:-.02em}
+.h3{font-weight:700;font-size:clamp(1.35rem,2.3vw,1.85rem);line-height:1.12;letter-spacing:-.01em}
+.h4{font-weight:700;font-size:1.12rem;line-height:1.25}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .16em;border-radius:.12em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.s-paper .hl{background:var(--aqua)}
+.rem{font-style:italic;color:var(--aqua)}
+.s-paper .rem{color:var(--violeta)}
+.lead{font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.55;color:var(--w-80);max-width:62ch}
+.s-paper .lead{color:var(--t-80)}
+.body{max-width:68ch;color:var(--w-80)}
+.s-paper .body{color:var(--t-80)}
+.muted{color:var(--w-65)}
+.s-paper .muted{color:var(--t-60)}
+.small{font-size:14px;line-height:1.55}
+.stack{display:flex;flex-direction:column;gap:18px}
+.stack-lg{display:flex;flex-direction:column;gap:clamp(48px,6vw,80px)}
+.head{display:flex;flex-direction:column;gap:18px;margin-bottom:clamp(36px,5vw,56px);max-width:860px}
+.sub{display:flex;align-items:baseline;gap:14px;margin-bottom:22px}
+.sub .h3{flex:1}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:24px;min-width:0}
+.s-paper .card{background:var(--white);border-color:var(--t-line)}
+.card.lift{transition:transform .3s var(--ease),border-color .3s}
+.card.lift:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.s-paper .card.lift:hover{border-color:var(--violeta-claro)}
+.card .k{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:10px}
+.s-paper .card .k{color:var(--violeta)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.pill.aqua{background:var(--aqua);color:var(--violeta-900)}
+.pill.out{border:1px solid var(--aqua-line);color:var(--aqua)}
+.s-paper .pill.out{border-color:var(--violeta-claro);color:var(--violeta)}
+.pill.vio{background:var(--violeta);color:var(--white)}
+.fn{font-size:.62em;vertical-align:super;line-height:0;margin-left:1px}
+.fn a{text-decoration:none;color:var(--aqua);font-weight:700;padding:0 1px}
+.s-paper .fn a{color:var(--violeta)}
+.src{font-size:13px;color:var(--w-65);margin-top:12px}
+.s-paper .src{color:var(--t-60)}
+.callout{border-left:3px solid var(--aqua);padding:6px 0 6px 22px;font-family:var(--font-display);font-weight:700;font-size:clamp(1.15rem,2vw,1.45rem);line-height:1.3;max-width:56ch}
+.s-paper .callout{border-left-color:var(--violeta)}
+.ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.ul li{position:relative;padding-left:22px}
+.ul li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.s-paper .ul li::before{background:var(--violeta)}
+.ul.sm li{font-size:15px}
+.ico{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sfoot{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,72px);padding-top:18px;border-top:1px solid var(--line-soft);font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45)}
+.s-paper .sfoot{border-top-color:var(--t-line);color:var(--t-60)}
+.sfoot .num{color:var(--aqua)}
+.s-paper .sfoot .num{color:var(--violeta)}
+.divider{height:1px;background:var(--line-soft);margin-block:8px}
+.s-paper .divider{background:var(--t-line)}
+
+/* ---------- hero ---------- */
+.hero{padding-top:calc(110px + env(safe-area-inset-top,0px))}
+.hero .split{align-items:center}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 80px rgba(10,0,30,.45)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-meta .pill{white-space:normal}
+.hero .curve{position:absolute;right:-180px;bottom:-380px;width:520px;height:520px;border:34px solid var(--aqua);border-radius:50%;opacity:.9;z-index:1;clip-path:inset(0 0 50% 0)}
+.badge-logo{position:absolute;top:0;right:max(16px,calc((100% - var(--maxw))/2));background:var(--white);border-radius:0 0 20px 20px;padding:18px 16px 14px;z-index:3}
+.badge-logo img{width:62px;height:auto}
+
+/* ---------- resumen ---------- */
+.summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.summary .card{padding:28px}
+.summary .wide{grid-column:1/-1}
+.prop-list{counter-reset:p;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:6px}
+.prop-list div{counter-increment:p;background:var(--papel);border-radius:16px;padding:18px;font-weight:500;line-height:1.4}
+.prop-list div::before{content:counter(p);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--violeta);color:var(--white);font-weight:700;font-size:14px;margin-bottom:12px}
+
+/* ---------- gráficos de barras ---------- */
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:center;gap:14px}
+.bar .lb{font-size:15px;font-weight:500}
+.bar .tr{height:30px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.s-paper .bar .tr{background:rgba(18,18,18,.07)}
+.bar .fl{height:100%;border-radius:999px;background:var(--violeta-claro)}
+.bar .vl{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.bar.me .lb,.bar.me .vl{color:var(--aqua)}
+.bar.me .fl{background:var(--aqua)}
+.s-paper .bar .fl{background:rgba(88,13,159,.35)}
+.s-paper .bar.me .fl{background:var(--violeta)}
+.s-paper .bar.me .lb,.s-paper .bar.me .vl{color:var(--violeta)}
+.bar .vl small{display:block;font-weight:400;font-size:13px;color:var(--w-65)}
+.s-paper .bar .vl small{color:var(--t-60)}
+.axis{display:flex;justify-content:space-between;margin-left:164px;margin-right:84px;font-size:13px;color:var(--w-45);font-variant-numeric:tabular-nums}
+.s-paper .axis{color:var(--t-60)}
+
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat .n{font-family:var(--font-display);font-weight:800;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.02em;color:var(--aqua);font-variant-numeric:tabular-nums}
+.s-paper .stat .n{color:var(--violeta)}
+.stat .n small{font-size:.45em;font-weight:700;margin-left:4px}
+.stat .d{font-size:15px;line-height:1.45;color:var(--w-80)}
+.s-paper .stat .d{color:var(--t-80)}
+
+.dots100{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;max-width:420px}
+.dots100 i{aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots100 i.on{background:var(--aqua)}
+.coins{display:flex;gap:6px;flex-wrap:wrap}
+.coins i{width:24px;height:24px;border-radius:50%;border:2px solid var(--w-45)}
+.coins i.on{background:var(--aqua);border-color:var(--aqua)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--w-80)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c,var(--aqua))}
+
+.stackbar{display:flex;height:54px;border-radius:14px;overflow:hidden}
+.stackbar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;min-width:0;overflow:hidden;white-space:nowrap}
+.stack-lbl{display:flex;font-size:13px;margin-top:8px;color:var(--w-80)}
+.stack-lbl div{min-width:0;padding-right:6px;line-height:1.3}
+
+/* búsquedas */
+.query{display:flex;flex-direction:column;gap:14px}
+.qbox{display:flex;align-items:center;gap:10px;background:var(--white);color:var(--tinta);border-radius:999px;padding:11px 18px;font-size:15px;font-weight:500}
+.qbox svg{color:var(--t-60)}
+
+/* comparativa instituciones */
+.cmp{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;border:1px solid var(--line-soft)}
+.cmp .row{display:grid;grid-template-columns:200px minmax(0,1.2fr) minmax(0,1fr);gap:20px;padding:18px 24px;border-top:1px solid var(--line-soft);align-items:center}
+.cmp .row:first-child{border-top:0}
+.cmp .th{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);background:rgba(0,0,0,.12)}
+.cmp .row .nm{font-family:var(--font-display);font-weight:700;font-size:1.08rem}
+.cmp .row .q{font-style:italic;color:var(--w-80)}
+.cmp .row.me{background:var(--aqua);color:var(--tinta)}
+.cmp .row.me .q{color:var(--tinta)}
+
+/* contacto */
+.cnt{display:flex;flex-direction:column;gap:10px}
+.cnt .row{display:grid;grid-template-columns:200px minmax(0,1fr) 36px minmax(0,1fr);gap:14px;align-items:center;background:var(--white);border:1px solid var(--t-line);border-radius:16px;padding:14px 18px}
+.cnt .row.th{background:none;border:0;padding-block:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--t-60)}
+.cnt .nm{font-weight:700}
+.cnt .now{color:var(--t-60);font-size:15px}
+.cnt .new{font-weight:500;font-size:15px;color:var(--violeta)}
+.cnt .arr{color:var(--violeta)}
+.count-band{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:28px}
+.count-band .card{height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500;background:rgba(88,13,159,.09);color:var(--violeta)}
+.s-violet .chip,.s-deep .chip,.s-dark .chip{background:rgba(255,255,255,.1);color:var(--white)}
+.chip.strong{background:var(--violeta);color:var(--white)}
+
+/* reseña */
+.review{background:var(--white);color:var(--tinta);border-radius:22px;padding:24px;box-shadow:0 20px 50px rgba(18,18,18,.10);border:1px solid var(--t-line)}
+.review .who{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.review .av{width:38px;height:38px;border-radius:50%;background:var(--violeta-claro);color:var(--white);display:grid;place-items:center;font-weight:700}
+.review .stars{color:#F5A524;letter-spacing:2px;font-size:15px}
+.review .reply{margin-top:16px;padding:16px;border-radius:14px;background:var(--papel);font-size:15px;line-height:1.55}
+.review .reply b{display:block;font-size:13px;color:var(--violeta);margin-bottom:6px;letter-spacing:.04em}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.steps .card{padding:20px}
+
+/* prioridades */
+.prio{display:flex;flex-direction:column;gap:12px}
+.prio .row{display:grid;grid-template-columns:64px minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;padding:18px 22px;border-radius:18px;background:var(--card);border:1px solid var(--line-soft)}
+.prio .num{font-family:var(--font-display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--aqua)}
+.prio .row:nth-child(n+4) .num{color:var(--violeta-claro)}
+.prio .nm{font-family:var(--font-display);font-weight:700;font-size:1.1rem;line-height:1.25}
+.prio .ob{color:var(--w-80);font-size:15px}
+
+.portal{border:2px solid var(--aqua);background:rgba(116,250,227,.07)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.flow div{position:relative;background:rgba(0,0,0,.18);border-radius:16px;padding:16px;font-size:14px;line-height:1.45}
+.flow div b{display:block;color:var(--aqua);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.stopdo{opacity:.92}
+.stopdo .ul li{font-size:14px;color:var(--w-65)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.kpi{padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line-soft);display:flex;flex-direction:column;gap:10px}
+.kpi .t{font-weight:700;line-height:1.3}
+.kpi .v{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--aqua);line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:14px;color:var(--w-65);line-height:1.45}
+
+.need{display:flex;flex-direction:column;gap:10px}
+.need .row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 190px;gap:18px;align-items:center;padding:16px 20px;border-radius:16px;background:var(--card);border:1px solid var(--line-soft)}
+.need .row.th{background:none;border:0;padding-block:0;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65)}
+.need .row .dt{font-weight:700}
+.need .row .pq{font-size:15px;color:var(--w-80)}
+
+/* inversión */
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.scen .card{display:flex;flex-direction:column;gap:14px}
+.scen .card.rec{border:2px solid var(--aqua);background:rgba(116,250,227,.06)}
+.chart6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-items:end;height:120px;padding-top:8px;border-bottom:1px solid var(--line)}
+.chart6 .c{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.chart6 .c i{display:block;background:var(--violeta-claro);border-radius:6px 6px 0 0}
+.chart6 .c i.rng{background:repeating-linear-gradient(135deg,var(--aqua) 0 4px,transparent 4px 8px);border-radius:6px 6px 0 0;opacity:.9}
+.chart6 .c i.up{background:var(--aqua);border-radius:0}
+.chart6 .c i.rng + i.up{border-radius:0}
+.m6{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-size:13px;color:var(--w-65);text-align:center;margin-top:6px}
+
+/* modernidad */
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.news .card{display:flex;gap:14px;align-items:flex-start}
+.news .n{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--violeta);line-height:1;white-space:nowrap}
+.swap{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);gap:12px;align-items:center}
+.swap .no{border-radius:16px;padding:16px 18px;border:1px dashed rgba(18,18,18,.25);color:var(--t-60);text-decoration:line-through;text-decoration-color:rgba(18,18,18,.35)}
+.swap .yes{border-radius:16px;padding:16px 18px;background:var(--violeta);color:var(--white);font-weight:700}
+.swap .ar{color:var(--violeta);display:grid;place-items:center}
+.minor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.minor .card{padding:20px}
+.minor .card p{font-size:14px;line-height:1.55;color:var(--t-80)}
+.minor .h4{font-size:1rem;margin-bottom:8px}
+
+/* propuestas A/B */
+.concept-def{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.prop{border-radius:30px;padding:clamp(24px,4vw,48px);position:relative}
+.prop.a{background:var(--white);color:var(--tinta)}
+.prop.b{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.prop-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:28px}
+.prop-title{font-family:var(--font-display);font-weight:800;font-size:clamp(1.9rem,4.2vw,3.1rem);line-height:1.02;letter-spacing:-.02em}
+.prop .lab{font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.prop.a .lab{color:var(--violeta)}
+.prop.b .lab{color:var(--aqua)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.blk{border-radius:20px;padding:22px}
+.prop.a .blk{background:var(--papel)}
+.prop.b .blk{background:rgba(0,0,0,.16)}
+.blk p+p{margin-top:10px}
+.prop .blk .k{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px;color:var(--aqua)}
+.news .n small{font-size:15px}
+.prop.a .body,.prop.a .muted{color:var(--t-80)}
+.gallery{display:grid;gap:16px;margin-top:8px}
+.gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery.g2b{grid-template-columns:repeat(2,minmax(0,340px));justify-content:start}
+.gallery figure{margin:0}
+.gallery img{width:100%;height:auto;border-radius:16px;box-shadow:0 18px 40px rgba(18,18,18,.18)}
+.cap{font-size:14px;margin-top:12px;color:var(--t-60)}
+.prop.b .cap{color:var(--w-65)}
+.reasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.reasons div{border-radius:16px;padding:16px;background:var(--violeta);color:var(--white);font-size:15px;line-height:1.4}
+.reasons div b{display:block;margin-bottom:6px;color:var(--aqua)}
+.heads{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.heads > div{border-radius:16px;padding:16px;border:1px solid var(--t-line);background:var(--white)}
+.prop.b .heads > div{border-color:var(--line-soft);background:rgba(0,0,0,.14)}
+.heads .s{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);margin-bottom:6px}
+.prop.b .heads .s{color:var(--aqua)}
+.heads .t{font-family:var(--font-display);font-weight:700;font-size:1.08rem;line-height:1.25}
+.story{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.story div{flex:1 0 150px;border-radius:16px;padding:14px;font-size:14px;line-height:1.35;background:var(--papel);border:1px solid var(--t-line)}
+.story div b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta);margin-bottom:6px}
+.story div.end{background:var(--violeta);color:var(--white)}
+.story div.end b{color:var(--aqua)}
+.prop.b .story div{background:rgba(0,0,0,.16);border-color:var(--line-soft)}
+.prop.b .story div b{color:var(--aqua)}
+.prop.b .story div.end{background:var(--aqua);color:var(--tinta)}
+.prop.b .story div.end b{color:var(--violeta)}
+.touch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.touch div{border-radius:18px;padding:18px;background:rgba(0,0,0,.16);font-size:15px;line-height:1.45}
+.touch div b{display:block;color:var(--aqua);margin-bottom:6px}
+.secondary{border-top:1px solid var(--t-line);padding-top:18px;margin-top:8px}
+.secondary .h4{font-size:.98rem;color:var(--violeta)}
+.secondary p{font-size:14px;color:var(--t-60);max-width:80ch;margin-top:6px}
+
+/* jornada */
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.shots div{border-radius:18px;padding:18px;background:var(--card);border:1px solid var(--line-soft);font-size:15px;line-height:1.45}
+.shots div b{display:block;color:var(--aqua);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.photo-in{border-radius:26px;overflow:hidden}
+.photo-in img{width:100%;height:100%;object-fit:cover}
+.big-quote{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,3.2vw,2.4rem);line-height:1.12;letter-spacing:-.01em}
+
+/* web */
+.browser{border-radius:18px;overflow:hidden;background:var(--white);box-shadow:0 30px 70px rgba(18,18,18,.18);border:1px solid var(--t-line)}
+.browser .bar-top{display:flex;align-items:center;gap:8px;padding:12px 16px;background:#E8E9E6;border-bottom:1px solid var(--t-line)}
+.browser .bar-top i{width:11px;height:11px;border-radius:50%;background:rgba(18,18,18,.18)}
+.browser .url{margin-left:10px;flex:1;min-width:0;background:var(--white);border-radius:999px;padding:5px 14px;font-size:13px;color:var(--t-60);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.serp{background:var(--white);border:1px solid var(--t-line);border-radius:18px;padding:22px 24px;font-family:Arial,Helvetica,sans-serif}
+.serp .site{display:flex;align-items:center;gap:10px;font-size:14px;color:#202124}
+.serp .site i{width:28px;height:28px;border-radius:50%;background:#EEF0F3;display:grid;place-items:center;font-style:normal;font-weight:700;color:#013466;font-size:13px}
+.serp .site small{display:block;color:#4d5156;font-size:13px}
+.serp .ttl{color:#1a0dab;font-size:20px;line-height:1.3;margin:10px 0 4px}
+.serp .desc{color:#4d5156;font-size:14px;line-height:1.55}
+.serp-note{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.fields{display:flex;flex-wrap:wrap;gap:8px}
+
+/* oportunidades */
+.opp-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(40px,5vw,64px)}
+.opp-nav a{text-decoration:none;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:500;font-size:15px;transition:border-color .2s,background .2s}
+.opp-nav a:hover{border-color:var(--aqua);background:rgba(116,250,227,.08)}
+.opp-nav a span{color:var(--aqua);font-weight:700}
+.opp{border-top:1px solid var(--line);padding-top:clamp(40px,5vw,56px)}
+.opp-h{display:flex;align-items:baseline;gap:16px;margin-bottom:24px}
+.opp-h .n{font-family:var(--font-display);font-weight:800;color:var(--aqua);font-size:1.2rem}
+.series{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.series div{border-radius:18px;padding:18px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:6px}
+.series .nm{font-family:var(--font-display);font-weight:700;font-size:1.05rem}
+.series .pq{font-size:14px;color:var(--w-65)}
+.series .ej{font-size:14px;color:var(--aqua);font-style:italic}
+.screens{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.screens figure img{border-radius:18px}
+.screens .placas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:600px){.screens .placas{grid-template-columns:minmax(0,1fr)}}
+.screens img{border-radius:14px;width:100%}
+.survey{background:var(--white);color:var(--tinta);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:14px}
+.survey .q{font-weight:700}
+.nps{display:grid;grid-template-columns:repeat(11,1fr);gap:4px}
+.nps span{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:var(--papel);font-size:13px;font-weight:700;color:var(--t-80)}
+.field{border:1px solid var(--t-line);border-radius:10px;height:42px;background:var(--papel)}
+.moments{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.moments div{border-radius:18px;padding:18px;background:rgba(0,0,0,.18);font-size:15px;line-height:1.4}
+.moments div b{display:block;color:var(--aqua);margin-bottom:6px}
+.moments div.late{border:1px dashed var(--aqua-line);background:none}
+.enc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.timeline-mail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.timeline-mail div{border-radius:18px;padding:20px;background:rgba(0,0,0,.18);display:flex;flex-direction:column;gap:8px}
+.timeline-mail .when{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua)}
+.timeline-mail .nm{font-family:var(--font-display);font-weight:700;font-size:1.1rem}
+
+/* año */
+.year{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.year .m{display:flex;flex-direction:column;gap:10px}
+.year .mh{font-family:var(--font-display);font-weight:800;font-size:1.2rem;color:var(--violeta);padding-bottom:10px;border-bottom:3px solid var(--violeta)}
+.year .ev{border-radius:14px;padding:12px;font-size:14px;line-height:1.4;background:var(--white);border:1px solid var(--t-line)}
+.year .ev.k{background:var(--violeta);color:var(--white);border-color:var(--violeta)}
+.year .ev.a{background:var(--aqua);border-color:var(--aqua)}
+.always{margin-top:14px;border-radius:18px;padding:18px 20px;background:var(--white);border:1px solid var(--t-line);display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+.always b{color:var(--violeta)}
+.s2{margin-top:14px;border-radius:18px;padding:18px 20px;border:1px dashed rgba(88,13,159,.4);display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px}
+.s2 b{color:var(--violeta)}
+
+/* decisiones */
+.dec{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;counter-reset:d}
+.dec .card{counter-increment:d;display:flex;flex-direction:column;gap:10px}
+.dec .card::before{content:counter(d);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--aqua);color:var(--tinta);font-weight:700;font-family:var(--font-display)}
+.dec .t{font-family:var(--font-display);font-weight:700;font-size:1.12rem;line-height:1.25}
+.dec .d{font-size:15px;color:var(--w-80)}
+
+/* supuestos y fuentes */
+.fine{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+.fine h3{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:14px}
+.fine ul,.fine ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--w-65);line-height:1.5}
+.fine ol li::marker{color:var(--aqua);font-weight:700}
+.fine li:target{color:var(--white)}
+.fine p{font-size:14px;color:var(--w-65);margin-bottom:12px}
+
+footer{padding-block:48px calc(48px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));background:var(--negro);border-top:1px solid var(--line-soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;font-size:13px;color:var(--w-65)}
+footer img{height:26px;width:auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .dots{display:none}
+  .g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .reasons,.prop-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow,.moments,.enc{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .year{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .split,.screens{grid-template-columns:minmax(0,1fr)}
+  .g3,.g4,.g2,.summary,.news,.minor,.two,.concept-def,.scen,.touch,.shots,.timeline-mail,.fine,.steps{grid-template-columns:minmax(0,1fr)}
+  .summary .wide{grid-column:auto}
+  .gallery.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cmp .row{grid-template-columns:minmax(0,1fr);gap:6px;padding:16px 18px}
+  .cmp .th{display:none}
+  .cnt .row{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:8px 12px}
+  .cnt .row .nm{grid-column:1/-1}
+  .cnt .row.th{display:none}
+  .need .row{grid-template-columns:minmax(0,1fr);gap:6px}
+  .need .row.th{display:none}
+  .prio .row{grid-template-columns:48px minmax(0,1fr);gap:6px 14px}
+  .prio .ob{grid-column:2}
+  .count-band{grid-template-columns:minmax(0,1fr)}
+  .count-band .ar{transform:rotate(90deg);justify-self:center}
+  .always,.s2{grid-template-columns:minmax(0,1fr);gap:6px}
+  .hero .curve{width:320px;height:320px;border-width:24px;right:-140px;bottom:-120px}
+  .badge-logo{display:none}
+}
+@media (max-width:600px){
+  .gallery.g3,.gallery.g2b{grid-template-columns:minmax(0,1fr)}
+  .gallery.g3 figure,.gallery.g2b figure{max-width:400px}
+  .g5,.reasons,.prop-list,.flow,.moments,.enc{grid-template-columns:minmax(0,1fr)}
+  .year{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{grid-template-columns:96px minmax(0,1fr) 58px;gap:10px}
+  .bar .lb{font-size:14px}
+  .axis{margin-left:106px;margin-right:68px}
+  .swap{grid-template-columns:minmax(0,1fr)}
+  .swap .ar{transform:rotate(90deg)}
+  .topbar .tag{font-size:13px;letter-spacing:.08em}
+  .hero .curve{display:none}
+  .card,.summary .card{padding:20px}
+  .prop{border-radius:22px}
+}
+
+/* ================= MODO PRESENTACIÓN ================= */
+html,body{height:100%;overflow:hidden}
+html{scroll-behavior:auto}
+body{overscroll-behavior:none;background:var(--violeta-950)}
+.deck{position:fixed;inset:0}
+.slide{position:absolute;inset:0;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .4s var(--ease),visibility 0s linear .4s;padding:0}
+.slide.on{visibility:visible;opacity:1;transition:opacity .4s var(--ease)}
+.slide .fit{position:absolute;left:50%;top:0;transform-origin:top center;z-index:2}
+.slide.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch}
+.slide.scroll .fit{position:relative;left:auto;transform:none!important;margin:0 auto}
+.slide .wrap{max-width:none}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+
+/* marco fijo arriba y abajo */
+.topbar{background:rgba(26,3,47,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line-soft);padding-block:12px;height:calc(52px + env(safe-area-inset-top,0px));padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.topbar .right{display:flex;align-items:center;gap:18px}
+.btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--white);font:inherit;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--aqua)}
+.btn:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.btn .ico{width:18px;height:18px}
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:100;height:calc(52px + env(safe-area-inset-bottom,0px));padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));
+  display:flex;align-items:center;justify-content:space-between;gap:16px;background:rgba(26,3,47,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -1px 0 var(--line-soft)}
+.bottombar .where{font-size:13px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bottombar .where b{color:var(--aqua);font-weight:700}
+.ctrl{display:flex;align-items:center;gap:10px;flex:none}
+.ctrl .count{font-size:13px;font-weight:700;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--w-80);min-width:62px;text-align:center}
+.ctrl .btn{padding:7px 10px}
+.ctrl .btn[disabled]{opacity:.3;cursor:default}
+.progress{top:auto;bottom:calc(52px + env(safe-area-inset-bottom,0px));height:3px;transition:width .35s var(--ease)}
+.hint{position:fixed;left:50%;bottom:calc(68px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:101;background:var(--aqua);color:var(--violeta-900);font-size:13px;font-weight:700;border-radius:999px;padding:8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);transition:opacity .5s;white-space:nowrap}
+.hint.off{opacity:0;pointer-events:none}
+
+/* índice */
+.toc{position:fixed;inset:0;z-index:130;background:rgba(18,4,36,.97);display:none;overflow-y:auto;padding:calc(72px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.toc.open{display:block}
+.toc .in{max-width:760px;margin:0 auto}
+.toc ol{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column}
+.toc a{display:flex;justify-content:space-between;gap:16px;padding:14px 4px;border-bottom:1px solid var(--line-soft);text-decoration:none;font-family:var(--font-display);font-weight:700;font-size:1.15rem}
+.toc a:hover,.toc a.cur{color:var(--aqua)}
+.toc a span{font-family:var(--font-text);font-weight:500;font-size:13px;color:var(--w-45);font-variant-numeric:tabular-nums}
+.toc .close{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ajustes de composición por slide */
+.slide .head{margin-bottom:28px}.opener .head{margin-bottom:0}.opener .opp-nav{margin:28px 0 0}
+.slide .sub{margin-bottom:18px}
+.slide .eyebrow{margin-bottom:16px}
+.opener .h2{font-size:clamp(2.2rem,4.8vw,4rem)}
+.opener .head{gap:22px;max-width:920px}
+.opener .lead{font-size:clamp(1.1rem,1.7vw,1.4rem)}
+.opener .news,.opener .concept-def{margin-top:26px}
+.hero .h1{font-size:clamp(2.4rem,5.6vw,4.8rem)}
+.hero .curve{right:-160px;bottom:-330px}
+.statement .card{padding:36px}
+.statement .h4{font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.2}
+.statement .card .body{font-size:1.12rem;max-width:72ch}
+.statement .card .k{font-size:14px}
+.prop-head.mini{margin-bottom:18px}
+.prop-head.mini .lab{font-size:13px}
+.prop > h3.h4:first-of-type{margin-top:0!important}
+.gal-split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:32px;align-items:center}
+.gal-split.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.gal-split .gal-txt h3{margin-top:0!important}
+.gal-split .gallery.g2b{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gal-split .heads{grid-template-columns:minmax(0,1fr)}
+.gal-split.b > div > h3{margin-top:0!important}
+.mock figure img{max-height:540px;width:auto;margin:0 auto;border-radius:18px}
+.web-open .browser{max-width:100%}
+.endnote{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:13px;color:var(--w-65)}
+.endnote img{height:24px;width:auto}
+.fine li:target{color:var(--aqua)}
+/* tamaños fijos en pantallas anchas: la slide se diseña a 1200 px y se escala entera */
+.wide .h1{font-size:4.3rem}
+.wide .h2{font-size:3rem}
+.wide .opener .h2{font-size:3.5rem}
+.wide .h3{font-size:1.65rem}
+.wide .lead,.wide .opener .lead{font-size:1.22rem}
+.wide .stat .n{font-size:3.1rem}
+.wide .callout{font-size:1.32rem}
+.wide .prop-title{font-size:2.7rem}
+.wide .big-quote{font-size:2rem}
+.wide .ghost{font-size:200px}
+.wide .statement .h4{font-size:1.9rem}
+.wide .hero-photo{aspect-ratio:5/4}
+.steps.s4{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:16px}
+.ex-wrap{max-width:760px;margin:0 auto}
+.ex-wrap .review{font-size:1.05rem}
+.ex-wrap .review .reply{font-size:1.05rem}
+.slide .cnt{gap:8px}.slide .cnt .row{padding:11px 18px}
+.slide .need{gap:8px}.slide .need .row{padding:12px 18px;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 250px}@media (max-width:860px){.slide .need .row{grid-template-columns:minmax(0,1fr)}}
+.slide .kpi{padding:18px;gap:8px}
+.slide .chart6{height:92px}
+.slide .scen .card{gap:10px}
+.mock figure img{max-height:470px}
+.slide .year .ev{padding:10px}
+.slide .year .m{gap:8px}
+.slide .always,.slide .s2{padding:14px 18px}
+@media (max-width:1099px){.steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.steps.s4{grid-template-columns:minmax(0,1fr)}}@media (max-width:1099px){
+  .topbar .tag{display:none}
+  .gal-split,.gal-split.b{grid-template-columns:minmax(0,1fr)}
+  .mock figure img{max-height:none;width:100%}
+}
+@media (max-width:600px){
+  .bottombar .where{font-size:13px;letter-spacing:.06em}
+  .btn .lbl{display:none}
+  .hero .hero-photo{aspect-ratio:16/10}
+  .statement .card{padding:22px}
+}
+
+</style>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <img src="img/logo-popcorn-blanco.png" alt="Popcorn" width="720" height="255">
+  <div class="right"><div class="tag">Clínica San Camilo · 2027</div><button class="btn" id="tocBtn" aria-expanded="false" aria-controls="toc"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">Índice</span></button></div>
+</header>
+
+<nav class="toc" id="toc" aria-label="Índice"><button class="btn close">Cerrar</button><div class="in"><div class="eyebrow">Índice</div><ol></ol></div></nav>
+
+<main class="deck" id="deck">
+<section class="slide s-violet hero opener" id="inicio" data-n="1" data-sec="" data-label="Inicio" aria-roledescription="slide" aria-label="1 de 67">
+  <div class="curve" aria-hidden="true"></div><div class="fit">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Clínica San Camilo</div>
+      <h1 class="h1">Estrategia de comunicación y pauta <span class="hl">2027</span></h1>
+      <p class="lead" style="margin-top:26px">Que más personas elijan San Camilo para los servicios que pueden atender, y que la clínica se vea como lo que es: <span class="rem">un lugar donde te cuidan personas.</span></p>
+      <div class="hero-meta">
+        <span class="pill aqua">Foco operativo en el primer semestre</span>
+        <span class="pill out">Preparado por Popcorn</span>
+        <span class="pill out">Noviembre de 2026</span>
+      </div>
+    </div>
+    <div class="hero-photo"><img src="img/hero-fachada.jpg" alt="Fachada de la Clínica San Camilo en la esquina de Ángel Gallardo" width="2000" height="1500"></div>
+  </div>
+</div>
+</section>
+
+<section class="slide s-paper " id="resumen" data-n="2" data-sec="" data-label="La estrategia en una página" aria-roledescription="slide" aria-label="2 de 67">
+<div class="fit">
+    <div class="head">
+      <div class="eyebrow">La estrategia en una página</div>
+      <h2 class="h2">Cuatro respuestas para <span class="hl">decidir</span></h2>
+    </div>
+    <div class="summary">
+      <div class="card">
+        <div class="k">Qué queremos lograr</div>
+        <p class="body">Que más personas elijan San Camilo para los servicios que pueden atender, y que la clínica se vea como lo que es: un lugar donde te cuidan personas, con más de 65 años de historia y al día.</p>
+      </div>
+      <div class="card">
+        <div class="k">Qué encontramos</div>
+        <p class="body">La gente busca guardia, estudios y chequeos en la zona, pero a San Camilo cuesta encontrarla en Google si no se la busca por su nombre, y cada servicio se contacta por un canal distinto. Los pacientes elogian a los profesionales pero se quejan de la espera. Quienes más responden a los anuncios de Instagram y Facebook son mujeres de más de 45 años y personas de más de 55.</p>
+      </div>
+</div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="3" data-sec="" data-label="" aria-roledescription="slide" aria-label="3 de 67">
+<div class="fit">
+<div class="eyebrow">La estrategia en una página</div>
+<div class="summary">
+      <div class="card wide">
+        <div class="k">Qué proponemos</div>
+        <div class="prop-list">
+          <div>Poner adelante lo que los pacientes más valoran: la atención de su equipo.</div>
+          <div>Invertir la publicidad en los servicios con turnos disponibles, empezando por el laboratorio.</div>
+          <div>Medir cuántos pacientes trae cada campaña, además de los clics y las llamadas.</div>
+          <div>Lanzar la web nueva con una campaña institucional filmada en la clínica.</div>
+        </div>
+      </div>
+      <div class="card wide">
+        <div class="k">Cómo lo vamos a medir</div>
+        <div class="chips" style="margin-bottom:12px">
+          <span class="chip strong">Pacientes y costo por paciente de cada campaña</span>
+          <span class="chip">Llamadas desde los anuncios</span>
+          <span class="chip">Pacientes de laboratorio</span>
+          <span class="chip">Búsquedas de «San Camilo» en Google</span>
+          <span class="chip">Calificación en Google</span>
+        </div>
+        <p class="muted small">Los revisamos todos los meses.</p>
+      </div>
+</div>
+</div>
+</section>
+
+<section class="slide s-violet opener" id="encontramos" data-n="4" data-sec="1 · Qué encontramos" data-label="1 · Qué encontramos" aria-roledescription="slide" aria-label="4 de 67">
+<div class="ghost" aria-hidden="true">Diagnóstico</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">1 · Qué encontramos</div>
+      <h2 class="h2">San Camilo frente a <span class="hl">cuatro</span> instituciones de referencia</h2>
+      <p class="lead">Relevamos la presencia de San Camilo frente a Hospital Italiano, Sanatorio Güemes, Sanatorio de la Trinidad Palermo y Sanatorio Mater Dei.</p>
+      <p class="muted small">Las fuentes de cada dato están numeradas al final.</p>
+    </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="5" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="5 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="sub"><h3 class="h3">Lo que la gente opina en Google</h3></div>
+        <div class="split">
+          <div class="card">
+            <div class="k">Calificación en Google · cantidad de opiniones</div>
+            <div class="bars" role="img" aria-label="Calificación en Google: Mater Dei 4,7; Güemes 4,2; San Camilo 4,0; Hospital Italiano 3,4; Trinidad Palermo 2,8">
+              <div class="bar"><span class="lb">Mater Dei</span><span class="tr"><span class="fl" style="width:94%;display:block"></span></span><span class="vl">4,7<small>14.982</small></span></div>
+              <div class="bar"><span class="lb">Güemes</span><span class="tr"><span class="fl" style="width:84%;display:block"></span></span><span class="vl">4,2<small>14.380</small></span></div>
+              <div class="bar me"><span class="lb"><b>San Camilo</b></span><span class="tr"><span class="fl" style="width:80%;display:block"></span></span><span class="vl">4,0<small>3.685</small></span></div>
+              <div class="bar"><span class="lb">Hospital Italiano</span><span class="tr"><span class="fl" style="width:68%;display:block"></span></span><span class="vl">3,4<small>3.677</small></span></div>
+              <div class="bar"><span class="lb">Trinidad Palermo</span><span class="tr"><span class="fl" style="width:56%;display:block"></span></span><span class="vl">2,8<small>1.362</small></span></div>
+            </div>
+            <div class="axis" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></div>
+            <p class="src">Fuente<span class="fn"><a href="#f1">1</a></span>, relevado el 29/10/2026.</p>
+          </div>
+          <div class="stack">
+            <div class="grid g2">
+              <div class="stat"><span class="n">3,66</span><span class="d">promedio de las 50 opiniones más recientes, contra 4,0 del total</span></div>
+              <div class="stat"><span class="n">6 <small>de 13</small></span><span class="d">opiniones recientes con comentario elogian a los profesionales<span class="fn"><a href="#f1">1</a></span></span></div>
+            </div>
+            <p class="body">La calificación viene bajando en el último mes relevado (del 29/9 al 28/10/2026), sobre todo por la <b>espera en la guardia</b> y la <b>espera en el 0810</b><span class="fn"><a href="#f1">1</a></span>.</p>
+            <p class="callout">El trato es la fortaleza de San Camilo, y es lo que proponemos poner adelante en su comunicación.</p>
+</div></div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="6" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="6 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+<div class="sub"><h3 class="h3">Lo que la gente opina en Google</h3></div>
+<div class="grid g2"><div class="card"><div class="stat"><span class="n">97 <small>de cada 100</small></span></div><p class="body" style="margin-top:14px">San Camilo responde 97 de cada 100 opiniones, en 0 a 3 días<span class="fn"><a href="#f1">1</a></span>. Algunas opiniones críticas recientes sobre temas sensibles todavía no tienen respuesta.</p></div><div class="card"><div class="k">Ángel Gallardo 899 · Mahatma Gandhi 572</div><p class="body">La clínica tiene dos fichas en Google para la misma manzana: Ángel Gallardo 899 y Mahatma Gandhi 572, a dos minutos a pie. La de Mahatma Gandhi 572 figura como Consultorios Externos y tiene 4,6 sobre 109 opiniones, pero todavía no está reclamada desde la cuenta de la clínica: no tiene teléfono, horario ni web<span class="fn"><a href="#f1">1</a></span>.</p></div></div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="7" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="7 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="sub"><h3 class="h3">Lo que pasa cuando alguien busca en Google</h3></div>
+        <div class="grid g2">
+          <div class="card query">
+            <div class="qbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Clínica San Camilo</div>
+            <span class="pill aqua" style="align-self:flex-start">Aparece primera</span>
+            <p class="body small">Quien busca «Clínica San Camilo» la encuentra primera<span class="fn"><a href="#f3">3</a></span>.</p>
+          </div>
+          <div class="card query">
+            <div class="qbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>guardia cardiología CABA</div>
+            <span class="pill out" style="align-self:flex-start">Solo en anuncios pagos</span>
+            <p class="body small">Lo mismo con «guardia traumatología CABA». Güemes aparece en los resultados y ofrece «Guardia Ágil» para reservar el lugar<span class="fn"><a href="#f3">3</a></span>.</p>
+          </div>
+        </div>
+        <ul class="ul" style="margin-top:22px">
+          <li class="body">«Cardiología» es una palabra demasiado amplia: la gente busca el estudio exacto que necesita, como ecodoppler, holter o ergometría. Por eso proponemos anuncios y páginas por estudio (secciones 3 y 7).</li>
+          <li class="body">El motivo principal es la web actual: para Google, la guardia, los estudios y las especialidades no existen como páginas propias. La web nueva resuelve buena parte de esto (sección 7).</li>
+        </ul>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="8" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="8 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+<div class="sub"><h3 class="h3">Lo que pasa cuando alguien busca en Google</h3></div>
+        <div class="grid g2" style="margin-top:22px">
+          <div class="card">
+            <div class="k">Tiempo hasta mostrar el contenido en un celular</div>
+            <div class="bars" role="img" aria-label="San Camilo 22 segundos; Mater Dei 8 segundos; Güemes 5 segundos">
+              <div class="bar me"><span class="lb"><b>San Camilo</b></span><span class="tr"><span class="fl" style="width:88%;display:block"></span></span><span class="vl">22 s</span></div>
+              <div class="bar"><span class="lb">Mater Dei</span><span class="tr"><span class="fl" style="width:32%;display:block"></span></span><span class="vl">8 s</span></div>
+              <div class="bar"><span class="lb">Güemes</span><span class="tr"><span class="fl" style="width:20%;display:block"></span></span><span class="vl">5 s</span></div>
+            </div>
+            <div class="axis" aria-hidden="true"><span>0 s</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span></div>
+            <p class="src">Web actual, medición en celular<span class="fn"><a href="#f2">2</a></span>.</p>
+          </div>
+          <div class="card query">
+            <div class="qbox"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>guardia 24 horas Villa Crespo</div>
+            <span class="pill aqua" style="align-self:flex-start">La nombra el resumen con IA</span>
+            <p class="body small">Para «guardia 24 horas Villa Crespo» y «chequeo médico completo CABA», el resumen con inteligencia artificial de Google ya nombra a San Camilo<span class="fn"><a href="#f3">3</a></span>.</p>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="9" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="9 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="sub"><h3 class="h3">Cómo se presenta cada institución</h3></div>
+        <div class="cmp">
+          <div class="row th"><span>Institución</span><span>Lo que comunica</span><span>Su fortaleza</span></div>
+          <div class="row"><span class="nm">Hospital Italiano</span><span class="q">«Movemos los límites de lo posible»</span><span>Excelencia y acreditación internacional</span></div>
+          <div class="row"><span class="nm">Güemes</span><span class="q">Prestigio, docencia e investigación</span><span>Una guardia organizada y acreditación de calidad</span></div>
+          <div class="row"><span class="nm">Trinidad Palermo</span><span class="q">«Acompañarte es siempre el mejor plan»</span><span>Imágenes sin turno previo</span></div>
+          <div class="row"><span class="nm">Mater Dei</span><span class="q">«Comprometidos con la vida, al servicio de la dignidad humana»</span><span>Su reputación (4,7) y acreditación de calidad</span></div>
+          <div class="row me"><span class="nm">San Camilo</span><span class="q">«Más de 60 años al servicio de la vida» (Instagram) y «Al Servicio de la Vida» (web nueva)</span><span><b>El trato de sus profesionales, su mayor fortaleza para comunicar</b></span></div>
+        </div>
+        <p class="src">Fuentes<span class="fn"><a href="#f1">1</a> <a href="#f3">3</a> <a href="#f4">4</a> <a href="#f5">5</a> <a href="#f9">9</a></span>. Güemes y Mater Dei tienen la acreditación de calidad ITAES (sección 8).</p>
+</div>
+</section>
+
+<section class="slide s-violet statement" data-n="10" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="10 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="card" style="margin-top:22px;border-color:var(--aqua-line)">
+          <p class="h4" style="margin-bottom:10px">«Al servicio de la vida» es la firma institucional de San Camilo en todo este documento.</p>
+          <p class="body">Ya la usan Instagram y la web nueva; proponemos sostenerla igual en todos los canales, junto con la trayectoria: <b>«Más de 65 años al servicio de la vida»</b>. Como se parece a la frase de Mater Dei («Comprometidos con la vida»), la campaña suma por encima de la firma una idea propia (sección 5).</p>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="11" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="11 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="sub"><h3 class="h3">Quién responde a la publicidad</h3></div>
+        <p class="body" style="margin-bottom:22px">Entre el 29/8 y el 26/11/2026, los anuncios de San Camilo en Instagram y Facebook recibieron <b>25.530 clics</b><span class="fn"><a href="#f6">6</a></span>:</p>
+        <div class="grid g2">
+          <div class="card">
+            <div class="k">Por sexo · parte de los clics</div>
+            <div class="bars">
+              <div class="bar me"><span class="lb"><b>Mujeres</b></span><span class="tr"><span class="fl" style="width:68%;display:block"></span></span><span class="vl">68%</span></div>
+              <div class="bar"><span class="lb">Hombres</span><span class="tr"><span class="fl" style="width:31%;display:block"></span></span><span class="vl">31%</span></div>
+            </div>
+            <div class="divider" style="margin-block:22px"></div>
+            <div class="k">Por edad · parte de los clics</div>
+            <div class="stackbar" role="img" aria-label="Menores de 45: 19%; 45 a 54: 14%; 55 a 64: 21%; 65 o más: 46%">
+              <div style="width:19%;background:rgba(255,255,255,.16)">19%</div>
+              <div style="width:14%;background:var(--violeta-claro)">14%</div>
+              <div style="width:21%;background:var(--aqua-deep);color:var(--tinta)">21%</div>
+              <div style="width:46%;background:var(--aqua);color:var(--tinta)">46%</div>
+            </div>
+            <div class="stack-lbl"><div style="width:19%">Menores de 45</div><div style="width:14%">45 a 54</div><div style="width:21%">55 a 64</div><div style="width:46%">65 años o más</div></div>
+          </div>
+          <div class="card">
+            <div class="k">Cada 100 veces que se les muestra un anuncio</div>
+            <div class="grid g2" style="margin-top:8px">
+              <div class="stat"><span class="n">2,2</span><span class="d">clics entre las mujeres de 65 años o más</span></div>
+              <div class="stat"><span class="n" style="color:var(--w-65)">0,3</span><span class="d">clics entre las de 18 a 24</span></div>
+            </div>
+            <p class="body small" style="margin-top:18px">Los mayores también responden más<span class="fn"><a href="#f6">6</a></span>.</p>
+            <div class="divider" style="margin-block:22px"></div>
+            <p class="callout">El público de San Camilo son, sobre todo, mujeres de más de 45 años que gestionan su salud y la de su familia, y personas de más de 55.</p>
+            <p class="body small" style="margin-top:12px">Esta definición ordena los mensajes, los formatos y la segmentación de la publicidad.</p>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="12" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="12 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+        <div class="sub"><h3 class="h3">Lo que pasa con la publicidad digital</h3></div>
+        <div class="grid g3">
+          <div class="card">
+            <div class="k">Llamadas desde los anuncios de Google</div>
+            <div class="bars" style="margin-top:10px">
+              <div class="bar me" style="grid-template-columns:110px minmax(0,1fr) 54px"><span class="lb">Octubre</span><span class="tr"><span class="fl" style="width:100%;display:block"></span></span><span class="vl">522</span></div>
+              <div class="bar" style="grid-template-columns:110px minmax(0,1fr) 54px"><span class="lb">Promedio jun–sep</span><span class="tr"><span class="fl" style="width:29%;display:block"></span></span><span class="vl">150</span></div>
+            </div>
+            <p class="body small" style="margin-top:14px">522 llamadas en octubre de 2026, el máximo desde junio; entre junio y septiembre, el promedio fue de unas 150 por mes<span class="fn"><a href="#f6">6</a></span>.</p>
+          </div>
+          <div class="card">
+            <div class="k">Búsqueda local y Maps</div>
+            <div class="dots100" data-dots="100" data-on="55" role="img" aria-label="55 de cada 100 búsquedas posibles quedan sin anuncio"></div>
+            <div class="legend" style="margin-top:12px"><span>Se queda afuera</span><span style="--c:rgba(255,255,255,.18)">Aparece</span></div>
+            <p class="body small" style="margin-top:12px">Trae llamadas al menor costo, y se queda afuera de 55 de cada 100 búsquedas en las que podría aparecer porque se le termina el presupuesto<span class="fn"><a href="#f6">6</a></span>.</p>
+          </div>
+          <div class="card">
+            <div class="k">Cardiología genérica en Google, octubre</div>
+            <div class="coins" role="img" aria-label="Casi 4 de cada 10 pesos"><i class="on"></i><i class="on"></i><i class="on"></i><i style="background:linear-gradient(90deg,var(--aqua) 75%,transparent 75%)"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="stat" style="margin-top:16px"><span class="n">7</span><span class="d">llamadas generadas con casi 4 de cada 10 pesos invertidos en Google</span></div>
+            <p class="body small" style="margin-top:12px">Los turnos de cardiología tienen un mes de demora, y quien busca en Google suele necesitar algo pronto<span class="fn"><a href="#f6">6</a> <a href="#f7">7</a></span>.</p>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="13" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="13 de 67">
+<div class="fit">
+<div class="eyebrow">1 · Qué encontramos</div>
+<div class="sub"><h3 class="h3">Lo que pasa con la publicidad digital</h3></div>
+        <div class="grid g2" style="margin-top:18px">
+          <div class="card">
+            <div class="k">Qué se mide hoy</div>
+            <div class="chips" style="margin-bottom:14px"><span class="chip">Clics</span><span class="chip">Llamadas</span><span class="chip">Ingresos al portal</span><span class="chip" style="border:1px dashed var(--aqua);background:none;color:var(--aqua)">Turnos concretados: sin medir</span></div>
+            <p class="body small">Hoy se miden clics, llamadas e ingresos al portal, pero no turnos concretados: no se puede saber cuántos pacientes trae cada campaña. En Meta (Instagram y Facebook) todavía no hay resultados configurados<span class="fn"><a href="#f6">6</a></span>.</p>
+          </div>
+          <div class="card">
+            <div class="k">Laboratorio: la oportunidad</div>
+            <div class="grid g2">
+              <div class="stat"><span class="n">300</span><span class="d">muestras en simultáneo con dos equipos nuevos</span></div>
+              <div class="stat"><span class="n">24 <small>h</small></span><span class="d">resultados de rutina; antes, 48 horas</span></div>
+            </div>
+            <p class="body small" style="margin-top:14px">Consultorios, traumatología, imágenes y laboratorio trabajan cerca de su capacidad. El laboratorio abre una oportunidad<span class="fn"><a href="#f7">7</a></span>.</p>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-dark opener" data-n="14" data-sec="1 · Qué encontramos" data-label="La conclusión" aria-roledescription="slide" aria-label="14 de 67">
+<div class="fit">
+  <div class="wrap" style="max-width:980px">
+    <div class="eyebrow">La conclusión</div>
+    <p class="h2" style="font-weight:800">San Camilo no tiene un problema de demanda: tiene un problema de <span class="hl">acceso.</span></p>
+    <p class="lead" style="margin-top:28px">La gente la necesita, pero le cuesta encontrarla y contactarla, y lo que más baja su calificación es la espera, no la atención médica. Por eso la estrategia busca que la publicidad lleve a cada persona al servicio que la puede atender, y que la comunicación muestre lo que los pacientes ya valoran.</p>
+  </div>
+</div>
+</section>
+
+<section class="slide s-paper opener" id="mejoras" data-n="15" data-sec="2 · Mejorar resultados" data-label="2 · Mejorar resultados" aria-roledescription="slide" aria-label="15 de 67">
+<div class="ghost" aria-hidden="true">Mejoras</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">2 · Propuesta para mejorar resultados</div>
+      <h2 class="h2">Cinco mejoras, cada una con <span class="hl">su forma de medirla</span></h2>
+      <p class="lead">Estas mejoras multiplican el efecto de la publicidad y de la campaña. Cada una dice qué hacer, cómo y con qué medirla.</p>
+    </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="16" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="16 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+        <div class="sub"><h3 class="h3">Respuesta a opiniones críticas</h3></div>
+        <p class="body" style="margin-bottom:20px">Proponemos un protocolo único para toda opinión de una o dos estrellas:</p>
+            <div class="steps s4">
+              <div class="card"><div class="k">Plazo</div><p class="body small">Respuesta pública dentro de las 48 horas hábiles. Los casos sobre resultados clínicos o temas sensibles los revisa Calidad o la Dirección Médica dentro del mismo plazo.</p></div>
+              <div class="card"><div class="k">Tono</div><p class="body small">De vos, como el resto de la comunicación de la clínica (hoy las respuestas alternan «usted» y «vos»), con el nombre de la persona y sin frases de plantilla.</p></div>
+              <div class="card"><div class="k">Contenido</div><p class="body small">Reconocer el hecho concreto que cuenta la persona, decir qué paso se tomó o se va a tomar y ofrecer un canal privado con un responsable.</p></div>
+              <div class="card"><div class="k">Seguimiento</div><p class="body small">Atención al Paciente contacta a la persona dentro de las 72 horas y registra el motivo. Ese registro, mes a mes, muestra qué se repite (espera, 0810, trato) y orienta los mensajes de la comunicación.</p></div>
+            </div>
+            <div class="card" style="display:flex;gap:18px;align-items:center;background:var(--violeta);color:var(--white);border:0">
+              <div class="stat"><span class="n" style="color:var(--aqua)">100%</span></div>
+              <p class="small"><b>Cómo se mide:</b> porcentaje de opiniones de una o dos estrellas respondidas dentro de las 48 horas hábiles, con una meta de 100%.</p>
+            </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="17" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="17 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+<div class="sub"><h3 class="h3">Respuesta a opiniones críticas</h3></div>
+<div class="ex-wrap">
+            <div class="k" style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:12px">Ejemplo</div>
+            <div class="review">
+              <div class="who"><span class="av">M</span><div><b>Marta</b><div class="stars" aria-label="Una estrella">★<span style="color:#ddd">★★★★</span></div></div></div>
+              <div class="reply"><b>Respuesta de Clínica San Camilo</b>«Hola, Marta. Lamentamos la espera que tuviste en la guardia el martes por la noche. La guardia atiende según la urgencia de cada caso, y entendemos que esperar sin saber cuánto falta es difícil. Queremos conocer lo que pasó: escribinos a [mail de Atención al Paciente] y te llama nuestro equipo.»</div>
+            </div>
+</div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="18" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="18 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+        <div class="sub"><h3 class="h3">Fichas de Google</h3></div>
+        <div class="grid g2">
+          <div class="card lift">
+            <div class="k">Mahatma Gandhi 572</div>
+            <p class="body small">Ángel Gallardo 899 y Mahatma Gandhi 572 son la misma clínica. La ficha de Mahatma Gandhi 572 necesita perfil completo: reclamarla desde la cuenta de Google de la clínica, cargar teléfono, horario, web, fotos y servicios, y responder sus opiniones con el mismo protocolo. Conviene también nombrarla igual en todos lados: Google la muestra como consultorios y la web, como laboratorio.</p>
+          </div>
+          <div class="card lift">
+            <div class="k">Ángel Gallardo 899</div>
+            <div class="swap" style="margin-bottom:14px">
+              <div class="no">Clínica ambulatoria</div>
+              <div class="ar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+              <div class="yes">Hospital</div>
+            </div>
+            <p class="body small">La categoría «Hospital» describe mejor una institución con internación, guardia y cirugía, y ayuda a aparecer en las búsquedas de guardia.</p>
+          </div>
+        </div>
+        <p class="muted small" style="margin-top:14px"><b>Cómo se mide:</b> llamadas, pedidos de «Cómo llegar» y visitas a la web desde cada ficha, que Google informa todos los meses.</p>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="19" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="19 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+        <div class="sub"><h3 class="h3">Un criterio único de contacto</h3></div>
+        <p class="body" style="margin-bottom:24px">Hoy cada servicio se contacta distinto. Según la página de turnos de la web actual, hay seis servicios con cinco formas de contacto (portal, teléfono, WhatsApp, mail y presencial), dos números de WhatsApp y cuatro teléfonos. Para el paciente, eso es una duda antes de cada trámite. Proponemos un solo WhatsApp de turnos para toda la clínica, junto con el 0810 y el portal, publicado igual en la web, las fichas de Google, las redes, las pantallas y los mostradores:</p>
+        <div class="count-band">
+          <div class="card"><div class="k">Hoy</div><div class="chips"><span class="chip">6 servicios</span><span class="chip">5 formas de contacto</span><span class="chip">2 WhatsApp</span><span class="chip">4 teléfonos</span></div></div>
+          <div class="ar" style="color:var(--violeta)"><svg class="ico" viewBox="0 0 24 24" style="width:34px;height:34px"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+          <div class="card" style="background:var(--violeta);color:var(--white);border:0"><div class="k" style="color:var(--aqua)">Propuesta</div><div class="chips"><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">1 WhatsApp de turnos</span><span class="chip" style="background:rgba(255,255,255,.14);color:var(--white)">0810</span><span class="chip" style="background:rgba(255,255,255,.14);color:var(--white)">Portal</span></div></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="20" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="20 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+<div class="sub"><h3 class="h3">Un criterio único de contacto</h3></div>
+        <div class="cnt">
+          <div class="row th"><span>Servicio</span><span>Hoy</span><span></span><span>Propuesta</span></div>
+          <div class="row"><span class="nm">Consultorios externos</span><span class="now">Portal (con registro) o 0810</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">Portal o WhatsApp de turnos</span></div>
+          <div class="row"><span class="nm">Diagnóstico por imágenes</span><span class="now">Solo 0810</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">WhatsApp de turnos o 0810</span></div>
+          <div class="row"><span class="nm">Laboratorio</span><span class="now">Sin turno; un WhatsApp propio para consultas de preparación</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">Sin turno; consultas por el WhatsApp de turnos</span></div>
+          <div class="row"><span class="nm">Endoscopía</span><span class="now">Otro WhatsApp, mail o en Informes</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">WhatsApp de turnos</span></div>
+          <div class="row"><span class="nm">Radiología simple</span><span class="now">Sin turno; teléfono propio para consultas</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">Sin turno; consultas por el WhatsApp de turnos</span></div>
+          <div class="row"><span class="nm">Donación de sangre</span><span class="now">Teléfono o mail propios</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">WhatsApp de turnos o teléfono</span></div>        </div>
+        <p class="muted small" style="margin-top:14px"><b>Cómo se mide:</b> consultas por canal cada mes. Si el criterio funciona, crecen el turno online y el WhatsApp, y baja la carga del 0810.</p>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="21" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="21 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+        <div class="sub"><h3 class="h3">Espera telefónica del 0810</h3></div>
+        <p class="body" style="margin-bottom:22px">La espera en el 0810 aparece en <b>4 de las 15 opiniones</b> con la calificación más baja del último mes relevado (del 29/9 al 28/10/2026)<span class="fn"><a href="#f1">1</a></span>. Proponemos medirla todos los meses con el reporte de la central telefónica, con estas metas para junio de 2027:</p>
+        <div class="grid g3">
+          <div class="card"><div class="stat"><span class="n">90% <small>o más</small></span><span class="d">Llamadas atendidas, sobre las recibidas</span></div></div>
+          <div class="card"><div class="stat"><span class="n"><small style="margin:0 4px 0 0">menos de</small>2 <small>min</small></span><span class="d">Espera promedio hasta que atiende una persona</span></div></div>
+          <div class="card"><div class="stat"><span class="n"><small style="margin:0 4px 0 0">menos de</small>10%</span><span class="d">Llamadas abandonadas (la persona corta antes de que la atiendan)</span></div></div>
+        </div>
+        <p class="body small" style="margin-top:16px">El reporte se cruza cada mes con las llamadas que generan los anuncios de Google: si la publicidad sube las llamadas y la atención no llega a responderlas, se ajusta la inversión de ese mes.</p>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="22" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="22 de 67">
+<div class="fit">
+<div class="eyebrow">2 · Mejorar resultados</div>
+      <div class="split" style="align-items:center">
+        <div>
+          <div class="sub"><h3 class="h3">El próximo turno, antes de irse</h3></div>
+          <p class="callout">Imágenes creció 20% cuando los médicos empezaron a indicarle al paciente que saque el turno del estudio al salir de la consulta<span class="fn"><a href="#f7">7</a></span>.</p>
+          <p class="body" style="margin-top:18px">Proponemos llevar esa indicación a cardiología, traumatología y laboratorio, con un QR al WhatsApp de turnos en cada consultorio y mostrador. Cada QR lleva un mensaje inicial propio, así se cuentan los turnos que llegan desde cada servicio.</p>
+        </div>
+        <div class="card" style="background:var(--violeta);color:var(--white);border:0;padding:32px">
+          <div class="stat"><span class="n" style="color:var(--aqua);font-size:clamp(3.4rem,8vw,5.6rem)">+20%</span><span class="d" style="color:var(--w-80)">creció Imágenes con la indicación al salir de la consulta</span></div>
+          <div class="chips" style="margin-top:20px"><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">Cardiología</span><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">Traumatología</span><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">Laboratorio</span></div>
+        </div>
+      </div>
+</div>
+</section>
+
+<section class="slide s-violet opener" id="publicidad" data-n="23" data-sec="3 · Publicidad digital" data-label="3 · Publicidad digital" aria-roledescription="slide" aria-label="23 de 67">
+<div class="ghost" aria-hidden="true">Publicidad</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">3 · Publicidad digital (Google y Meta)</div>
+      <h2 class="h2">La inversión, donde <span class="hl">hay turnos</span></h2>
+      <p class="lead">En 2027 proponemos <b>poner la inversión donde hay turnos, medir pacientes y sostener una campaña institucional</b>. Varios servicios trabajan cerca de su capacidad: sumar llamadas donde no hay turnos alarga la espera y empeora la experiencia.</p>
+    </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="24" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="24 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+      <div class="split">
+        <div>
+          <div class="sub"><h3 class="h3">Público</h3></div>
+          <p class="body">Mujeres de más de 45 años que gestionan su salud y la de su familia, y personas de más de 55, en los barrios cercanos a la clínica (Villa Crespo, Caballito, Almagro y Palermo). Cada campaña de servicio suma el público propio de ese servicio: por ejemplo, hombres de 50 a 65 para el chequeo urológico y mujeres de 40 a 65 para el circuito de la mujer.</p>
+        </div>
+        <div class="card">
+          <div class="k">Barrios cercanos</div>
+          <div class="chips" style="margin-bottom:18px"><span class="chip">Villa Crespo</span><span class="chip">Caballito</span><span class="chip">Almagro</span><span class="chip">Palermo</span></div>
+          <div class="k">Público base</div>
+          <div class="chips" style="margin-bottom:18px"><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">Mujeres de más de 45</span><span class="chip" style="background:var(--aqua);color:var(--violeta-900)">Personas de más de 55</span></div>
+          <div class="k">Más el público de cada servicio</div>
+          <div class="chips"><span class="chip">Hombres de 50 a 65 · chequeo urológico</span><span class="chip">Mujeres de 40 a 65 · circuito de la mujer</span></div>
+        </div>
+      </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="25" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="25 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+        <div class="sub"><h3 class="h3">Prioridades por servicio</h3></div>
+        <div class="prio">
+          <div class="row"><span class="num">1</span><span class="nm">Laboratorio sin turno</span><span class="ob">Ocupar la capacidad nueva: más pacientes sin turno, con resultados de rutina en 24 horas.</span></div>
+          <div class="row"><span class="num">2</span><span class="nm">Guardia de cardiología y traumatología</span><span class="ob">Aparecer cuando alguien busca guardia en la zona, con este mensaje: cardiólogo y traumatólogo de guardia las 24 horas, para mayores de 16.</span></div>
+          <div class="row"><span class="num">3</span><span class="nm">Prácticas cardiológicas y consultorios</span><span class="ob">Una campaña por estudio (ecodoppler, holter, ergometría, ecocardiograma), porque la gente busca el estudio exacto. Cada mes, la inversión va a los que tienen turnos cercanos.</span></div>
+          <div class="row"><span class="num">4</span><span class="nm">Chequeos con cupo</span><span class="ob">Circuito de la mujer, chequeo integral, urológico y córnea: campañas cortas con formulario y cupo, que se apagan al llenarse, como en Noviembre Azul.</span></div>
+          <div class="row"><span class="num">5</span><span class="nm">Imágenes</span><span class="ob">Mantenimiento: ya creció 20% y trabaja cerca de su capacidad.</span></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet statement" data-n="26" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="26 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+      <div class="card" style="border-color:var(--aqua-line)">
+        <div class="k">La campaña institucional</div>
+        <p class="body">La campaña institucional va aparte de los servicios, porque su objetivo es otro: que San Camilo sea la clínica que los vecinos tienen presente antes de necesitarla. La propuesta de comunicación está en la sección 5, y la jornada que la filma, en la sección 6.</p>
+      </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="27" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="27 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+        <div class="sub"><h3 class="h3">Cómo proponemos organizar las campañas</h3></div>
+        <div class="grid g2">
+          <div class="card">
+            <div class="k">En Google</div>
+            <p class="muted small" style="margin-bottom:16px">La gente busca algo que necesita.</p>
+            <ul class="ul sm">
+              <li><b>Marca:</b> quien busca «San Camilo» encuentra primero a la clínica.</li>
+              <li><b>Búsqueda local y Maps:</b> la más eficiente. Proponemos un aumento de presupuesto para que deje de quedarse afuera de la mitad de las búsquedas.</li>
+              <li><b>Servicios:</b> un grupo de anuncios por servicio y por estudio con turnos, cada uno hacia su página en la web nueva.</li>
+              <li><b>Guardia de cardiología y traumatología:</b> desde enero, con llamada directa y ubicación; con la web nueva, hacia su página propia.</li>
+              <li><b>Video en YouTube:</b> la pieza de la campaña institucional, desde marzo (sección 6).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="k">En Meta</div>
+            <p class="muted small" style="margin-bottom:16px">Instagram y Facebook: la gente no está buscando, se encuentra con el anuncio.</p>
+            <ul class="ul sm">
+              <li><b>Reconocimiento en la zona:</b> campañas institucionales y laboratorio, para el público de los barrios cercanos.</li>
+              <li><b>Chequeos Integrales con cupo,</b> con formulario.</li>
+              <li><b>Recordatorio</b> para quienes visitaron la web nueva.</li>
+            </ul>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="28" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="28 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+<div class="sub"><h3 class="h3">Cómo proponemos organizar las campañas</h3></div>
+        <div class="card portal" style="margin-top:18px">
+          <div class="k">En Meta · campaña destacada</div>
+          <p class="h3" style="margin-bottom:10px">Consultas Portal</p>
+          <p class="body">Es la campaña que lleva a sacar turnos online. Meta no se puede conectar con Markey para contar los turnos, así que la mediremos con el método que sigue.</p>
+          <div class="flow">
+            <div><b>1 · En cada anuncio</b>Todos los enlaces llevan parámetros de seguimiento (UTM) que identifican la campaña.</div>
+            <div><b>2 · Cada semana</b>La clínica exporta de Markey los turnos online por día y por especialidad.</div>
+            <div><b>3 · El cruce</b>Los cruzamos con los clics diarios de la campaña.</div>
+            <div><b>4 · Una vez por trimestre</b>Apagamos la campaña dos semanas y comparamos los turnos online con las dos semanas anteriores: la diferencia es lo que la campaña aporta.</div>
+          </div>
+        </div>
+        <div class="stopdo" style="margin-top:22px">
+          <p class="small" style="font-weight:700;color:var(--w-80);margin-bottom:10px">Lo que dejamos de hacer</p>
+          <ul class="ul sm">
+            <li>La campaña genérica de cardiología en Google: desde diciembre, sus anuncios pasan a estudios con turnos cercanos (ecodoppler, holter, ergometría), con un tope de presupuesto.</li>
+            <li>Empujar Diagnóstico por Imágenes mientras trabaje cerca de su capacidad.</li>
+          </ul>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="29" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="29 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+        <div class="sub"><h3 class="h3">Cómo vamos a medir</h3></div>
+        <p class="body" style="margin-bottom:22px">Proponemos estos indicadores y los revisamos todos los meses en los reportes. El primer trimestre fija el punto de partida de los indicadores nuevos; desde abril, cada uno tiene su meta.</p>
+        <div class="kpis">
+          <div class="kpi"><span class="t">Pacientes y costo por paciente</span><span class="v">Por campaña</span><span class="d">En laboratorio, guardia y prácticas cardiológicas, cruzando las campañas con el registro de consultas de la clínica.</span></div>
+          <div class="kpi"><span class="t">Llamadas desde los anuncios de Google</span><span class="v">450 o más por mes</span><span class="d">Sin que suba el costo por llamada, descontada la inflación. En octubre de 2026 fueron 522.</span></div>
+          <div class="kpi"><span class="t">Búsquedas locales perdidas por presupuesto</span><span class="v">De 55% a menos de 30%</span><span class="d">Búsquedas en las que la campaña local no aparece porque se le terminó el presupuesto.</span></div>
+          <div class="kpi"><span class="t">Turnos online</span><span class="v">Por semana</span><span class="d">Cruzados con Consultas Portal.</span></div>
+          <div class="kpi"><span class="t">Pacientes de laboratorio sin turno</span><span class="v">+10%</span><span class="d">Más que en el mismo período de 2026.</span></div>
+          <div class="kpi"><span class="t">Búsquedas de «San Camilo» en Google</span><span class="v">+15%</span><span class="d">Entre abril y junio, frente a enero y febrero, antes de la campaña institucional.</span></div>
+          <div class="kpi"><span class="t">Calificación de las últimas 50 opiniones en Google</span><span class="v">De 3,66 a 3,9 o más</span><span class="d">En junio.</span></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="30" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="30 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+        <div class="sub"><h3 class="h3">Lo que necesitamos de la clínica</h3></div>
+        <p class="body" style="margin-bottom:22px">Con estos datos, la publicidad se mide en pacientes y no solo en clics.</p>
+        <div class="need">
+          <div class="row th"><span>Dato</span><span>Para qué</span><span>Cada cuánto</span></div>
+          <div class="row"><span class="dt">Registro de consultas de los últimos 6 meses, por servicio y por día</span><span class="pq">Calcular cuánto cuesta conseguir cada paciente y fijar el punto de partida</span><span><span class="pill out">Única vez</span></span></div>
+          <div class="row"><span class="dt">Disponibilidad de turnos por especialidad y por estudio</span><span class="pq">Poner la inversión solo donde hay turnos cercanos</span><span><span class="pill aqua">Todos los meses</span></span></div>
+          <div class="row"><span class="dt">Pacientes de laboratorio por mes</span><span class="pq">Medir el crecimiento con la capacidad nueva</span><span><span class="pill aqua" style="white-space:normal">Ahora (2026) y después todos los meses</span></span></div>
+          <div class="row"><span class="dt">Turnos online de Markey, por día y especialidad</span><span class="pq">Medir Consultas Portal</span><span><span class="pill aqua">Todas las semanas</span></span></div>
+          <div class="row"><span class="dt">Reporte de la central telefónica del 0810</span><span class="pq">Medir la espera y cruzarla con las llamadas de los anuncios</span><span><span class="pill aqua">Todos los meses</span></span></div>
+          <div class="row"><span class="dt">Pacientes por financiador (prepaga u obra social)</span><span class="pq">Priorizar la comunicación con financiadores (sección 8)</span><span><span class="pill out">Única vez</span></span></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="31" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="31 de 67">
+<div class="fit">
+<div class="eyebrow">3 · Publicidad digital</div>
+        <div class="sub"><h3 class="h3">Inversión</h3></div>
+        <p class="body" style="margin-bottom:22px">Tres escenarios sobre la inversión mensual promedio de mayo a octubre de 2026 (unos $1,96 millones por mes), actualizados por inflación:</p>
+        <div class="scen">
+          <div class="card">
+            <div class="k">Conservador</div>
+            <div class="chart6" role="img" aria-label="Misma inversión todos los meses">
+              <div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div>
+            </div>
+            <div class="m6"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+            <p class="body small">La misma inversión, reordenada. Lo que hoy va a la campaña genérica de cardiología pasa a la búsqueda local, al laboratorio y a los estudios con turnos.</p>
+          </div>
+          <div class="card rec">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div class="k" style="margin:0">Base</div><span class="pill aqua">Recomendado</span></div>
+            <div class="chart6" role="img" aria-label="Misma inversión, con 20% a 30% más en marzo y abril">
+              <div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div>
+              <div class="c"><i class="rng" style="height:6%"></i><i class="up" style="height:12%"></i><i style="height:62%;border-radius:0"></i></div>
+              <div class="c"><i class="rng" style="height:6%"></i><i class="up" style="height:12%"></i><i style="height:62%;border-radius:0"></i></div>
+              <div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div>
+            </div>
+            <div class="m6"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+            <p class="body small">La misma inversión, con <b>20% a 30% más en marzo y abril</b>. Son los meses del lanzamiento de la web nueva y del video de la jornada: una campaña institucional necesita concentrar la inversión en sus primeras seis a ocho semanas para que la misma persona vea la pieza varias veces y la recuerde. En mayo vuelve al nivel de base.</p>
+          </div>
+          <div class="card">
+            <div class="k">Ambicioso</div>
+            <div class="chart6" role="img" aria-label="40% a 50% más de marzo a mayo">
+              <div class="c"><i style="height:62%"></i></div><div class="c"><i style="height:62%"></i></div>
+              <div class="c"><i class="rng" style="height:6%"></i><i class="up" style="height:25%"></i><i style="height:62%;border-radius:0"></i></div>
+              <div class="c"><i class="rng" style="height:6%"></i><i class="up" style="height:25%"></i><i style="height:62%;border-radius:0"></i></div>
+              <div class="c"><i class="rng" style="height:6%"></i><i class="up" style="height:25%"></i><i style="height:62%;border-radius:0"></i></div>
+              <div class="c"><i style="height:62%"></i></div>
+            </div>
+            <div class="m6"><span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span></div>
+            <p class="body small"><b>40% a 50% más de marzo a mayo.</b> Suma más presupuesto para la guardia y las prácticas cardiológicas alrededor del Día Mundial de la Hipertensión (17 de mayo). Conviene activarlo con la medición de pacientes ya funcionando, para saber qué aporta cada peso adicional.</p>
+          </div>
+        </div>
+        <div class="legend" style="margin-top:14px"><span style="--c:var(--violeta-claro)">Inversión de base</span><span>Aumento mínimo</span><span style="--c:repeating-linear-gradient(135deg,var(--aqua) 0 3px,transparent 3px 6px)">Hasta el máximo del rango</span></div>
+</div>
+</section>
+
+<section class="slide s-paper opener" id="imagen" data-n="32" data-sec="4 · Cómo se ve San Camilo" data-label="4 · Cómo se ve San Camilo" aria-roledescription="slide" aria-label="32 de 67">
+<div class="fit">
+    <div class="head">
+      <div class="eyebrow">4 · Cómo queremos que se vea San Camilo</div>
+      <h2 class="h2">Más moderna, sin perder <span class="hl">lo que la hace distinta.</span></h2>
+      <p class="lead">San Camilo tiene novedades reales que muestran una clínica al día.</p>
+    </div>
+    <div class="news">
+      <div class="card"><span class="n">40<small> / 120</small></span><p class="body small">Ya llegaron 40 de las 120 camas nuevas.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" style="color:var(--violeta);width:30px;height:30px"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><p class="body small">La internación se está remodelando.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" style="color:var(--violeta);width:30px;height:30px"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2"/></svg><p class="body small">Hay quirófanos nuevos y un tomógrafo.</p></div>
+      <div class="card"><span class="n">2</span><p class="body small">El laboratorio sumó dos equipos.</p></div>
+      <div class="card"><svg class="ico" viewBox="0 0 24 24" style="color:var(--violeta);width:30px;height:30px"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><p class="body small">Está en marcha el proyecto de hemodinamia como quirófano híbrido.</p></div>
+    </div>
+    <p class="muted small" style="margin-top:16px">Proponemos contarlas con estos criterios, que sirven para la publicidad y también para el contenido de redes, el blog y el newsletter que arma el equipo de la clínica.</p>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="33" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="33 de 67">
+<div class="fit">
+<div class="eyebrow">4 · Cómo se ve San Camilo</div>
+    <div class="grid g2" style="margin-top:24px;gap:clamp(24px,4vw,48px)">
+      <div class="stack">
+        <h3 class="h3">Hablar de lo moderno a través de lo que la persona gana como beneficio</h3>
+        <div class="swap"><div class="no">«Equipos de última generación»</div><div class="ar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="yes">«Resultados de rutina en 24 horas»</div></div>
+        <div class="swap"><div class="no">«Tecnología de punta»</div><div class="ar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="yes">«Camas nuevas que se regulan con un botón»</div></div>
+        <p class="body">Porque el público de la clínica <b>valora el tiempo</b> y los trámites que se ahorra: la espera es lo que más critica en sus opiniones, y el trato, lo que más elogia<span class="fn"><a href="#f1">1</a></span>.</p>
+      </div>
+      <div class="stack">
+        <h3 class="h3">Mostrar a las personas del equipo, con nombre y rol</h3>
+        <div class="chips"><span class="chip strong">La técnica que maneja el tomógrafo</span><span class="chip strong">La enfermera que estrena la cama nueva</span></div>
+        <p class="body">Cada novedad se cuenta con quien la usa. Porque <b>lo que distingue a San Camilo para sus pacientes es la atención de su gente</b>, y la foto de un equipo médico sin personas se parece a la de cualquier clínica.</p>
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="34" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="34 de 67">
+<div class="fit">
+<div class="eyebrow">4 · Cómo se ve San Camilo</div>
+    <div class="minor" style="margin-top:24px">
+      <div class="card"><p class="h4">Una sola trayectoria</p><p>Hoy la clínica dice 50, 60 o 65 años según el canal: «más de 50» en la web actual y «más de 60» en Instagram. Abrió en junio de 1961: en todos los canales, «más de 65 años».</p></div>
+      <div class="card"><p class="h4">Un mismo trato en todos los canales</p><p>De «vos», cálido y directo, en redes, web, newsletter y respuestas a opiniones, con frases cortas y una idea por pieza. Porque hoy conviven «usted» y «vos», y una sola voz hace que la clínica se reconozca en cualquier canal.</p></div>
+      <div class="card"><p class="h4">Video vertical corto</p><p>Piezas de 6 a 15 segundos, pensadas para verse sin sonido. Porque es el formato que más distribuyen Instagram y Facebook, y el que mejor muestra un gesto del equipo sin explicaciones largas.</p></div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-violet opener" id="comunicacion" data-n="35" data-sec="5 · Propuesta de comunicación" data-label="5 · Propuesta de comunicación" aria-roledescription="slide" aria-label="35 de 67">
+<div class="ghost" aria-hidden="true">Una idea</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">5 · Propuesta de comunicación</div>
+      <h2 class="h2">La clínica resumida en <span class="hl">una sola idea.</span></h2>
+      <p class="lead">Una propuesta de comunicación tiene dos partes.</p>
+    </div>
+    <div class="concept-def">
+      <div class="card"><div class="k">Concepto estratégico</div><p class="body">Define qué queremos que la gente piense de San Camilo.</p></div>
+      <div class="card"><div class="k">Concepto creativo</div><p class="body">Define cómo lo decimos: una frase y una forma de contar que se repiten en todas las piezas (anuncios, redes, web, pantallas y videos), para que cada una sume a la misma idea.</p></div>
+    </div>
+    <p class="lead" style="margin:22px 0 0">Presentamos dos propuestas para elegir una.</p>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="36" data-sec="5 · Propuesta de comunicación" data-label="Propuesta A" aria-roledescription="slide" aria-label="36 de 67">
+<div class="fit">
+<article class="prop a">
+      <div class="prop-head">
+        <span class="lab">Propuesta A</span>
+        <span class="pill vio">Recomendada</span>
+      </div>
+      <p class="prop-title" style="margin-bottom:28px">«Más corazón <span class="hl">en las manos</span>»</p>
+      <div class="two">
+        <div class="blk">
+          <div class="k" style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:10px">Concepto estratégico</div>
+          <p class="body"><b>Qué es:</b> el cuidado con vocación. Lo que distingue a San Camilo es cómo cuida su gente: es lo que más elogian los pacientes en sus opiniones y viene del origen de la clínica.</p>
+          <p class="body"><b>Qué proponemos:</b> que toda la comunicación muestre ese cuidado en personas reales del equipo, en cada servicio.</p>
+        </div>
+        <div class="blk">
+          <div class="k" style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:10px">Concepto creativo</div>
+          <p class="body"><b>Cómo se dice:</b> «Más corazón en las manos» es el lema con que la tradición camiliana resume la forma de cuidar de su fundador, San Camilo de Lelis<span class="fn"><a href="#f8">8</a></span>. Lo usamos como lema propio. El corazón se nota en el gesto, en manos reales del equipo que cuidan.</p>
+          <p class="body"><b>Qué proponemos:</b> cada pieza muestra un gesto de cuidado (escuchar, sostener, explicar, recibir) y lo nombra en el titular. El dato del servicio va abajo, y todas las piezas cierran con el lema «Más corazón en las manos» y la firma institucional «Más de 65 años al servicio de la vida».</p>
+        </div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="37" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="37 de 67">
+<div class="fit">
+<article class="prop a">
+<div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
+      <h3 class="h4" style="margin:32px 0 14px;color:var(--violeta)">Por qué la recomendamos</h3>
+      <div class="reasons">
+        <div><b>Se apoya en lo que más valoran los pacientes:</b>el trato de quienes los atienden.</div>
+        <div><b>Viene del fundador y de la historia de la clínica.</b></div>
+        <div><b>De un concepto se desprenden muchas ideas:</b>un titular por servicio, una serie de videos, piezas para el equipo, la colecta de diciembre.</div>
+        <div><b>Pone en valor al propio equipo,</b>también hacia adentro y en LinkedIn, donde la clínica tiene 62,4 mil seguidores y 848 empleados<span class="fn"><a href="#f5" style="color:var(--aqua)">5</a></span>.</div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="38" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="38 de 67">
+<div class="fit">
+<article class="prop a">
+<div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
+<div class="gal-split"><div class="gal-txt">
+      <h3 class="h4" style="margin:36px 0 14px;color:var(--violeta)">Cómo se vería</h3>
+      <p class="cap">Bocetos con fotos reales del equipo y el sistema visual de la clínica. Las fotos finales salen de la jornada audiovisual.</p>
+      <div class="secondary">
+        <p class="h4">Un ajuste visual sobre la identidad actual</p>
+        <p>La identidad se mantiene: logo, azul corporativo, Noto Sans y fotos reales de la clínica. Proponemos usar <b>fotos donde se vean gestos de cuidado y las manos del equipo,</b> con una frase destacada en celeste, y la misma firma en todas las piezas: «Más de 65 años al servicio de la vida».</p>
+      </div>
+</div><div>
+      <div class="gallery g3">
+        <figure><img src="img/A1_cardiologia.jpg" alt="Boceto A, cardiología: «Te escuchamos el corazón. Con el corazón.»" width="1080" height="1350" loading="lazy"></figure>
+        <figure><img src="img/A2_guardia.jpg" alt="Boceto A, guardia: «De día o de noche, hay manos que te reciben.»" width="1080" height="1350" loading="lazy"></figure>
+        <figure><img src="img/A3_consultorios.jpg" alt="Boceto A, consultorios: «Manos que te explican antes de empezar.»" width="1080" height="1350" loading="lazy"></figure>
+      </div>
+</div></div></article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="39" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="39 de 67">
+<div class="fit">
+<article class="prop a">
+<div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
+      <div class="two" style="margin-top:32px">
+        <div>
+          <h3 class="h4" style="margin-bottom:14px;color:var(--violeta)">Criterio para escribir titulares nuevos</h3>
+          <ul class="ul sm">
+            <li>El titular nombra un gesto de cuidado concreto: escuchar, sostener, explicar, recibir, acompañar. Cuando se puede, menciona las manos o el corazón.</li>
+            <li>El gesto es el que se ve en la foto o en el video, hecho por una persona real del equipo.</li>
+            <li>El dato del servicio (horario, estudio, cupo) va en la bajada.</li>
+            <li>Los titulares hablan del cuidado y del servicio.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="h4" style="margin-bottom:14px;color:var(--violeta)">Más ejemplos</h3>
+          <div class="heads">
+            <div><div class="s">Laboratorio</div><div class="t">«Manos que te esperan sin turno.»</div></div>
+            <div><div class="s">Chequeos</div><div class="t">«Un día. Muchas manos cuidándote.»</div></div>
+            <div><div class="s">Internación</div><div class="t">«Camas nuevas. Las mismas manos.»</div></div>
+            <div><div class="s">Web nueva</div><div class="t">«Una web nueva. Las mismas manos de siempre.»</div></div>
+            <div><div class="s">Colecta</div><div class="t">«Este diciembre, poné más corazón en tus manos.»</div></div>
+          </div>
+        </div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="40" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="40 de 67">
+<div class="fit">
+<article class="prop a">
+<div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
+      <div class="two" style="margin-top:32px">
+        <div class="blk">
+          <p class="h4" style="margin-bottom:8px">Videos cortos: «Las manos de San Camilo»</p>
+          <p class="body small">Una serie de 6 a 15 segundos: un gesto por video, sin diálogo, y al final la cara de quien cuida, con su nombre y su rol. Funciona sin sonido, en publicidad, redes, pantallas, web y LinkedIn.</p>
+        </div>
+        <div class="blk">
+          <p class="h4" style="margin-bottom:8px">Manifiesto</p>
+          <p class="body small">Es el video principal de una campaña: cuenta la idea en 30 a 45 segundos y le da el tono al resto de las piezas. Con la propuesta A, San Camilo contado por las manos de su equipo:</p>
+        </div>
+      </div>
+      <div class="story" style="margin-top:14px" aria-label="Recorrido del manifiesto A">
+        <div><b>1</b>La guardia de noche</div>
+        <div><b>2</b>La extracción de la mañana</div>
+        <div><b>3</b>El estudio</div>
+        <div><b>4</b>La consulta</div>
+        <div><b>5</b>La cama nueva</div>
+        <div class="end"><b>Cierre</b>Las caras de quienes cuidan y la firma: «Más de 65 años poniendo más corazón en las manos. Al servicio de la vida».</div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="41" data-sec="5 · Propuesta de comunicación" data-label="Propuesta B" aria-roledescription="slide" aria-label="41 de 67">
+<div class="fit">
+<article class="prop b">
+      <div class="prop-head"><span class="lab">Propuesta B</span></div>
+      <p class="prop-title" style="margin-bottom:28px">«Todo, <span class="hl">en San Camilo.</span>»</p>
+      <div class="two">
+        <div class="blk">
+          <div class="k">Concepto estratégico</div>
+          <p class="body"><b>Qué es:</b> la clínica completa. Una persona puede entrar por la guardia, hacerse los estudios, ver al especialista, operarse y recuperarse sin ir a otro lado. Para quien está enfermo o cuida a alguien, eso es menos viajes, menos trámites y no tener que contar su historia otra vez.</p>
+          <p class="body"><b>Qué proponemos:</b> que cada paciente que entra por un servicio sepa qué más puede resolver en la clínica. Ya pasó con imágenes, que creció 20% cuando los médicos empezaron a indicar el turno del estudio al salir de la consulta<span class="fn"><a href="#f7">7</a></span>.</p>
+        </div>
+        <div class="blk">
+          <div class="k">Concepto creativo</div>
+          <p class="body"><b>Cómo se dice:</b> cada pieza cuenta en pocos pasos lo que alguien resuelve en la clínica y cierra siempre igual: «Todo, en San Camilo.»</p>
+          <p class="body"><b>Qué proponemos:</b> que la frase salga de los anuncios y la acompañe toda la clínica.</p>
+        </div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="42" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="42 de 67">
+<div class="fit">
+<article class="prop b">
+<div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
+      <div class="touch" style="margin-top:18px">
+        <div><b>Médicos que derivan</b>Al cerrar la consulta, indican el próximo paso dentro de la clínica (estudio, especialista, control) y entregan una tarjeta con un QR al WhatsApp de turnos: «Tu próximo paso, también acá».</div>
+        <div><b>Recepción y mostradores</b>Una frase de cierre al dar un turno: «¿Necesitás algún estudio? Te damos el turno ahora».</div>
+        <div><b>Pasillos y señalética</b>En la entrada, un mapa de los servicios por piso con la frase «Todo, en San Camilo»; en cada sala de espera, qué otros servicios hay cerca.</div>
+        <div><b>Turnos disponibles</b>La frase acompaña a los servicios con agenda; cada mes se elige qué se muestra según la disponibilidad.</div>
+        <div><b>Canales online</b>Cada página de servicio de la web nueva termina con «¿Qué sigue?» y enlaces a los servicios relacionados; el mensaje de WhatsApp que confirma un turno suma el próximo paso posible.</div>
+        <div><b>Canales offline</b>Las pantallas de las salas de espera muestran recorridos (guardia, estudios, especialista), y la guardia de cardiología y traumatología entrega un folleto con el circuito completo.</div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="43" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="43 de 67">
+<div class="fit">
+<article class="prop b">
+<div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
+<div class="gal-split b"><div>
+      <h3 class="h4" style="margin:36px 0 14px;color:var(--aqua)">Cómo se vería</h3>
+      <div class="gallery g2b">
+        <figure><img src="img/B1_institucional.jpg" alt="Boceto B, institucional: «Desde 1961, lo que necesitás para cuidarte.»" width="1080" height="1350" loading="lazy"></figure>
+        <figure><img src="img/B2_diagnostico.jpg" alt="Boceto B, diagnóstico: «La orden, el estudio y quien lo lee.»" width="1080" height="1350" loading="lazy"></figure>
+      </div>
+      <p class="cap">Bocetos con fotos reales de la clínica y su sistema visual.</p>
+</div><div>
+      <h3 class="h4" style="margin:32px 0 14px;color:var(--aqua)">Más ejemplos</h3>
+      <div class="heads">
+        <div><div class="s">Guardia</div><div class="t">«Entrás por la guardia. Te hacen los estudios. Te ve el especialista.»</div></div>
+        <div><div class="s">Laboratorio</div><div class="t">«Análisis sin turno, resultado en 24 h y tu médico.»</div></div>
+        <div><div class="s">Cirugía e internación</div><div class="t">«La consulta, la cirugía y la recuperación.»</div></div>
+      </div>
+</div></div></article>
+</div>
+</section>
+
+<section class="slide s-violet " data-n="44" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="44 de 67">
+<div class="fit">
+<article class="prop b">
+<div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
+      <div class="two" style="margin-top:32px">
+        <div class="blk">
+          <p class="h4" style="margin-bottom:8px">Videos cortos</p>
+          <p class="body small">Un mismo paciente pasa por tres servicios en tres planos, como el recorrido de un día en la clínica.</p>
+        </div>
+        <div class="blk">
+          <p class="h4" style="margin-bottom:8px">Manifiesto</p>
+          <p class="body small">Un día en San Camilo contado como el recorrido de una paciente. Cada paso pasa por un servicio distinto y por las personas que la atienden.</p>
+        </div>
+      </div>
+      <div class="story" style="margin-top:14px" aria-label="Recorrido del manifiesto B">
+        <div><b>1</b>Entra por la guardia</div>
+        <div><b>2</b>Se hace los estudios</div>
+        <div><b>3</b>La ve el especialista</div>
+        <div><b>4</b>Vuelve a su casa con el próximo turno</div>
+        <div class="end"><b>Cierre</b>«Todo, en San Camilo» y la firma «Más de 65 años al servicio de la vida».</div>
+      </div>
+</article>
+</div>
+</section>
+
+<section class="slide s-dark opener" id="jornada" data-n="45" data-sec="6 · La jornada audiovisual" data-label="6 · La jornada audiovisual" aria-roledescription="slide" aria-label="45 de 67">
+<div class="fit">
+    <div class="head">
+      <div class="eyebrow">6 · La jornada audiovisual</div>
+      <h2 class="h2">Un día de filmación, <span class="hl">material para todo el año</span></h2>
+      <p class="lead">Proponemos <b>una jornada de filmación en la clínica a fines de febrero</b>, para lanzar en marzo la web nueva y la campaña institucional con material propio.</p>
+    </div>
+</div>
+</section>
+
+<section class="slide s-dark " data-n="46" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="46 de 67">
+<div class="fit">
+<div class="eyebrow">6 · La jornada audiovisual</div>
+    <div class="split" style="align-items:stretch">
+      <div class="photo-in"><img src="img/jornada-guardia.jpg" alt="Equipo de la guardia de San Camilo revisando un estudio" width="1600" height="1200" loading="lazy"></div>
+      <div class="stack">
+        <h3 class="h3">Por qué hace falta</h3>
+        <p class="body">La clínica necesita esta campaña filmada con su propio equipo porque es lo que la diferencia: ninguna otra clínica puede mostrar las manos de San Camilo. Las personas reales generan más confianza y se recuerdan más que las imágenes genéricas, y la jornada deja material para todo el año. Las fotos de 2026 sirven para piezas fijas (son la base de los bocetos de este documento); la campaña suma video y primeros planos de gestos de cuidado, en movimiento, en cada servicio. Las fotos de banco de imágenes muestran a otras personas en otra clínica, y</p>
+        <p class="big-quote" style="color:var(--aqua)">una campaña que habla de las manos reales del equipo solo funciona con las manos de San Camilo.</p>
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-dark " data-n="47" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="47 de 67">
+<div class="fit">
+<div class="eyebrow">6 · La jornada audiovisual</div>
+    <div class="card" style="margin-top:24px"><div class="k">Qué cuenta</div><p class="body">El manifiesto de la propuesta elegida (sección 5), de 30 a 45 segundos, filmado en la clínica con su propio equipo.</p></div>
+
+    <h3 class="h3" style="margin:24px 0 20px">Qué situaciones muestra</h3>
+    <div class="shots">
+      <div><b>Guardia de noche</b>El cardiólogo que recibe a un paciente.</div>
+      <div><b>Laboratorio</b>La extracción y la curita, con los equipos nuevos de fondo.</div>
+      <div><b>Diagnóstico</b>La técnica que acomoda al paciente en el tomógrafo y le explica cómo sigue.</div>
+      <div><b>Consultorio</b>El médico que entrega la orden y explica el próximo paso.</div>
+      <div><b>Internación</b>La enfermera que prepara una cama nueva.</div>
+      <div><b>Recepción</b>La mano que entrega el turno.</div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-dark " data-n="48" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="48 de 67">
+<div class="fit">
+<div class="eyebrow">6 · La jornada audiovisual</div>
+    <div class="card" style="margin-top:24px"><div class="k">Dónde se amplifica</div>
+      <ul class="ul sm">
+        <li>Publicidad en YouTube, Instagram y Facebook: campaña institucional desde marzo.</li>
+        <li>Portada de la web nueva y páginas de cada servicio.</li>
+        <li>Los videos cortos de la propuesta elegida (sección 5), en Instagram, LinkedIn y las pantallas de las salas de espera.</li>
+        <li>Fotos para todo el año: newsletter, blog y piezas de publicidad por servicio.</li>
+      </ul>
+    </div>
+
+    <h3 class="h3" style="margin:24px 0 20px">Qué sale de la jornada</h3>
+    <div class="grid g4">
+      <div class="card"><div class="stat"><span class="n">1</span><span class="d">video principal</span></div></div>
+      <div class="card"><div class="stat"><span class="n">8–12</span><span class="d">videos cortos por servicio</span></div></div>
+      <div class="card"><div class="stat"><span class="n"><svg class="ico" viewBox="0 0 24 24" style="width:44px;height:44px"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span class="d">versiones para pantallas</span></div></div>
+      <div class="card"><div class="stat"><span class="n"><svg class="ico" viewBox="0 0 24 24" style="width:44px;height:44px"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/></svg></span><span class="d">un banco de fotos actualizado</span></div></div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-paper opener" id="web" data-n="49" data-sec="7 · La nueva web" data-label="7 · La nueva web" aria-roledescription="slide" aria-label="49 de 67">
+<div class="ghost" aria-hidden="true">Web</div><div class="fit">
+<div class="split web-open" style="align-items:center">
+    <div class="head">
+      <div class="eyebrow">7 · La nueva web</div>
+      <h2 class="h2">Ya resuelve <span class="hl">lo más importante</span></h2>
+      <p class="lead">Cada servicio tiene su página, que Google puede encontrar, y la guardia de 24 horas está en la página principal. Proponemos estos ajustes antes de publicarla.</p>
+    </div>
+    <figure style="margin:0">
+      <div class="browser">
+        <div class="bar-top"><i></i><i></i><i></i><span class="url">prueba.clinicasancamilo.org.ar</span></div>
+        <img src="img/web-nueva-home.jpg" alt="Portada de la versión de prueba de la web nueva de San Camilo" width="1536" height="695" loading="lazy">
+      </div>
+      <figcaption class="src">Portada de la versión de prueba de la web nueva<span class="fn"><a href="#f9">9</a></span>.</figcaption>
+    </figure>
+</div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="50" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="50 de 67">
+<div class="fit">
+<div class="eyebrow">7 · La nueva web</div>
+    <div class="split" style="margin-top:24px">
+      <div class="stack">
+        <h3 class="h3">Título de la página principal</h3>
+        <p class="body">Proponemos: <b>«San Camilo | Guardia 24 h y especialistas en Villa Crespo»</b>.</p>
+        <p class="body"><b>Por qué.</b> El título es lo primero que Google lee y lo que muestra como enlace en sus resultados. Hoy es la misión institucional, que no incluye ninguna de las palabras que la gente usa para buscar. Con «guardia 24 h», «especialistas» y el barrio, la página principal compite en búsquedas como «guardia 24 horas Villa Crespo». Tiene 57 caracteres, así Google lo muestra completo.</p>
+      </div>
+      <div>
+        <p class="muted small" style="margin-bottom:10px">Así se vería en Google:</p>
+        <div class="serp">
+          <div class="site"><i>SC</i><div>Clínica San Camilo<small>clinicasancamilo.org.ar</small></div></div>
+          <div class="ttl">San Camilo | Guardia 24 h y especialistas en Villa Crespo</div>
+          <div class="desc">Guardia 24 h con cardiólogo y traumatólogo, laboratorio sin turno y más de 40 especialidades. Pedí tu turno online o por WhatsApp.</div>
+        </div>
+        <div class="serp-note"><span class="pill vio">Título · 57 caracteres</span><span class="pill out">Descripción de ejemplo</span></div>
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="51" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="51 de 67">
+<div class="fit">
+<div class="eyebrow">7 · La nueva web</div>
+    <div class="stack" style="margin-top:24px">
+      <div class="card">
+        <div class="k">Datos estructurados para Google</div>
+        <p class="body small" style="margin-bottom:14px">Proponemos sumar a la página principal el código de <b>schema.org de tipo «Hospital»</b>, en formato JSON-LD. Es un bloque que el visitante no ve y que le dice a Google, sin ambigüedad:</p>
+        <div class="fields" style="margin-bottom:14px"><span class="chip">Nombre</span><span class="chip">Dirección</span><span class="chip">Teléfono</span><span class="chip">WhatsApp</span><span class="chip strong">Guardia abierta las 24 horas, todos los días</span><span class="chip">Especialidades</span><span class="chip">Logo</span><span class="chip">Web</span><span class="chip">Redes</span></div>
+        <p class="body small">Con eso Google arma mejor el panel de la clínica, el mapa y los resúmenes con inteligencia artificial. Para cada médico de la web (ya hay unos 300 cargados), el tipo «Physician», con su especialidad; y en las páginas con preguntas frecuentes, el tipo «FAQPage».</p>
+      </div>
+      <div class="grid g2">
+      <div class="card">
+        <div class="k">Descripción y vista previa al compartir</div>
+        <p class="body small" style="margin-bottom:14px">Cada página necesita una descripción de una o dos líneas, la que Google muestra debajo del título, y una imagen para cuando se comparte por WhatsApp o redes.</p>
+        <p class="body small"><b>Ejemplo para la página principal:</b> «Guardia 24 h con cardiólogo y traumatólogo, laboratorio sin turno y más de 40 especialidades. Pedí tu turno online o por WhatsApp.»</p>
+      </div>
+      <div class="card">
+        <div class="k">Contacto</div>
+        <p class="body small" style="margin-bottom:14px">WhatsApp para turnos visible en todas las páginas, y los teléfonos escritos en los enlaces con el formato que el celular reconoce: hoy algunos enlaces marcan un número incompleto.</p>
+        <div class="chips"><span class="chip strong">+54 11 4858-8100</span><span class="chip strong">0810-888-9753</span><span class="chip">WhatsApp para turnos</span></div>
+      </div>
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-paper " data-n="52" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="52 de 67">
+<div class="fit">
+<div class="eyebrow">7 · La nueva web</div>
+    <h3 class="h3" style="margin:24px 0 10px">Páginas para lo que queremos potenciar</h3>
+    <p class="body" style="margin-bottom:20px">Estas páginas reciben el tráfico de la publicidad y de Google, así que conviene que estén completas desde el lanzamiento:</p>
+    <div class="grid g4">
+      <div class="card lift"><div class="k">Guardia</div><p class="h4" style="margin-bottom:8px">Cardiología y traumatología</p><p class="body small">Qué atiende, para mayores de 16, cómo llegar, coberturas y qué pasa después de la guardia (estudios y consultorio).</p></div>
+      <div class="card lift"><div class="k">Laboratorio</div><p class="h4" style="margin-bottom:8px">Sin turno</p><p class="body small">Horario de extracción, preparación, resultados de rutina en 24 horas y cómo verlos en el portal.</p></div>
+      <div class="card lift"><div class="k">Chequeos</div><p class="h4" style="margin-bottom:8px">Integral, de la mujer y urológico</p><p class="body small">Qué incluye cada uno, cuánto dura y cómo se pide.</p></div>
+      <div class="card lift"><div class="k">Prácticas cardiológicas</div><p class="h4" style="margin-bottom:8px">Una página por práctica</p><p class="body small">Ecodoppler, holter, ergometría y ecocardiograma; qué es, cómo se prepara, cuánto dura y cómo sacar turno. Son las palabras exactas que la gente busca.</p></div>
+    </div>
+    <p class="body" style="margin-top:22px">Cada página cierra con preguntas frecuentes: cómo me preparo, qué coberturas aceptan, cuándo tengo el resultado. Esas respuestas son las que Google toma para sus resúmenes con inteligencia artificial, que hoy ya nombran a San Camilo para «guardia 24 horas Villa Crespo» y «chequeo médico completo CABA»<span class="fn"><a href="#f3">3</a></span>. Además, cada página repite los datos de contacto (WhatsApp, teléfono y dirección): quien llega desde Google o desde un anuncio los tiene a mano sin buscarlos, y pide el turno con un paso menos.</p>
+</div>
+</section>
+
+<section class="slide s-deep opener" id="oportunidades" data-n="53" data-sec="8 · Oportunidades adicionales" data-label="8 · Oportunidades adicionales" aria-roledescription="slide" aria-label="53 de 67">
+<div class="ghost" aria-hidden="true">Oportunidades</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">8 · Oportunidades adicionales</div>
+      <h2 class="h2">Cinco acciones que <span class="hl">suman</span> a la estrategia</h2>
+    </div>
+    <nav class="opp-nav" aria-label="Oportunidades">
+      <a href="#op-pantallas"><span>1</span>Pantallas en las salas de espera</a>
+      <a href="#op-opiniones"><span>2</span>Más opiniones y encuesta</a>
+      <a href="#op-financiadores"><span>3</span>Prepagas y financiadores</a>
+      <a href="#op-marca"><span>4</span>Marca personal del equipo médico</a>
+      <a href="#op-newsletter"><span>5</span>Newsletter: envíos automáticos</a>
+    </nav>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-pantallas" data-n="54" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="54 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
+        <div class="grid g3" style="margin-bottom:22px">
+          <div class="card"><div class="k">Objetivo</div><p class="body small">Que el tiempo de espera informe, ordene y muestre los servicios con turnos, y que en la guardia baje la frustración de no saber cómo funciona la atención.</p></div>
+          <div class="card"><div class="k">Cómo</div><p class="body small">Musux instala las pantallas, y Popcorn arma el sistema de contenidos, diseña las piezas y las actualiza. Ubicaciones sugeridas: guardia, consultorios externos, laboratorio y diagnóstico por imágenes.</p></div>
+          <div class="card"><div class="k">El sistema</div><p class="body small">Series temáticas según el objetivo, con un mismo diseño, que rotan en un ciclo de unos 15 minutos.</p></div>
+        </div>
+        <div class="grid g2" style="margin-top:22px">
+          <p class="body small"><b>Reglas del ciclo:</b> cada pieza dura entre 15 y 30 segundos; cada cuatro o cinco piezas aparece un dato práctico; los servicios se muestran en tono informativo; las piezas rotativas se renuevan todos los meses según la disponibilidad de turnos.</p>
+          <p class="body small"><b>Cómo se mide:</b> cada pantalla tiene un QR propio, así se cuentan los escaneos por sala, las consultas al WhatsApp que llegan desde las pantallas y las opiniones nuevas en Google.</p>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="55" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="55 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
+        <div class="series">
+          <div><span class="nm">Cómo funciona la guardia</span><span class="pq">Explicar que se atiende según la urgencia y qué pasa después</span><span class="ej">«En la guardia te atendemos según la urgencia de cada caso. Así funciona.»</span></div>
+          <div><span class="nm">Conocé nuestros servicios</span><span class="pq">Mostrar lo que tiene turnos</span><span class="ej">«Laboratorio sin turno. Resultados de rutina en 24 h.»</span></div>
+          <div><span class="nm">Guía del paciente</span><span class="pq">Cómo pedir turno, el WhatsApp, el portal de resultados, cómo prepararse</span><span class="ej">«Tus resultados, en el portal de pacientes. Así se ingresa.»</span></div>
+          <div><span class="nm">Las manos de San Camilo</span><span class="pq">Presentar al equipo con nombre y rol</span><span class="ej">Videos cortos de la jornada audiovisual</span></div>
+          <div><span class="nm">¿Sabías que…?</span><span class="pq">Prevención según el calendario de salud</span><span class="ej">Día Mundial de la Hipertensión, 17 de mayo</span></div>
+          <div><span class="nm">Novedades</span><span class="pq">Camas nuevas, quirófanos, web nueva, Encuentro San Camilo Salud</span><span class="ej">Cada una con fecha de baja</span></div>
+          <div><span class="nm">Tu opinión nos ayuda</span><span class="pq">QR para opinar en Google y responder la encuesta</span><span class="ej">«¿Cómo te atendimos hoy? Contanos.»</span></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="56" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="56 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
+<div class="mock">
+          <figure style="margin:0"><img src="img/P0_mockup_pantalla_sala.jpg" alt="Boceto de una pantalla en una sala de espera con la serie Cómo funciona la guardia" width="1600" height="978" loading="lazy"></figure>
+</div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="57" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="57 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
+<div class="screens">
+          <div class="placas">
+            <img src="img/P1_pantalla_guardia.jpg" alt="Placa de la serie Cómo funciona la guardia" width="1600" height="900" loading="lazy">
+            <img src="img/P2_pantalla_laboratorio.jpg" alt="Placa de la serie Conocé nuestros servicios: Laboratorio sin turno" width="1600" height="900" loading="lazy">
+            <img src="img/P3_pantalla_opinion.jpg" alt="Placa de la serie Tu opinión nos ayuda, con QR" width="1600" height="900" loading="lazy">
+          </div>
+</div>
+        <p class="src">Bocetos: la pantalla en una sala de espera y tres placas de distintas series.</p>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-opiniones" data-n="58" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="58 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">2</span><h3 class="h3">Más opiniones en Google y encuesta de satisfacción</h3></div>
+        <p class="body" style="margin-bottom:22px"><b>Objetivo:</b> que la buena experiencia de consultorios, laboratorio e internación también llegue a Google. Las últimas 50 opiniones de la ficha principal promedian 3,66, contra 4,0 del total, y la ficha de consultorios, con muchas menos opiniones, tiene 4,6<span class="fn"><a href="#f1">1</a></span>.</p>
+        <div class="k" style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:12px">Cuándo pedir la opinión</div>
+        <div class="moments" style="margin-bottom:22px">
+          <div><b>Consultorios externos</b>Al terminar la consulta.</div>
+          <div><b>Laboratorio</b>Al retirar resultados.</div>
+          <div><b>Internación</b>Al alta.</div>
+          <div class="late"><b>Guardia</b>Después, por mensaje o mail, cuando la persona ya está en su casa.</div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="59" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="59 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">2</span><h3 class="h3">Más opiniones en Google y encuesta de satisfacción</h3></div>
+        <div class="split">
+          <div class="stack">
+            <div class="k" style="font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua)">Dónde</div>
+            <ul class="ul sm">
+              <li>QR en los mostradores de consultorios, laboratorio e internación, con el enlace directo para escribir una opinión en Google.</li>
+              <li>El mismo QR en las pantallas de las salas de espera.</li>
+              <li>Un mensaje de WhatsApp o un mail al día siguiente de la atención, con la encuesta.</li>
+            </ul>
+            <p class="body small">Al terminar, la encuesta invita a todos a dejar su opinión en Google, porque Google pide que la invitación llegue a todos los pacientes por igual. A quienes califican con 6 o menos, además, los contacta Atención al Paciente dentro de las 72 horas: muchas veces el problema se resuelve antes de convertirse en una opinión pública.</p>
+            <p class="body small"><b>Respuesta:</b> todas las opiniones se responden con el protocolo de la sección 2.</p>
+            <p class="body small"><b>Cómo se mide:</b> opiniones nuevas por mes en cada ficha, calificación de las últimas 50 (meta: 3,9 o más en junio de 2027) y puntaje promedio de la encuesta, por servicio.</p>
+          </div>
+          <div>
+            <div class="survey" aria-label="La encuesta de satisfacción: tres preguntas, menos de un minuto">
+              <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><b style="color:var(--violeta)">La encuesta de satisfacción</b><span class="pill vio">3 preguntas · menos de 1 minuto</span></div>
+              <p class="q">Del 0 al 10, ¿cuánto recomendarías San Camilo a un familiar o a un amigo?</p>
+              <div class="nps" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+              <p class="q">¿Qué fue lo mejor de tu atención?</p>
+              <div class="field" aria-hidden="true"></div>
+              <p class="q">¿Qué podríamos mejorar?</p>
+              <div class="field" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-financiadores" data-n="60" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="60 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">3</span><h3 class="h3">Prepagas y financiadores</h3></div>
+        <p class="body" style="margin-bottom:22px"><b>Objetivo:</b> que los financiadores que derivan pacientes tengan presente a San Camilo y conozcan su capacidad nueva.</p>
+        <div class="card" style="margin-bottom:22px">
+          <div class="k">Punto de partida · II Encuentro San Camilo Salud, 15 de octubre de 2026</div>
+          <div class="grid g4" style="margin:8px 0 16px">
+            <div class="stat"><span class="n">230</span><span class="d">inscriptos</span></div>
+            <div class="stat"><span class="n">70</span><span class="d">personas en forma presencial</span></div>
+            <div class="stat"><span class="n">85</span><span class="d">en vivo</span></div>
+            <div class="stat"><span class="n"><small style="margin:0 4px 0 0">más de</small>180</span><span class="d">vistas en YouTube</span></div>
+          </div>
+          <p class="body small">Contó con ministros y financiadores<span class="fn"><a href="#f7">7</a></span>. La relación ya está iniciada; la propuesta es darle continuidad entre un encuentro y el siguiente.</p>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="61" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="61 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">3</span><h3 class="h3">Prepagas y financiadores</h3></div>
+        <div class="grid g3">
+          <div class="card lift"><div class="k">Todo el año</div><p class="h4" style="margin-bottom:8px">El contenido del Encuentro</p><p class="body small">Cortes de un minuto de cada panel para LinkedIn y YouTube, y un resumen con las conclusiones para quienes participaron.</p></div>
+          <div class="card lift"><div class="k">Trimestral</div><p class="h4" style="margin-bottom:8px">Un boletín para financiadores</p><p class="body small">Capacidad nueva (camas, quirófanos, laboratorio con resultados en 24 horas, hemodinamia), servicios con turnos y novedades del equipo médico. Va por mail a los contactos de cada financiador y se publica en LinkedIn, donde la clínica tiene 62,4 mil seguidores.</p></div>
+          <div class="card lift"><div class="k">Con uno o dos financiadores</div><p class="h4" style="margin-bottom:8px">Publicidad cruzada</p><p class="body small">Con los que más pacientes derivan, una acción conjunta de prevención, por ejemplo un chequeo con cupo. El financiador la comunica a sus afiliados de la zona y San Camilo pone la capacidad y la campaña. Para el afiliado: <b>«Tu chequeo, con tu prepaga, en San Camilo»</b>.</p></div>
+          <div class="card lift"><div class="k">A mitad de año</div><p class="h4" style="margin-bottom:8px">El III Encuentro, con fecha anticipada</p><p class="body small">Fecha y temario publicados a mitad de año, y convocatoria con publicidad en LinkedIn para los cargos de prestaciones y auditoría médica de prepagas y obras sociales.</p></div>
+          <div class="card lift"><div class="k">Fin de año</div><p class="h4" style="margin-bottom:8px">Tarjeta y regalos</p><p class="body small">La tarjeta y los regalos a financiadores cierran el año con el mismo mensaje.</p></div>
+          <div class="card" style="border-color:var(--aqua-line)"><div class="k">Cómo se mide</div><p class="body small">Pacientes por financiador por mes, asistentes al III Encuentro y aperturas del boletín.</p></div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-marca" data-n="62" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="62 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">4</span><h3 class="h3">Marca personal del equipo médico</h3></div>
+        <div class="grid g2" style="margin-bottom:22px">
+          <p class="body"><b>Objetivo:</b> que los médicos de San Camilo tengan una presencia profesional en redes y en Google, y que esa presencia también lleve a la clínica.</p>
+          <p class="body"><b>Por qué importa:</b> antes de una consulta, muchos pacientes buscan al médico por su nombre, y lo que encuentran influye en si sacan el turno. La web nueva ya tiene unos 300 médicos cargados: cada ficha puede enlazar a su perfil profesional. Además, es la versión más directa de «Más corazón en las manos»: personas reales del equipo, con nombre y especialidad.</p>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " data-n="63" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="63 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">4</span><h3 class="h3">Marca personal del equipo médico</h3></div>
+        <div class="split">
+          <div class="card">
+            <div class="k">Qué proponemos</div>
+            <p class="body small" style="margin-bottom:14px">Retomar la capacitación que Popcorn preparó para el equipo médico. Es un encuentro de una hora, presencial o virtual, para quienes quieran sumarse, y recorre:</p>
+            <ul class="ul sm">
+              <li>Cómo funcionan las redes hoy: vidriera profesional, reputación y confianza.</li>
+              <li>Qué es la marca personal en salud: especialidad clara, lenguaje accesible, coherencia y continuidad, con la vida privada a resguardo.</li>
+              <li>Para qué sirve cada red: Instagram para pacientes, LinkedIn para colegas e instituciones.</li>
+              <li>Qué publicar: educación al paciente, prevención, cómo es un estudio, trabajo en equipo.</li>
+              <li>Cómo interactuar con colegas y comunidad, y con qué frecuencia publicar.</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <div class="card" style="border-color:var(--aqua-line)">
+              <div class="k">Un ejemplo</div>
+              <p class="body small">Una cardióloga de la clínica publica una vez por mes un video de 30 segundos: <b>«¿Qué es un holter y cómo me preparo?»</b>. Lo graba en su consultorio, etiqueta a San Camilo, la clínica lo comparte y el video enlaza a la página del holter en la web nueva.</p>
+              <div class="grid g3" style="margin-top:16px;gap:10px">
+                <div class="chip" style="justify-content:center;text-align:center;border-radius:14px;padding:10px">La médica gana visibilidad</div>
+                <div class="chip" style="justify-content:center;text-align:center;border-radius:14px;padding:10px">El paciente llega preparado</div>
+                <div class="chip" style="justify-content:center;text-align:center;border-radius:14px;padding:10px">La clínica suma consultas</div>
+              </div>
+            </div>
+            <p class="body small"><b>Cómo empezar:</b> un grupo piloto de cinco médicos de cardiología, traumatología y laboratorio, con acompañamiento durante tres meses.</p>
+            <p class="body small"><b>Cómo se mide:</b> médicos que publican al menos una vez por mes, alcance de sus publicaciones y visitas a la web que llegan desde sus perfiles.</p>
+          </div>
+        </div>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-newsletter" data-n="64" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="64 de 67">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">5</span><h3 class="h3">Newsletter: envíos automáticos</h3></div>
+        <p class="body" style="margin-bottom:22px">El equipo de la clínica ya segmenta los envíos por edad y sexo. Proponemos sumar <b>envíos automáticos según la última atención de cada paciente</b>, en Doppler, con una exportación mensual de Markey:</p>
+        <div class="timeline-mail">
+          <div><span class="when">Una semana después de un estudio</span><span class="nm">El próximo paso</span><span class="body small">Un mail que recuerda llevar el resultado al médico y ofrece el turno con un clic.</span></div>
+          <div><span class="when">A los 11 meses del último chequeo</span><span class="nm">El control anual</span><span class="body small">La invitación a programar el siguiente.</span></div>
+          <div><span class="when">Después del primer turno</span><span class="nm">Bienvenida</span><span class="body small">Un mail que presenta los servicios de la clínica y los canales de contacto.</span></div>
+        </div>
+        <p class="body small" style="margin-top:16px">Cada envío lleva un enlace con seguimiento (UTM) a la página de turnos, para contar cuántos turnos genera. Las listas se arman por servicio y por fecha de atención.</p>
+</div>
+</section>
+
+<section class="slide s-paper " id="anio" data-n="65" data-sec="9 · El año en una mirada" data-label="9 · El año en una mirada" aria-roledescription="slide" aria-label="65 de 67">
+<div class="fit">
+    <div class="head">
+      <div class="eyebrow">9 · El año en una mirada</div>
+      <h2 class="h2">El primer semestre, <span class="hl">mes a mes</span></h2>
+    </div>
+    <div class="always"><b>Siempre activos</b><span class="body">Laboratorio, búsqueda local, guardia de cardiología y traumatología y servicios con turnos.</span></div>
+    <div class="year" style="margin-top:18px">
+      <div class="m"><span class="mh">Desde enero</span><div class="ev k">Medición de pacientes y de Consultas Portal.</div><div class="ev">Cardiología reorientada a estudios.</div><div class="ev">Protocolo de opiniones, fichas de Google y criterio único de contacto.</div></div>
+      <div class="m"><span class="mh">Febrero</span><div class="ev k">Jornada audiovisual, a fin de mes.</div></div>
+      <div class="m"><span class="mh">Marzo</span><div class="ev a">Lanzamiento de la web nueva y campaña institucional.</div><div class="ev">Circuito de la mujer, alrededor del 8 de marzo.</div></div>
+      <div class="m"><span class="mh">Abril</span><div class="ev a">Campaña institucional.</div><div class="ev">Metas de los indicadores, con el punto de partida del primer trimestre.</div></div>
+      <div class="m"><span class="mh">Mayo</span><div class="ev">Prácticas cardiológicas, alrededor del Día Mundial de la Hipertensión (17 de mayo).</div></div>
+      <div class="m"><span class="mh">Junio</span><div class="ev k">Evaluación del semestre y plan del segundo.</div></div>
+    </div>
+    <div class="s2"><b>Segundo semestre</b><span class="body">III Encuentro San Camilo Salud, Noviembre Azul y colecta de diciembre, con la propuesta de comunicación elegida.</span></div>
+</div>
+</section>
+
+<section class="slide s-violet " id="decisiones" data-n="66" data-sec="10 · Lo que necesitamos que decidan" data-label="10 · Lo que necesitamos que decidan" aria-roledescription="slide" aria-label="66 de 67">
+<div class="ghost" aria-hidden="true">Decidir</div><div class="fit">
+    <div class="head">
+      <div class="eyebrow">10 · Lo que necesitamos que decidan</div>
+      <h2 class="h2">Cinco decisiones para <span class="hl">arrancar en enero</span></h2>
+    </div>
+    <div class="dec">
+      <div class="card"><span class="t">Elegir la propuesta de comunicación</span><span class="d">A «Más corazón en las manos» o B «Todo, en San Camilo».</span></div>
+      <div class="card"><span class="t">Aprobar el reordenamiento de la publicidad</span><span class="d">Y elegir el escenario de inversión.</span></div>
+      <div class="card"><span class="t">Enviar los datos de la sección 3</span><span class="d">Antes del 15 de diciembre, para medir pacientes desde enero.</span></div>
+      <div class="card"><span class="t">Confirmar la jornada audiovisual</span><span class="d">A fines de febrero, para el lanzamiento de la web en marzo.</span></div>
+      <div class="card"><span class="t">Elegir qué oportunidades adicionales avanzan en 2027</span><span class="d">Pantallas, opiniones y encuesta, financiadores, marca personal y newsletter.</span></div>
+    </div>
+</div>
+</section>
+
+<section class="slide s-dark " id="fuentes" data-n="67" data-sec="11 · Supuestos y fuentes" data-label="11 · Supuestos y fuentes" aria-roledescription="slide" aria-label="67 de 67">
+<div class="fit">
+    <div class="eyebrow">11 · Supuestos y fuentes</div>
+    <div class="fine">
+      <div>
+        <h3>Supuestos con los que trabajamos</h3>
+        <p>Se ajustan cuando la clínica los confirme.</p>
+        <ul>
+          <li>La guardia de cardiología y traumatología puede recibir más pacientes; la que trabaja al límite es la de clínica médica.</li>
+          <li>Imágenes todavía no tiene turnos inmediatos, y los anuncios no lo prometen. El laboratorio atiende sin turno.</li>
+          <li>La web nueva se publica en el primer trimestre de 2027.</li>
+          <li>El sistema de turnos nuevo funciona con normalidad desde enero.</li>
+          <li>El circuito de la mujer y córnea tienen turnos disponibles: por eso entran en los chequeos con cupo (sección 3).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Fuentes</h3>
+        <ol>
+          <li id="f1">Fichas de Google Maps de San Camilo y de los cuatro competidores, relevadas el 29/10/2026.</li>
+          <li id="f2">PageSpeed Insights de Google, medición en celular del 19/11/2026.</li>
+          <li id="f3">Búsquedas en google.com.ar y revisión de las webs, 29/10/2026.</li>
+          <li id="f4">Listado de instituciones acreditadas de ITAES (itaes.org.ar), consultado el 29/10/2026.</li>
+          <li id="f5">Perfiles públicos de Instagram, Facebook y LinkedIn, 29/10 y 19/11/2026.</li>
+          <li id="f6">Plataformas de publicidad de Google y Meta de la clínica, mayo a noviembre de 2026.</li>
+          <li id="f7">Información compartida por el equipo de Marketing de la clínica, octubre y noviembre de 2026.</li>
+          <li id="f8">Sobre el lema camiliano: J. C. Bermejo, «Más corazón en las manos» (2024).</li>
+          <li id="f9">Versión de prueba de la web nueva (prueba.clinicasancamilo.org.ar), revisada el 25/11/2026.</li>
+        </ol>
+      </div>
+    </div>
+<div class="endnote"><img src="img/logo-popcorn-blanco.png" alt="Popcorn" width="720" height="255"><span>Clínica San Camilo · Estrategia de comunicación y pauta 2027 · Noviembre de 2026</span></div>
+</div>
+</section>
+</main>
+
+<div class="progress" id="progress"></div>
+<div class="bottombar" id="bottombar">
+  <span class="where" id="where"></span>
+  <div class="ctrl"><button class="btn" id="prev" aria-label="Slide anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="count" id="count"></span><button class="btn" id="next" aria-label="Slide siguiente"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</div>
+<div class="hint" id="hint">Avanzá con las flechas, la rueda del mouse o deslizando</div>
+
+<script>
+(function(){
+  document.querySelectorAll('[data-dots]').forEach(function(el){
+    var n=+el.dataset.dots,on=+el.dataset.on,h='';
+    for(var i=0;i<n;i++)h+='<i'+(i<on?' class="on"':'')+'></i>';
+    el.innerHTML=h;
+  });
+  var slides=[].slice.call(document.querySelectorAll('.slide')),N=slides.length,cur=0;
+  var bar=document.getElementById('progress'),where=document.getElementById('where'),count=document.getElementById('count');
+  var prev=document.getElementById('prev'),next=document.getElementById('next'),hint=document.getElementById('hint');
+  var DESIGN=1200,MAXS=1.35;
+  function fit(sl){
+    var f=sl.querySelector('.fit'),vw=window.innerWidth,vh=window.innerHeight;
+    var top=document.getElementById('topbar').offsetHeight,bot=document.getElementById('bottombar').offsetHeight;
+    var padY=vw<700?14:26,padX=vw<700?16:56;
+    var availW=vw-2*padX,availH=vh-top-bot-2*padY;
+    var wide=vw>=1100,W=wide?DESIGN:availW;document.documentElement.classList.toggle('wide',wide);
+    sl.classList.remove('scroll');f.style.width=W+'px';f.style.transform='none';f.style.paddingTop='';f.style.paddingBottom='';
+    var h=f.scrollHeight,s;
+    if(wide){s=Math.min(availW/W,availH/h,MAXS);}
+    else{s=Math.min(1,availH/h);if(s<(vw>vh?.75:.86)){
+      sl.classList.add('scroll');f.style.paddingTop=(top+padY)+'px';f.style.paddingBottom=(bot+padY+8)+'px';
+      sl.dataset.s='scroll';return;}}
+    var y=top+padY+Math.max(0,(availH-h*s)/2);
+    f.style.top=y+'px';f.style.transform='translateX(-50%) scale('+s+')';
+    sl.dataset.s=s.toFixed(3);sl.dataset.h=h;
+  }
+  function fitAll(){slides.forEach(fit)}
+  function sectionOf(i){for(var j=i;j>=0;j--){if(slides[j].dataset.sec)return slides[j].dataset.sec}return ''}
+  function go(i,fromHash){
+    i=Math.max(0,Math.min(N-1,i));
+    slides[cur].classList.remove('on');slides[cur].setAttribute('aria-hidden','true');
+    cur=i;var sl=slides[cur];sl.classList.add('on');sl.removeAttribute('aria-hidden');
+    if(sl.classList.contains('scroll'))sl.scrollTop=0;
+    var sec=sl.dataset.sec;
+    where.innerHTML=sec?sec.replace(/^(\d+) · /,'<b>$1</b> · '):'Clínica San Camilo · Estrategia 2027';
+    count.textContent=(cur+1)+' / '+N;
+    bar.style.width=((cur+1)/N*100)+'%';
+    prev.disabled=cur===0;next.disabled=cur===N-1;
+    if(!fromHash)history.replaceState(null,'','#'+(cur+1));
+    tocLinks.forEach(function(a){a.classList.toggle('cur',+a.dataset.i<=cur&&(!a.nextI||cur<a.nextI))});
+  }
+  function slideOfEl(el){var s=el&&el.closest('.slide');return s?slides.indexOf(s):-1}
+  function fromHash(){
+    var h=decodeURIComponent(location.hash.slice(1));if(!h)return 0;
+    if(/^\d+$/.test(h))return +h-1;
+    var i=slideOfEl(document.getElementById(h));return i<0?0:i;
+  }
+  // índice
+  var toc=document.getElementById('toc'),ol=toc.querySelector('ol'),tocLinks=[];
+  slides.forEach(function(sl,i){if(!sl.dataset.label)return;
+    var a=document.createElement('a');a.href='#'+(i+1);a.dataset.i=i;a.innerHTML=sl.dataset.label+'<span>'+(i+1)+'</span>';
+    var li=document.createElement('li');li.appendChild(a);ol.appendChild(li);tocLinks.push(a);});
+  tocLinks.forEach(function(a,k){a.nextI=tocLinks[k+1]?+tocLinks[k+1].dataset.i:N});
+  function openToc(o){toc.classList.toggle('open',o);document.getElementById('tocBtn').setAttribute('aria-expanded',o)}
+  document.getElementById('tocBtn').addEventListener('click',function(){openToc(!toc.classList.contains('open'))});
+  toc.querySelector('.close').addEventListener('click',function(){openToc(false)});
+  // enlaces internos (notas, índice de oportunidades, índice general)
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]');if(!a)return;
+    var h=a.getAttribute('href').slice(1);var i=/^\d+$/.test(h)?+h-1:slideOfEl(document.getElementById(h));
+    if(i<0)return;e.preventDefault();openToc(false);go(i);
+  });
+  prev.addEventListener('click',function(){go(cur-1)});
+  next.addEventListener('click',function(){go(cur+1)});
+  function seen(){hint.classList.add('off')}
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){openToc(false);return}
+    if(toc.classList.contains('open'))return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();go(cur+1);seen()}
+    else if(k==='ArrowLeft'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();go(cur-1);seen()}
+    else if(k==='ArrowDown'||k==='ArrowUp'){var sl=slides[cur];if(!sl.classList.contains('scroll')){e.preventDefault();go(cur+(k==='ArrowDown'?1:-1));seen()}}
+    else if(k==='Home'){go(0)}else if(k==='End'){go(N-1)}
+  });
+  // rueda / trackpad: una slide por gesto
+  var acc=0,lock=false,t0=0;
+  window.addEventListener('wheel',function(e){
+    if(toc.classList.contains('open'))return;
+    var sl=slides[cur],d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;
+    if(sl.classList.contains('scroll')){var atTop=sl.scrollTop<=0,atEnd=sl.scrollTop+sl.clientHeight>=sl.scrollHeight-2;if((d>0&&!atEnd)||(d<0&&!atTop))return;}
+    e.preventDefault();
+    if(lock){t0=Date.now();return}
+    acc+=d;
+    if(Math.abs(acc)>40){go(cur+(acc>0?1:-1));seen();acc=0;lock=true;t0=Date.now();
+      var w=function(){if(Date.now()-t0>260){lock=false}else setTimeout(w,80)};setTimeout(w,500);}
+  },{passive:false});
+  // deslizar en pantallas táctiles
+  var sx=0,sy=0,st=0;
+  document.addEventListener('touchstart',function(e){var t=e.touches[0];sx=t.clientX;sy=t.clientY;st=Date.now()},{passive:true});
+  document.addEventListener('touchend',function(e){
+    if(toc.classList.contains('open'))return;
+    var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Date.now()-st>800)return;
+    var sl=slides[cur];
+    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){go(cur+(dx<0?1:-1));seen();return}
+    if(Math.abs(dy)>70&&Math.abs(dy)>Math.abs(dx)*1.3){
+      if(sl.classList.contains('scroll')){var atTop=sl.scrollTop<=0,atEnd=sl.scrollTop+sl.clientHeight>=sl.scrollHeight-2;if((dy<0&&!atEnd)||(dy>0&&!atTop))return;}
+      go(cur+(dy<0?1:-1));seen();
+    }
+  },{passive:true});
+  window.addEventListener('hashchange',function(){go(fromHash(),true)});
+  var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitAll,120)});
+  slides.forEach(function(s){s.setAttribute('aria-hidden','true')});
+  fitAll();go(fromHash(),true);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
+  [].forEach.call(document.images,function(im){if(!im.complete)im.addEventListener('load',function(){fit(im.closest('.slide')||slides[0])})});
+  window.addEventListener('load',fitAll);
+  setTimeout(seen,6000);
+  window.__deck={fitAll:fitAll,go:go,slides:slides};
+})();
+</script>
+</body>
+</html>
