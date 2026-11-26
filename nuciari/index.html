@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuciari Materiales · Redes y contenido — Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;--ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans',Inter,system-ui,sans-serif;
+  --font-text:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800}
+em,i{font-style:normal}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 var(--line-soft)}
+.brand-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px;font-weight:500}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.topbar .logo{height:26px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots.on-light a{background:rgba(18,18,18,.25)}
+.dots.on-light a.active{background:var(--violeta);box-shadow:none}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dots a:hover span{opacity:1}
+
+/* secciones y modos */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.m-violeta{background:radial-gradient(1100px 700px at 80% -10%,rgba(162,98,229,.45),transparent 60%),linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-negro{background:radial-gradient(900px 600px at 15% 0%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.m-profundo{background:linear-gradient(170deg,var(--violeta-900),var(--violeta-950))}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.m-papel .sfoot{color:rgba(18,18,18,.45)} .m-papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.m-papel .eyebrow{color:var(--violeta)} .m-papel .eyebrow::before{box-shadow:none}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.h-lg{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.15;font-weight:700}
+.light{font-weight:400}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--w-80);max-width:62ch;margin-top:22px}
+.m-papel .lead{color:rgba(18,18,18,.75)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* recursos gráficos */
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;z-index:1;letter-spacing:-.03em}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;right:0;bottom:0;width:340px;height:260px;opacity:.16;pointer-events:none;z-index:1;
+  background-image:linear-gradient(45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(-45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%)}
+.curva{position:absolute;pointer-events:none;z-index:1}
+.badge{position:absolute;top:0;left:38px;background:#fff;border-radius:0 0 22px 22px;padding:26px 20px 18px;z-index:5}
+.badge img{height:22px}
+.pill{display:inline-block;border-radius:999px;padding:.38em 1em;font-size:13px;font-weight:500;letter-spacing:.04em}
+.pill.aq{background:var(--aqua);color:var(--violeta-900)}
+.pill.vp{background:var(--violeta-900);color:var(--aqua)}
+.pill.vc{background:var(--violeta-claro);color:#fff}
+.pill.wb{background:#fff;color:var(--violeta);border:1.5px solid var(--violeta)}
+.pill.ln{border:1px solid var(--line);color:var(--w-80)}
+
+/* hero */
+#hero{padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.hero-sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--w-80);max-width:50ch;margin-top:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:3/3.4;box-shadow:0 30px 80px rgba(26,3,47,.55);border:1px solid var(--line)}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero-photo .cap{position:absolute;left:-26px;bottom:34px}
+.hero-photo .cap2{position:absolute;right:-14px;top:30px}
+.meta{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:70px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.meta div{background:rgba(42,4,84,.55);padding:16px 18px}
+.meta small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:5px}
+.meta b{font-weight:500;font-size:14px}
+
+/* diagnóstico */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:46px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos figure{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photos img{width:100%;height:300px;object-fit:cover}
+.photos figcaption{position:absolute;left:12px;bottom:12px}
+.finds{display:grid;gap:14px}
+.find{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px 22px;transition:all .35s var(--ease)}
+.find:hover{transform:translateY(-4px);border-color:var(--aqua-line)}
+.find .n{font-family:var(--font-display);font-weight:800;font-size:2.1rem;line-height:1;color:var(--aqua-bright);min-width:62px}
+.find h4{font-size:1.02rem;margin-bottom:4px}
+.find p{font-size:.92rem;color:var(--w-65)}
+.circle{position:relative;display:inline-block}
+.circle svg{position:absolute;left:-10%;top:-28%;width:120%;height:160%;pointer-events:none}
+
+/* tesis */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:30px 28px;transition:all .35s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:rgba(116,250,227,.12);color:var(--aqua);display:grid;place-items:center;margin-bottom:20px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--w-65);font-size:.95rem}
+.from-to{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.arrow-pill{width:52px;height:34px;border-radius:999px;border:1.5px solid var(--aqua);display:grid;place-items:center;color:var(--aqua)}
+
+/* grilla */
+.grilla-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:40px}
+.timeline{margin-top:10px}
+.bar{display:flex;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(88,13,159,.15)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.seg-a{background:var(--violeta);color:#fff}
+.seg-b{background:var(--violeta-claro);color:#fff}
+.seg-c{background:var(--aqua);color:var(--violeta-900)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:rgba(18,18,18,.5);margin-top:8px;letter-spacing:.08em}
+.legend{display:grid;gap:14px;margin-top:30px}
+.lg{display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:18px 20px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.lg:hover{transform:translateY(-4px);border-color:var(--violeta-claro)}
+.lg i{width:16px;height:16px;border-radius:5px;margin-top:4px}
+.lg h4{font-size:1.02rem;margin-bottom:3px}
+.lg p{font-size:.9rem;color:rgba(18,18,18,.68)}
+.lg .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);font-weight:700;display:block;margin-bottom:4px}
+/* TV mockup */
+.tv{background:#111;border-radius:18px;padding:12px 12px 26px;box-shadow:0 40px 80px rgba(18,18,18,.28);position:relative}
+.tv::after{content:'';position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:linear-gradient(#222,#111);border-radius:0 0 10px 10px}
+.screen{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#FBF7F2;color:#2B2B2B;font-family:var(--font-text)}
+.slide{position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .8s var(--ease)}
+.slide.on{opacity:1}
+.slide .kick{font-size:clamp(9px,1vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#8A6E5A;font-weight:700;margin-bottom:.8em}
+.slide .q{font-family:var(--font-display);font-weight:800;font-size:clamp(15px,2.2vw,28px);line-height:1.1;max-width:18ch}
+.slide .opts{display:flex;gap:10px;margin-top:1.1em}
+.slide .opts span{border:2px solid #2B2B2B;border-radius:999px;padding:.35em 1.1em;font-size:clamp(10px,1.1vw,14px);font-weight:700}
+.slide .opts span.ok{background:#2B2B2B;color:#FBF7F2}
+.slide .ans{font-size:clamp(10px,1.05vw,13px);margin-top:1em;max-width:42ch;color:#555}
+.slide .brand{position:absolute;right:5%;bottom:7%;font-size:clamp(8px,.9vw,11px);letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#8A6E5A}
+.slide .timer{position:absolute;left:0;bottom:0;height:5px;background:#C9A88E;width:0}
+.slide.on .timer{animation:t 4.2s linear forwards}
+@keyframes t{to{width:100%}}
+.slide.s2{background:#EFE6DC}
+.slide.s3{background:#2E2A27;color:#FBF7F2}.slide.s3 .kick,.slide.s3 .brand{color:#D9BFA9}
+.mock-note{font-size:12px;color:rgba(18,18,18,.55);margin-top:44px;text-align:center}
+
+/* estacionalidad */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.season{border-radius:24px;padding:28px 24px;position:relative;overflow:hidden;border:1px solid var(--line-soft);background:var(--card);transition:all .35s var(--ease)}
+.season:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.season .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.season h3{font-size:1.5rem;margin:6px 0 2px}
+.season .focus{display:inline-block;margin:10px 0 16px}
+.season ul{list-style:none;display:grid;gap:9px}
+.season li{font-size:.9rem;color:var(--w-80);padding-left:16px;position:relative}
+.season li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.season .triv{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.season .triv b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+.season svg.sic{position:absolute;right:18px;top:20px;width:30px;height:30px;color:var(--aqua);opacity:.8}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.plan{background:#fff;color:var(--tinta);border-radius:26px;padding:32px 28px;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(88,13,159,.07)}
+.plan:hover{transform:translateY(-6px)}
+.plan.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.2)}
+.plan .rb{position:absolute;right:24px;top:28px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.plan.sel .rb{border-color:var(--violeta);background:var(--violeta)}
+.plan.sel .rb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.plan .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.plan h3{font-size:1.6rem;margin:6px 0 4px}
+.plan .desc{font-size:.9rem;color:rgba(18,18,18,.62);min-height:3em}
+.plan .price{font-family:var(--font-display);font-weight:800;font-size:2.3rem;margin-top:22px;letter-spacing:-.02em}
+.plan .price small{display:block;margin-top:6px;font-size:.9rem;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.85rem;font-weight:500;color:rgba(18,18,18,.55);letter-spacing:0}
+.plan dl{margin-top:20px;display:grid;gap:0;border-top:1px solid rgba(18,18,18,.08)}
+.plan dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.plan dt{color:rgba(18,18,18,.62)} .plan dd{font-weight:700;text-align:right}
+.plan .rec{position:absolute;top:-13px;left:26px}
+.startup{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px}
+.startup .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.startup h4{font-size:1.15rem}
+.startup p{font-size:.9rem;color:var(--w-80)}
+.startup .amt{font-family:var(--font-display);font-weight:800;font-size:1.9rem;text-align:right;white-space:nowrap}
+.startup .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:var(--aqua)}
+.summary{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px 28px;border:1px solid rgba(18,18,18,.07)}
+.summary .sel-txt{font-size:.95rem;color:rgba(18,18,18,.7)} .summary .sel-txt b{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--aqua);color:var(--violeta-900);font-weight:700;font-size:15px;padding:16px 26px;border-radius:999px;text-decoration:none;transition:all .3s var(--ease);border:0;cursor:pointer;font-family:var(--font-text)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(116,250,227,.35)}
+.btn svg{width:18px;height:18px}
+.btn.v{background:var(--violeta);color:#fff}
+.fine{font-size:12.5px;color:rgba(18,18,18,.55);margin-top:16px;line-height:1.6}
+
+.custom{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--negro);color:#fff;border-radius:26px;padding:40px 44px;position:relative;overflow:hidden}
+.custom::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:22px solid var(--violeta);opacity:.8}
+.custom>*{position:relative;z-index:1}
+.custom-t{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.02em}
+.custom-s{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.15;margin-top:12px;color:var(--w-80)}
+.hiv{color:var(--violeta)}
+.compare{margin-top:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;background:#fff;border-radius:26px;padding:34px 36px;border:1px solid rgba(18,18,18,.07)}
+.cmp-t{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+.cmp-head p{font-size:.95rem;color:rgba(18,18,18,.68);margin-top:10px}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cmp-col{border-radius:20px;padding:22px 18px;background:var(--papel);text-align:center}
+.cmp-col small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.55);font-weight:700}
+.cmp-col b{display:block;font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1.05;margin-top:6px;color:rgba(18,18,18,.45)}
+.cmp-col span{font-size:.85rem;color:rgba(18,18,18,.6)}
+.cmp-col em{display:block;font-size:.78rem;color:rgba(18,18,18,.5);margin-top:10px}
+.cmp-col.best{background:var(--violeta);color:#fff}
+.cmp-col.best small,.cmp-col.best span,.cmp-col.best em{color:var(--w-80)}
+.cmp-col.best b{color:var(--aqua)}
+@media (max-width:980px){.compare{grid-template-columns:1fr}}
+@media (max-width:600px){.cmp-grid{grid-template-columns:1fr}.compare{padding:26px 22px}}
+.license{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:22px 30px;border:1.5px dashed rgba(88,13,159,.35)}
+.license .ic{width:50px;height:50px;border-radius:14px;background:rgba(88,13,159,.1);color:var(--violeta);display:grid;place-items:center}
+.license h4{font-size:1.08rem}.license p{font-size:.9rem;color:rgba(18,18,18,.65)}
+.license .amt{font-family:var(--font-display);font-weight:800;font-size:1.7rem;text-align:right;white-space:nowrap;color:var(--violeta)}
+.license .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+@media (max-width:600px){.license{grid-template-columns:1fr}.license .amt{text-align:left}}
+.clients{margin-top:70px}
+.cli-t{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.05;letter-spacing:-.02em}
+.cli-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.cli{min-height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;padding:14px;text-align:center;transition:all .35s var(--ease)}
+.cli:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cli span{font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+@media (max-width:980px){.cli-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cli-grid{grid-template-columns:repeat(2,1fr)}}
+/* alcance */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.panel{border-radius:24px;padding:32px 30px;border:1px solid var(--line-soft)}
+.panel.good{background:rgba(116,250,227,.06);border-color:var(--aqua-line)}
+.panel.warn{background:var(--card)}
+.panel h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel h3 svg{width:22px;height:22px}
+.panel.good h3{color:var(--aqua)}
+.panel ul{list-style:none;display:grid;gap:12px}
+.panel li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.panel li svg{width:18px;height:18px;margin-top:3px}
+.panel.good li svg{color:var(--aqua)} .panel.warn li svg{color:var(--w-45)}
+.rights{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:24px 30px}
+.rights .ic{width:50px;height:50px;border-radius:14px;background:var(--violeta);color:var(--aqua);display:grid;place-items:center}
+.rights h4{font-size:1.05rem} .rights p{font-size:.92rem;color:rgba(18,18,18,.7)}
+
+/* ejemplos */
+.reel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-top:40px}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,var(--violeta-900),var(--violeta) 60%,var(--violeta-claro));display:grid;place-items:center;text-decoration:none}
+.reel .rings{position:absolute;inset:0}
+.reel .rings i{position:absolute;left:50%;top:50%;border:1px solid rgba(116,250,227,.25);border-radius:50%;transform:translate(-50%,-50%)}
+.reel .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reel:hover .poster{transform:scale(1.04)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,.15) 30%,rgba(42,4,84,.85) 100%);z-index:1}
+.reel .word{z-index:2;position:absolute;left:28px;bottom:22px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1}
+.reel .word small{display:block;font-family:var(--font-text);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
+.play{width:92px;height:92px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;position:relative;z-index:2;transition:transform .35s var(--ease);box-shadow:0 0 0 14px rgba(116,250,227,.15)}
+.reel:hover .play{transform:scale(1.08)}
+.play svg{width:34px;height:34px;margin-left:5px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.step{background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.step .k{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--violeta);line-height:1}
+.step h4{font-size:1.05rem;margin:14px 0 6px}
+.step p{font-size:.9rem;color:rgba(18,18,18,.65)}
+
+/* cierre */
+#cierre{text-align:center}
+.close-title{font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:1;letter-spacing:-.025em}
+.sign{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--w-65);font-size:14px}
+.sign img{height:40px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+.card .ph,.season .ph{margin:-30px -28px 22px;height:190px;overflow:hidden;border-radius:22px 22px 0 0}
+.season .ph{margin:-28px -24px 20px;height:150px;border-radius:24px 24px 0 0}
+.card .ph img,.season .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img,.season:hover .ph img{transform:scale(1.05)}
+.season .sic{z-index:2;background:rgba(18,18,22,.55);border-radius:10px;padding:4px}
+.card{overflow:hidden}.season{overflow:hidden}
+.close-bg{position:absolute;inset:0;z-index:0}
+.close-bg img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.close-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,22,.78),rgba(18,18,22,.92) 70%),linear-gradient(135deg,rgba(71,0,130,.55),transparent 60%)}
+@media (max-width:980px){
+  .hero-grid,.diag-grid,.grilla-wrap,.reel-grid{grid-template-columns:1fr}
+  .pillars,.plans{grid-template-columns:1fr}
+  .seasons,.steps{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr}
+  .dots{display:none}
+  .hero-photo{max-width:420px}
+}
+@media (max-width:600px){
+  section{padding:110px 20px 90px}
+  .topbar{padding:16px 20px}.topbar.scrolled{padding:10px 20px}
+  .brand-tag{display:none}
+  .seasons,.steps,.photos{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .startup{grid-template-columns:1fr;text-align:left}.startup .amt{text-align:left}
+  .rights{grid-template-columns:1fr}
+  .sfoot{left:20px;right:20px;font-size:9px}
+  .badge{left:20px}
+  .hero-photo .cap{left:-6px}.hero-photo .cap2{right:-4px}
+}
+
+/* ===== Nuciari · módulos propios ===== */
+.understood{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.u{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:26px 24px;transition:all .35s var(--ease);position:relative}
+.u:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.u .k{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua-bright);letter-spacing:-.02em}
+.u .k small{font-size:.9rem;color:var(--w-65);font-weight:500;font-family:var(--font-text);letter-spacing:0;margin-left:6px}
+.u h4{font-size:1.08rem;margin:14px 0 6px}
+.u p{font-size:.92rem;color:var(--w-65)}
+.reading{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:24px;padding:26px 32px}
+.reading .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.reading h3{font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.1}
+.reading p{font-size:.95rem;margin-top:6px;color:rgba(42,4,84,.85)}
+.src{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45);margin-top:22px}
+.m-papel .src{color:rgba(18,18,18,.45)}
+
+/* redes: tres columnas con número */
+.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.net{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;transition:all .35s var(--ease)}
+.net:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.net .hd{display:flex;align-items:center;justify-content:space-between}
+.net .hd span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.net .big{font-family:var(--font-display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.02em}
+.net .big small{display:block;font-family:var(--font-text);font-size:.82rem;font-weight:500;color:var(--w-65);letter-spacing:0;margin-top:6px}
+.vs{display:grid;gap:10px}
+.vs .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.88rem;color:var(--w-80)}
+.vs .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:99px;background:var(--aqua)}
+.vs .bar2 i.low{background:var(--violeta-claro)}
+.vs b{font-family:var(--font-display);font-weight:800}
+.net .lect{font-size:.88rem;color:var(--w-65);border-top:1px dashed var(--line);padding-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+
+/* hallazgos con foto insertada (modo E) */
+.e-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:44px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 30px 80px rgba(26,3,47,.5)}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.collage .cap{position:absolute;left:-18px;bottom:-16px}
+.collage .cap2{position:absolute;right:-14px;top:-16px}
+
+/* estrategia por red */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.role{background:#fff;border-radius:26px;padding:30px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease);display:flex;flex-direction:column}
+.role:hover{transform:translateY(-6px);border-color:var(--violeta-claro);box-shadow:0 24px 50px rgba(88,13,159,.12)}
+.role .net-n{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.role h3{font-size:1.5rem;margin:6px 0 16px;line-height:1.05}
+.role dl{display:grid;gap:12px}
+.role dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700}
+.role dd{font-size:.92rem;color:rgba(18,18,18,.8);margin-top:2px}
+.role .ph2{height:150px;border-radius:18px;overflow:hidden;margin:-8px -6px 18px}
+.role .ph2 img{width:100%;height:100%;object-fit:cover}
+.role.later{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+
+/* ejes de contenido */
+.ejes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}
+.eje{border-radius:24px;overflow:hidden;position:relative;min-height:420px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;transition:all .35s var(--ease)}
+.eje:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.eje img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eje::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,0) 25%,rgba(42,4,84,.88) 62%,rgba(26,3,47,.97) 100%)}
+.eje .tx{position:relative;z-index:2;padding:20px 18px}
+.eje .when{display:inline-block;margin-bottom:10px}
+.eje h3{font-size:1.15rem;line-height:1.1;margin-bottom:6px}
+.eje p{font-size:.84rem;color:var(--w-80)}
+.clima{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid var(--aqua-line);background:rgba(116,250,227,.06);border-radius:22px;padding:22px 26px}
+.clima .ic{width:50px;height:50px;border-radius:14px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.clima h4{font-size:1.05rem}.clima p{font-size:.92rem;color:var(--w-80)}
+
+/* metodología */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:46px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:20px 18px;position:relative;transition:all .35s var(--ease)}
+.node:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.node .when{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.node h4{font-size:1rem;margin:8px 0 5px}
+.node p{font-size:.84rem;color:var(--w-65)}
+.arrow{display:grid;place-items:center;width:34px;color:var(--aqua);flex:0 0 34px}
+.arrow svg{width:20px;height:20px}
+.method-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method-photos img{width:100%;border-radius:22px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover}
+.meth-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:start;margin-top:10px}
+.promise{display:grid;gap:12px;margin-top:26px}
+.promise div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.promise svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+/* planes */
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
+.plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
+.plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
+.plan ul.inc li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.9rem;color:rgba(18,18,18,.8)}
+.plan ul.inc svg{width:16px;height:16px;color:var(--violeta);margin-top:3px}
+.both{margin-top:20px;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.both .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.both h4{font-size:1.1rem}.both p{font-size:.92rem;color:var(--w-80)}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.mod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);position:relative}
+.mod:hover{transform:translateY(-4px)}
+.mod.sel{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.16)}
+.mod .cb{position:absolute;right:18px;top:20px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.mod.sel .cb{background:var(--violeta);border-color:var(--violeta)}
+.mod.sel .cb::after{content:'';width:9px;height:5px;border-left:2.5px solid var(--aqua);border-bottom:2.5px solid var(--aqua);transform:rotate(-45deg) translate(1px,-1px)}
+.mod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.mod h4{font-size:1.02rem;margin:6px 34px 6px 0;line-height:1.15}
+.mod p{font-size:.86rem;color:rgba(18,18,18,.65)}
+.subt{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-top:44px;letter-spacing:-.01em}
+.subt small{display:block;font-family:var(--font-text);font-weight:500;font-size:.9rem;color:rgba(18,18,18,.6);letter-spacing:0;margin-top:4px}
+
+/* pauta */
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:18px 18px;transition:all .35s var(--ease)}
+.chk:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.chk h4{font-size:.98rem;display:flex;gap:10px;align-items:center}
+.chk h4 svg{width:18px;height:18px;color:var(--aqua);flex:0 0 18px}
+.chk p{font-size:.84rem;color:var(--w-65);margin-top:6px}
+.loop{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:26px;padding:30px 28px}
+.loop .stp{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.loop .stp:last-child{border-bottom:0}
+.loop .stp b{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--aqua-bright);line-height:1}
+.loop .stp h4{font-size:1rem}.loop .stp p{font-size:.88rem;color:var(--w-65)}
+
+/* medición */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.kpi{background:#fff;border-radius:24px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.kpi:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.kpi .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.kpi h3{font-size:1.3rem;margin:6px 0 14px}
+.kpi ul{list-style:none;display:grid;gap:9px}
+.kpi li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.kpi li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.dash{margin-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--violeta-900);color:#fff;border-radius:26px;padding:30px 32px}
+.dash h4{font-size:1.25rem}.dash p{font-size:.92rem;color:var(--w-80);margin-top:8px}
+.wf{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wf .top{display:flex;gap:8px;margin-bottom:14px}
+.wf .top span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--w-65)}
+.wf .top span.on{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua);font-weight:700}
+.wf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wf .tiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px}
+.wf .tiles small{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-45)}
+.wf .tiles b{font-family:var(--font-display);font-size:1.2rem;color:var(--aqua)}
+.wf .bars{display:flex;align-items:flex-end;gap:7px;height:90px}
+.wf .bars i{flex:1;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.25));border-radius:6px 6px 2px 2px}
+.wf .note{font-size:10.5px;color:var(--w-45);margin-top:10px;text-align:right}
+
+/* etapas */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line-soft);border-radius:24px;padding:26px 22px;transition:all .35s var(--ease)}
+.stage:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.stage .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.stage h3{font-size:1.45rem;margin:6px 0 10px}
+.stage p{font-size:.9rem;color:var(--w-80)}
+.stage .gate{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.stage .gate b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+
+/* responsabilidades */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.who{background:#fff;color:var(--tinta);border-radius:24px;padding:26px 28px}
+.who h4{font-size:1.1rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.who h4 span{width:10px;height:10px;border-radius:50%;background:var(--violeta)}
+.who ul{list-style:none;display:grid;gap:9px}
+.who li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.who li::before{content:'→';position:absolute;left:0;color:var(--violeta);font-weight:700}
+
+/* por qué popcorn */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:rgba(255,255,255,.05)}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--aqua-bright);line-height:1;display:block}
+.stat span{font-size:.86rem;color:var(--w-80)}
+.reasons{display:grid;gap:12px;margin-top:26px}
+.reasons div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.reasons svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+.hero-photo .frame.wide{aspect-ratio:4/4.3}
+@media (max-width:980px){
+  .understood,.nets,.roles,.kpis,.mods{grid-template-columns:1fr 1fr}
+  .ejes{grid-template-columns:1fr 1fr}
+  .e-grid,.meth-grid,.audit,.dash,.why,.plans2,.dual{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .arrow{display:none}.pipe{gap:12px}
+}
+@media (max-width:600px){
+  .understood,.nets,.roles,.kpis,.mods,.ejes,.stages,.checks,.stats{grid-template-columns:1fr}
+  .reading,.clima,.both{grid-template-columns:1fr}
+  .eje{min-height:340px}
+  .collage .cap{left:-4px}.collage .cap2{right:-4px}
+}
+
+.finds .find .n{min-width:108px;font-size:1.75rem}
+@media (max-width:600px){.finds .find{flex-direction:column;gap:8px}.finds .find .n{min-width:0}}
+/* v2 · inversión armable */
+.plan ul.inc li span b{color:var(--tinta)}
+.plan .price{font-size:2rem;margin-top:auto;padding-top:22px}
+.plans2 .plan:not(.sel){box-shadow:0 10px 30px rgba(88,13,159,.05)}
+.nets-table{margin-top:20px;background:#fff;border-radius:22px;border:1px solid rgba(18,18,18,.07);overflow-x:auto}
+.nets-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.nets-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 20px;border-bottom:1px solid rgba(18,18,18,.08)}
+.nets-table td{padding:13px 20px;border-bottom:1px solid rgba(18,18,18,.06);color:rgba(18,18,18,.8)}
+.nets-table td:first-child{font-weight:700;color:var(--tinta)}
+.nets-table tr:last-child td{border-bottom:0}
+.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.prod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);display:flex;flex-direction:column;transition:all .3s var(--ease)}
+.prod.on{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.14)}
+.prod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.prod h4{font-size:1.1rem;margin:6px 0 10px;line-height:1.15}
+.prod ul,.mod ul,.arranque ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.prod li,.mod li,.arranque li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.prod li::before,.mod li::before,.arranque li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.prod .unit{margin-top:auto;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta);padding-top:12px;border-top:1px solid rgba(18,18,18,.08)}
+.prod .unit small{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+.prod .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--papel);border-radius:14px;padding:10px 12px}
+.prod .qty>span{font-size:.86rem;font-weight:700;color:var(--tinta)}
+.prod .sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.prod .sub b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:rgba(18,18,18,.35)}
+.prod.on .sub b{color:var(--violeta)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--violeta);background:#fff;color:var(--violeta);font-size:1.15rem;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--violeta);color:#fff}
+.stepper button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--violeta)}
+.stepper .q{min-width:22px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.arranque{margin-top:20px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;background:#fff;border-radius:24px;padding:28px 30px;border:1px solid rgba(18,18,18,.07);align-items:center}
+.arranque h4{font-size:1.15rem;margin-bottom:12px}
+.arranque li b{color:var(--tinta)}
+.pays{display:grid;gap:12px}
+.pay{background:var(--papel);border-radius:18px;padding:16px 18px}
+.pay:first-child{background:var(--violeta);color:#fff}
+.pay small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}
+.pay b{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+.pay span{display:block;font-size:.8rem;opacity:.8}
+.mod{display:flex;flex-direction:column}
+.mod ul{margin-top:8px}
+.mod .mp{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--tinta)}
+.mod .mp small{display:block;font-family:var(--font-text);font-size:.76rem;font-weight:500;color:rgba(18,18,18,.55)}
+.resumen{margin-top:28px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;gap:22px}
+.resumen .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.rs-head p{margin-top:8px;font-size:1rem;color:var(--w-80)}
+.rs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rs-cols[hidden],.rs-col[hidden]{display:none}
+.rs-col{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.rs-col h5{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);font-weight:700;margin-bottom:10px;font-family:var(--font-text)}
+.rs-col ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.rs-col li{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;color:var(--w-80)}
+.rs-col li b{font-weight:700;color:#fff;white-space:nowrap}
+.rs-tot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rs-tot span{font-size:.85rem;color:var(--w-65);width:100%}
+.rs-tot b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--aqua);line-height:1.1}
+.rs-tot small{font-size:.8rem;color:var(--w-65)}
+.resumen .btn{justify-self:end}
+.resumen .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+@media (max-width:980px){.prods,.arranque{grid-template-columns:1fr}.resumen .btn{justify-self:stretch;justify-content:center}}
+@media (max-width:600px){.resumen{padding:22px 18px}}
+
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta comercial · Nuciari Materiales · Redes y contenido</div>
+  <img class="logo" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 1 · HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="ghost" aria-hidden="true">Nuciari</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow r">Propuesta comercial · Confidencial</div>
+        <h1 class="h-xl r d1"><span class="light">Que las redes de</span> <span class="hl">Nuciari</span> <span class="it">se vean como trabaja el corralón.</span></h1>
+        <p class="hero-sub r d2">Un equipo de estrategia y contenido que planifica, produce y mide las redes orgánicas, para que el área de marketing deje de sostenerlas a pulmón y el contenido empuje la meta de 2027: duplicar la venta online.</p>
+        <div class="hero-tags r d3">
+          <span class="pill aq">Estrategia y planificación</span>
+          <span class="pill vc">Producción de contenido</span>
+          <span class="pill wb">Reportes en vivo</span>
+          <span class="pill ln">Asesoría de pauta</span>
+        </div>
+      </div>
+      <div class="hero-photo r d2">
+        <div class="frame wide"><img src="img/sucursal.jpg" alt="Sucursal de Materiales Nuciari en General Rodríguez, sobre el Acceso Oeste"></div>
+        <span class="pill vp cap2">+45 años en la zona oeste</span>
+        <span class="pill aq cap">Paso del Rey · General Rodríguez</span>
+      </div>
+    </div>
+    <div class="meta r d4">
+      <div><small>Preparada para</small><b>Nuciari Materiales · Marketing</b></div>
+      <div><small>Por</small><b>Popcorn</b></div>
+      <div><small>Fecha</small><b>26/11/2026</b></div>
+      <div><small>Válida hasta</small><b>06/12/2026</b></div>
+      <div><small>Contacto</small><b>Demián Linetzky</b></div>
+    </div>
+  </div>
+  <svg class="curva" style="right:-120px;bottom:-140px;width:520px" viewBox="0 0 500 400" fill="none" aria-hidden="true"><path d="M20 380 C 120 120, 320 60, 480 30" stroke="#fff" stroke-opacity=".9" stroke-width="22" stroke-linecap="round"/></svg>
+</section>
+
+<!-- 2 · LO QUE ENTENDIMOS -->
+<section id="entendimos" class="m-profundo" data-label="Lo que entendimos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que entendimos</div>
+    <h2 class="h-lg r d1" style="max-width:21ch">El contenido funciona. <span class="hl">Falta el sistema</span> <span class="it">que lo sostenga.</span></h2>
+    <div class="understood">
+      <div class="u r d1"><div class="k">70% <small>→ 30%</small></div><h4>El tiempo de marketing</h4><p>Hoy las redes se llevan la mayor parte de la semana del área. El objetivo es bajar a un 30% y liberar tiempo para pauta, ventas y el salón.</p></div>
+      <div class="u r d2"><div class="k">×2</div><h4>La meta de 2027</h4><p>La gerencia quiere duplicar la facturación online. Para invertir más en digital, necesita ver el retorno con datos.</p></div>
+      <div class="u r d3"><div class="k">Enero</div><h4>El primer mes con datos</h4><p>Desde hace pocas semanas el CRM registra de dónde viene cada venta. En enero va a estar el primer mes completo para medir.</p></div>
+      <div class="u r d1"><div class="k">2</div><h4>Sucursales, dos públicos</h4><p>Paso del Rey, más barrial. General Rodríguez, rodeada de countries. Y una cartera que va de la constructora grande al particular que arregla su casa.</p></div>
+      <div class="u r d2"><div class="k">Clima</div><h4>Un rubro que cambia con la lluvia</h4><p>Si llueve, cambia la promo. La planificación tiene que dejar margen para eso sin volver a la urgencia diaria.</p></div>
+      <div class="u r d3"><div class="k">4,6</div><h4>Un diferencial poco contado</h4><p>Calificación de 4,6 con más de 1.600 reseñas, entrega en 48 h con flota propia, presupuesto en menos de 2 horas, acopio y eventos con proveedores como Peirano y Knauf.</p></div>
+    </div>
+    <div class="reading r d4">
+      <span class="tag">Nuestra lectura</span>
+      <div><h3>Nuciari ya encontró un tono que funciona. Ahora necesita planificación, guiones y datos.</h3><p>El trabajo no es inventar una marca nueva, es ordenar lo que ya rinde, sumar lo que falta contar y conectar el contenido con la venta.</p></div>
+    </div>
+    <p class="src r">Fuente: reunión del 20/11/2026 y sitio nuciari.com.ar</p>
+  </div>
+  <div class="sfoot"><span>Contexto del negocio</span><span class="num">01 — Lo que entendimos</span></div>
+</section>
+
+<!-- 3 · DIAGNÓSTICO POR RED -->
+<section id="diagnostico" class="m-violeta" data-label="Diagnóstico">
+  <div class="ghost" aria-hidden="true">Redes</div>
+  <div class="wrap">
+    <div class="eyebrow r">Diagnóstico · Qué rinde hoy en cada red</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres redes, <span class="hl">tres públicos</span> <span class="it">y el mismo contenido.</span></h2>
+    <div class="nets">
+      <div class="net r d1">
+        <div class="hd"><span>Instagram</span><span class="pill ln">@nuciarimateriales</span></div>
+        <div class="big">11.990<small>seguidores · unos 2.000 nuevos desde agosto</small></div>
+        <div class="vs">
+          <div class="row">Humor con gancho (3 mejores)<b>57</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Producto, promo y obra<b>10 a 27</b></div><div class="bar2"><i class="low" style="width:36%"></i></div>
+        </div>
+        <div class="lect">Promedio de "me gusta" por publicación. El humor trae alcance y conversación; lo comercial, contado como promo, rinde un tercio.</div>
+      </div>
+      <div class="net r d2">
+        <div class="hd"><span>Facebook</span><span class="pill ln">Nuciari Materiales</span></div>
+        <div class="big">24.000<small>seguidores · el doble que Instagram</small></div>
+        <div class="vs">
+          <div class="row">"¿Construís en seco?" con Knauf<b>2.900</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Logística de entregas<b>1.200</b></div><div class="bar2"><i style="width:41%"></i></div>
+          <div class="row">Tendencia de TV (MasterChef)<b>327</b></div><div class="bar2"><i class="low" style="width:11%"></i></div>
+        </div>
+        <div class="lect">Reproducciones de reels. Acá rinde lo útil y de servicio, justo lo que en Instagram casi no aparece.</div>
+      </div>
+      <div class="net r d3">
+        <div class="hd"><span>TikTok</span><span class="pill ln">@nuciarimateriales</span></div>
+        <div class="big">120<small>seguidores · 595 "me gusta" en total</small></div>
+        <div class="vs">
+          <div class="row">El equipo como protagonista (desde agosto)<b>670</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Producto y promo (antes de agosto)<b>280</b></div><div class="bar2"><i class="low" style="width:42%"></i></div>
+        </div>
+        <div class="lect">Mediana de reproducciones. El mejor video, una vendedora armando un pallet de ladrillos, superó las 4.000. La frecuencia bajó de 4 a 2 videos por mes.</div>
+      </div>
+    </div>
+    <p class="src r">Fuente: relevamiento Popcorn de los perfiles públicos, 24/11/2026. Sin acceso a estadísticas internas ni a qué piezas tuvieron pauta.</p>
+  </div>
+  <div class="sfoot"><span>Relevamiento de redes · noviembre 2026</span><span class="num">02 — Diagnóstico</span></div>
+</section>
+
+<!-- 4 · HALLAZGOS -->
+<section id="hallazgos" class="m-negro" data-label="Hallazgos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que el contenido todavía no hace</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Mucho alcance, <span class="circle">poca venta<svg viewBox="0 0 200 80" fill="none"><ellipse cx="100" cy="40" rx="96" ry="34" stroke="#74FAE3" stroke-width="3" stroke-linecap="round" transform="rotate(-3 100 40)"/></svg></span> contada.</h2>
+    <div class="e-grid">
+      <div class="collage r d2">
+        <img src="img/ig-peirano.jpg" alt="Reel de humor con una vendedora y una grifería Peirano">
+        <img src="img/ig-salon.jpg" alt="Reel en el salón de griferías">
+        <img src="img/ig-deudores.jpg" alt="Carrusel de humor sobre deudores">
+        <img src="img/ig-obra.jpg" alt="Reel de fin de obra con una constructora">
+        <img src="img/ig-drone.jpg" alt="Toma aérea de la sucursal de General Rodríguez">
+        <img src="img/ig-oficina.jpg" alt="Reel de humor en la oficina">
+        <span class="pill aq cap">Así se ve hoy el feed</span>
+        <span class="pill vp cap2">11 piezas en 18 días</span>
+      </div>
+      <div class="finds r d3">
+        <div class="find"><div class="n">0,3%</div><div><h4>Interacción en Instagram</h4><p>Unos 33 "me gusta" de promedio sobre casi 12.000 seguidores. Se publica mucho; el desafío es que cada pieza rinda más.</p></div></div>
+        <div class="find"><div class="n">0</div><div><h4>Comentarios al pedirlos</h4><p>"Comentá GRIFERÍA" no tuvo respuesta. Falta una acción clara: escribir por WhatsApp, comprar online o ir a la sucursal.</p></div></div>
+        <div class="find"><div class="n">3</div><div><h4>Redes con el mismo contenido</h4><p>Instagram, Facebook y TikTok reciben las mismas piezas, aunque cada una responde a un contenido distinto.</p></div></div>
+        <div class="find"><div class="n">1.600+</div><div><h4>Reseñas que no se usan</h4><p>Calificación de 4,6 y clientes que nombran a sus vendedores, como Walter, Carmen y Gerardo. Es prueba social lista para contar.</p></div></div>
+        <div class="find"><div class="n">1</div><div><h4>Visita a obra por mes</h4><p>El contenido para arquitectos y constructoras, el público de mayor compra, depende de una salida mensual que el clima suele postergar.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Hallazgos cuantificados</span><span class="num">03 — Hallazgos</span></div>
+</section>
+
+<!-- 5 · TESIS -->
+<section id="tesis" class="m-violeta" data-label="La idea">
+  <div class="ghost" aria-hidden="true">En el medio</div>
+  <div class="wrap">
+    <div class="eyebrow r">La idea</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Humor que vende, obra que demuestra, <span class="hl">servicio que convence.</span></h2>
+    <p class="lead r d2">Nuciari quiere estar donde está: ni el corralón rústico ni la experiencia premium. Profesional y cercano. El contenido tiene que mostrar eso mismo: la gente que atiende, las obras que abastece y la logística que hay detrás de cada entrega.</p>
+    <div class="from-to r d2">
+      <span class="pill ln">Planificar semana a semana</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Planificación quincenal</span>
+      <span class="pill ln">Lo mismo en todas las redes</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Un rol por red</span>
+      <span class="pill ln">Medir "me gusta"</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Medir consultas y ventas</span>
+    </div>
+    <div class="pillars">
+      <div class="card r d2"><div class="ph"><img src="img/ig-peirano.jpg" alt="Vendedora de Nuciari con una grifería Peirano" style="object-position:center 30%" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div><h3>Humor que vende</h3><p>Mantener lo que ya trae alcance, pero con el producto adentro del chiste. El formato de "¿Te bloqueó tu ex?" con Peirano es el modelo a repetir.</p></div>
+      <div class="card r d3"><div class="ph"><img src="img/ig-obra.jpg" alt="Casa terminada de una constructora cliente" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11"/><path d="M9 21v-6h6v6"/></svg></div><h3>Obra que demuestra</h3><p>Arquitectos y constructoras como protagonistas, con el dato técnico y los materiales a la vista. Es el contenido que le habla al cliente de mayor compra.</p></div>
+      <div class="card r d4"><div class="ph"><img src="img/playa.jpg" alt="Playa de materiales de Nuciari con palas cargadoras" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><h3>Servicio que convence</h3><p>Entrega en 48 h, flota propia, acopio, presupuesto en 2 horas y financiación. Lo que mejor rindió en Facebook y lo que hoy casi no se cuenta.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">04 — Enfoque</span></div>
+</section>
+
+<!-- 6 · UN ROL POR RED -->
+<section id="estrategia" class="m-papel" data-label="Estrategia">
+  <div class="ghost" aria-hidden="true">Un rol</div>
+  <div class="wrap">
+    <div class="eyebrow r">Estrategia</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Cada red con <span class="hl">su público</span> <span class="it">y su objetivo.</span></h2>
+    <p class="lead r d2">El material se produce una vez y se adapta a cada red. Cambia qué se publica, cómo se cuenta y qué se le pide a quien lo ve.</p>
+    <div class="roles">
+      <div class="role r d2">
+        <div class="ph2"><img src="img/ig-salon.jpg" alt="Salón de griferías de Nuciari" style="object-position:center 40%"></div>
+        <span class="net-n">Instagram</span>
+        <h3>Marca, obras y profesionales</h3>
+        <dl>
+          <div><dt>A quién</dt><dd>Arquitectos, constructoras y particulares que están por construir o reformar.</dd></div>
+          <div><dt>Qué decimos</dt><dd>Quiénes somos, cómo trabajamos y qué obras acompañamos, con humor y con criterio.</dd></div>
+          <div><dt>Qué pedimos</dt><dd>Escribir por WhatsApp o pedir presupuesto.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Alcance, guardados, compartidos y consultas que llegan desde Instagram.</dd></div>
+        </dl>
+      </div>
+      <div class="role r d3">
+        <div class="ph2"><img src="img/tt-combo.jpg" alt="Combo de materiales con camión de Nuciari" style="object-position:center 60%"></div>
+        <span class="net-n">Facebook</span>
+        <h3>Promo, solución y servicio</h3>
+        <dl>
+          <div><dt>A quién</dt><dd>El particular que arregla su casa y busca precio, cercanía y que le lleven el material.</dd></div>
+          <div><dt>Qué decimos</dt><dd>Combos, ofertas, cómo resolver un problema concreto y cómo es la entrega.</dd></div>
+          <div><dt>Qué pedimos</dt><dd>Comprar online, escribir por WhatsApp o ir a la sucursal más cercana.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Reproducciones, clics a la tienda y consultas de venta.</dd></div>
+        </dl>
+      </div>
+      <div class="role later r d4">
+        <div class="ph2"><img src="img/tt-pallet.jpg" alt="Vendedora armando un pallet de ladrillos" style="object-position:center 30%"></div>
+        <span class="net-n">TikTok · Segunda etapa</span>
+        <h3>Alcance local con el equipo</h3>
+        <dl>
+          <div><dt>A quién</dt><dd>Vecinos de la zona oeste que todavía no conocen el corralón.</dd></div>
+          <div><dt>Qué decimos</dt><dd>El día a día del corralón contado por su gente, con tendencias y en formato nativo.</dd></div>
+          <div><dt>Cuándo</dt><dd>Con el sistema de Instagram y Facebook andando. Se suma como módulo.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Reproducciones, seguidores nuevos y visitas al perfil.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="fine r">LinkedIn queda fuera de esta propuesta: lo sigue gestionando Nuciari junto con Recursos Humanos.</p>
+  </div>
+  <div class="sfoot"><span>Estrategia por canal</span><span class="num">05 — Estrategia</span></div>
+</section>
+
+<!-- 7 · EJES DE CONTENIDO -->
+<section id="contenido" class="m-negro" data-label="Contenido">
+  <div class="wrap">
+    <div class="eyebrow r">Contenido</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cinco ejes para que el feed <span class="hl">venda sin perder</span> <span class="it">la gracia.</span></h2>
+    <div class="ejes">
+      <div class="eje r d1"><img src="img/ig-peirano.jpg" alt="Reel de humor con grifería" loading="lazy"><div class="tx"><span class="pill aq when">Viernes</span><h3>Humor con producto</h3><p>Tendencias y audios del momento con el producto adentro del chiste y una acción clara al final.</p></div></div>
+      <div class="eje r d2"><img src="img/ig-obra.jpg" alt="Obra terminada" loading="lazy"><div class="tx"><span class="pill vc when">Profesionales</span><h3>Obras y profesionales</h3><p>Serie de obras con el arquitecto o la constructora contando qué usó y por qué eligió Nuciari.</p></div></div>
+      <div class="eje r d3"><img src="img/tt-camion.jpg" alt="Equipo junto al camión de reparto" loading="lazy"><div class="tx"><span class="pill vp when">Servicio</span><h3>Logística y servicio</h3><p>Cómo se prepara un pedido, la entrega en 48 h, el acopio y la financiación. Lo que nadie del rubro muestra.</p></div></div>
+      <div class="eje r d4"><img src="img/tt-combo.jpg" alt="Combo de materiales" loading="lazy"><div class="tx"><span class="pill aq when">Solución</span><h3>Producto y solución</h3><p>Unboxings, "qué necesitás para…", combos y sistemas con proveedores como Knauf y Peirano.</p></div></div>
+      <div class="eje r d5"><img src="img/tt-pallet.jpg" alt="Vendedora armando un pallet" loading="lazy"><div class="tx"><span class="pill vc when">Comunidad</span><h3>Equipo y clientes</h3><p>Depósito, vendedores, eventos con proveedores y las reseñas de los clientes contadas en primera persona.</p></div></div>
+    </div>
+    <div class="clima r d3">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 16.6A5 5 0 0 0 18 7h-1.3A8 8 0 1 0 4 15.3"/><path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2"/></svg></div>
+      <div><h4>Un banco de piezas para los días de lluvia</h4><p>Dejamos listas piezas de membranas, pintura asfáltica e impermeabilizantes para salir el mismo día que cambia el clima, sin frenar el resto del calendario. Lo mismo para los pedidos de último momento de la gerencia o de un proveedor.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Línea editorial</span><span class="num">06 — Contenido</span></div>
+</section>
+
+<!-- 8 · CÓMO TRABAJAMOS -->
+<section id="metodo" class="m-profundo" data-label="Cómo trabajamos">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo trabajamos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Un proceso que libera <span class="hl">el 70% del tiempo</span> <span class="it">sin perder el control.</span></h2>
+    <div class="pipe r d2">
+      <div class="node"><span class="when">Cada 2 semanas</span><h4>Planificación</h4><p>Reunión fija con marketing para cerrar el calendario de las dos semanas siguientes.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Antes de grabar</span><h4>Guiones</h4><p>Los escribe Popcorn. Marketing solo revisa y aprueba.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">En sucursal y en obra</span><h4>Producción</h4><p>Jornadas en las sucursales y visitas a obra, según la producción que elijan.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">48 h para aprobar</span><h4>Edición y diseño</h4><p>Sobre el manual de marca de Nuciari.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Todos los meses</span><h4>Publicación y reporte</h4><p>Publicamos, medimos y volvemos a la planificación con lo aprendido.</p></div>
+    </div>
+    <div class="meth-grid">
+      <div class="promise r d3">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Una persona de contacto</b> en Popcorn que conoce la cuenta y sigue cada pedido.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Recomendaciones sin que las pidan:</b> qué días publicar, qué formato repetir y qué dejar de hacer.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Benchmark mensual</b> de los corralones de la zona y de referencias de afuera, para hacer lo que nadie del rubro está haciendo.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Sin trabajar sobre la urgencia:</b> el calendario se cierra con anticipación y los cambios por clima o por proveedores tienen su canal.</span></div>
+      </div>
+      <div class="method-photos r d4">
+        <img src="img/popcorn-guiones.jpg" alt="Pieza de Popcorn sobre desarrollo de guiones para producto">
+        <img src="img/ig-drone.jpg" alt="Toma con drone de la sucursal de General Rodríguez">
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Metodología Popcorn</span><span class="num">07 — Cómo trabajamos</span></div>
+</section>
+
+<!-- 9 · PLANES -->
+<section id="planes" class="m-papel" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Armá tu propuesta</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Una gestión de redes. <span class="it">La producción, a medida.</span></h2>
+    <p class="lead r d2">Elijan un plan de gestión, sumen las jornadas de producción que necesiten y agreguen los módulos que quieran evaluar. El resumen del final suma todo a medida que lo eligen.</p>
+
+    <div class="subt r">1. Gestión de redes<small>Fee mensual. Elijan uno: incluye estrategia, planificación, guiones, diseño, edición, publicación y reportes.</small></div>
+    <div class="plans2 r d3" id="plans">
+      <div class="plan" data-plan="Plan A · Producción Popcorn" data-price="1924000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span>
+        <span class="name">Plan A</span>
+        <h3>Producción Popcorn</h3>
+        <p class="desc">Todo el material lo graba Popcorn en las jornadas de producción que elijan. Marketing aprueba y se ocupa de otras cosas.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>14 publicaciones por mes en Instagram</b>: 10 reels y 4 carruseles.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 14 en Facebook</b>, adaptadas a su rol: promo, servicio y compra online.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias de lunes a viernes</b> (unas 20 por mes) en Instagram y Facebook.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Banco de 4 piezas listas para días de lluvia y pedidos de último momento.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación cada dos semanas, guiones de cada jornada, textos, diseño y publicación.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Tablero en vivo, reporte mensual con las 3 mejores y las 3 peores piezas, benchmark de la zona y lectura trimestral para la gerencia.</span></li>
+        </ul>
+        <div class="price">$1.924.000<small>por mes + IVA</small></div>
+      </div>
+      <div class="plan" data-plan="Plan B · Material compartido" data-price="1614000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span>
+        <span class="name">Plan B</span>
+        <h3>Material compartido</h3>
+        <p class="desc">El equipo de Nuciari graba parte del material con el celular de trabajo, con guiones nuestros, y lo completamos con las jornadas que elijan.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>12 publicaciones por mes en Instagram</b>: 8 reels y 4 carruseles.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 12 en Facebook</b>, adaptadas a su rol.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias tres veces por semana</b> (unas 12 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Guiones cortos para que Nuciari grabe</b> en sucursal, con indicaciones de encuadre y sonido, y <b>edición de todo ese material</b>.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación cada dos semanas, textos, diseño y publicación.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Tablero en vivo, reporte mensual, benchmark de la zona y lectura trimestral para la gerencia.</span></li>
+        </ul>
+        <div class="price">$1.614.000<small>por mes + IVA</small></div>
+      </div>
+    </div>
+
+    <div class="nets-table r d2">
+      <table>
+        <thead><tr><th>Contenidos por mes</th><th>Plan A</th><th>Plan B</th></tr></thead>
+        <tbody>
+          <tr><td>Instagram · feed</td><td>14 (10 reels + 4 carruseles)</td><td>12 (8 reels + 4 carruseles)</td></tr>
+          <tr><td>Facebook · feed</td><td>14, adaptadas</td><td>12, adaptadas</td></tr>
+          <tr><td>Historias (Instagram y Facebook)</td><td>De lunes a viernes · unas 20</td><td>3 por semana · unas 12</td></tr>
+          <tr><td>TikTok</td><td colspan="2">Módulo opcional · 8 videos por mes</td></tr>
+          <tr><td>LinkedIn</td><td colspan="2">Sigue a cargo de Nuciari y Recursos Humanos</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subt r">2. Producción<small>Elijan cuántas jornadas quieren por mes. Como referencia: hoy graban una media jornada por semana (4 por mes) y visitan una obra por mes. Todos los valores incluyen la movilidad desde CABA.</small></div>
+    <div class="prods r d2">
+      <div class="prod" data-key="p1" data-name="Jornada en sucursal (medio día)" data-unit="jornada" data-units="jornadas" data-price="1113000">
+        <span class="tag">Medio día</span><h4>Jornada en sucursal</h4>
+        <ul><li>Guion previo, aprobado por marketing.</li><li>4 horas en una sucursal con el equipo de producción de Popcorn, celular con estabilizador y micrófonos.</li><li>Entrega: hasta 5 videos editados, material para historias y 15 fotos, en 5 días hábiles.</li><li>Movilidad incluida.</li></ul>
+        <div class="unit">$1.113.000 <small>cada jornada + IVA</small></div>
+        <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
+        <div class="sub">Subtotal por mes <b class="st">$0</b></div>
+      </div>
+      <div class="prod" data-key="p2" data-name="Jornada completa en las dos sucursales" data-unit="jornada" data-units="jornadas" data-price="1651000">
+        <span class="tag">Día completo</span><h4>Jornada en las dos sucursales</h4>
+        <ul><li>Guiones previos, aprobados por marketing.</li><li>8 horas entre Paso del Rey y General Rodríguez, con el equipo de producción de Popcorn.</li><li>Entrega: hasta 10 videos editados, material para historias y 30 fotos, en 5 días hábiles.</li><li>Movilidad incluida.</li></ul>
+        <div class="unit">$1.651.000 <small>cada jornada + IVA</small></div>
+        <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
+        <div class="sub">Subtotal por mes <b class="st">$0</b></div>
+      </div>
+      <div class="prod" data-key="p3" data-name="Visita a obra con drone" data-unit="visita" data-units="visitas" data-price="2293000">
+        <span class="tag">Medio día en obra</span><h4>Visita a obra con drone</h4>
+        <ul><li>Coordinación con el estudio o la constructora y guion de la entrevista.</li><li>Medio día en obra con camarógrafo, content creator y drone con operador.</li><li>Entrega: 1 video principal, 2 cortes para redes, tomas aéreas y fotos.</li><li>Movilidad y seguros incluidos. Si llueve, se reprograma.</li></ul>
+        <div class="unit">$2.293.000 <small>cada visita + IVA</small></div>
+        <div class="qty"><span>Visitas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una visita">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una visita">+</button></div></div>
+        <div class="sub">Subtotal por mes <b class="st">$0</b></div>
+      </div>
+    </div>
+
+    <div class="subt r">3. Arranque<small>Pago único, el mes 0. Se suma con cualquiera de los dos planes: es la base sobre la que se planifica, se produce y se mide todo lo demás.</small></div>
+    <div class="arranque r d2">
+      <div>
+        <h4>Puesta a punto de la cuenta</h4>
+        <ul>
+          <li><b>Kickoff y accesos:</b> reunión de arranque con marketing, accesos a Meta, a las cuentas y a la herramienta de métricas, manual de marca y calendario comercial del año.</li>
+          <li><b>Auditoría de Instagram, Facebook y TikTok con estadísticas internas:</b> qué formatos, ejes, días y horarios rinden, y qué piezas tuvieron pauta.</li>
+          <li><b>Línea editorial:</b> los cinco ejes de contenido, el tono, el rol de cada red y la acción que se le pide a quien mira.</li>
+          <li><b>Plantillas sobre el manual de marca:</b> placas, carruseles, historias y textos sobre video, listas para producir rápido.</li>
+          <li><b>Tablero de reportes conectado</b> y la línea de base contra la que se van a medir los resultados.</li>
+          <li><b>Primer calendario de dos semanas.</b></li>
+        </ul>
+      </div>
+      <div class="pays">
+        <div class="pay"><small>100% anticipado</small><b>$1.256.000</b><span>+ IVA · valor preferencial</span></div>
+        <div class="pay"><small>50% al inicio + 50% a los 30 días</small><b>$1.295.000</b><span>+ IVA</span></div>
+      </div>
+    </div>
+
+    <div class="subt r">4. Módulos opcionales<small>Se suman a cualquiera de los dos planes. Tocá los que quieran evaluar.</small></div>
+    <div class="mods r d2" id="mods">
+      <div class="mod" data-mod="Auditoría de pauta" data-freq="bim" data-price="806000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · cada dos meses</span><h4>Auditoría de pauta</h4>
+        <ul><li>Meta y Google: estructura, públicos, creatividades, mensajes a WhatsApp y presupuesto por zona.</li><li>Medición: píxel, API de conversiones y eventos de la tienda.</li><li>Tienda online y Mercado Libre: fichas y recorrido hasta la compra.</li><li>Cruce con el origen de venta del CRM.</li><li>Informe con prioridades y reunión de devolución.</li></ul>
+        <div class="mp">$806.000<small>por auditoría + IVA</small></div></div>
+      <div class="mod" data-mod="Consultoría de pauta mensual" data-freq="mes" data-price="719000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · mensual</span><h4>Consultoría de pauta</h4>
+        <ul><li>Un coordinador de Paid Media asignado a la cuenta.</li><li>Reunión mensual con marketing y e-commerce, con los resultados revisados antes.</li><li>Recomendaciones concretas y seguimiento de lo que se decide.</li><li>Novedades de las plataformas que conviene aprovechar.</li><li>No incluye operar las campañas: las sigue manejando Nuciari.</li></ul>
+        <div class="mp">$719.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-mod="TikTok con estrategia propia" data-freq="mes" data-price="763000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Redes · mensual</span><h4>TikTok con estrategia propia</h4>
+        <ul><li>Estrategia propia para la red, distinta de la de Instagram.</li><li><b>8 videos nativos por mes</b> (2 por semana), con el equipo como protagonista.</li><li>Tendencias y audios del momento, edición y publicación.</li><li>Se graban en las jornadas de producción contratadas.</li><li>Medición de reproducciones, seguidores nuevos y visitas al perfil.</li></ul>
+        <div class="mp">$763.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-mod="Video institucional de fin de año" data-freq="uni" data-price="3975000" data-price2="4098000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Producción · pago único</span><h4>Video institucional de fin de año</h4>
+        <ul><li>Idea, guion y dirección de arte.</li><li>1 jornada de rodaje con camarógrafo, dirección y drone.</li><li>Edición, color y gráfica.</li><li>Versión para la pantalla de la sucursal de Rodríguez y versión para redes.</li><li>Seguros, catering y movilidad incluidos. La locución profesional se cotiza aparte.</li></ul>
+        <div class="mp">$3.975.000<small>100% anticipado · o $4.098.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod" data-mod="Influencers y proveedores" data-freq="uni" data-price="592000" data-price2="611000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Alianzas · por acción</span><h4>Influencers y proveedores</h4>
+        <ul><li>Relevamiento de 6 a 8 perfiles con audiencia real en la zona oeste.</li><li>Terna recomendada con datos: público, interacción y antecedentes.</li><li>Negociación de caché o canje, brief y guion.</li><li>Coordinación de la grabación en sucursal, con Peirano o Knauf si suma.</li><li>Revisión antes de publicar y reporte de consultas con link o código propio.</li><li>El caché o canje del perfil se paga aparte.</li></ul>
+        <div class="mp">$592.000<small>100% anticipado · o $611.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod" data-mod="Cobertura de eventos" data-freq="uni" data-price="912000" data-price2="940000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Producción · por evento</span><h4>Cobertura de eventos</h4>
+        <ul><li>Registro de una capacitación o un evento en el salón, de hasta 3 horas.</li><li>Historias en vivo durante el evento.</li><li>1 reel resumen y 20 fotos editadas, en 72 horas.</li><li>Movilidad incluida.</li></ul>
+        <div class="mp">$912.000<small>100% anticipado · o $940.000 en 50/50 · + IVA</small></div></div>
+    </div>
+
+    <div class="resumen r d3" id="resumen">
+      <div class="rs-head"><span class="tag">Tu propuesta</span><p id="rsEmpty">Todavía no eligieron nada. Empiecen por un plan de gestión.</p></div>
+      <div class="rs-cols" id="rsCols" hidden>
+        <div class="rs-col"><h5>Cada mes</h5><ul id="rsMes"></ul><div class="rs-tot"><span>Total mensual</span><b id="tMes">$0</b><small>+ IVA</small></div></div>
+        <div class="rs-col"><h5>Pagos únicos</h5><ul id="rsUni"></ul><div class="rs-tot"><span>Total 100% anticipado</span><b id="tUni">$0</b><small id="tUniD">+ IVA</small></div></div>
+        <div class="rs-col" id="rsBimCol" hidden><h5>Cada dos meses</h5><ul id="rsBim"></ul><div class="rs-tot"><span>Total</span><b id="tBim">$0</b><small>+ IVA</small></div></div>
+      </div>
+      <a class="btn" id="mailBtn" href="#" aria-disabled="true">Quiero avanzar con esta propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="fine r">Todos los valores son en pesos y + IVA. Los servicios mensuales (plan, producción, consultoría de pauta y TikTok) se abonan por mes adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. La inversión en medios de Meta y Google y los cachés o canjes de influencers los paga Nuciari directamente. Propuesta válida hasta el 06/12/2026.</p>
+  </div>
+  <div class="sfoot"><span>Planes, producción y módulos</span><span class="num">08 — Inversión</span></div>
+</section>
+
+<!-- 10 · PAUTA -->
+<section id="pauta" class="m-negro" data-label="Pauta">
+  <div class="wrap">
+    <div class="eyebrow r">Asesoría de pauta</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Un segundo par de ojos para llegar a gerencia <span class="hl">con datos.</span></h2>
+    <p class="lead r d2">La pauta la manejan marketing y e-commerce, y funciona. Lo que proponemos es acompañar sin reemplazar: detectar lo que se escapa en el día a día y ayudar a demostrar el retorno que la gerencia necesita ver antes de invertir más.</p>
+    <div class="audit">
+      <div class="checks r d2">
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Medición</h4><p>Píxel, API de conversiones y eventos de la tienda online.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Origen de la venta</h4><p>Que lo que se carga en el CRM se pueda cruzar con cada campaña.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Campañas de Meta</h4><p>Estructura, públicos, creatividades y mensajes a WhatsApp.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Google Ads</h4><p>Búsquedas, palabras clave, presupuesto por zona y por sucursal.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Tienda y Mercado Libre</h4><p>Fichas, velocidad del sitio y recorrido hasta la compra.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Novedades</h4><p>Cambios de las plataformas que conviene aprovechar a tiempo.</p></div>
+      </div>
+      <div class="loop r d3">
+        <div class="stp"><b>01</b><div><h4>Enero: el primer mes completo</h4><p>Con el origen de cada venta cargado en el CRM, cruzamos inversión, consultas y ventas por canal.</p></div></div>
+        <div class="stp"><b>02</b><div><h4>Retorno por canal</h4><p>Cuánto vendió cada peso en Meta y en Google, y qué campañas conviene escalar.</p></div></div>
+        <div class="stp"><b>03</b><div><h4>Informe para gerencia</h4><p>Una propuesta de inversión respaldada por datos para el camino a duplicar la venta online.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Módulo opcional · auditoría y consultoría</span><span class="num">09 — Pauta</span></div>
+</section>
+
+<!-- 11 · MEDICIÓN -->
+<section id="medicion" class="m-papel" data-label="Medición">
+  <div class="ghost" aria-hidden="true">Datos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Seguimiento y resultados</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cada mes, los números <span class="hl">del negocio,</span> <span class="it">no solo los "me gusta".</span></h2>
+    <div class="kpis">
+      <div class="kpi r d1"><span class="tag">Negocio</span><h3>Lo que mide la venta</h3><ul><li>Consultas que llegan desde las redes</li><li>Ventas online por origen, según el CRM</li><li>Visitas a la tienda desde Instagram y Facebook</li><li>Mensajes de WhatsApp por publicación</li></ul></div>
+      <div class="kpi r d2"><span class="tag">Contenido</span><h3>Lo que mide cada pieza</h3><ul><li>Alcance y reproducciones por formato</li><li>Guardados y compartidos</li><li>Las 3 mejores y las 3 peores del mes, con su lectura</li><li>Qué eje y qué día rinden más</li></ul></div>
+      <div class="kpi r d3"><span class="tag">Marca</span><h3>Lo que mide la presencia</h3><ul><li>Seguidores nuevos por red</li><li>Visitas al perfil</li><li>Comparación con los corralones de la zona</li><li>Reseñas nuevas y calificación</li></ul></div>
+    </div>
+    <div class="dash r d4">
+      <div><h4>Reportes en vivo, sin armar presentaciones</h4><p>La plataforma de Popcorn junta la pauta y el orgánico en un tablero que se actualiza solo y se descarga cuando haga falta. Con eso salen el reporte mensual, la lectura trimestral y el cierre anual para la gerencia.</p></div>
+      <div class="wf" aria-hidden="true">
+        <div class="top"><span class="on">Mensual</span><span>Trimestral</span><span>Anual</span></div>
+        <div class="tiles"><div><small>Alcance</small><b>▲</b></div><div><small>Consultas</small><b>▲</b></div><div><small>Ventas por origen</small><b>▲</b></div></div>
+        <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:69%"></i><i style="height:86%"></i></div>
+        <div class="note">Maqueta ilustrativa del tablero</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Medición</span><span class="num">10 — Resultados</span></div>
+</section>
+
+<!-- 12 · ETAPAS -->
+<section id="etapas" class="m-violeta" data-label="Etapas">
+  <div class="ghost" aria-hidden="true">2027</div>
+  <div class="wrap">
+    <div class="eyebrow r">Plan por etapas · primeros 6 meses</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cada etapa se gana <span class="hl">con un resultado,</span> <span class="it">no con el calendario.</span></h2>
+    <div class="stages">
+      <div class="stage r d1"><span class="when">Mes 0 · puesta a punto</span><h3>Ordenar</h3><p>Accesos, auditoría con estadísticas, línea editorial, plantillas, tablero conectado y primer calendario.</p><div class="gate"><b>Para avanzar</b>Calendario de las primeras dos semanas aprobado.</div></div>
+      <div class="stage r d2"><span class="when">Meses 1 y 2</span><h3>Aprender</h3><p>Probamos ejes, formatos y días. Instagram y Facebook empiezan a tener rol propio.</p><div class="gate"><b>Para avanzar</b>Saber qué eje trae más consultas y cuál más alcance.</div></div>
+      <div class="stage r d3"><span class="when">Meses 3 y 4</span><h3>Optimizar</h3><p>Más de lo que funciona, menos de lo que no. Serie de obras y contenido de servicio en marcha.</p><div class="gate"><b>Para avanzar</b>Más consultas desde las redes que en el punto de partida.</div></div>
+      <div class="stage r d4"><span class="when">Meses 5 y 6</span><h3>Escalar</h3><p>Sumamos TikTok si se elige el módulo y llevamos el informe semestral a la gerencia.</p><div class="gate"><b>Para la gerencia</b>Datos para decidir la inversión del segundo semestre.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Hoja de ruta</span><span class="num">11 — Etapas</span></div>
+</section>
+
+<!-- 13 · ALCANCE -->
+<section id="alcance" class="m-profundo" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1">Qué incluye y qué <span class="hl">no incluye.</span></h2>
+    <div class="scope">
+      <div class="panel good r d2">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Estrategia, línea editorial y planificación cada dos semanas.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Guiones, edición, diseño y publicación en Instagram y Facebook, según el plan. La producción, según las jornadas que se sumen.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Tablero en vivo, reporte mensual y lectura trimestral y anual.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Benchmark de la competencia y recomendaciones todos los meses.</li>
+        </ul>
+      </div>
+      <div class="panel warn r d3">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>No incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Atención de consultas de venta: las sigue tomando el área de venta online.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>LinkedIn, que gestiona Nuciari con Recursos Humanos.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Respuesta de mensajes informativos (horarios, sucursales): la mantiene marketing, y se puede sumar si lo prefieren.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Inversión en medios de Meta y Google.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Honorarios o canjes de influencers.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Lo que figura como módulo opcional, salvo que se sume.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dual">
+      <div class="who r d3"><h4><span></span>Nuciari aporta</h4><ul><li>Accesos a Meta, a las cuentas y a la herramienta de métricas</li><li>Una persona de referencia en marketing</li><li>Aprobación de contenidos en 48 horas</li><li>Coordinación con las obras y los proveedores</li><li>Los datos de origen de venta del CRM, una vez por mes</li></ul></div>
+      <div class="who r d4"><h4><span style="background:var(--aqua-deep)"></span>Popcorn aporta</h4><ul><li>Un equipo con estrategia, creatividad, producción y diseño</li><li>Una persona de contacto que conoce la cuenta</li><li>El calendario cerrado con anticipación</li><li>Reportes con lectura y próximos pasos</li><li>Propuestas para hacer lo que nadie del rubro hace</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">12 — Alcance</span></div>
+</section>
+
+<!-- 14 · POR QUÉ POPCORN -->
+<section id="popcorn" class="m-violeta" data-label="Por qué Popcorn">
+  <div class="ghost" aria-hidden="true">Socios</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="why">
+      <div>
+        <div class="eyebrow r">Por qué Popcorn</div>
+        <h2 class="h-lg r d1" style="max-width:18ch">No somos ejecutores. <span class="hl">Somos socios</span> <span class="it">del negocio.</span></h2>
+        <div class="reasons r d2">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Nacimos como productora audiovisual.</b> Grabar en un salón, en una obra o con drone es nuestro oficio de origen.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Equipo de performance propio,</b> para que el orgánico y la pauta empujen hacia el mismo lado.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Plataforma de reportes propia</b> que automatiza la parte operativa y deja el tiempo para pensar y producir.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Pocos clientes, bien atendidos.</b> Elegimos con quién trabajar para darle a cada cuenta la atención que necesita.</span></div>
+        </div>
+      </div>
+      <div class="r d3">
+        <div class="method-photos" style="grid-template-columns:1fr">
+          <img src="img/popcorn-produccion.jpg" alt="Pieza de Popcorn sobre producción de contenidos para e-commerce" style="aspect-ratio:4/4.4">
+        </div>
+        <div class="stats">
+          <div class="stat"><b>15+</b><span>años de trayectoria</span></div>
+          <div class="stat"><b>160+</b><span>marcas acompañadas</span></div>
+          <div class="stat"><b>360°</b><span>estrategia, contenido, medios y producción</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">13 — Por qué Popcorn</span></div>
+</section>
+
+<!-- 15 · PRÓXIMOS PASOS -->
+<section id="pasos" class="m-papel" data-label="Próximos pasos">
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1">Cómo <span class="hl">arrancamos.</span></h2>
+    <div class="steps">
+      <div class="step r d1"><div class="k">01</div><h4>Revisan la propuesta</h4><p>Marketing la lee con tiempo y nos marca dudas o ajustes. Si sirve, nos reunimos de nuevo.</p></div>
+      <div class="step r d2"><div class="k">02</div><h4>Reunión con la gerencia</h4><p>Presencial o virtual, con Demián y Florencia, para presentar el enfoque y elegir plan y módulos.</p></div>
+      <div class="step r d3"><div class="k">03</div><h4>Kickoff y accesos</h4><p>Meta, las cuentas, la herramienta de métricas, el manual de marca y el calendario comercial del año.</p></div>
+      <div class="step r d4"><div class="k">04</div><h4>Primer calendario</h4><p>Puesta a punto, primera jornada de producción y las primeras dos semanas de contenido aprobadas.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">14 — Próximos pasos</span></div>
+</section>
+
+<!-- 16 · CIERRE -->
+<section id="cierre" class="m-negro" data-label="Cierre">
+  <div class="close-bg" aria-hidden="true"><img src="img/playa.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Siguiente paso</div>
+    <h2 class="close-title r d1">Ustedes venden los materiales.<br>Nosotros hacemos que <span class="hl">se vea.</span></h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center">Elegimos juntos el ritmo de producción y en pocas semanas las redes de Nuciari tienen planificación, guiones y datos.</p>
+    <div class="r d3" style="margin-top:34px"><a class="btn" id="mailBtn2" href="#">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sign r d4">
+      <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+      <div>Demián Linetzky · Executive Director</div>
+      <div class="contact"><span class="pill ln">demianlinet@somospopcorn.com</span><span class="pill ln">somospopcorn.com</span></div>
+      <div style="font-size:12px;color:var(--w-45)">Propuesta válida hasta el 06/12/2026 · Valores + IVA</div>
+    </div>
+  </div>
+  <svg class="curva" style="left:-80px;bottom:-60px;width:460px" viewBox="0 0 500 300" fill="none" aria-hidden="true"><path d="M10 280 C 140 80, 300 40, 490 60" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));dots.classList.toggle('on-light',e.target.classList.contains('m-papel'));}}),{threshold:.5});
+sections.forEach(s=>act.observe(s));
+
+/* propuesta armable: plan + producción + módulos + resumen + mailto (v2 con valores) */
+const TO='demianlinet@somospopcorn.com',CC='florencia@somospopcorn.com';
+const ARR=1256000,ARR2=1295000;
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const plans=[...document.querySelectorAll('.plan')],mods=[...document.querySelectorAll('.mod')],prods=[...document.querySelectorAll('.prod')];
+const plan=()=>plans.find(p=>p.classList.contains('sel'));
+const qty=p=>+p.querySelector('.q').textContent;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function pickPlan(i){plans.forEach((q,k)=>{q.classList.toggle('sel',k===i);q.setAttribute('aria-checked',k===i);});}
+function li(t,v){return '<li><span>'+esc(t)+'</span><b>'+fmt(v)+'</b></li>';}
+function refresh(){
+  const P=plan();
+  const mes=[],uni=[],bim=[];let uni2=0;
+  if(P)mes.push([P.dataset.plan,+P.dataset.price]);
+  prods.forEach(p=>{
+    const q=qty(p),v=q*p.dataset.price;
+    p.classList.toggle('on',q>0);
+    p.querySelector('.st').textContent=fmt(v);
+    p.querySelector('[data-d="-1"]').disabled=q===0;
+    if(q)mes.push([p.dataset.name+' × '+q,v]);
+  });
+  if(P){uni.push(['Arranque · puesta a punto',ARR]);uni2+=ARR2;}
+  mods.filter(m=>m.classList.contains('sel')).forEach(m=>{
+    const v=+m.dataset.price,f=m.dataset.freq;
+    if(f==='mes')mes.push([m.dataset.mod,v]);
+    else if(f==='bim')bim.push([m.dataset.mod,v]);
+    else{uni.push([m.dataset.mod,v]);uni2+=+m.dataset.price2;}
+  });
+  const sum=a=>a.reduce((s,x)=>s+x[1],0);
+  const any=mes.length||uni.length||bim.length;
+  const empty=document.getElementById('rsEmpty');
+  empty.hidden=!!P&&!!any;
+  empty.textContent=!any?'Todavía no eligieron nada. Empiecen por un plan de gestión.':'Falta elegir un plan de gestión para completar la propuesta.';
+  if(!P&&any)empty.hidden=false;
+  document.getElementById('rsCols').hidden=!any;
+  document.getElementById('rsMes').innerHTML=mes.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin servicios mensuales</span></li>';
+  document.getElementById('rsUni').innerHTML=uni.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin pagos únicos</span></li>';
+  document.getElementById('rsBim').innerHTML=bim.map(x=>li(x[0],x[1])).join('');
+  document.getElementById('rsBimCol').hidden=!bim.length;
+  document.getElementById('tMes').textContent=fmt(sum(mes));
+  document.getElementById('tUni').textContent=fmt(sum(uni));
+  document.getElementById('tUniD').textContent=uni.length?'+ IVA · o '+fmt(uni2)+' en 50/50':'+ IVA';
+  document.getElementById('tBim').textContent=fmt(sum(bim));
+  const btn=document.getElementById('mailBtn');btn.setAttribute('aria-disabled',P?'false':'true');
+  const lines=[];
+  if(mes.length)lines.push('Cada mes:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA','');
+  if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
+  if(bim.length)lines.push('Cada dos meses:',...bim.map(x=>'• '+x[0]+': '+fmt(x[1])),'');
+  const subject='Nuciari × Popcorn · '+(P?P.dataset.plan:'Propuesta de redes');
+  const body='Hola Demián,\n\nVimos la propuesta de redes y contenido y queremos avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos.';
+  const href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  btn.href=href;const b2=document.getElementById('mailBtn2');if(b2)b2.href=href;
+}
+plans.forEach((p,i)=>{const pick=()=>{pickPlan(i);refresh();};
+  p.addEventListener('click',pick);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+prods.forEach(p=>p.querySelectorAll('.stepper button').forEach(b=>b.addEventListener('click',()=>{
+  p.querySelector('.q').textContent=Math.max(0,Math.min(8,qty(p)+(+b.dataset.d)));refresh();})));
+mods.forEach(m=>{const tg=()=>{m.classList.toggle('sel');m.setAttribute('aria-checked',m.classList.contains('sel'));refresh();};
+  m.addEventListener('click',tg);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+refresh();
+</script>
+</body>
+</html>
