@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporación Médica Sanatorio · Propuesta Popcorn</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="90 años presentes en San Martín · Propuesta Popcorn">
+<meta property="og:description" content="Idea de campaña, sistema de producción y tres canales para Corporación Médica Sanatorio.">
+<meta property="og:image" content="img/escena-sala-espera.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.09);
+  --maxw:1200px;--ease:cubic-bezier(.22,.61,.36,1);
+  --fd:'Public Sans',Inter,system-ui,sans-serif;--ft:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:#fff;font-family:var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--fd);font-style:normal;font-weight:800}
+em,i{font-style:normal}
+img{max-width:100%;display:block}
+a{color:inherit}
+body::after{content:'';position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* ---------- topbar / progreso / dots ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;transition:all .4s var(--ease);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.topbar.scrolled{background:rgba(26,3,47,.82);backdrop-filter:blur(14px);padding:11px 40px}
+.topbar .logo-pic{height:24px;width:auto;opacity:0;transition:opacity .4s}
+.topbar.scrolled .logo-pic{opacity:1}
+.topcta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:all .4s}
+.topbar.scrolled .topcta{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
+.dots a.active{background:var(--aqua);transform:scale(1.5)}
+.dots.on-light a{background:rgba(18,18,18,.22)}.dots.on-light a.active{background:var(--violeta)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--violeta-950);color:#fff;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span{opacity:1}
+
+/* ---------- base de secciones ---------- */
+section{position:relative;padding:120px 40px;overflow:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.paper{background:var(--papel);color:var(--tinta)}
+.dark{background:var(--negro)}
+.deep{background:var(--violeta-950)}
+.vio{background:linear-gradient(160deg,var(--violeta-grad-1),var(--violeta) 55%,var(--violeta-grad-2))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.paper .eyebrow{color:var(--violeta)}
+.t-xxl{font-size:clamp(3rem,8.4vw,7.6rem);line-height:.92;letter-spacing:-.04em}
+.t-xl{font-size:clamp(2.4rem,5.6vw,5rem);line-height:.96;letter-spacing:-.035em}
+.t-lg{font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1;letter-spacing:-.025em}
+.t-md{font-size:clamp(1.25rem,2vw,1.7rem);line-height:1.12;letter-spacing:-.01em}
+.reg{font-weight:400}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .12em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;font-weight:700;color:var(--aqua)}
+.paper .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.22rem);line-height:1.65;color:var(--w-80);max-width:640px}
+.paper .lead{color:rgba(18,18,18,.72)}
+.small{font-size:.82rem;color:var(--w-45)}
+.paper .small{color:rgba(18,18,18,.5)}
+.pillx{display:inline-block;border-radius:999px;padding:.32em .95em;font-family:var(--fd);font-weight:800;line-height:1.1}
+.cap{position:absolute;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap}
+.cap.a{background:var(--aqua);color:var(--violeta)}
+.cap.v{background:var(--violeta-900);color:var(--aqua)}
+.cap.w{background:#fff;color:var(--violeta)}
+.ilus{position:absolute;right:12px;bottom:12px;font-size:10px;letter-spacing:.05em;color:rgba(255,255,255,.85);background:rgba(18,18,22,.6);padding:4px 9px;border-radius:999px;z-index:3}
+.ghost{position:absolute;font-family:var(--fd);font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:-.05em}
+.paper .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;width:300px;height:300px;opacity:.14;background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000,transparent 70%);mask-image:radial-gradient(circle,#000,transparent 70%)}
+.curve{position:absolute;pointer-events:none;z-index:1}
+.curve path{fill:none;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s var(--ease)}
+.curve.in path{stroke-dashoffset:0}
+.arrowpill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;border:2px solid var(--aqua);border-radius:999px;color:var(--aqua);font-size:18px}
+
+/* reveal */
+.r{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.r.in{opacity:1;transform:none}
+.rl{opacity:0;transform:translateX(-50px);transition:all 1.1s var(--ease)}.rl.in{opacity:1;transform:none}
+.rr{opacity:0;transform:translateX(60px);transition:all 1.1s var(--ease)}.rr.in{opacity:1;transform:none}
+.zoom{opacity:0;transform:scale(.92);transition:all 1.2s var(--ease)}.zoom.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+.words .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:all .8s var(--ease)}
+.words.in .w{opacity:1;transform:none}
+
+/* ---------- 01 HERO ---------- */
+#hero{min-height:100vh;padding:0;display:flex;align-items:stretch;background:linear-gradient(135deg,var(--violeta-950),var(--violeta-grad-1) 40%,var(--violeta))}
+.badge{position:absolute;top:0;left:40px;z-index:20;background:#fff;border-radius:0 0 26px 26px;padding:22px 20px 16px}
+.badge img{height:62px;width:auto}
+.hero-l{position:relative;z-index:5;width:44%;padding:150px 0 120px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero-l .ghost{font-size:24vw;top:-.08em;left:-.06em}
+.hero-kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-bottom:26px}
+.hero-t{font-size:clamp(2.8rem,5.6vw,5.6rem);line-height:.93;letter-spacing:-.045em}
+.hero-t .reg{display:block}
+.hero-sub{margin-top:28px;font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.6;color:var(--w-80);max-width:480px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:12px;color:var(--w-65);align-items:center}
+.hero-meta b{color:#fff;font-weight:500}
+.hero-meta img{height:30px;width:auto;background:#fff;border-radius:8px;padding:4px 8px}
+.hero-r{position:absolute;right:0;top:50%;transform:translateY(-54%);width:55vw;max-width:1000px;z-index:3}
+.scene{position:relative;aspect-ratio:3/2;border-radius:34px 0 0 34px;overflow:hidden;box-shadow:0 50px 120px rgba(10,0,30,.6)}
+.scene>img{width:100%;height:100%;object-fit:cover}
+
+.scene::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(71,0,130,.55),rgba(71,0,130,0) 45%);pointer-events:none}
+.tvlive{position:absolute;left:0;top:0;width:25%;height:23.5%;transform-origin:0 0;container-type:inline-size;background:linear-gradient(160deg,#fff 0%,#EEF4FA 55%,#DCE8F5 100%);color:#16304F;overflow:hidden;z-index:2;border-radius:2px;box-shadow:0 0 26px rgba(124,163,207,.6)}
+.tvlive .orb{position:absolute;right:-22%;bottom:-46%;width:82%;height:82%;border:2.2cqw solid rgba(124,163,207,.25);border-radius:50%;transform:rotate(-18deg)}
+.tvlive .top{position:absolute;left:0;right:0;top:0;height:15%;background:#7CA3CF;display:flex;align-items:center;justify-content:space-between;padding:0 4cqw;color:#fff}
+.tvlive .chan{font-family:var(--fd);font-weight:800;font-size:4.4cqw;display:flex;gap:1.6cqw;align-items:center;white-space:nowrap}
+.tvlive .chan img{height:7.5cqw;width:auto;filter:brightness(0) invert(1)}
+.tvlive .sec{font-size:3cqw;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.24);padding:.5cqw 2cqw;border-radius:99px;font-weight:700;white-space:nowrap}
+.tvq{position:absolute;inset:19% 6% 10% 6%;display:flex;flex-direction:column;justify-content:center;transition:opacity .45s}
+.tvlive.kid .tvq{right:31%}
+.tvq .qt{font-family:var(--fd);font-weight:800;font-size:5.4cqw;line-height:1.1;margin-bottom:3cqw;color:#16304F}
+.tvq .op{display:grid;grid-template-columns:1fr 1fr;gap:1.8cqw}
+.tvq .op span{background:#fff;border:.45cqw solid #BFD3EA;border-radius:99px;padding:1cqw 2.4cqw;font-size:3.4cqw;font-weight:600;color:#16304F;line-height:1.15;transition:all .4s}
+.tvq .op span.ok{background:#2C5A8C;border-color:#2C5A8C;color:#fff}
+.tvq .ex{margin-top:2.4cqw;font-size:3.2cqw;color:#2C5A8C;font-weight:700;opacity:0;transition:opacity .4s;line-height:1.2}
+.tvq .ex.show{opacity:1}
+.tvjuan{position:absolute;right:2%;bottom:5%;width:28%;opacity:0;transform:translateY(12%);transition:all .45s}
+.tvlive.kid .tvjuan{opacity:1;transform:none}
+.tvtimer{position:absolute;left:0;bottom:0;height:1.8cqw;width:100%;background:#7CA3CF;transform-origin:left}
+.hero-caps .cap{z-index:4}
+.urgent{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:18px;padding:16px 40px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;font-size:.98rem}
+.urgent .tag{background:var(--tinta);color:var(--aqua);padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.urgent .go{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.urgent .go span{width:30px;height:30px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.urgent:hover .go span{transform:translateX(5px)}
+.marqline{overflow:hidden;white-space:nowrap}
+
+/* ---------- 02 CONTEXTO ---------- */
+.ctx{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+.ctx>*{min-width:0}
+.bignum{font-family:var(--fd);font-weight:800;font-size:clamp(4rem,10.5vw,10rem);line-height:.82;letter-spacing:-.06em;color:var(--violeta)}
+.bignum small{font-size:.32em;letter-spacing:-.02em;margin-left:.1em}
+.bignum-l{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;font-weight:700;max-width:560px;margin-top:18px}
+.bignum-l .reg{color:rgba(18,18,18,.6)}
+.minis{display:flex;flex-wrap:wrap;gap:34px 46px;margin-top:46px;border-top:2px solid var(--tinta);padding-top:26px}
+.mini b{display:block;font-family:var(--fd);font-weight:800;font-size:2.1rem;line-height:1;color:var(--tinta)}
+.mini span{display:block;font-size:.88rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:210px}
+.mini i{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(18,18,18,.4);margin-top:6px;font-style:normal}
+.never{display:flex;flex-direction:column;gap:12px}
+.never h3{font-size:1.15rem;margin-bottom:6px}
+.nv{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(18,18,18,.12)}
+.nv .x{flex:0 0 auto;background:var(--tinta);color:var(--aqua);font-family:var(--fd);font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 10px;border-radius:999px;margin-top:2px}
+.nv b{display:block;font-family:var(--fd);text-decoration:line-through;text-decoration-color:var(--violeta);text-decoration-thickness:2px}
+.nv span{font-size:.9rem;color:rgba(18,18,18,.66)}
+
+/* ---------- 03 ZONA ---------- */
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.map{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto}
+.map .ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--line)}
+.map .ring:nth-child(2){inset:16%}.map .ring:nth-child(3){inset:32%}
+.map .ax{position:absolute;background:var(--line)}
+.map .ax.x{left:0;right:0;top:50%;height:1px}.map .ax.y{top:0;bottom:0;left:50%;width:1px}
+.map .lab{position:absolute;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);font-weight:700}
+.map .pt{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;font-size:12.5px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:all .8s var(--ease)}
+.map.in .pt{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.map .pt::before{content:'';width:11px;height:11px;border-radius:50%;background:var(--violeta-claro);box-shadow:0 0 0 5px rgba(162,98,229,.2)}
+.map .pt.us{background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;animation:pulse 2.4s infinite 1.4s}
+.map .pt.us::before{display:none}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(116,250,227,.55)}50%{box-shadow:0 0 0 18px rgba(116,250,227,0)}}
+.comp{margin-top:34px;display:flex;flex-direction:column}
+.comp div{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:.92rem}
+.comp div b{font-family:var(--fd);font-weight:700}
+.comp div span{color:var(--w-65)}
+.comp div.us{border-top:2px solid var(--aqua)}
+.comp div.us span{color:var(--aqua);font-weight:700}
+.takes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:90px;border-top:1px solid var(--line)}
+.take{padding:26px 22px 0 0;border-right:1px solid var(--line-soft);margin-right:22px}
+.take:last-child{border-right:0}
+.take .n{font-family:var(--fd);font-weight:800;font-size:3rem;line-height:1;color:var(--aqua)}
+.take h4{font-size:1rem;margin:12px 0 6px}
+.take p{font-size:.88rem;color:var(--w-65)}
+.take p b{color:#fff}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:70px}
+.free div{border-left:3px solid var(--aqua);padding-left:18px}
+.free i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.free h4{font-size:1.3rem;margin:8px 0 6px;line-height:1.1}
+.free p{font-size:.9rem;color:var(--w-65)}
+
+/* ---------- 04 IDEA ---------- */
+#idea{min-height:100vh;display:flex;align-items:center}
+#idea .ghost{font-size:26vw;bottom:-.12em;left:-.05em}
+.idea-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.stack .pillx{font-size:clamp(2rem,5vw,4.4rem);padding:.2em .7em;opacity:0;transform:translateX(-60px);transition:all .9s var(--ease)}
+.stack.in .pillx{opacity:1;transform:none}
+.stack .pillx:nth-child(2){transition-delay:.15s;margin-left:1.4em}.stack .pillx:nth-child(3){transition-delay:.3s;margin-left:.5em}.stack .pillx:nth-child(4){transition-delay:.45s;margin-left:2.2em}
+.p1{background:var(--violeta-900);color:#fff}.p2{background:var(--aqua);color:var(--violeta)}.p3{background:var(--violeta-claro);color:#fff}.p4{background:#fff;color:var(--violeta)}
+.cta-idea{margin-top:40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cta-idea .pillx{font-size:clamp(1.3rem,2.4vw,2rem);background:var(--aqua);color:var(--tinta)}
+.layers{position:relative;display:flex;flex-direction:column;gap:0}
+.layer{position:relative;padding:22px 26px 22px 80px;border-radius:24px;margin-top:-10px;transition:transform .4s var(--ease)}
+.layer:hover{transform:translateX(-8px)}
+.layer .k{position:absolute;left:24px;top:22px;font-family:var(--fd);font-weight:800;font-size:1.8rem;line-height:1}
+.layer h4{font-size:1.3rem;line-height:1.1}
+.layer p{font-size:.9rem;margin-top:4px}
+.layer small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.l1{background:var(--aqua);color:var(--tinta);z-index:3}.l1 .k,.l1 small{color:var(--violeta)}
+.l2{background:var(--violeta-claro);z-index:2;margin-left:22px}.l2 small,.l2 .k{color:var(--violeta-950)}
+.l3{background:var(--violeta-900);z-index:1;margin-left:44px}.l3 small,.l3 .k{color:var(--aqua)}.l3 p{color:var(--w-80)}
+.why{margin-top:26px;font-size:.95rem;color:var(--w-80);max-width:520px}
+.why b{color:var(--aqua)}
+
+/* ---------- 05 SISTEMA ---------- */
+.sys-head{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end}
+.devices{position:relative;margin-top:70px;display:grid;grid-template-columns:1.6fr .62fr 1.2fr;gap:34px;align-items:end}
+.dev{position:relative}
+.dev .lbl{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;gap:10px}
+.dev .lbl b{font-family:var(--fd);font-size:1.15rem}
+.dev .lbl span{font-size:.8rem;color:var(--w-65);text-align:right}
+.tvf{background:#0c0c10;padding:10px;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.tvf .scr{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative}
+.phone{background:#0c0c10;padding:8px;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.phone .scr{aspect-ratio:9/16;border-radius:23px;overflow:hidden;position:relative}
+.laptop .scr{aspect-ratio:16/10;border-radius:10px 10px 0 0;overflow:hidden;position:relative;border:8px solid #0c0c10;border-bottom:0}
+.laptop .base{height:14px;background:linear-gradient(#2a2a32,#121216);border-radius:0 0 14px 14px;margin:0 -16px}
+.scr img{width:100%;height:100%;object-fit:cover}
+.scr .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:7%;background:linear-gradient(transparent 35%,rgba(42,4,84,.92))}
+.scr .ov b{font-family:var(--fd);font-weight:800;line-height:1.05}
+.tvf .ov b{font-size:clamp(1rem,2vw,1.8rem)}
+.tvf .ov .pillx{align-self:flex-start;background:var(--aqua);color:var(--tinta);font-size:.75rem;margin-bottom:8px}
+.scr .ov.cmtv{background:linear-gradient(transparent 30%,rgba(22,48,79,.93))}
+.cmbug{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;background:#7CA3CF;color:#fff;font-family:var(--fd);font-weight:800;font-size:.75rem;border-radius:999px;padding:5px 12px 5px 8px;margin-bottom:10px}
+.cmbug img{height:15px;width:auto;filter:brightness(0) invert(1)}
+.phone .ov b{font-size:.95rem}
+.phone .sub{position:absolute;left:8%;right:8%;bottom:16%;text-align:center;font-size:.78rem;background:rgba(0,0,0,.6);border-radius:6px;padding:4px}
+.phone .ov{background:linear-gradient(transparent 55%,rgba(42,4,84,.8))}
+.ytbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.3)}
+.ytbar::after{content:'';position:absolute;left:0;top:0;bottom:0;width:38%;background:#fff}
+.ytplay{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:40px;border-radius:12px;background:rgba(18,18,22,.75);display:flex;align-items:center;justify-content:center}
+.ytplay::after{content:'';border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+/* Corpo TV · pantallas de ejemplo (identidad Corporación) */
+.cmscreens{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:70px}
+.cmhead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:90px;flex-wrap:wrap}
+.cmhead h3{font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.05}
+.cmhead p{font-size:.9rem;color:var(--w-65);max-width:440px}
+.cmtvx{background:#0c0c10;padding:8px;border-radius:12px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.cms{position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff 0%,#EEF4FA 55%,#DCE8F5 100%);color:#16304F;font-family:var(--fd)}
+.cms .orb{position:absolute;right:-20%;bottom:-48%;width:80%;height:85%;border:1.8cqw solid rgba(124,163,207,.25);border-radius:50%;transform:rotate(-18deg)}
+.cms .top{position:absolute;left:0;right:0;top:0;height:13%;background:#7CA3CF;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 3.5cqw;z-index:2}
+.cms .top .ch{display:flex;align-items:center;gap:1.4cqw;font-weight:800;font-size:3.6cqw;white-space:nowrap}
+.cms .top .ch img{height:6.4cqw;width:auto;filter:brightness(0) invert(1)}
+.cms .top .sc{font-family:var(--ft);font-size:2.4cqw;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.24);padding:.4cqw 1.8cqw;border-radius:99px;white-space:nowrap}
+.cms .body{position:absolute;left:5%;right:5%;top:19%;bottom:8%;display:flex;flex-direction:column;justify-content:center;z-index:1}
+.cms .k{font-family:var(--ft);font-size:2.6cqw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#7CA3CF;margin-bottom:1.6cqw}
+.cms .q{font-weight:800;font-size:5.2cqw;line-height:1.08;letter-spacing:-.01em}
+.cms .ops{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;margin-top:3cqw}
+.cms .ops span{font-family:var(--ft);background:#fff;border:.4cqw solid #BFD3EA;border-radius:99px;padding:1cqw 2.4cqw;font-size:3cqw;font-weight:700;color:#16304F}
+.cms .ops span.ok{background:#2C5A8C;border-color:#2C5A8C;color:#fff}
+.cms .ft{position:absolute;left:0;right:0;bottom:0;height:7%;background:#16304F;color:#fff;font-family:var(--ft);font-size:2.2cqw;display:flex;align-items:center;justify-content:space-between;padding:0 3.5cqw;z-index:2}
+.cms .ph{position:absolute;left:0;top:13%;bottom:7%;width:44%;object-fit:cover;height:86%}
+.cms .body.rt{left:49%}
+.cms .chips{display:flex;flex-wrap:wrap;gap:1.2cqw;margin-top:2.4cqw}
+.cms .chips span{font-family:var(--ft);font-size:2.5cqw;font-weight:700;background:#DCE8F5;color:#2C5A8C;border-radius:99px;padding:.6cqw 1.8cqw}
+.cms .cta{font-family:var(--ft);margin-top:3cqw;align-self:flex-start;background:#2C5A8C;color:#fff;font-size:2.8cqw;font-weight:700;border-radius:99px;padding:1.2cqw 3cqw}
+.cms .juanx{position:absolute;right:3%;bottom:7.5%;height:80%;width:auto;z-index:1}
+.cms .body.lt{right:36%}
+.cms .bub{position:relative;background:#fff;border:.4cqw solid #BFD3EA;border-radius:3cqw;padding:2.4cqw 3cqw;font-family:var(--ft);font-size:3.4cqw;font-weight:600;line-height:1.25;margin-top:2.6cqw;color:#16304F}
+.cms .bub::after{content:'';position:absolute;right:-2.2cqw;top:40%;border-left:2.4cqw solid #BFD3EA;border-top:1.6cqw solid transparent;border-bottom:1.6cqw solid transparent}
+.cmcap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:.82rem;color:var(--w-65)}
+.cmcap b{color:#fff;font-family:var(--fd);font-size:.95rem}
+@media (max-width:900px){.cmscreens{grid-template-columns:1fr}}
+.flowstrip{display:flex;align-items:center;gap:14px;margin-top:50px;flex-wrap:wrap;font-size:.92rem;color:var(--w-80)}
+.flowstrip .st{border:1px solid var(--line);border-radius:999px;padding:9px 16px}
+.flowstrip .ar{color:var(--aqua)}
+.sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:100px}
+.sector{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:3/4;background:var(--violeta-900)}
+.sector>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.sector:hover>img{transform:scale(1.06)}
+.sector::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(26,3,47,0) 30%,rgba(26,3,47,.93) 88%)}
+.sector .tx{position:absolute;left:24px;right:24px;bottom:24px;z-index:2}
+.sector .tx .pillx{font-size:.78rem;letter-spacing:.06em;margin-bottom:12px}
+.sector h3{font-size:1.7rem;line-height:1.02}
+.sector p{font-size:.9rem;color:var(--w-80);margin-top:8px}
+.sector>img.juan{inset:auto;right:16px;top:18px;width:36%;height:auto;object-fit:contain}
+.juan{position:absolute;right:-6px;top:10px;width:46%;z-index:3;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-2deg)}}
+
+/* ---------- 06 IDEAS ---------- */
+.ideas-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(210px,auto);gap:18px;margin-top:56px}
+.bx{position:relative;border-radius:28px;overflow:hidden;padding:28px;background:#fff;color:var(--tinta)}
+.bx .num{font-family:var(--fd);font-weight:800;font-size:.85rem;letter-spacing:.14em;color:var(--violeta)}
+.bx h3{font-size:clamp(1.25rem,1.8vw,1.6rem);line-height:1.05;margin:8px 0 8px}
+.bx p{font-size:.9rem;color:rgba(18,18,18,.68);max-width:440px}
+.bx .take2{margin-top:12px;font-size:.8rem;color:var(--violeta);font-weight:700}
+.bx.photo{color:#fff;padding:0;display:flex;align-items:flex-end}
+.bx.photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s var(--ease)}
+.bx.photo:hover>img{transform:scale(1.05)}
+.bx.photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(71,0,130,.1),rgba(42,4,84,.92) 85%)}
+.bx.photo .in2{position:relative;z-index:2;padding:28px}
+.bx.photo p{color:var(--w-80)}.bx.photo .num{color:var(--aqua)}.bx.photo .take2{color:var(--aqua)}
+.bx.vio{background:var(--violeta);color:#fff}.bx.vio p{color:var(--w-80)}.bx.vio .num,.bx.vio .take2{color:var(--aqua)}
+.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}.r2{grid-row:span 2}
+.rcp-tv{position:relative;z-index:2;margin:28px 28px 0;display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:center}
+.mtv{background:#0c0c10;padding:9px;border-radius:12px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.mtv .scr{aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#1A032F,#470082 60%,#580D9F);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;container-type:inline-size}
+.mtv .scr small{font-size:4.2cqw;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.mtv .scr .digits{display:flex;gap:1.5cqw}
+.mtv .scr .digits span{font-family:var(--fd);font-weight:800;font-size:13cqw;background:rgba(0,0,0,.35);border-radius:2cqw;padding:0 2.4cqw;color:#fff}
+.mtv .scr p{font-size:4.6cqw;color:#fff;font-family:var(--fd);font-weight:700}
+.passport{position:relative;margin:22px auto 0;width:78%;aspect-ratio:4/3;background:var(--violeta);border-radius:14px 22px 22px 14px;box-shadow:inset 10px 0 0 var(--violeta-900),0 20px 40px rgba(88,13,159,.3);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:16px 16px 16px 26px;transform:rotate(-3deg)}
+.passport span{border:2px dashed rgba(255,255,255,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:rgba(255,255,255,.6);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.passport span.st{border:3px solid var(--aqua);color:var(--aqua);transform:rotate(-12deg)}
+.passport img{position:absolute;right:-26px;bottom:-14px;width:44%;transform:rotate(3deg)}
+.qrtv{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin-top:18px;background:var(--violeta-950);border-radius:16px;padding:14px}
+.qr{width:74px;height:74px;background:#fff;padding:6px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;border-radius:6px}
+.qr i{background:var(--tinta)}.qr i.o{background:transparent}
+.qrtv b{display:block;font-family:var(--fd);font-size:.95rem;color:#fff}
+.qrtv span{font-size:.78rem;color:var(--w-65)}
+.story{position:absolute;right:26px;top:26px;bottom:26px;aspect-ratio:9/16;border-radius:20px;overflow:hidden;border:6px solid #0c0c10;z-index:2;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.story img{width:100%;height:100%;object-fit:cover}
+.story .bars{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:3px}
+.story .bars i{flex:1;height:3px;background:rgba(255,255,255,.45);border-radius:2px}.story .bars i:first-child{background:#fff}
+.story .st{position:absolute;left:10px;right:10px;bottom:14px;font-family:var(--fd);font-weight:800;font-size:.9rem;line-height:1.05}
+.story .st em{display:inline-block;background:var(--aqua);color:var(--tinta);font-style:normal;padding:1px 6px;border-radius:4px;font-size:.7rem;margin-bottom:5px}
+
+/* ---------- 07 VIDEO 90 ---------- */
+#aniversario{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+#aniversario>.wrap{width:100%}
+.ani{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.ba{position:relative;aspect-ratio:3/2;border-radius:26px;overflow:hidden;user-select:none;box-shadow:0 40px 90px rgba(0,0,0,.5);--pos:50%}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .before{filter:sepia(.85) contrast(.7) brightness(.9) blur(1.2px)}
+.ba .scratch{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 37px,rgba(255,255,255,.18) 37px 38px,transparent 38px 113px),radial-gradient(circle at 30% 40%,rgba(80,50,10,.25),transparent 40%),radial-gradient(circle at 70% 70%,rgba(80,50,10,.3),transparent 35%);mix-blend-mode:multiply;pointer-events:none}
+.ba .after-w{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos))}
+.ba .after{filter:contrast(1.08) brightness(1.04);animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-3%,-2%)}}
+.ba .handle{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;background:var(--aqua);transform:translateX(-50%);pointer-events:none}
+.ba .handle::after{content:'⟷';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:var(--aqua);color:var(--tinta);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba .lb{position:absolute;top:14px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px;z-index:3}
+.ba .lb.l{left:14px;background:rgba(0,0,0,.6)}.ba .lb.rr2{right:14px;background:var(--aqua);color:var(--tinta)}
+.tlh{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:40px;position:relative}
+.tlh::before{content:'';position:absolute;left:0;right:0;top:9px;height:2px;background:linear-gradient(90deg,var(--aqua),rgba(116,250,227,.2))}
+.tlh div{position:relative;padding-top:30px;padding-right:10px;font-size:.82rem;color:var(--w-65)}
+.tlh div::before{content:'';position:absolute;left:0;top:2px;width:16px;height:16px;border-radius:50%;background:var(--negro);border:2px solid var(--aqua)}
+.tlh div.hot::before{background:var(--aqua)}
+.tlh b{display:block;color:#fff;font-family:var(--fd);font-size:.95rem}
+.price90{margin-top:34px;display:flex;gap:26px;flex-wrap:wrap;align-items:baseline}
+.price90 b{font-family:var(--fd);font-size:2rem;color:var(--aqua)}
+.price90 span{font-size:.85rem;color:var(--w-65)}
+
+/* ---------- 08 EXPERIENCIA ---------- */
+#experiencia{padding:0}
+.xp-hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:120px 40px 80px}
+.xp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.92) 0%,rgba(85,0,143,.72) 45%,rgba(85,0,143,.15) 100%)}
+.xp-hero .wrap{width:100%}
+.xp-caps{position:absolute;inset:0;z-index:3;pointer-events:none}
+@media (max-width:900px){.xp-caps{display:none}.hero-caps .cap.v{display:none}}
+.xp-body{background:var(--violeta-950);padding:90px 40px 110px}
+.track-w{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:16px;width:max-content;animation:scroll 50s linear infinite}
+.track:hover{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.track figure{width:min(440px,74vw);aspect-ratio:16/9;border-radius:16px;overflow:hidden;position:relative;flex:0 0 auto}
+.track figure img{width:100%;height:100%;object-fit:cover}
+.track figcaption{position:absolute;left:10px;bottom:10px;font-size:11px;background:rgba(18,18,22,.75);padding:4px 10px;border-radius:999px}
+.vids{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:60px}
+.vid{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;color:#fff;text-align:left;font:inherit;aspect-ratio:16/10}
+.vid.big{grid-row:span 2;aspect-ratio:auto}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .9s var(--ease),opacity .4s}
+.vid:hover img{transform:scale(1.05);opacity:1}
+.vid .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 10px rgba(116,250,227,.22);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.vid .play::after{content:'';border-left:17px solid var(--tinta);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.vid .cp{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(26,3,47,.97) 55%);font-size:.85rem;color:var(--w-80)}
+.vid .cp b{display:block;font-family:var(--fd);font-size:1.05rem;color:#fff}
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:50px;align-items:center}
+.logos .lg{background:#fff;border-radius:14px;height:62px;padding:10px 20px;display:flex;align-items:center}
+.logos .lg img{max-height:40px;max-width:130px;width:auto}
+.lightbox{position:fixed;inset:0;background:rgba(10,0,25,.94);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.on{display:flex}
+.lightbox .box{width:min(1100px,100%);aspect-ratio:16/9;position:relative}
+.lightbox iframe{width:100%;height:100%;border:0;border-radius:14px}
+.lightbox .x{position:absolute;top:-46px;right:0;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 15px;cursor:pointer;font:inherit}
+
+/* ---------- 09 INVERSIÓN ---------- */
+.inv-head{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:end}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:56px;align-items:stretch}
+.pack{position:relative;border-radius:28px;padding:30px 28px;background:#fff;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);display:flex;flex-direction:column}
+.pack:hover{transform:translateY(-6px)}
+.pack.sel{border-color:var(--violeta);box-shadow:0 30px 70px rgba(88,13,159,.2)}
+.pack.featured{background:var(--violeta);color:#fff}
+.pack.featured.sel{border-color:var(--aqua)}
+.pack .rec{position:absolute;top:-13px;left:26px;background:var(--aqua);color:var(--tinta);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 13px;border-radius:999px}
+.pack .size{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.pack.featured .size{color:var(--aqua)}
+.pack h3{font-size:2rem;margin-top:6px;line-height:1}
+.pack .for{font-size:.88rem;opacity:.7;margin:8px 0 22px;min-height:2.8em}
+.pack .price{font-family:var(--fd);font-weight:800;font-size:2.15rem;line-height:1;letter-spacing:-.02em}
+.pack .price small{display:block;font-family:var(--ft);font-size:.78rem;font-weight:500;opacity:.6;margin-top:6px;letter-spacing:0}
+.pack ul{list-style:none;margin-top:22px;font-size:.9rem;flex:1}
+.pack li{padding:9px 0 9px 26px;border-top:1px solid rgba(18,18,18,.08);position:relative}
+.pack.featured li{border-color:rgba(255,255,255,.14)}
+.pack li::before{content:'';position:absolute;left:3px;top:15px;width:11px;height:6px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.pack.featured li::before{border-color:var(--aqua)}
+.pack li.plus{font-weight:700}
+.pack .radio{position:absolute;top:28px;right:26px;width:24px;height:24px;border-radius:50%;border:2px solid currentColor;opacity:.4}
+.pack.sel .radio{opacity:1;background:radial-gradient(circle,currentColor 42%,transparent 47%)}
+.compare{margin-top:30px;background:#fff;border-radius:24px;padding:10px 24px;overflow-x:auto}
+.compare table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:640px}
+.compare th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:14px 10px;border-bottom:2px solid rgba(88,13,159,.18)}
+.compare th.c,.compare td.c{text-align:center}
+.compare td{padding:11px 10px;border-bottom:1px solid rgba(18,18,18,.07);color:rgba(18,18,18,.8)}
+.compare td.c{font-family:var(--fd);font-weight:800;color:var(--violeta)}
+.compare tr.sub td:first-child{padding-left:28px;color:rgba(18,18,18,.6)}
+.compare td.hi,.compare th.hi{background:rgba(116,250,227,.18)}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.box-w{background:#fff;border-radius:24px;padding:26px}
+.box-w h4{font-size:1.1rem}
+.box-w>p{font-size:.86rem;color:rgba(18,18,18,.6);margin-top:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:13px 15px;border:1.5px solid rgba(18,18,18,.1);border-radius:16px;margin-top:10px;cursor:pointer;transition:all .3s}
+.opt.sel{border-color:var(--violeta);background:rgba(88,13,159,.04)}
+.opt .rb{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid rgba(18,18,18,.3);margin-top:2px}
+.opt.chk .rb{border-radius:5px}
+.opt.sel .rb{border-color:var(--violeta);background:var(--violeta);box-shadow:inset 0 0 0 3px #fff}
+.opt b{display:block;font-size:.95rem}
+.opt span{font-size:.8rem;color:rgba(18,18,18,.58)}
+.opt .amt{margin-left:auto;font-family:var(--fd);font-weight:800;color:var(--violeta);white-space:nowrap}
+.badge2{display:inline-block;background:var(--aqua);color:var(--tinta);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.summary{margin-top:22px;background:var(--tinta);color:#fff;border-radius:28px;padding:28px 30px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:22px;align-items:center}
+.summary .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45)}
+.summary .v{font-family:var(--fd);font-weight:800;font-size:1.6rem;margin-top:4px}
+.summary .v small{font-size:.72rem;font-weight:500;color:var(--w-65);font-family:var(--ft)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;padding:16px 18px 16px 26px;border-radius:999px;transition:transform .3s;font-size:1rem}
+.cta:hover{transform:translateY(-3px)}
+.cta .ar{width:34px;height:34px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center}
+.cta.xl{font-size:1.25rem;padding:22px 22px 22px 34px}
+.cta.xl .ar{width:46px;height:46px}
+/* inversión armable */
+.blk{display:flex;gap:18px;align-items:flex-start;margin-top:64px}
+.blk .bn{flex:0 0 46px;height:46px;border-radius:50%;background:var(--violeta);color:#fff;font-family:var(--fd);font-weight:800;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.blk h3{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05;color:var(--tinta)}
+.blk p{font-size:.95rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:720px}
+.extras.unico{grid-template-columns:1.5fr 1fr;margin-top:26px}
+.extras.one{grid-template-columns:1fr;margin-top:26px}
+.setl li span{display:block}
+.setl li .t{display:block;font-family:var(--fd);font-weight:800;color:var(--tinta);font-size:.95rem;margin-bottom:2px;white-space:normal}
+.combos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:44px}
+.combos .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta);margin-right:6px}
+.combo{position:relative;border:1.5px solid rgba(88,13,159,.25);background:#fff;border-radius:999px;padding:11px 20px;font-family:var(--ft);font-size:.92rem;cursor:pointer;color:var(--tinta);display:flex;gap:10px;align-items:baseline;transition:all .3s}
+.combo b{font-family:var(--fd);font-weight:800}
+.combo small{color:rgba(18,18,18,.55);font-size:.8rem}
+.combo em{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:3px 8px;border-radius:99px}
+.combo:hover{border-color:var(--violeta)}
+.combo.sel{background:var(--violeta);color:#fff;border-color:var(--violeta)}
+.combo.sel small{color:var(--w-65)}
+.svc{margin-top:48px;padding-top:34px;border-top:1px solid rgba(18,18,18,.1)}
+.svc-h{display:grid;grid-template-columns:56px 1fr;gap:6px 14px;align-items:baseline}
+.svc-h .n{font-family:var(--fd);font-weight:800;font-size:1.1rem;color:var(--violeta)}
+.svc-h h3{font-size:clamp(1.4rem,2.4vw,1.8rem);line-height:1.08;color:var(--tinta)}
+.svc-h p{grid-column:2;font-size:.95rem;color:rgba(18,18,18,.65);max-width:780px}
+.svc-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px;align-items:stretch}
+.svc-ops.one{grid-template-columns:1fr}
+.svc-op{position:relative;background:#fff;border:2px solid transparent;border-radius:22px;padding:24px 22px 18px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;color:var(--tinta);min-width:0}
+.svc-op:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(88,13,159,.12)}
+.svc-op.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.18)}
+.svc-op .tag{position:absolute;top:-12px;left:20px;background:var(--aqua);color:var(--tinta);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px}
+.svc-op .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc-op .nm{font-family:var(--fd);font-weight:800;font-size:1.15rem;line-height:1.15}
+.svc-op .rd{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(18,18,18,.3)}
+.svc-op.sel .rd{border-color:var(--violeta);background:radial-gradient(circle,var(--violeta) 42%,transparent 48%)}
+.svc-op .pr{font-family:var(--fd);font-weight:800;font-size:1.5rem;color:var(--violeta);margin-top:10px;line-height:1.1}
+.svc-op .pr small{display:block;font-family:var(--ft);font-weight:500;font-size:.76rem;color:rgba(18,18,18,.55);margin-top:4px}
+.svc-op ul{list-style:none;margin-top:14px;font-size:.87rem;flex:1}
+.svc-op li{padding:7px 0 7px 22px;border-top:1px solid rgba(18,18,18,.07);position:relative;line-height:1.4}
+.svc-op li::before{content:'';position:absolute;left:2px;top:13px;width:10px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.svc-op li.k{font-weight:700}
+.svc-ops.one .svc-op ul{columns:2;column-gap:30px}
+.svc-ops.one .svc-op li{break-inside:avoid}
+.svc-note{margin-top:14px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.adbox{margin-top:52px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+.adbox h3{font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.12;margin-top:8px}
+.adbox p{color:var(--w-80);font-size:.95rem}
+.adbox ul{list-style:none;margin-top:14px}
+.adbox li{padding:8px 0 8px 22px;border-top:1px solid var(--line-soft);position:relative;font-size:.92rem;color:var(--w-80)}
+.adbox li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.setl{list-style:none;margin:12px 0 6px}
+.setl li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid rgba(18,18,18,.08);font-size:.85rem;color:rgba(18,18,18,.7);align-items:baseline}
+.setl li b{font-family:var(--fd);font-weight:800;color:var(--tinta);white-space:nowrap}
+.sumx{margin-top:22px;background:var(--tinta);color:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+.sumx .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45)}
+#sumList{list-style:none;margin-top:10px}
+#sumList li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:.9rem;color:var(--w-80);align-items:baseline}
+#sumList li b{font-family:var(--fd);font-weight:800;color:#fff;white-space:nowrap}
+#sumList li.g{color:var(--aqua);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:0;padding:16px 0 2px}
+.sumx .empty{margin-top:12px;color:var(--w-65);font-size:.95rem}
+.sumtot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.sumtot .v{font-family:var(--fd);font-weight:800;font-size:1.7rem;white-space:nowrap;text-align:right}
+.sumtot .v.sm{font-size:1.15rem}
+.sumtot .v small{font-size:.72rem;font-weight:500;color:var(--w-65);font-family:var(--ft)}
+.sumtot .usd{margin:10px 0 18px;font-size:.8rem;color:var(--w-45)}
+@media (max-width:900px){
+  .svc-ops{grid-template-columns:1fr}
+  .svc-ops.one .svc-op ul{columns:1}
+  .adbox,.sumx,.extras.unico{grid-template-columns:1fr}
+  .svc-h{grid-template-columns:1fr}.svc-h p{grid-column:1}
+  .combo{flex-wrap:wrap}
+}
+.fine{margin-top:18px;font-size:.8rem;color:rgba(18,18,18,.55);line-height:1.6}
+
+/* ---------- 10 CÓMO TRABAJAMOS ---------- */
+.how{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:start}
+.steps6{display:flex;flex-direction:column;margin-top:30px}
+.steps6 div{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line-soft);font-size:.92rem;color:var(--w-80)}
+.steps6 div b{color:#fff}
+.steps6 div i{font-style:normal;font-family:var(--fd);font-weight:800;color:var(--aqua)}
+.steps6 div.qa{border-top:2px solid var(--aqua)}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.cond h4{font-size:1rem;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.cond h4::before{content:'';width:16px;height:3px;background:var(--aqua);border-radius:2px}
+.cond p{font-size:.88rem;color:var(--w-65)}
+
+/* ---------- 11 CIERRE ---------- */
+#cierre{min-height:100vh;display:flex;align-items:center;padding:140px 40px 70px}
+#cierre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cierre::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(26,3,47,.95),rgba(71,0,130,.82) 50%,rgba(88,13,159,.45))}
+#cierre .badge{left:auto;right:40px}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid var(--line)}
+.next div{padding:22px 22px 0 0}
+.next b{display:block;font-family:var(--fd);font-size:1.05rem;margin:8px 0 4px}
+.next i{font-style:normal;font-family:var(--fd);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua)}
+.next span{font-size:.88rem;color:var(--w-65)}
+.foot{margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.86rem;color:var(--w-65)}
+.foot img{height:40px;width:auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:1050px){
+  .hero-l{width:100%;padding:150px 40px 40px}
+  #hero{flex-direction:column}
+  .hero-r{position:relative;right:auto;top:auto;transform:none;width:calc(100% + 40px);margin:0 0 110px auto}
+  .ctx,.zona,.idea-grid,.sys-head,.ani,.inv-head,.how{grid-template-columns:1fr;gap:44px}
+  .map{margin:0 auto}
+  .takes{grid-template-columns:1fr 1fr;row-gap:30px}
+  .devices{grid-template-columns:1fr 1fr}.devices .dev:first-child{grid-column:1/-1}
+  .sectors{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}.s4,.s3,.s2{grid-column:span 2}.r2{grid-row:auto}
+  .packs{grid-template-columns:1fr}
+  .summary{grid-template-columns:1fr 1fr}
+  .dots{display:none}
+}
+@media (max-width:640px){
+  section{padding:96px 16px}
+  .topbar,.topbar.scrolled{padding:10px 16px}
+  .badge{left:16px;padding:14px 14px 10px}.badge img{height:42px}
+  #cierre .badge{right:16px}
+  .hero-l{padding:120px 16px 30px}
+  .hero-r{width:calc(100% + 16px);margin-bottom:130px}
+  .urgent{padding:14px 16px;font-size:.86rem;flex-wrap:wrap;gap:8px}
+  .urgent .go{margin-left:0}
+  .free,.takes,.sectors,.conds,.next,.extras,.summary{grid-template-columns:1fr}
+  .take{border-right:0;margin-right:0}
+  .devices{grid-template-columns:1fr}
+  .sector{aspect-ratio:4/5}
+  .bento{grid-template-columns:1fr}.s4,.s3,.s2{grid-column:auto}
+  .rcp-tv{grid-template-columns:1fr;margin:24px 24px 0}
+  .story{position:relative;right:auto;top:auto;bottom:auto;width:46%;margin:0 0 24px 24px}
+  .vids{grid-template-columns:1fr}.vid.big{grid-row:auto;aspect-ratio:16/10}
+  .tlh{grid-template-columns:1fr 1fr;row-gap:20px}.tlh::before{display:none}
+  .xp-hero{padding:110px 16px 60px}.xp-body{padding:70px 16px 90px}
+  #cierre{padding:120px 16px 60px}
+  .opt{flex-wrap:wrap}.opt .amt{margin-left:30px}
+  .comp div{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <img class="logo-pic" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+  <a class="topcta" href="#inversion">Ver inversión</a>
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 01 HERO · modo B (foto) sobre violeta -->
+<section id="hero" data-label="Inicio">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="hero-l">
+    <div class="ghost">1937</div>
+    <div class="hero-kick r">Propuesta creativa y de producción · Confidencial</div>
+    <h1 class="hero-t words" id="heroT"><span class="reg">90 años</span><span class="hl">presentes</span> en San Martín. <span class="it">Que se note en cada pantalla.</span></h1>
+    <p class="hero-sub r d2">Una idea de campaña, un sistema de producción y tres canales para que pacientes y vecinos tengan presente al Sanatorio cuando necesiten atención.</p>
+    <div class="hero-meta r d3">
+      <img src="img/logo-grupo-corporacion.png" alt="Grupo Corporación Médica">
+      <span>Para <b>Grupo Corporación Médica</b></span>
+      <span>Emitida <b>26/11/2026</b></span>
+      <span>Válida hasta <b>06/12/2026</b></span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="scene zoom d1" id="scene">
+      <img src="img/escena-sala-espera.jpg" alt="Sala de espera con pantalla">
+      <div class="tvlive" id="tvlive">
+        <span class="orb"></span>
+        <div class="top"><div class="chan"><img src="img/corp-simbolo.png" alt="">Corpo TV</div><div class="sec" id="tvSec">Sala general</div></div>
+        <div class="tvq" id="tvq"><div class="qt" id="tvQt"></div><div class="op" id="tvOp"></div><div class="ex" id="tvEx"></div></div>
+        <img class="tvjuan" src="img/mascota-juan.png" alt="Juan">
+        <div class="tvtimer" id="tvTimer"></div>
+      </div>
+      <div class="hero-caps">
+        <span class="cap a" style="left:6%;top:12%">5.000 personas por día</span>
+        <span class="cap v" style="left:38%;top:70%">Sin sonido · con movimiento</span>
+        <span class="cap w" style="left:8%;bottom:10%">Trivias validadas por el staff médico</span>
+      </div>
+      <span class="ilus">Imagen ilustrativa · la trivia es un ejemplo</span>
+    </div>
+  </div>
+  <a class="urgent" href="#aniversario"><span class="tag">Decisión urgente</span> Video de los 90 años para la fiesta del 18/12 · aprobación hasta el viernes 27/11 <span class="go">Ver el video <span>→</span></span></a>
+</section>
+
+<!-- 02 CONTEXTO · modo C -->
+<section id="contexto" class="paper" data-label="Lo que escuchamos">
+  <div class="ghost" style="font-size:19vw;top:-.1em;right:-.05em">Espera</div>
+  <div class="wrap ctx">
+    <div>
+      <div class="eyebrow r">Lo que escuchamos</div>
+      <div class="bignum r d1">≈<span class="count" data-to="120000">0</span></div>
+      <p class="bignum-l r d2">visitas por mes frente a sus pantallas. <span class="reg">El medio más grande del Sanatorio ya es propio, y hoy no tiene programación.</span></p>
+      <div class="minis r d3">
+        <div class="mini"><b>5–6 mil</b><span>personas por día en las salas de espera</span><i>Dato del Grupo · reunión 17/11</i></div>
+        <div class="mini"><b>50–60 mil</b><span>suscriptores de mailing casi sin campañas</span><i>Dato del Grupo · reunión 17/11</i></div>
+        <div class="mini"><b>1937</b><span>fundado el 2 de abril; 130 camas de internación</span><i>webcorporacion.com.ar · Historia</i></div>
+      </div>
+      <p class="small mt" style="margin-top:18px">El cálculo mensual: 5.500 personas por día × 22 días hábiles.</p>
+    </div>
+    <div class="never r d2">
+      <h3>El Sanatorio está al tope de su capacidad. El objetivo es que lo elijan mañana. Y para eso, cuatro cosas no se repiten:</h3>
+      <div class="nv"><span class="x">NO</span><div><b>Instalaciones vacías</b><span>Los quirófanos se muestran con su equipo y sus procesos.</span></div></div>
+      <div class="nv"><span class="x">NO</span><div><b>Un médico hablando en una tele muda</b><span>Las pantallas se piensan sin sonido: movimiento, texto y gráfica.</span></div></div>
+      <div class="nv"><span class="x">NO</span><div><b>Errores y piezas sin autorizar</b><span>Nada sale sin validación médica y comercial.</span></div></div>
+      <div class="nv"><span class="x">NO</span><div><b>Elegir solo por precio</b><span>Lo barato que no se usa termina siendo lo más caro.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 LA ZONA · benchmark · modo A/D -->
+<section id="zona" class="deep" data-label="Benchmark">
+  <div class="rombos" style="left:-60px;top:-60px"></div>
+  <div class="wrap">
+    <div class="zona">
+      <div>
+        <div class="eyebrow r">Benchmark y posicionamiento</div>
+        <h2 class="t-lg r d1"><span class="reg">En la zona todos hablan como </span><span class="it">red.</span><br>Nadie habla como <span class="hl">el sanatorio del barrio.</span></h2>
+        <div class="comp r d2">
+          <div><b>Anchorena San Martín</b><span>Red de un gremio, mismo partido</span></div>
+          <div><b>Trinidad San Isidro</b><span>Marca de una red nacional</span></div>
+          <div><b>Modelo de Caseros</b><span>Alta complejidad; web que carga vacía</span></div>
+          <div><b>Santa María (V. Ballester)</b><span>Sin campañas de prevención visibles</span></div>
+          <div class="us"><b>Corporación Médica</b><span>La única que puede decir "90 años acá"</span></div>
+        </div>
+        <p class="small" style="margin-top:14px">Relevamiento de Popcorn al 18/11/2026 sobre sitios y prensa públicos. Las métricas de redes se completan con datos verificados en la puesta en marcha.</p>
+      </div>
+      <div class="map" id="map">
+        <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+        <div class="ax x"></div><div class="ax y"></div>
+        <span class="lab" style="top:-26px;left:50%;transform:translateX(-50%)">Comunidad · participa</span>
+        <span class="lab" style="bottom:-26px;left:50%;transform:translateX(-50%)">Institucional · informa</span>
+        <span class="lab" style="left:0;top:calc(50% + 8px)">Red</span>
+        <span class="lab" style="right:0;top:calc(50% + 8px)">Barrio</span>
+        <span class="pt" style="left:22%;top:68%;transition-delay:.2s">Trinidad</span>
+        <span class="pt" style="left:34%;top:60%;transition-delay:.35s">Anchorena</span>
+        <span class="pt" style="left:63%;top:74%;transition-delay:.5s">Modelo Caseros</span>
+        <span class="pt" style="left:71%;top:62%;transition-delay:.65s">Santa María</span>
+        <span class="pt" style="left:57%;top:86%;transition-delay:.8s">Sanatorio San Martín</span>
+        <span class="pt us" style="left:72%;top:22%;transition-delay:1.1s">Corporación · 2027</span>
+      </div>
+    </div>
+    <div class="takes">
+      <div class="take r d1"><div class="n">01</div><h4>LALCEC · El Día Postergado</h4><p>Convirtieron una fecha del calendario en turnos gratuitos. <b>Tomamos:</b> toda efeméride termina en un turno, no en un posteo.</p></div>
+      <div class="take r d2"><div class="n">02</div><h4>Noche de las Mamografías</h4><p>Horario extendido con nombre de evento. <b>Tomamos:</b> toda convocatoria lleva nombre propio y una mecánica.</p></div>
+      <div class="take r d3"><div class="n">03</div><h4>RCP en escuelas · Dinamarca</h4><p>La RCP por testigos pasó del 21% al 45% (2001-2010, estudio observacional). <b>Tomamos:</b> medir personas capacitadas.</p></div>
+      <div class="take r d4"><div class="n">04</div><h4>CAEMe · 100 años</h4><p>Celebraron el centenario con historias de pacientes. <b>Tomamos:</b> los 90 años los protagonizan los vecinos.</p></div>
+    </div>
+    <div class="free">
+      <div class="r d1"><i>Espacio libre</i><h4>La sala de espera como medio</h4><p>No encontramos en la zona ningún canal de sala de espera con programación propia.</p></div>
+      <div class="r d2"><i>Espacio libre</i><h4>Médicos voceros y un personaje propio</h4><p>No los verificamos en ninguno de los competidores relevados.</p></div>
+      <div class="r d3"><i>Antes de arrancar</i><h4>Su web dice "más de 75 años"</h4><p>Hoy son 89 y en abril serán 90. Unificar ese dato es el primer paso de la campaña.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 LA IDEA · modo A violeta pleno -->
+<section id="idea" class="vio" data-label="La idea">
+  <div class="ghost">PRESENTE</div>
+  <svg class="curve" id="curveIdea" viewBox="0 0 600 600" style="right:-140px;top:-120px;width:620px;height:620px"><path d="M560 40 C 420 120, 120 140, 120 340 S 420 560, 300 640" stroke="#74FAE3" stroke-width="34" style="--len:1100"/></svg>
+  <div class="wrap idea-grid">
+    <div>
+      <div class="eyebrow">La idea paraguas</div>
+      <div class="stack" id="stack">
+        <span class="pillx p1">Hace 90 años</span>
+        <span class="pillx p2">que San Martín</span>
+        <span class="pillx p3">nos encuentra</span>
+        <span class="pillx p4">presentes.</span>
+      </div>
+      <div class="cta-idea r d3"><span class="pillx">Da el presente.</span><span class="arrowpill">→</span><span style="color:var(--w-80);max-width:300px;font-size:.95rem">Una sola llamada a la acción para todo el año: el control, la vacuna, la RCP.</span></div>
+    </div>
+    <div>
+      <div class="layers">
+        <div class="layer l1 rr d1"><span class="k">A</span><small>El paraguas</small><h4>Presente</h4><p>Ordena todos los mensajes del año y convierte cada campaña en una convocatoria.</p></div>
+        <div class="layer l2 rr d2"><span class="k">B</span><small>El canal</small><h4>Corpo TV</h4><p>La sala de espera como canal de televisión, con programación propia.</p></div>
+        <div class="layer l3 rr d3"><span class="k">C</span><small>La mirada</small><h4>Por dentro</h4><p>Lo que el paciente no ve: el quirófano a las 7, la guardia, la tecnología con quien la opera.</p></div>
+      </div>
+      <p class="why r d4"><b>Por qué funciona:</b> el brief pide que la gente tenga presente al Sanatorio. Lo convertimos en un gesto concreto y medible, con 90 años de autoridad y sin nostalgia. Ninguna clínica de la zona puede decir 1937. Se valida con ustedes en la puesta en marcha.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SISTEMA · modo D -->
+<section id="sistema" class="dark" data-label="Un registro, tres canales">
+  <div class="wrap">
+    <div class="sys-head">
+      <div>
+        <div class="eyebrow r">Cómo se produce</div>
+        <h2 class="t-lg r d1" style="font-size:clamp(2.2rem,4.6vw,4.2rem)"><span class="reg">Filmamos una vez.</span><br><span class="hl">Entregamos tres.</span></h2>
+      </div>
+      <p class="lead r d2">Cada jornada se planifica desde el inicio para los tres canales: horizontal y vertical, con imágenes de apoyo y voceros. Lo que se graba en un quirófano alimenta la pantalla, la red y el video explicativo, y queda en un banco reutilizable.</p>
+    </div>
+    <div class="devices">
+      <div class="dev rl d1">
+        <div class="tvf"><div class="scr"><img src="img/escena-quirofano.jpg" alt=""><div class="ov cmtv"><span class="cmbug"><img src="img/corp-simbolo.png" alt="">Corpo TV · Por dentro</span><b>Nuevos quirófanos:<br>así se preparan</b></div></div></div>
+        <div class="lbl"><b>Pantallas de espera</b><span>16:9 · MP4 sin sonido<br>textos grandes · 15–40 s</span></div>
+      </div>
+      <div class="dev r d2">
+        <div class="phone"><div class="scr"><img src="img/escena-quirofano.jpg" alt="" style="object-position:62% center"><div class="ov"><b>¿Qué pasa antes de tu cirugía?</b></div><div class="sub">"Revisamos cada instrumento dos veces"</div></div></div>
+        <div class="lbl"><b>Redes</b><span>9:16 · subtitulado<br>20–45 s</span></div>
+      </div>
+      <div class="dev rr d3">
+        <div class="laptop"><div class="scr"><img src="img/escena-quirofano.jpg" alt="" style="object-position:30% center"><span class="ytplay"></span><span class="ytbar"></span></div><div class="base"></div></div>
+        <div class="lbl"><b>Web, YouTube y mailing</b><span>16:9 con sonido · 1–2 min<br>+ portada para el mail</span></div>
+      </div>
+    </div>
+    <div class="flowstrip r">
+      <span class="st">Plan del mes</span><span class="ar">→</span><span class="st">Guion validado por el área médica</span><span class="ar">→</span><span class="st">Jornada de rodaje sin interrumpir la atención</span><span class="ar">→</span><span class="st">3 versiones por contenido</span><span class="ar">→</span><span class="st" style="border-color:var(--aqua);color:var(--aqua)">Control de calidad</span>
+    </div>
+
+    <div class="cmhead r">
+      <h3><span class="reg">Corpo TV,</span> <span class="hl">con la identidad del Sanatorio.</span></h3>
+      <p>El canal usa los colores, la cruz y la órbita de Corporación Médica, y una grilla fija para que cada pieza se lea de lejos y sin sonido.</p>
+    </div>
+    <div class="cmscreens">
+      <div class="r d1"><div class="cmtvx"><div class="cms"><span class="orb"></span>
+        <div class="top"><span class="ch"><img src="img/corp-simbolo.png" alt="">Corpo TV</span><span class="sc">Sala general</span></div>
+        <div class="body"><div class="k">Trivia · 90 años</div><div class="q">¿En qué año abrió el Sanatorio en San Martín?</div>
+          <div class="ops"><span class="ok">1937</span><span>1962</span><span>1985</span><span>2001</span></div></div>
+        <div class="ft"><span>Sanatorio Corporación Médica</span><span>Da el presente</span></div></div></div>
+        <div class="cmcap"><b>Trivia</b><span>20–30 s · sin sonido</span></div></div>
+      <div class="r d2"><div class="cmtvx"><div class="cms"><span class="orb"></span>
+        <div class="top"><span class="ch"><img src="img/corp-simbolo.png" alt="">Corpo TV</span><span class="sc">Centro de la Mujer</span></div>
+        <img class="ph" src="img/escena-centro-mujer.jpg" alt="">
+        <div class="body rt"><div class="k">Servicio</div><div class="q">Una hora. Todo tu control.</div>
+          <div class="chips"><span>PAP</span><span>Colposcopía</span><span>Mamografía</span><span>Ecografías</span></div>
+          <div class="cta">Pedí tu turno por WhatsApp</div></div>
+        <div class="ft"><span>Sanatorio Corporación Médica</span><span>Da el presente</span></div></div></div>
+        <div class="cmcap"><b>Placa de servicio</b><span>10–15 s · sin sonido</span></div></div>
+      <div class="r d3"><div class="cmtvx"><div class="cms"><span class="orb"></span>
+        <div class="top"><span class="ch"><img src="img/corp-simbolo.png" alt="">Corpo TV</span><span class="sc">Pediatría</span></div>
+        <div class="body lt"><div class="k">Juan te cuenta</div><div class="q">¿Qué es una radiografía?</div>
+          <div class="bub">Es una foto de adentro de tu cuerpo. ¡No duele nada!</div></div>
+        <img class="juanx" src="img/mascota-juan.png" alt="Juan">
+        <div class="ft"><span>Sanatorio Corporación Médica</span><span>Da el presente</span></div></div></div>
+        <div class="cmcap"><b>Juan en Pediatría</b><span>Animado · hasta 20 s</span></div></div>
+    </div>
+    <p class="small" style="margin-top:14px;color:var(--w-45)">Pantallas de ejemplo. Los textos se validan con el área médica antes de salir al aire.</p>
+    <div class="sectors">
+      <div class="sector r d1"><img src="img/escena-sala-espera.jpg" alt=""><div class="tx"><span class="pillx" style="background:var(--aqua);color:var(--tinta)">General</span><h3>Por dentro</h3><p>Servicios, tecnología e internación contados con quienes los hacen funcionar.</p></div><span class="ilus" style="top:12px;bottom:auto">Imagen ilustrativa</span></div>
+      <div class="sector r d2"><img src="img/escena-centro-mujer.jpg" alt=""><div class="tx"><span class="pillx" style="background:#fff;color:var(--violeta)">Centro de la Mujer</span><h3>Una médica de la casa</h3><p>Recomendamos que la figura recurrente sea una médica del propio Centro: más autoridad que una actriz y continuidad garantizada.</p></div><span class="ilus" style="top:12px;bottom:auto">Imagen ilustrativa</span></div>
+      <div class="sector r d3"><img src="img/escena-pediatria.jpg" alt=""><img class="juan" src="img/mascota-juan.png" alt="Boceto de Juan"><div class="tx"><span class="pillx" style="background:var(--violeta-claro);color:#fff">Pediatría</span><h3>Juan, de Corpo TV</h3><p>El personaje que les explica a chicos y familias qué es una vacuna o una radiografía. Boceto exploratorio con IA.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 IDEAS · modo C con mockups -->
+<section id="ideas" class="paper" data-label="Ideas para sumar">
+  <div class="wrap">
+    <div class="ideas-head">
+      <div>
+        <div class="eyebrow r">Más allá del brief</div>
+        <h2 class="t-xl r d1"><span class="reg">Seis ideas que convierten contenido en</span> <span class="hl">comunidad.</span></h2>
+      </div>
+      <p class="lead r d2" style="max-width:420px">Hacen que la gente participe, hable del Sanatorio y deje datos. Todas cuelgan de "Presente" y se eligen con ustedes trimestre a trimestre.</p>
+    </div>
+    <div class="bento">
+      <div class="bx photo s4 r2 r d1">
+        <img src="img/escena-rcp.jpg" alt="">
+        <div class="in2" style="width:100%">
+          <div class="rcp-tv" style="margin:0 0 22px">
+            <div class="mtv"><div class="scr"><small>San Martín ya sabe RCP</small><div class="digits"><span>1</span><span>2</span><span>4</span><span>8</span></div><p>adolescentes dieron el presente</p></div></div>
+            <div></div>
+          </div>
+          <div class="num">01 · Comunidad y prensa</div>
+          <h3>Generación RCP San Martín: "Pasá lista"</h3>
+          <p>Cada adolescente capacitado da el presente y su colegio suma en un contador público que se ve en las pantallas, en la web y en la prensa local. Identidad, convocatoria a colegios, registro de cada jornada y certificado.</p>
+          <div class="take2">Retoma el Escuadrón AntiMosquitos (colegios, participación, datos para Asistencial) y le suma un número que los medios pueden contar. · Pieza de ejemplo, cifra ilustrativa.</div>
+        </div>
+      </div>
+      <div class="bx vio s2 r d2" style="padding-right:28px">
+        <div class="num">02 · Redes y pantallas</div>
+        <h3>90 años, 90 presentes</h3>
+        <p>Una microhistoria por semana (médicos, enfermería, pacientes, vecinos) hasta el 2 de abril de 2027.</p>
+        <div class="take2">Autoridad con caras reales, no con fotos de archivo.</div>
+      </div>
+      <div class="bx photo s2 r d3">
+        <img src="img/escena-centro-mujer.jpg" alt="">
+        <div class="in2"><div class="num">03 · Centro de la Mujer</div><h3>Una hora. Todo tu control.</h3><p>Campaña del Chequeo Integral (PAP, colposcopía, mamografía y ecografías en una hora), con la médica de la casa como vocera.</p></div>
+      </div>
+      <div class="bx s2 r d1" style="background:#fff">
+        <div class="num">04 · Pediatría</div>
+        <h3>El pasaporte de Juan</h3>
+        <p>Una libreta que se sella en cada vacuna o control.</p>
+        <div class="passport"><span class="st">Vacuna</span><span class="st">Control</span><span>Vista</span><span>Dientes</span><span>Vacuna</span><span>90 años</span><img src="img/mascota-juan.png" alt=""></div>
+      </div>
+      <div class="bx s2 r d2" style="background:var(--violeta-900);color:#fff">
+        <div class="num" style="color:var(--aqua)">05 · Mailing</div>
+        <h3>Corpo TV en tu casa</h3>
+        <p style="color:var(--w-80)">Un QR en cada pantalla para recibir lo mejor del mes por mail. Activa la base de 50–60 mil suscriptores.</p>
+        <div class="qrtv"><div class="qr" id="qr"></div><div><b>Escaneá y llevate Corpo TV</b><span>Recetas, consejos y novedades del Sanatorio</span></div></div>
+      </div>
+      <div class="bx photo s2 r d3">
+        <img src="img/escena-quirofano.jpg" alt="">
+        <div class="in2"><div class="num">06 · Primer rodaje</div><h3>Por dentro: los quirófanos nuevos</h3><p>Contados con el equipo que los usa, no como salas vacías.</p></div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:16px">Las fotos de esta sección son ilustrativas. En la puesta en marcha se reemplazan por material propio del Sanatorio.</p>
+  </div>
+</section>
+
+<!-- 07 VIDEO 90 · modo D -->
+<section id="aniversario" class="dark" data-label="Video 90 años">
+  <svg class="curve" id="curve90" viewBox="0 0 800 300" style="left:-80px;bottom:-60px;width:900px;height:340px"><path d="M0 240 C 200 120, 420 320, 820 80" stroke="#580D9F" stroke-width="40" style="--len:1000"/></svg>
+  <div class="wrap ani">
+    <div>
+      <div class="eyebrow r">Proyecto especial · urgente</div>
+      <h2 class="t-lg r d1"><span class="reg">El video de los 90 años,</span> <span class="hl">sin el abuelito</span> <span class="it">en diapositivas.</span></h2>
+      <p class="lead r d2" style="margin-top:22px">Un minuto para presentar la marca 90 en la fiesta del 18 de diciembre. Las fotos de archivo cobran vida: restauración, profundidad, movimiento de cámara y transiciones que unen 1937 con hoy. Cierra con la revelación del nuevo logo.</p>
+      <div class="price90 r d3"><b>$2.195.234 + IVA</b><span>100% anticipado · o $2.263.128 + IVA en dos pagos</span></div>
+    </div>
+    <div class="r d2">
+      <div class="ba" id="ba">
+        <img class="before" src="img/escena-archivo-1937.jpg" alt="">
+        <div class="scratch"></div>
+        <div class="after-w"><img class="after" src="img/escena-archivo-1937.jpg" alt=""></div>
+        <div class="handle"></div>
+        <span class="lb l">Archivo</span><span class="lb rr2">Restaurado y en movimiento</span>
+        <input type="range" min="0" max="100" value="50" id="baR" aria-label="Comparar antes y después">
+        <span class="ilus">Ejemplo de tratamiento · imagen generada, no es el Sanatorio</span>
+      </div>
+      <p class="small" style="margin-top:10px">Arrastrá para comparar.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tlh r">
+      <div class="hot"><b>Vie 27/11</b>Aprobación (fecha límite)</div>
+      <div><b>Lun 30/11</b>Fotos escaneadas y logo 90</div>
+      <div><b>Mié 2/12</b>Guion y storyboard</div>
+      <div><b>Lun 7/12</b>Primer corte</div>
+      <div><b>Jue 10/12</b>Ajustes (una ronda)</div>
+      <div class="hot"><b>Lun 14/12</b>Entrega final</div>
+    </div>
+    <p class="small" style="margin-top:22px;max-width:760px">Condición de entrega: si la aprobación o el material llegan después de esas fechas, no podemos garantizar la entrega para el 18/12. Lo dejamos escrito para cuidar la fecha de ustedes.</p>
+  </div>
+</section>
+
+<!-- 08 EXPERIENCIA · modo B -->
+<section id="experiencia" data-label="Experiencia">
+  <div class="xp-hero">
+    <img src="img/rodaje-camara.jpg" alt="Rodaje de Popcorn">
+    <div class="xp-caps"><span class="cap a" style="right:12%;top:24%">Rodajes</span><span class="cap v" style="right:24%;top:38%">Pantallas</span><span class="cap w" style="right:9%;top:50%">Animación</span><span class="cap a" style="right:20%;top:63%">Salud</span></div>
+    <div class="wrap">
+      <div class="eyebrow r">Ya lo hicimos</div>
+      <h2 class="t-xl r d1" style="max-width:820px"><span class="reg">Un canal de pantallas para un hospital universitario.</span> <span class="hl">Vida TV</span> <span class="it">lo producimos nosotros.</span></h2>
+      <p class="lead r d2" style="margin-top:20px">Plantillas aprobadas una vez y renovadas cada mes, con contenido institucional y de entretenimiento, para el Hospital Universitario Austral. Es el modelo que proponemos para Corpo TV.</p>
+    </div>
+  </div>
+  <div class="xp-body">
+    <div class="track-w">
+      <div class="track">
+        <figure><img src="img/vidatv-alerta.jpg" alt="" loading="lazy"><figcaption>Vida TV</figcaption></figure>
+        <figure><img src="img/pantalla-recetas.jpg" alt="" loading="lazy"><figcaption>Recetas para pantallas</figcaption></figure>
+        <figure><img src="img/vidatv-fechas.jpg" alt="" loading="lazy"><figcaption>Vida TV · efemérides</figcaption></figure>
+        <figure><img src="img/fleni-innovacion.jpg" alt="" loading="lazy"><figcaption>Fleni · tecnología</figcaption></figure>
+        <figure><img src="img/vidatv-tips.jpg" alt="" loading="lazy"><figcaption>Vida TV · consejos</figcaption></figure>
+        <figure><img src="img/fleni-sinturno.jpg" alt="" loading="lazy"><figcaption>Fleni · servicios</figcaption></figure>
+        <figure><img src="img/vidatv-alerta.jpg" alt="" loading="lazy"><figcaption>Vida TV</figcaption></figure>
+        <figure><img src="img/pantalla-recetas.jpg" alt="" loading="lazy"><figcaption>Recetas para pantallas</figcaption></figure>
+        <figure><img src="img/vidatv-fechas.jpg" alt="" loading="lazy"><figcaption>Vida TV · efemérides</figcaption></figure>
+        <figure><img src="img/fleni-innovacion.jpg" alt="" loading="lazy"><figcaption>Fleni · tecnología</figcaption></figure>
+        <figure><img src="img/vidatv-tips.jpg" alt="" loading="lazy"><figcaption>Vida TV · consejos</figcaption></figure>
+        <figure><img src="img/fleni-sinturno.jpg" alt="" loading="lazy"><figcaption>Fleni · servicios</figcaption></figure>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="vids">
+        <button class="vid big r d1" data-yt="ygXRXNBMte8" aria-label="Reel de rodajes Popcorn"><img src="img/reel-rodajes.jpg" alt="" loading="lazy" style="opacity:1"><span class="play" style="top:62%"></span></button>
+        <button class="vid r d2" data-yt="vXTxvuJJJGE"><img src="img/video-cetac.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>CETAC Juncal</b>Producción integral</span></button>
+        <button class="vid r d3" data-yt="9AgVqKFyRng"><img src="img/video-gutierrez.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Hospital de Niños Gutiérrez</b>Institucional en pediatría</span></button>
+        <button class="vid r d4" data-yt="Dt1DuVVA3ls"><img src="img/video-centralab.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>CentraLab</b>Testimonio del cliente</span></button>
+        <button class="vid r d5" data-yt="q8NeP77_fKM"><img src="img/reel-animacion.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Reel de animación</b>Motion para pantallas y redes</span></button>
+      </div>
+      <div class="logos r">
+        <div class="lg"><img src="img/logos/austral.png" alt="Hospital Universitario Austral"></div>
+        <div class="lg"><img src="img/logos/fleni.png" alt="Fleni"></div>
+        <div class="lg"><img src="img/logos/cetac.png" alt="CETAC Juncal"></div>
+        <div class="lg"><img src="img/logos/centralab.png" alt="CentraLab"></div>
+        <div class="lg"><img src="img/logos/consulmed.png" alt="Consulmed"></div>
+        <div class="lg"><img src="img/logos/tesla.png" alt="Diagnóstico Tesla"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 INVERSIÓN · modo C -->
+<section id="inversion" class="paper" data-label="Inversión">
+  <div class="wrap">
+    <div class="inv-head">
+      <div>
+        <div class="eyebrow r">Inversión</div>
+        <h2 class="t-xl r d1"><span class="reg">Armá el plan</span> <span class="hl">servicio por servicio.</span> <span class="it">Tres meses de prueba.</span></h2>
+      </div>
+      <p class="lead r d2">Primero, lo que se arma una sola vez. Después, lo que se renueva cada mes. Arrancamos en marzo de 2027 con un trimestre de prueba y a fin de mayo revisamos juntos el alcance.</p>
+    </div>
+
+    <div class="blk r"><span class="bn">1</span><div><h3>Pago único</h3><p>Se paga una sola vez, al arrancar. Es lo que deja armado el canal y el plan.</p></div></div>
+    <div class="extras unico">
+      <div class="box-w r">
+        <h4>Qué se arma una sola vez</h4>
+        <ul class="setl">
+          <li><span><b class="t">Arranque general</b>Relevamiento en sede, concepto de campaña, key visual para redes y piezas (con sus aplicaciones base) y plan de rodaje. Va con cualquier servicio mensual.</span><b id="st1"></b></li>
+          <li><span><b class="t">Start up de Pantallas</b>Identidad de Corpo TV: cortina de entrada, zócalo y placa de cierre · 4 plantillas animadas (trivia, placa, cápsula y novedad), cada una en versión para los 3 sectores · Juan: versión final del personaje y 3 animaciones base (saluda, habla y señala).</span><b id="st2"></b></li>
+        </ul>
+      </div>
+      <div class="box-w r d1">
+        <h4>Forma de pago</h4>
+        <div class="opt sel" data-pay="ant"><span class="rb"></span><div><b>100% anticipado <span class="badge2">Valor preferencial</span></b><span>Sin costo financiero</span></div><span class="amt" id="setupAnt"></span></div>
+        <div class="opt" data-pay="5050"><span class="rb"></span><div><b>50% al inicio + 50% al finalizar</b><span>O a los 30 días, lo que ocurra primero</span></div><span class="amt" id="setupFull"></span></div>
+        <p class="svc-note">Montos del pago único completo, con Pantallas incluidas.</p>
+      </div>
+    </div>
+
+    <div class="blk r"><span class="bn">2</span><div><h3>Recurrente, por mes</h3><p>Se abona 100% por adelantado cada mes. Elegí una opción de cada servicio o partí de un combo y ajustalo.</p></div></div>
+    <div class="combos r">
+      <span class="lab">Combos sugeridos</span>
+      <button class="combo" data-combo="chico"><b>Chico</b><small id="cbChico"></small></button>
+      <button class="combo rec" data-combo="mediano"><b>Mediano</b><small id="cbMediano"></small><em>Recomendado</em></button>
+      <button class="combo" data-combo="grande"><b>Grande</b><small id="cbGrande"></small></button>
+    </div>
+
+    <!-- 01 PANTALLAS -->
+    <div class="svc r">
+      <div class="svc-h"><span class="n">01</span><h3>Pantallas · Corpo TV</h3><p>El canal de las salas de espera: entretenimiento, servicios y novedades, pensado sin sonido. Cada mes se renueva el contenido sobre las plantillas del start up, por eso lo mensual es más liviano. Juan está incluido en todas las opciones.</p></div>
+      <div class="svc-ops">
+        <div class="svc-op" data-svc="pant" data-id="1" data-v="862412"><div class="top"><span class="nm">Opción 1</span><span class="rd"></span></div><div class="pr">$862.412<small>por mes + IVA</small></div>
+          <ul><li class="k">10 trivias</li><li>4 placas de servicios o promociones</li><li>2 cápsulas de consejos o recetas</li><li>1 novedad institucional</li><li>Juan presenta la trivia de Pediatría</li><li>Reporte mensual de lo emitido</li></ul></div>
+        <div class="svc-op" data-svc="pant" data-id="2" data-v="1116267"><span class="tag">Recomendada</span><div class="top"><span class="nm">Opción 2</span><span class="rd"></span></div><div class="pr">$1.116.267<small>por mes + IVA</small></div>
+          <ul><li class="k">15 trivias</li><li>6 placas de servicios o promociones</li><li>3 cápsulas de consejos o recetas</li><li>2 novedades institucionales</li><li class="k">Juan protagoniza 1 pieza animada propia por mes</li><li>Reporte mensual de lo emitido</li></ul></div>
+        <div class="svc-op" data-svc="pant" data-id="3" data-v="1453616"><div class="top"><span class="nm">Opción 3</span><span class="rd"></span></div><div class="pr">$1.453.616<small>por mes + IVA</small></div>
+          <ul><li class="k">20 trivias</li><li>8 placas de servicios o promociones</li><li>4 cápsulas de consejos o recetas</li><li>2 novedades institucionales</li><li class="k">Juan protagoniza 2 piezas animadas propias por mes</li><li>Reporte mensual de lo emitido</li></ul></div>
+      </div>
+      <p class="svc-note">En todas las opciones, los videos que se editan en Redes también salen en versión para pantallas (16:9, sin sonido).</p>
+    </div>
+
+    <!-- 02 PRODUCCIÓN -->
+    <div class="svc r">
+      <div class="svc-h"><span class="n">02</span><h3>Producción audiovisual</h3><p>Una sola modalidad: una jornada de rodaje por mes en el Sanatorio. De esa jornada salen los videos de Redes, Pantallas y web.</p></div>
+      <div class="svc-ops one">
+        <div class="svc-op" data-svc="prod" data-id="1" data-v="2934032"><div class="top"><span class="nm">Jornada mensual</span><span class="rd"></span></div><div class="pr">$2.934.032<small>por mes + IVA</small></div>
+          <ul><li class="k">1 jornada de rodaje por mes (6 a 8 h)</li><li>Preproducción y guiones validados por el área médica</li><li>Rodaje sin interrumpir la atención, con voceros del staff</li><li>Banco de material propio, reutilizable todo el año</li></ul></div>
+      </div>
+      <p class="svc-note">La cantidad de videos editados por mes depende de la opción de Redes que elijan.</p>
+    </div>
+
+    <!-- 03 REDES -->
+    <div class="svc r">
+      <div class="svc-h"><span class="n">03</span><h3>Gestión de redes</h3><p>Incluye la estrategia y la dirección de cuenta. Cada video se edita en tres versiones: redes (9:16 con subtítulos), pantallas (16:9 sin sonido) y web o YouTube (con sonido).</p></div>
+      <div class="svc-ops">
+        <div class="svc-op" data-svc="redes" data-id="1" data-v="1823641"><div class="top"><span class="nm">Opción 1</span><span class="rd"></span></div><div class="pr">$1.823.641<small>por mes + IVA</small></div>
+          <ul><li class="k">4 videos por mes, en 3 versiones</li><li>4 posteos o carruseles + 8 historias</li><li class="k">Calendario mensual y publicación a cargo nuestro, con aprobación</li><li>Reunión mensual y plan trimestral</li><li class="k">Reporte mensual</li></ul></div>
+        <div class="svc-op" data-svc="redes" data-id="2" data-v="2260251"><span class="tag">Recomendada</span><div class="top"><span class="nm">Opción 2</span><span class="rd"></span></div><div class="pr">$2.260.251<small>por mes + IVA</small></div>
+          <ul><li class="k">5 videos por mes, en 3 versiones</li><li>7 posteos o carruseles + 12 historias</li><li>Publicación con circuito de aprobación: nada sale sin el OK</li><li>2 reuniones por mes y lectura de categoría</li><li class="k">Reporte mensual</li></ul></div>
+        <div class="svc-op" data-svc="redes" data-id="3" data-v="2753715"><div class="top"><span class="nm">Opción 3</span><span class="rd"></span></div><div class="pr">$2.753.715<small>por mes + IVA</small></div>
+          <ul><li class="k">6 videos por mes, en 3 versiones</li><li>10 posteos o carruseles + 20 historias</li><li class="k">Publicación y respuesta a comentarios y mensajes en horario hábil</li><li>2 reuniones por mes, calendario de campañas estacionales y seguimiento de leads con el área comercial</li><li class="k">Reporte mensual</li></ul></div>
+      </div>
+      <p class="svc-note">Las opciones de redes necesitan la jornada mensual de producción: al elegir una, se suma sola.</p>
+    </div>
+
+    <!-- 04 MAILING -->
+    <div class="svc r">
+      <div class="svc-h"><span class="n">04</span><h3>Mailing</h3><p>Para empezar a trabajar la base de 50 a 60 mil suscriptores, sobre la plataforma del Grupo. No incluye los créditos de envío de la plataforma: se definen según el tamaño de la base de datos que se use.</p></div>
+      <div class="svc-ops">
+        <div class="svc-op" data-svc="mail" data-id="0" data-v="0"><div class="top"><span class="nm">Por ahora no</span><span class="rd"></span></div><div class="pr">$0<small>se puede sumar en el segundo trimestre</small></div><ul><li>Lo retomamos en la revisión de mayo</li></ul></div>
+        <div class="svc-op" data-svc="mail" data-id="1" data-v="270944"><span class="tag">Recomendada</span><div class="top"><span class="nm">1 envío por mes</span><span class="rd"></span></div><div class="pr">$270.944<small>por mes + IVA</small></div><ul><li>Diseño, copy y segmentación</li><li>Lo mejor de Corpo TV del mes</li></ul></div>
+        <div class="svc-op" data-svc="mail" data-id="2" data-v="423742"><div class="top"><span class="nm">2 envíos por mes</span><span class="rd"></span></div><div class="pr">$423.742<small>por mes + IVA</small></div><ul><li>Diseño, copy y segmentación</li><li>Novedades del mes + una campaña de servicio</li></ul></div>
+      </div>
+    </div>
+
+    <!-- PUBLICIDAD DIGITAL -->
+    <div class="adbox r">
+      <div><div class="eyebrow" style="color:var(--aqua)">Publicidad digital</div><h3>Qué recomendamos: no tocar lo que funciona.</h3></div>
+      <div>
+        <p>Hoy Meta la maneja el equipo de Corporación y triplicó los contactos útiles; Google Ads lo lleva otra agencia y rinde. Por eso no cotizamos la gestión de pauta en este trimestre.</p>
+        <ul><li>Todas las piezas se entregan también en formatos para anuncios, listas para sus campañas.</li><li>En la revisión de mayo miramos juntos los resultados y, si suma, evaluamos acompañar Meta en el segundo trimestre.</li></ul>
+      </div>
+    </div>
+
+    <div class="blk r"><span class="bn">3</span><div><h3>Proyecto aparte</h3><p>Independiente de los servicios: se puede aprobar solo.</p></div></div>
+    <div class="extras one">
+      <div class="box-w r">
+        <h4>Video 90 años</h4>
+        <p>1 minuto: fotos de archivo restauradas y en movimiento, y cierre con la revelación animada de la marca 90. Aprobación hasta el viernes 27/11/2026.</p>
+        <div class="opt chk" id="v90"><span class="rb"></span><div><b>Sumar el video de los 90 años</b><span>Con la forma de pago elegida para el pago único</span></div><span class="amt" id="v90amt"></span></div>
+      </div>
+    </div>
+
+    <div class="sumx r">
+      <div>
+        <div class="k">Tu plan</div>
+        <ul id="sumList"></ul>
+        <p class="empty" id="sumEmpty">Todavía no elegiste nada. Empezá por un combo o por una opción de cada servicio.</p>
+      </div>
+      <div class="sumtot">
+        <div class="row"><span class="k">1 · Pago único</span><span class="v sm" id="sumSetup">$0</span></div>
+        <div class="row"><span class="k">2 · Por mes</span><span class="v" id="sumMonth">$0</span></div>
+        <div class="row"><span class="k">3 · Video 90 años</span><span class="v sm" id="sumV90">No incluido</span></div>
+        <p class="usd" id="sumUsd"></p>
+        <a class="cta" id="mailto" href="#">Quiero avanzar <span class="ar">→</span></a>
+      </div>
+    </div>
+    <p class="fine">Valores en pesos argentinos + IVA, a valores de noviembre de 2026. Los servicios mensuales se abonan 100% por adelantado (del 1 al 10 de cada mes) al valor completo: el descuento por pago anticipado no aplica a lo recurrente. Los honorarios se actualizan por IPC (INDEC) cada 3 meses. Referencia informativa a $1.500 por dólar; se factura en pesos. No incluye inversión en medios, créditos de envío de mailing (se definen según la base de datos), caché ni derechos de figuras, locución profesional, drone ni catering. Validez: 10 días, hasta el 06/12/2026.</p>
+  </div>
+</section>
+
+<!-- 10 CÓMO TRABAJAMOS · modo A -->
+<section id="condiciones" class="vio" data-label="Cómo trabajamos">
+  <div class="rombos" style="right:-40px;bottom:-40px"></div>
+  <div class="wrap how">
+    <div>
+      <div class="eyebrow r">Cómo trabajamos</div>
+      <h2 class="t-lg r d1"><span class="reg">En salud,</span> <span class="hl">nada se publica</span> <span class="it">porque sí.</span></h2>
+      <div class="steps6 r d2">
+        <div><i>01</i><span><b>Plan del mes</b> · ejes y calendario, primera semana</span></div>
+        <div><i>02</i><span><b>Guiones</b> · validación médica y comercial</span></div>
+        <div><i>03</i><span><b>Rodaje</b> · sin interrumpir la atención, cuidando la privacidad</span></div>
+        <div><i>04</i><span><b>Edición</b> · tres versiones por contenido</span></div>
+        <div class="qa"><i>05</i><span><b>Control de calidad</b> · ortografía, datos, marca y zonas seguras</span></div>
+        <div><i>06</i><span><b>Entrega</b> · archivos listos; publica el Grupo</span></div>
+      </div>
+    </div>
+    <div class="conds">
+      <div class="cond r d1"><h4>Usos y licencias</h4><p>Todo lo producido se puede usar en canales propios y en pauta digital. Música e imágenes de banco con licencia para esos usos.</p></div>
+      <div class="cond r d2"><h4>Banco audiovisual</h4><p>Material seleccionado y etiquetado por servicio cada trimestre en el Drive del Grupo. El bruto completo, en el disco que provea el Grupo.</p></div>
+      <div class="cond r d3"><h4>Plantillas y editables</h4><p>Las plantillas de Corpo TV se entregan editables al cierre de la puesta en marcha. Los proyectos de edición de cada pieza no están incluidos.</p></div>
+      <div class="cond r d1"><h4>Personajes y figuras</h4><p>Juan se cede al Grupo con el pago total. Si se elige actriz o microinfluencer, caché y derechos de imagen se cotizan con la terna, antes de contratar.</p></div>
+      <div class="cond r d2"><h4>Revisiones y plazos</h4><p>Una ronda de cambios en guion y una en edición por pieza. Entrega mensual en la tercera semana, con validación en 48 h hábiles.</p></div>
+      <div class="cond r d3"><h4>Dos recomendaciones que no facturamos</h4><p>Preguntar en admisión "¿por qué nos eligió?" para medir recordación desde el mes 1, y dejar de mostrar instalaciones sin personas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 CIERRE · modo B -->
+<section id="cierre" data-label="Próximos pasos">
+  <img src="img/rodaje-monitor.jpg" alt="">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <svg class="curve" id="curveEnd" viewBox="0 0 600 400" style="right:-60px;bottom:-40px;width:640px;height:420px;z-index:1"><path d="M40 380 C 180 180, 380 360, 580 60" stroke="#74FAE3" stroke-width="30" style="--len:900"/></svg>
+  <div class="wrap" style="width:100%">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="t-xxl r d1"><span class="reg">Marzo está cerca.</span><br><span class="hl">Diciembre</span><span class="it">, más.</span></h2>
+    <div class="next r d2">
+      <div><i>1</i><b>Video 90 años</b><span>Aprobación hasta el viernes 27/11.</span></div>
+      <div><i>2</i><b>Armar el plan</b><span>Propuesta válida hasta el 06/12/2026.</span></div>
+      <div><i>3</i><b>Kickoff</b><span>Plantilla de After Effects, material existente y referentes médico y comercial.</span></div>
+      <div><i>4</i><b>Puesta en marcha</b><span>Enero y febrero. Al aire en marzo.</span></div>
+    </div>
+    <div class="r d3" style="margin-top:46px"><a class="cta xl" id="mailto2" href="#">Hablemos de la propuesta <span class="ar">→</span></a></div>
+    <div class="foot"><img src="img/logo-popcorn-blanco.png" alt="Popcorn"><span>Florencia Grigolatto · Operations Manager · florencia@somospopcorn.com</span><span>Av. Triunvirato 2766, CABA · somospopcorn.com</span></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lb"><div class="box"><button class="x" id="lbx">Cerrar ✕</button><div id="lbin" style="width:100%;height:100%"></div></div></div>
+
+<script>
+(function(){
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
+  /* split hero title in words */
+  (function(){var h=document.getElementById('heroT'),i=0;
+    function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='w';s.style.transitionDelay=(0.08*i++)+'s';s.textContent=p;f.appendChild(s)});c.parentNode.replaceChild(f,c)}
+      else if(c.nodeType===1){walk(c)}})}
+    walk(h);setTimeout(function(){h.classList.add('in')},150)})();
+  /* topbar, progreso */
+  var tb=document.getElementById('topbar'),pg=document.getElementById('progress');
+  function onS(){var d=document.documentElement,y=d.scrollTop;pg.style.width=(y/(d.scrollHeight-d.clientHeight)*100)+'%';tb.classList.toggle('scrolled',y>window.innerHeight*.6)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  /* dots */
+  var secs=[].slice.call(document.querySelectorAll('section[data-label]')),dots=document.getElementById('dots');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.label+'</span>';dots.appendChild(a);s._d=a});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){secs.forEach(function(s){s._d.classList.remove('active')});e.target._d.classList.add('active');dots.classList.toggle('on-light',e.target.classList.contains('paper'))}})},{threshold:.25});
+  secs.forEach(function(s){io2.observe(s)});
+  /* reveal */
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);[].forEach.call(e.target.querySelectorAll('.count'),countUp)}})},{threshold:.18});
+  [].forEach.call(document.querySelectorAll('.r,.rl,.rr,.zoom,.stack,.map,.curve,.scene'),function(el){ro.observe(el)});
+  function countUp(el){if(el._d)return;el._d=1;var to=+el.dataset.to,t0;function st(t){t0=t0||t;var p=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString('es-AR');if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)}
+  /* TV trivia */
+  var Q=[{s:'Pediatría',q:'¿Qué protege a los chicos de muchas enfermedades?',o:['Las vacunas','Los caramelos','La tele','Dormir poco'],a:0,e:'¡Las vacunas! Juan te recuerda el calendario.'},
+         {s:'Sala general',q:'¿En qué año abrió el Sanatorio en San Martín?',o:['1937','1962','1985','2001'],a:0,e:'El 2 de abril de 1937. En 2027 cumple 90 años.'},
+         {s:'Sala general',q:'Alguien se desmaya y no responde. ¿Qué hacés primero?',o:['Darle agua','Pedir ayuda y llamar a emergencias','Esperar','Moverlo'],a:1,e:'Pedir ayuda y llamar a emergencias. Después, RCP si sabés.'}];
+  var qi=0,qb=document.getElementById('tvq'),qt=document.getElementById('tvQt'),op=document.getElementById('tvOp'),ex=document.getElementById('tvEx'),tm=document.getElementById('tvTimer'),sc=document.getElementById('tvSec');
+  var tvl=document.getElementById('tvlive');
+  /* calce de la pantalla en perspectiva: esquinas medidas sobre la foto (% de la escena) */
+  (function(){var Q4=[[71.40,19.78],[96.31,18.76],[71.30,42.33],[96.00,42.64]],scn=document.getElementById('scene');
+    function adj(m){return[m[4]*m[8]-m[5]*m[7],m[2]*m[7]-m[1]*m[8],m[1]*m[5]-m[2]*m[4],m[5]*m[6]-m[3]*m[8],m[0]*m[8]-m[2]*m[6],m[2]*m[3]-m[0]*m[5],m[3]*m[7]-m[4]*m[6],m[1]*m[6]-m[0]*m[7],m[0]*m[4]-m[1]*m[3]]}
+    function mm(a,b){var c=[];for(var i=0;i<3;i++)for(var j=0;j<3;j++){var t=0;for(var k=0;k<3;k++)t+=a[3*i+k]*b[3*k+j];c[3*i+j]=t}return c}
+    function mv(m,v){return[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]]}
+    function basis(x1,y1,x2,y2,x3,y3,x4,y4){var m=[x1,x2,x3,y1,y2,y3,1,1,1],v=mv(adj(m),[x4,y4,1]);return mm(m,[v[0],0,0,0,v[1],0,0,0,v[2]])}
+    function fit(){var W=scn.clientWidth,H=scn.clientHeight;if(!W)return;
+      var P=Q4.map(function(q){return[q[0]/100*W,q[1]/100*H]});
+      var w=P[1][0]-P[0][0],h=P[2][1]-P[0][1];tvl.style.width=w+'px';tvl.style.height=h+'px';
+      var src=basis(0,0,w,0,0,h,w,h),dst=basis(P[0][0],P[0][1],P[1][0],P[1][1],P[2][0],P[2][1],P[3][0],P[3][1]),t=mm(dst,adj(src));
+      t=t.map(function(x){return x/t[8]});
+      tvl.style.transform='matrix3d('+[t[0],t[3],0,t[6],t[1],t[4],0,t[7],0,0,1,0,t[2],t[5],0,1].join(',')+')'}
+    fit();window.addEventListener('resize',fit);if(window.ResizeObserver)new ResizeObserver(fit).observe(scn)})();
+  function show(){var d=Q[qi];qb.style.opacity=0;setTimeout(function(){tvl.classList.toggle('kid',d.s==='Pediatría');sc.textContent=d.s;qt.textContent=d.q;op.innerHTML=d.o.map(function(x){return '<span>'+x+'</span>'}).join('');ex.textContent=d.e;ex.classList.remove('show');qb.style.opacity=1;
+    tm.style.transition='none';tm.style.transform='scaleX(1)';void tm.offsetWidth;tm.style.transition='transform 5s linear';tm.style.transform='scaleX(0)';
+    setTimeout(function(){op.children[d.a].classList.add('ok');ex.classList.add('show')},5100);setTimeout(function(){qi=(qi+1)%Q.length;show()},9300)},450)}
+  show();
+  /* QR decorativo */
+  var qr=document.getElementById('qr'),pat='1111111100000110111011010101101000110111011000001111111';for(var i=0;i<49;i++){var c=document.createElement('i');if(pat[i%pat.length]==='0')c.className='o';qr.appendChild(c)}
+  /* antes / después */
+  var ba=document.getElementById('ba'),bar=document.getElementById('baR');bar.addEventListener('input',function(){ba.style.setProperty('--pos',bar.value+'%')});
+  /* lightbox */
+  var lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
+  [].forEach.call(document.querySelectorAll('[data-yt]'),function(b){b.addEventListener('click',function(){var id=b.dataset.yt;
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return}
+    lbin.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';lb.classList.add('on')})});
+  function closeLb(){lb.classList.remove('on');lbin.innerHTML=''}
+  document.getElementById('lbx').onclick=closeLb;lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+  /* inversión armable · valores del Cotizador (26/11/2026) */
+  var SVC={pant:'Pantallas · Corpo TV',prod:'Producción audiovisual',redes:'Gestión de redes',mail:'Mailing'};
+  var SET=[{full:1977345,ant:1918025,n:'Arranque general'},{full:1986801,ant:1927197,n:'Start up de Pantallas',pant:1}];
+  var V90={ant:2195234,full:2263128};
+  var COMBOS={chico:{pant:'1',prod:'1',redes:'1',mail:null},mediano:{pant:'2',prod:'1',redes:'2',mail:'1'},grande:{pant:'3',prod:'1',redes:'3',mail:'2'}};
+  var ops=[].slice.call(document.querySelectorAll('.svc-op')),pays=[].slice.call(document.querySelectorAll('[data-pay]')),v90=document.getElementById('v90'),cbs=[].slice.call(document.querySelectorAll('.combo'));
+  var st={pant:null,prod:null,redes:null,mail:null,pay:'ant',v90:false};
+  function card(svc,id){return ops.filter(function(o){return o.dataset.svc===svc&&o.dataset.id===id})[0]}
+  function val(svc){var c=st[svc]&&card(svc,st[svc]);return c?+c.dataset.v:0}
+  function comboTotal(k){var c=COMBOS[k],t=0;Object.keys(c).forEach(function(s){if(c[s]){t+=+card(s,c[s]).dataset.v}});return t}
+  ['chico','mediano','grande'].forEach(function(k){document.getElementById('cb'+k.charAt(0).toUpperCase()+k.slice(1)).textContent=fmt(comboTotal(k))+' por mes'});
+  ops.forEach(function(o){o.addEventListener('click',function(){var s=o.dataset.svc,id=o.dataset.id;
+    st[s]=(st[s]===id)?null:id;
+    if(s==='redes'&&st.redes)st.prod='1';
+    if(s==='prod'&&!st.prod)st.redes=null;
+    render()})});
+  cbs.forEach(function(b){b.addEventListener('click',function(){var c=COMBOS[b.dataset.combo];Object.keys(c).forEach(function(s){st[s]=c[s]});render()})});
+  pays.forEach(function(p){p.addEventListener('click',function(){st.pay=p.dataset.pay;render()})});
+  v90.addEventListener('click',function(){st.v90=!st.v90;render()});
+  function render(){
+    ops.forEach(function(o){o.classList.toggle('sel',st[o.dataset.svc]===o.dataset.id)});
+    cbs.forEach(function(b){var c=COMBOS[b.dataset.combo];b.classList.toggle('sel',Object.keys(c).every(function(s){return st[s]===c[s]||(!c[s]&&(!st[s]||st[s]==='0'))}))});
+    pays.forEach(function(x){x.classList.toggle('sel',x.dataset.pay===st.pay)});v90.classList.toggle('sel',st.v90);
+    var ant=st.pay==='ant',sf=0,sa=0;SET.forEach(function(x,i){sf+=x.full;sa+=x.ant;document.getElementById('st'+(i+1)).textContent=fmt(ant?x.ant:x.full)});
+    document.getElementById('setupAnt').textContent=fmt(sa)+' + IVA';document.getElementById('setupFull').textContent=fmt(sf)+' + IVA';
+    var v=ant?V90.ant:V90.full;document.getElementById('v90amt').textContent=fmt(v)+' + IVA';
+    var m=0,items=[];
+    ['pant','prod','redes','mail'].forEach(function(s){if(st[s]&&st[s]!=='0'){var c=card(s,st[s]),x=+c.dataset.v,nm=c.querySelector('.nm').textContent;m+=x;items.push({t:SVC[s]+' · '+nm,v:x})}});
+    var hasMonthly=items.length>0,hasPant=!!(st.pant&&st.pant!=='0'),uni=[];
+    if(hasMonthly)SET.forEach(function(x){if(!x.pant||hasPant)uni.push({t:x.n,v:ant?x.ant:x.full})});
+    var setup=uni.reduce(function(a,x){return a+x.v},0);
+    var ul=document.getElementById('sumList'),h='';
+    if(uni.length){h+='<li class="g">1 · Pago único ('+(ant?'100% anticipado':'50% + 50%')+')</li>';uni.forEach(function(it){h+='<li><span>'+it.t+'</span><b>'+fmt(it.v)+'</b></li>'})}
+    if(hasMonthly){h+='<li class="g">2 · Por mes</li>';items.forEach(function(it){h+='<li><span>'+it.t+'</span><b>'+fmt(it.v)+'</b></li>'})}
+    if(st.v90){h+='<li class="g">3 · Proyecto aparte</li><li><span>Video 90 años</span><b>'+fmt(v)+'</b></li>'}
+    ul.innerHTML=h;document.getElementById('sumEmpty').style.display=(hasMonthly||st.v90)?'none':'block';
+    document.getElementById('sumMonth').innerHTML=fmt(m)+' <small>+ IVA</small>';
+    document.getElementById('sumSetup').innerHTML=hasMonthly?fmt(setup)+' <small>+ IVA</small>':'$0';
+    document.getElementById('sumV90').innerHTML=st.v90?fmt(v)+' <small>+ IVA</small>':'No incluido';
+    document.getElementById('sumUsd').textContent=m?'Referencia: ≈ USD '+Math.round(m/1500).toLocaleString('es-AR')+' por mes a $1.500 por dólar.':'';
+    var body='Hola Florencia,\n\nQueremos avanzar con la propuesta de Popcorn para Corporación Médica Sanatorio (trimestre de prueba marzo-mayo 2027):\n\n';
+    if(uni.length){body+='PAGO ÚNICO ('+(ant?'100% anticipado':'50% al inicio + 50% al finalizar')+')\n';uni.forEach(function(it){body+='• '+it.t+': '+fmt(it.v)+' + IVA\n'});body+='\n'}
+    if(hasMonthly){body+='POR MES\n';items.forEach(function(it){body+='• '+it.t+': '+fmt(it.v)+' + IVA\n'});body+='\n'}
+    if(st.v90)body+='PROYECTO APARTE\n• Video 90 años: '+fmt(v)+' + IVA (aprobación hasta el 27/11/2026)\n';
+    body+='\nQuedamos atentos para coordinar el kickoff.\n';
+    var hr='mailto:florencia@somospopcorn.com?cc=demianlinet@somospopcorn.com&subject='+encodeURIComponent('Propuesta Corporación Médica Sanatorio')+'&body='+encodeURIComponent(body);
+    document.getElementById('mailto').href=hr;document.getElementById('mailto2').href=hr}
+  render();
+})();
+</script>
+</body>
+</html>
