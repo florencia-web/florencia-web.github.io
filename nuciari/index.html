@@ -428,6 +428,38 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .subt{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-top:44px;letter-spacing:-.01em}
 .subt small{display:block;font-family:var(--font-text);font-weight:500;font-size:.9rem;color:rgba(18,18,18,.6);letter-spacing:0;margin-top:4px}
 
+
+/* casos y trabajos */
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.caso .reel{background-size:cover;background-position:center}
+.caso h3{font-size:1.25rem;margin:18px 0 6px}
+.caso p{font-size:.95rem;color:var(--w-65)}
+.caso-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.caso .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--w-80);background:transparent}
+.work .shots.two img{object-position:center top;height:300px}
+.works{display:grid;gap:22px;margin-top:44px}
+.work{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:26px;padding:24px;transition:all .35s var(--ease)}
+.work:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.work .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.work h3{font-size:1.5rem;margin:6px 0 8px}
+.work p{font-size:.93rem;color:var(--w-80)}
+.work .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.work .shots.two{grid-template-columns:repeat(2,1fr)}
+.work .shots img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.work .vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.work .vids .reel{border-radius:16px}
+.work .vids .play{width:62px;height:62px;box-shadow:0 0 0 9px rgba(116,250,227,.15)}
+.work .vids .word{left:16px;bottom:12px;font-size:1.3rem}
+@media (max-width:600px){.work .vids{grid-template-columns:1fr}}
+.bridge{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:22px;padding:22px 28px}
+.bridge b{font-family:var(--font-display);font-weight:800;font-size:1.15rem}
+.bridge p{font-size:.95rem}
+.rs-start{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;background:var(--aqua);color:var(--violeta-900);border-radius:16px;padding:14px 20px}
+.rs-start[hidden]{display:none}
+.rs-start span{font-size:.92rem;font-weight:500}
+.rs-start b{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+@media (max-width:980px){.casos,.work{grid-template-columns:1fr}.work .shots img{height:200px}}
+@media (max-width:600px){.bridge{grid-template-columns:1fr}.work .shots{grid-template-columns:repeat(2,1fr)}.work .shots img:nth-child(3){display:none}}
 /* pauta */
 .audit{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
 .checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -521,7 +553,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .nets-table td{padding:13px 20px;border-bottom:1px solid rgba(18,18,18,.06);color:rgba(18,18,18,.8)}
 .nets-table td:first-child{font-weight:700;color:var(--tinta)}
 .nets-table tr:last-child td{border-bottom:0}
-.prods{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
 .prod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);display:flex;flex-direction:column;transition:all .3s var(--ease)}
 .prod.on{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.14)}
 .prod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
@@ -533,6 +565,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .prod .unit small{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
 .prod .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--papel);border-radius:14px;padding:10px 12px}
 .prod .qty>span{font-size:.86rem;font-weight:700;color:var(--tinta)}
+.prod .vol{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--violeta);background:rgba(88,13,159,.07);border-radius:10px;padding:7px 10px}
 .prod .sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.84rem;color:rgba(18,18,18,.6)}
 .prod .sub b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:rgba(18,18,18,.35)}
 .prod.on .sub b{color:var(--violeta)}
@@ -592,7 +625,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div>
         <div class="eyebrow r">Propuesta comercial · Confidencial</div>
         <h1 class="h-xl r d1"><span class="light">Que las redes de</span> <span class="hl">Nuciari</span> <span class="it">se vean como trabaja el corralón.</span></h1>
-        <p class="hero-sub r d2">Un equipo de estrategia y contenido que planifica, produce y mide las redes orgánicas, para que el área de marketing deje de sostenerlas a pulmón y el contenido empuje la meta de 2027: duplicar la venta online.</p>
+        <p class="hero-sub r d2">Un equipo de estrategia y contenido que planifica, produce y mide las redes orgánicas, para que el contenido tenga sistema, se vea profesional y empuje la meta de 2027: duplicar la venta online.</p>
         <div class="hero-tags r d3">
           <span class="pill aq">Estrategia y planificación</span>
           <span class="pill vc">Producción de contenido</span>
@@ -623,7 +656,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
     <div class="eyebrow r">Lo que entendimos</div>
     <h2 class="h-lg r d1" style="max-width:21ch">El contenido funciona. <span class="hl">Falta el sistema</span> <span class="it">que lo sostenga.</span></h2>
     <div class="understood">
-      <div class="u r d1"><div class="k">70% <small>→ 30%</small></div><h4>El tiempo de marketing</h4><p>Hoy las redes se llevan la mayor parte de la semana del área. El objetivo es bajar a un 30% y liberar tiempo para pauta, ventas y el salón.</p></div>
+      <div class="u r d1"><div class="k">Calidad</div><h4>Más calidad que cantidad</h4><p>Que cada pieza se vea profesional y haga lo que ningún corralón de la zona hace, sin perder el humor que ya funciona.</p></div>
       <div class="u r d2"><div class="k">×2</div><h4>La meta de 2027</h4><p>La gerencia quiere duplicar la facturación online. Para invertir más en digital, necesita ver el retorno con datos.</p></div>
       <div class="u r d3"><div class="k">Enero</div><h4>El primer mes con datos</h4><p>Desde hace pocas semanas el CRM registra de dónde viene cada venta. En enero va a estar el primer mes completo para medir.</p></div>
       <div class="u r d1"><div class="k">2</div><h4>Sucursales, dos públicos</h4><p>Paso del Rey, más barrial. General Rodríguez, rodeada de countries. Y una cartera que va de la constructora grande al particular que arregla su casa.</p></div>
@@ -800,11 +833,11 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 <section id="metodo" class="m-profundo" data-label="Cómo trabajamos">
   <div class="wrap">
     <div class="eyebrow r">Cómo trabajamos</div>
-    <h2 class="h-lg r d1" style="max-width:22ch">Un proceso que libera <span class="hl">el 70% del tiempo</span> <span class="it">sin perder el control.</span></h2>
+    <h2 class="h-lg r d1" style="max-width:22ch">Un proceso <span class="hl">planificado</span> <span class="it">de punta a punta.</span></h2>
     <div class="pipe r d2">
       <div class="node"><span class="when">Cada 2 semanas</span><h4>Planificación</h4><p>Reunión fija con marketing para cerrar el calendario de las dos semanas siguientes.</p></div>
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node"><span class="when">Antes de grabar</span><h4>Guiones</h4><p>Los escribe Popcorn. Marketing solo revisa y aprueba.</p></div>
+      <div class="node"><span class="when">Antes de grabar</span><h4>Guiones</h4><p>Se trabajan en conjunto con marketing antes de cada jornada.</p></div>
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="node"><span class="when">En sucursal y en obra</span><h4>Producción</h4><p>Jornadas en las sucursales y visitas a obra, según la producción que elijan.</p></div>
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
@@ -828,6 +861,56 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
   <div class="sfoot"><span>Metodología Popcorn</span><span class="num">07 — Cómo trabajamos</span></div>
 </section>
 
+<!-- CASOS DE ÉXITO -->
+<section id="casos" class="m-negro" data-label="Casos de éxito">
+  <div class="ghost" aria-hidden="true">Casos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Casos de éxito</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Lo cuentan <span class="hl">nuestros clientes.</span></h2>
+    <p class="lead r d2">Dos marcas con las que trabajamos hace tiempo cuentan, en primera persona, cómo es trabajar con Popcorn.</p>
+    <div class="casos">
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=JR5h0oaR02k&amp;list=PLzcpuXtX6jpzTR0vkFy3nmwVI_-3dGGUQ" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/JR5h0oaR02k/hqdefault.jpg')" aria-label="Ver en YouTube: Kanji"><img class="poster" src="https://i.ytimg.com/vi/JR5h0oaR02k/maxresdefault.jpg" alt="Kanji" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Hablemos con Popcorn · Cápsula 3</small>Kanji</span></a>
+      <h3>Kanji · Electrodomésticos</h3><p>Marca de consumo masivo con la que trabajamos estrategia, manual de marca, redes, web y producción de contenido de producto.</p><div class="caso-tags"><span class="chip">Estrategia</span><span class="chip">Redes</span><span class="chip">Producción</span></div>
+    </div>
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=hOMG5IP7TNE&amp;list=PLzcpuXtX6jpyLz6ep8blMsI2AlBtJibhW" target="_blank" rel="noopener" style="background-image:url('https://i.ytimg.com/vi/hOMG5IP7TNE/hqdefault.jpg')" aria-label="Ver en YouTube: Hospital Universitario Austral"><img class="poster" src="https://i.ytimg.com/vi/hOMG5IP7TNE/maxresdefault.jpg" alt="Hospital Universitario Austral" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Hablemos con Popcorn · Cápsula 6</small>Hospital Universitario Austral</span></a>
+      <h3>Hospital Universitario Austral</h3><p>Contenidos para la cartelería digital y la comunicación interna del hospital. En la cápsula, su gerente de Comunicación cuenta cómo es el trabajo en conjunto.</p><div class="caso-tags"><span class="chip">Contenido</span><span class="chip">Planificación</span><span class="chip">Comunicación interna</span></div>
+    </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Clientes que nos eligen</span><span class="num">08 — Casos</span></div>
+</section>
+
+<!-- TRABAJOS REALIZADOS -->
+<section id="trabajos" class="m-violeta" data-label="Trabajos">
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Trabajos realizados</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Planta, producto, redes y video. <span class="it">Hechos por Popcorn.</span></h2>
+    <div class="works">
+      <div class="work r">
+        <div><span class="tag">Industria · Packaging flexible</span><h3>Bolsaflex</h3><p>Fotografía de planta y de producto para su web y sus redes: las máquinas, la gente y el producto terminado, contados con calidad.</p></div>
+        <div class="shots"><img src="img/bolsaflex-confeccion.jpg" alt="Bolsaflex, área de confección" loading="lazy"><img src="img/bolsaflex-laminacion.jpg" alt="Bolsaflex, operario en laminación" loading="lazy"><img src="img/bolsaflex-producto.jpg" alt="Bolsaflex, foto de producto" loading="lazy"></div>
+      </div>
+      <div class="work r">
+        <div><span class="tag">Servicios · Mudanzas internacionales</span><h3>Transpack</h3><p>Identidad de marca, línea gráfica de redes y anuncios. Piezas que explican un servicio complejo de forma simple y cercana.</p></div>
+        <div class="shots"><img src="img/transpack-post1.jpg" alt="Transpack, publicación sobre relocation" loading="lazy"><img src="img/transpack-post2.jpg" alt="Transpack, publicación de marca" loading="lazy"><img src="img/transpack-post3.jpg" alt="Transpack, publicación sobre mudanzas internacionales" loading="lazy"></div>
+      </div>
+      <div class="work r">
+        <div><span class="tag">Consumo · Electrodomésticos</span><h3>Kanji</h3><p>Historias y piezas de producto para redes, sobre su manual de marca. El formato que en Nuciari sale todos los días.</p></div>
+        <div class="shots two"><img src="img/kanji-story1.jpg" alt="Kanji, historia de producto T-Mate" loading="lazy"><img src="img/kanji-story2.jpg" alt="Kanji, historia de producto mixer" loading="lazy"></div>
+      </div>
+      <div class="work work-video r">
+        <div><span class="tag">Producción audiovisual</span><h3>Videos de marca</h3><p>Un lanzamiento de marca para Esab y un video institucional para Libus, de la idea al rodaje y la edición. Es el mismo equipo que haría el video de fin de año de Nuciari.</p></div>
+        <div class="vids"><a class="reel" href="https://www.youtube.com/watch?v=k_DQc9Jpurk&amp;list=PLzcpuXtX6jpyCUDvgxizCvaYCnA9GfmH5" target="_blank" rel="noopener" aria-label="Ver en YouTube: Esab"><img class="poster" src="https://i.ytimg.com/vi/k_DQc9Jpurk/maxresdefault.jpg" alt="Esab" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Lanzamiento de marca</small>Esab</span></a><a class="reel" href="https://www.youtube.com/watch?v=-wWuVl2vQSk&amp;list=PLzcpuXtX6jpyCUDvgxizCvaYCnA9GfmH5" target="_blank" rel="noopener" aria-label="Ver en YouTube: Libus"><img class="poster" src="https://i.ytimg.com/vi/-wWuVl2vQSk/maxresdefault.jpg" alt="Libus" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Video institucional</small>Libus</span></a></div>
+      </div>
+    </div>
+    <div class="bridge r"><b>Lo mismo, en Nuciari.</b><p>Lo que hicimos en una planta industrial es lo que proponemos para el depósito, la logística y las obras de Nuciari: mostrar la gente y el trabajo que hay detrás de cada entrega.</p></div>
+  </div>
+  <div class="sfoot"><span>Portfolio Popcorn</span><span class="num">09 — Trabajos</span></div>
+</section>
+
 <!-- 9 · PLANES -->
 <section id="planes" class="m-papel" data-label="Inversión">
   <div class="wrap">
@@ -837,11 +920,11 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 
     <div class="subt r">1. Gestión de redes<small>Fee mensual. Elijan uno: incluye estrategia, planificación, guiones, diseño, edición, publicación y reportes.</small></div>
     <div class="plans2 r d3" id="plans">
-      <div class="plan" data-plan="Plan A · Producción Popcorn" data-price="1924000" role="radio" aria-checked="false" tabindex="0">
+      <div class="plan" data-plan="Plan A · Producción Popcorn" data-price="2500000" role="radio" aria-checked="false" tabindex="0">
         <span class="rb"></span>
         <span class="name">Plan A</span>
         <h3>Producción Popcorn</h3>
-        <p class="desc">Todo el material lo graba Popcorn en las jornadas de producción que elijan. Marketing aprueba y se ocupa de otras cosas.</p>
+        <p class="desc">Todo el material lo graba Popcorn en las jornadas de producción que elijan. Marketing revisa y aprueba.</p>
         <ul class="inc">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>14 publicaciones por mes en Instagram</b>: 10 reels y 4 carruseles.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 14 en Facebook</b>, adaptadas a su rol: promo, servicio y compra online.</span></li>
@@ -850,9 +933,9 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación cada dos semanas, guiones de cada jornada, textos, diseño y publicación.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Tablero en vivo, reporte mensual con las 3 mejores y las 3 peores piezas, benchmark de la zona y lectura trimestral para la gerencia.</span></li>
         </ul>
-        <div class="price">$1.924.000<small>por mes + IVA</small></div>
+        <div class="price">$2.500.000<small>por mes + IVA</small></div>
       </div>
-      <div class="plan" data-plan="Plan B · Material compartido" data-price="1614000" role="radio" aria-checked="false" tabindex="0">
+      <div class="plan" data-plan="Plan B · Material compartido" data-price="2100000" role="radio" aria-checked="false" tabindex="0">
         <span class="rb"></span>
         <span class="name">Plan B</span>
         <h3>Material compartido</h3>
@@ -865,7 +948,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación cada dos semanas, textos, diseño y publicación.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Tablero en vivo, reporte mensual, benchmark de la zona y lectura trimestral para la gerencia.</span></li>
         </ul>
-        <div class="price">$1.614.000<small>por mes + IVA</small></div>
+        <div class="price">$2.100.000<small>por mes + IVA</small></div>
       </div>
     </div>
 
@@ -882,26 +965,21 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </table>
     </div>
 
-    <div class="subt r">2. Producción<small>Elijan cuántas jornadas quieren por mes. Como referencia: hoy graban una media jornada por semana (4 por mes) y visitan una obra por mes. Todos los valores incluyen la movilidad desde CABA.</small></div>
+    <div class="subt r">2. Producción<small>Elijan cuántas jornadas quieren por mes. Como referencia: hoy graban una media jornada por semana (4 por mes) y visitan una obra por mes. Todos los valores incluyen la movilidad desde CABA. El material de cada jornada y de cada visita se produce y se aprovecha dentro del Plan A o B elegido.</small></div>
     <div class="prods r d2">
-      <div class="prod" data-key="p1" data-name="Jornada en sucursal (medio día)" data-unit="jornada" data-units="jornadas" data-price="1113000">
-        <span class="tag">Medio día</span><h4>Jornada en sucursal</h4>
-        <ul><li>Guion previo, aprobado por marketing.</li><li>4 horas en una sucursal con el equipo de producción de Popcorn, celular con estabilizador y micrófonos.</li><li>Entrega: hasta 5 videos editados, material para historias y 15 fotos, en 5 días hábiles.</li><li>Movilidad incluida.</li></ul>
-        <div class="unit">$1.113.000 <small>cada jornada + IVA</small></div>
+      <div class="prod" data-key="p1" data-vol="1" data-max="3" data-name="Media jornada en sucursal (hasta 4 hs)" data-unit="jornada" data-units="jornadas" data-price="1249000">
+        <span class="tag">Hasta 4 hs</span><h4>Media jornada en sucursal</h4>
+        <ul><li>Guiones entregados por marketing y trabajados en conjunto.</li><li>Hasta 4 horas en una sucursal con el equipo de producción de Popcorn, celular con estabilizador y micrófonos.</li><li>Entrega: hasta 5 videos editados, material para historias y 15 fotos.</li><li>Movilidad incluida.</li></ul>
+        <div class="unit">$1.249.000 <small>cada jornada + IVA</small></div>
+        <div class="vol">2 jornadas por mes: 15% de descuento · 3: 20% (máximo 3 por mes)</div>
         <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
         <div class="sub">Subtotal por mes <b class="st">$0</b></div>
       </div>
-      <div class="prod" data-key="p2" data-name="Jornada completa en las dos sucursales" data-unit="jornada" data-units="jornadas" data-price="1651000">
-        <span class="tag">Día completo</span><h4>Jornada en las dos sucursales</h4>
-        <ul><li>Guiones previos, aprobados por marketing.</li><li>8 horas entre Paso del Rey y General Rodríguez, con el equipo de producción de Popcorn.</li><li>Entrega: hasta 10 videos editados, material para historias y 30 fotos, en 5 días hábiles.</li><li>Movilidad incluida.</li></ul>
-        <div class="unit">$1.651.000 <small>cada jornada + IVA</small></div>
-        <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
-        <div class="sub">Subtotal por mes <b class="st">$0</b></div>
-      </div>
-      <div class="prod" data-key="p3" data-name="Visita a obra con drone" data-unit="visita" data-units="visitas" data-price="2293000">
+      <div class="prod" data-key="p3" data-vol="1" data-max="3" data-name="Visita a obra con drone" data-unit="visita" data-units="visitas" data-price="1800000">
         <span class="tag">Medio día en obra</span><h4>Visita a obra con drone</h4>
-        <ul><li>Coordinación con el estudio o la constructora y guion de la entrevista.</li><li>Medio día en obra con camarógrafo, content creator y drone con operador.</li><li>Entrega: 1 video principal, 2 cortes para redes, tomas aéreas y fotos.</li><li>Movilidad y seguros incluidos. Si llueve, se reprograma.</li></ul>
-        <div class="unit">$2.293.000 <small>cada visita + IVA</small></div>
+        <ul><li>Medio día en obra con camarógrafo y drone con operador.</li><li>El material se produce para el Plan A o B y se aprovecha en sus publicaciones.</li></ul>
+        <div class="unit">$1.800.000 <small>cada visita + IVA</small></div>
+        <div class="vol">2 visitas por mes: 15% de descuento · 3: 20% (máximo 3 por mes)</div>
         <div class="qty"><span>Visitas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una visita">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una visita">+</button></div></div>
         <div class="sub">Subtotal por mes <b class="st">$0</b></div>
       </div>
@@ -937,9 +1015,9 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="mod" data-mod="TikTok con estrategia propia" data-freq="mes" data-price="763000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Redes · mensual</span><h4>TikTok con estrategia propia</h4>
         <ul><li>Estrategia propia para la red, distinta de la de Instagram.</li><li><b>8 videos nativos por mes</b> (2 por semana), con el equipo como protagonista.</li><li>Tendencias y audios del momento, edición y publicación.</li><li>Se graban en las jornadas de producción contratadas.</li><li>Medición de reproducciones, seguidores nuevos y visitas al perfil.</li></ul>
         <div class="mp">$763.000<small>por mes + IVA</small></div></div>
-      <div class="mod" data-mod="Video institucional de fin de año" data-freq="uni" data-price="3975000" data-price2="4098000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Producción · pago único</span><h4>Video institucional de fin de año</h4>
+      <div class="mod" data-mod="Video institucional de fin de año" data-freq="uni" data-price="3400000" data-price2="3505000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Producción · pago único</span><h4>Video institucional de fin de año</h4>
         <ul><li>Idea, guion y dirección de arte.</li><li>1 jornada de rodaje con camarógrafo, dirección y drone.</li><li>Edición, color y gráfica.</li><li>Versión para la pantalla de la sucursal de Rodríguez y versión para redes.</li><li>Seguros, catering y movilidad incluidos. La locución profesional se cotiza aparte.</li></ul>
-        <div class="mp">$3.975.000<small>100% anticipado · o $4.098.000 en 50/50 · + IVA</small></div></div>
+        <div class="mp">$3.400.000<small>100% anticipado · o $3.505.000 en 50/50 · + IVA</small></div></div>
       <div class="mod" data-mod="Influencers y proveedores" data-freq="uni" data-price="592000" data-price2="611000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Alianzas · por acción</span><h4>Influencers y proveedores</h4>
         <ul><li>Relevamiento de 6 a 8 perfiles con audiencia real en la zona oeste.</li><li>Terna recomendada con datos: público, interacción y antecedentes.</li><li>Negociación de caché o canje, brief y guion.</li><li>Coordinación de la grabación en sucursal, con Peirano o Knauf si suma.</li><li>Revisión antes de publicar y reporte de consultas con link o código propio.</li><li>El caché o canje del perfil se paga aparte.</li></ul>
         <div class="mp">$592.000<small>100% anticipado · o $611.000 en 50/50 · + IVA</small></div></div>
@@ -959,7 +1037,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
     </div>
     <p class="fine r">Todos los valores son en pesos y + IVA. Los servicios mensuales (plan, producción, consultoría de pauta y TikTok) se abonan por mes adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. La inversión en medios de Meta y Google y los cachés o canjes de influencers los paga Nuciari directamente. Propuesta válida hasta el 06/12/2026.</p>
   </div>
-  <div class="sfoot"><span>Planes, producción y módulos</span><span class="num">08 — Inversión</span></div>
+  <div class="sfoot"><span>Planes, producción y módulos</span><span class="num">10 — Inversión</span></div>
 </section>
 
 <!-- 10 · PAUTA -->
@@ -984,7 +1062,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </div>
     </div>
   </div>
-  <div class="sfoot"><span>Módulo opcional · auditoría y consultoría</span><span class="num">09 — Pauta</span></div>
+  <div class="sfoot"><span>Módulo opcional · auditoría y consultoría</span><span class="num">11 — Pauta</span></div>
 </section>
 
 <!-- 11 · MEDICIÓN -->
@@ -1008,7 +1086,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </div>
     </div>
   </div>
-  <div class="sfoot"><span>Medición</span><span class="num">10 — Resultados</span></div>
+  <div class="sfoot"><span>Medición</span><span class="num">12 — Resultados</span></div>
 </section>
 
 <!-- 12 · ETAPAS -->
@@ -1024,7 +1102,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="stage r d4"><span class="when">Meses 5 y 6</span><h3>Escalar</h3><p>Sumamos TikTok si se elige el módulo y llevamos el informe semestral a la gerencia.</p><div class="gate"><b>Para la gerencia</b>Datos para decidir la inversión del segundo semestre.</div></div>
     </div>
   </div>
-  <div class="sfoot"><span>Hoja de ruta</span><span class="num">11 — Etapas</span></div>
+  <div class="sfoot"><span>Hoja de ruta</span><span class="num">13 — Etapas</span></div>
 </section>
 
 <!-- 13 · ALCANCE -->
@@ -1059,7 +1137,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="who r d4"><h4><span style="background:var(--aqua-deep)"></span>Popcorn aporta</h4><ul><li>Un equipo con estrategia, creatividad, producción y diseño</li><li>Una persona de contacto que conoce la cuenta</li><li>El calendario cerrado con anticipación</li><li>Reportes con lectura y próximos pasos</li><li>Propuestas para hacer lo que nadie del rubro hace</li></ul></div>
     </div>
   </div>
-  <div class="sfoot"><span>Transparencia comercial</span><span class="num">12 — Alcance</span></div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">14 — Alcance</span></div>
 </section>
 
 <!-- 14 · POR QUÉ POPCORN -->
@@ -1090,7 +1168,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </div>
     </div>
   </div>
-  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">13 — Por qué Popcorn</span></div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">15 — Por qué Popcorn</span></div>
 </section>
 
 <!-- 15 · PRÓXIMOS PASOS -->
@@ -1105,7 +1183,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="step r d4"><div class="k">04</div><h4>Primer calendario</h4><p>Puesta a punto, primera jornada de producción y las primeras dos semanas de contenido aprobadas.</p></div>
     </div>
   </div>
-  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">14 — Próximos pasos</span></div>
+  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">16 — Próximos pasos</span></div>
 </section>
 
 <!-- 16 · CIERRE -->
@@ -1154,13 +1232,13 @@ function refresh(){
   const mes=[],uni=[],bim=[];let uni2=0;
   if(P)mes.push([P.dataset.plan,+P.dataset.price]);
   prods.forEach(p=>{
-    const q=qty(p),v=q*p.dataset.price;
+    const q=qty(p),dsc=p.dataset.vol?(q>=3?.2:q===2?.15:0):0,v=q*p.dataset.price*(1-dsc);
     p.classList.toggle('on',q>0);
     p.querySelector('.st').textContent=fmt(v);
     p.querySelector('[data-d="-1"]').disabled=q===0;
-    if(q)mes.push([p.dataset.name+' × '+q,v]);
+    if(q)mes.push([p.dataset.name+' × '+q+(dsc?' (−'+Math.round(dsc*100)+'%)':''),v]);
   });
-  if(P){uni.push(['Arranque · puesta a punto',ARR]);uni2+=ARR2;}
+  uni.push(['Arranque · puesta a punto (se paga una sola vez)',ARR]);uni2+=ARR2;
   mods.filter(m=>m.classList.contains('sel')).forEach(m=>{
     const v=+m.dataset.price,f=m.dataset.freq;
     if(f==='mes')mes.push([m.dataset.mod,v]);
@@ -1195,7 +1273,7 @@ function refresh(){
 plans.forEach((p,i)=>{const pick=()=>{pickPlan(i);refresh();};
   p.addEventListener('click',pick);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
 prods.forEach(p=>p.querySelectorAll('.stepper button').forEach(b=>b.addEventListener('click',()=>{
-  p.querySelector('.q').textContent=Math.max(0,Math.min(8,qty(p)+(+b.dataset.d)));refresh();})));
+  p.querySelector('.q').textContent=Math.max(0,Math.min(+(p.dataset.max||8),qty(p)+(+b.dataset.d)));refresh();})));
 mods.forEach(m=>{const tg=()=>{m.classList.toggle('sel');m.setAttribute('aria-checked',m.classList.contains('sel'));refresh();};
   m.addEventListener('click',tg);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
 refresh();
