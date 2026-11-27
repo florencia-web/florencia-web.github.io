@@ -76,6 +76,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
 .cap.a{background:var(--aqua);color:var(--violeta)}
 .cap.v{background:var(--violeta-900);color:var(--aqua)}
 .cap.w{background:#fff;color:var(--violeta)}
+.ct-caps{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ct-caps .cap{position:static}
 .ghost{position:absolute;font-family:var(--fd);font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:-.05em}
 .paper .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
 .rombos{position:absolute;width:300px;height:300px;opacity:.14;background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000,transparent 70%);mask-image:radial-gradient(circle,#000,transparent 70%)}
@@ -401,6 +402,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
 .vids{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
 .vid{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;color:#fff;text-align:left;aspect-ratio:16/10}
 .vid.big{grid-row:span 2;aspect-ratio:auto}
+.vid.wide{grid-column:span 2}
 .vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .9s var(--ease),opacity .4s}
 .vid:hover img{transform:scale(1.05);opacity:1}
 .vid .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 10px rgba(116,250,227,.22);display:flex;align-items:center;justify-content:center;transition:transform .3s}
@@ -539,6 +541,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
   .hero-l{width:100%;padding:150px 40px 40px}
   #hero{flex-direction:column}
   .hero-r{position:relative;right:auto;top:auto;bottom:auto;transform:none;width:calc(100% + 40px);max-width:none;margin:0 0 110px auto}
+  .hero-r .cap.a{left:12px!important}
   .prodstage{height:min(80vw,560px)}
   .ctx,.zona,.idea-grid,.head2,.how,.carts,.aiv{grid-template-columns:1fr;gap:44px}
   .map{margin:0 auto}
@@ -572,7 +575,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
   .vs-row .them{padding-bottom:6px}
   .splitx{grid-template-columns:1fr;gap:8px}
   .split div small{display:none}
-  .vids{grid-template-columns:1fr}.vid.big{grid-row:auto;aspect-ratio:16/10}
+  .vids{grid-template-columns:1fr}.vid.big{grid-row:auto;aspect-ratio:16/10}.vid.wide{grid-column:auto}
   .ct-hero,.xp-hero{padding:110px 16px 60px}.ct-body,.xp-body{padding:70px 16px 90px}
   #cierre{padding:120px 16px 60px}
   .team div{grid-template-columns:1fr;gap:2px}
@@ -989,11 +992,11 @@ section{position:relative;padding:120px 40px;overflow:hidden}
 <section id="contenido" data-label="Contenido y producción">
   <div class="ct-hero">
     <img src="img/rodaje-camara.jpg" alt="Rodaje de Popcorn">
-    <span class="cap a" style="right:12%;top:26%">Fábrica</span><span class="cap v" style="right:24%;top:40%">Producto</span><span class="cap w" style="right:9%;top:54%">Comercios</span>
-    <div class="wrap">
+        <div class="wrap">
       <div class="eyebrow r">Contenido y producción</div>
       <h2 class="t-xl r d1" style="max-width:860px"><span class="reg">Una marca que se llama Real</span> <span class="hl">tiene que mostrarse</span> <span class="it">real.</span></h2>
       <p class="lead r d2" style="margin-top:20px">Tu diferencial es algo que se puede filmar: la fábrica, la esencia, el producto que dura y los comercios que lo venden. Ese material alimenta todo lo demás: pauta, redes, web y kit.</p>
+      <div class="ct-caps r d3"><span class="cap a">Fábrica</span><span class="cap v">Producto</span><span class="cap w">Comercios</span></div>
     </div>
   </div>
   <div class="ct-body">
@@ -1058,7 +1061,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
         <button class="vid big r d1" data-yt="ygXRXNBMte8" aria-label="Reel de rodajes Popcorn"><img src="img/reel-rodajes.jpg" alt="" loading="lazy" style="opacity:1"><span class="play" style="top:62%"></span></button>
         <button class="vid r d2" data-yt="e5PzUpTQTl8"><img src="img/video-bolsaflex.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Bolsaflex</b>Institucional de manufactura</span></button>
         <button class="vid r d3" data-yt="k_DQc9Jpurk"><img src="img/video-esab.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>ESAB</b>Lanzamiento de marca</span></button>
-        <button class="vid r d4" data-yt="q8NeP77_fKM" style="grid-column:span 2"><img src="img/reel-animacion.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Reel de animación</b>Motion para pauta y redes</span></button>
+        <button class="vid wide r d4" data-yt="q8NeP77_fKM"><img src="img/reel-animacion.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Reel de animación</b>Motion para pauta y redes</span></button>
       </div>
     </div>
   </div>
