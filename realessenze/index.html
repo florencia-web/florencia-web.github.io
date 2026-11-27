@@ -1,0 +1,1404 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Essenze · Propuesta Popcorn</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Aromas que perduran. Clientes que vuelven. · Propuesta Popcorn">
+<meta property="og:description" content="Plan de crecimiento por etapas para Real Essenze: medición, base de clientes, pauta, web B2B/B2C, contenido y recompra.">
+<meta property="og:image" content="https://propuestas.somospopcorn.com/realessenze/img/re-difusores.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.09);
+  --maxw:1200px;--ease:cubic-bezier(.22,.61,.36,1);
+  --fd:'Public Sans',Inter,system-ui,sans-serif;--ft:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:#fff;font-family:var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--fd);font-style:normal;font-weight:800}
+em,i{font-style:normal}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+body::after{content:'';position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;transition:all .4s var(--ease);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.topbar.scrolled{background:rgba(26,3,47,.82);backdrop-filter:blur(14px);padding:11px 40px}
+.topbar .logo-pic{height:24px;width:auto;opacity:0;transition:opacity .4s}
+.topbar.scrolled .logo-pic{opacity:1}
+.topcta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:all .4s}
+.topbar.scrolled .topcta{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
+.dots a.active{background:var(--aqua);transform:scale(1.5)}
+.dots.on-light a{background:rgba(18,18,18,.22)}.dots.on-light a.active{background:var(--violeta)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--violeta-950);color:#fff;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span{opacity:1}
+
+/* base */
+section{position:relative;padding:120px 40px;overflow:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.paper{background:var(--papel);color:var(--tinta)}
+.dark{background:var(--negro)}
+.deep{background:var(--violeta-950)}
+.vio{background:linear-gradient(160deg,var(--violeta-grad-1),var(--violeta) 55%,var(--violeta-grad-2))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.paper .eyebrow{color:var(--violeta)}
+.t-xxl{font-size:clamp(3rem,8.4vw,7.6rem);line-height:.92;letter-spacing:-.04em}
+.t-xl{font-size:clamp(2.3rem,5.4vw,4.8rem);line-height:.96;letter-spacing:-.035em}
+.t-lg{font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1;letter-spacing:-.025em}
+.reg{font-weight:400}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .12em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;font-weight:700;color:var(--aqua)}
+.paper .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.65;color:var(--w-80);max-width:640px}
+.paper .lead{color:rgba(18,18,18,.72)}
+.small{font-size:.82rem;color:var(--w-45)}
+.paper .small{color:rgba(18,18,18,.5)}
+.src{font-size:.74rem;color:var(--w-65);margin-top:14px;line-height:1.5}
+.paper .src{color:rgba(18,18,18,.66)}
+.pillx{display:inline-block;border-radius:999px;padding:.32em .95em;font-family:var(--fd);font-weight:800;line-height:1.1}
+.cap{position:absolute;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap;z-index:4}
+.cap.a{background:var(--aqua);color:var(--violeta)}
+.cap.v{background:var(--violeta-900);color:var(--aqua)}
+.cap.w{background:#fff;color:var(--violeta)}
+.ghost{position:absolute;font-family:var(--fd);font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:-.05em}
+.paper .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;width:300px;height:300px;opacity:.14;background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000,transparent 70%);mask-image:radial-gradient(circle,#000,transparent 70%)}
+.curve{position:absolute;pointer-events:none;z-index:1}
+.curve path{fill:none;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s var(--ease)}
+.curve.in path{stroke-dashoffset:0}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end}
+.head2>*{min-width:0}
+
+/* reveal */
+.r{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.r.in{opacity:1;transform:none}
+.zoom{opacity:0;transform:scale(.92);transition:all 1.2s var(--ease)}.zoom.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+.words .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:all .8s var(--ease)}
+.words.in .w{opacity:1;transform:none}
+
+/* 01 HERO */
+#hero{min-height:100vh;padding:0;display:flex;align-items:stretch;background:linear-gradient(135deg,var(--violeta-950),var(--violeta-grad-1) 40%,var(--violeta))}
+.badge{position:absolute;top:0;left:40px;z-index:20;background:#fff;border-radius:0 0 26px 26px;padding:22px 20px 16px}
+.badge img{height:62px;width:auto}
+.hero-l{position:relative;z-index:5;width:50%;padding:150px 0 130px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero-l .ghost{font-size:22vw;top:-.08em;left:-.06em}
+.hero-kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-bottom:26px}
+.hero-t{font-size:clamp(2.8rem,5.8vw,5.8rem);line-height:.93;letter-spacing:-.045em}
+.hero-t .reg{display:block}
+.hero-sub{margin-top:28px;font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.6;color:var(--w-80);max-width:520px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:12px;color:var(--w-65)}
+.hero-meta b{color:#fff;font-weight:500}
+.hero-r{position:absolute;right:0;top:120px;bottom:96px;width:46vw;max-width:820px;z-index:3;display:flex;align-items:center}
+.prodstage{position:relative;width:100%;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:min(100%,600px)}
+.prodstage figure{position:relative;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(10,0,30,.5)}
+.prodstage figure img{width:100%;height:100%;object-fit:contain;padding:6%}
+.prodstage figure.big{grid-row:span 2;border-radius:34px 0 0 34px}
+.prodstage figure.big img{object-fit:cover;padding:0;transform:scale(1.04)}
+.prodstage figcaption{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--violeta-900);color:var(--aqua);padding:5px 11px;border-radius:999px}
+.urgent{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:18px;padding:16px 40px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;font-size:.98rem}
+.urgent .tag{background:var(--tinta);color:var(--aqua);padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.urgent .go{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.urgent .go span{width:30px;height:30px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.urgent:hover .go span{transform:translateX(5px)}
+
+/* 02 CONTEXTO */
+.ctx{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+.ctx>*{min-width:0}
+.bignum{font-family:var(--fd);font-weight:800;font-size:clamp(4rem,10.5vw,10rem);line-height:.82;letter-spacing:-.06em;color:var(--violeta)}
+.bignum small{font-size:.32em;letter-spacing:-.02em;margin-left:.1em}
+.bignum-l{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;font-weight:700;max-width:600px;margin-top:18px}
+.bignum-l .reg{color:rgba(18,18,18,.6)}
+.minis{display:flex;flex-wrap:wrap;gap:34px 46px;margin-top:46px;border-top:2px solid var(--tinta);padding-top:26px}
+.mini b{display:block;font-family:var(--fd);font-weight:800;font-size:2.1rem;line-height:1;color:var(--tinta)}
+.mini span{display:block;font-size:.88rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:200px}
+.quotes{display:flex;flex-direction:column;gap:14px}
+.quotes h3{font-size:1.15rem;margin-bottom:4px}
+.q{position:relative;background:#fff;border-radius:20px;padding:18px 20px 16px 54px;font-size:.95rem;color:rgba(18,18,18,.82)}
+.q::before{content:'“';position:absolute;left:16px;top:6px;font-family:var(--fd);font-weight:800;font-size:2.8rem;color:var(--violeta);line-height:1}
+.q b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta);margin-top:8px}
+
+/* 03 DIAGNÓSTICO */
+.cascade{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;align-items:end}
+.cs{position:relative;padding:0 18px 0 0}
+.cs .bar{border-radius:18px 18px 0 0;background:linear-gradient(180deg,var(--violeta-claro),var(--violeta));display:flex;align-items:flex-start;justify-content:center;padding-top:16px;font-family:var(--fd);font-weight:800;font-size:clamp(1.3rem,2.4vw,2.1rem);transform-origin:bottom;transform:scaleY(0);transition:transform 1.2s var(--ease)}
+.cascade.in .bar{transform:none}
+.cs:nth-child(2) .bar{transition-delay:.15s}.cs:nth-child(3) .bar{transition-delay:.3s}.cs:nth-child(4) .bar{transition-delay:.45s}
+.cs.leak .bar{background:linear-gradient(180deg,var(--aqua),var(--aqua-deep));color:var(--tinta)}
+.cs h4{font-size:1rem;margin-top:14px}
+.cs p{font-size:.84rem;color:var(--w-65);margin-top:4px}
+.cascade-note{margin-top:30px;display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--aqua);padding-left:18px;max-width:900px;color:var(--w-80)}
+.cascade-note b{color:var(--aqua)}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px}
+.fd{background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:24px;padding:24px;transition:transform .35s var(--ease),border-color .35s}
+.fd:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.fd .n{font-family:var(--fd);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua)}
+.fd .n small{font-size:.45em;color:var(--w-65);margin-left:4px;letter-spacing:0}
+.fd h4{font-size:1.08rem;margin:12px 0 6px;line-height:1.2}
+.fd p{font-size:.88rem;color:var(--w-65)}
+.fd .ev{display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--violeta-claro)}
+.shots{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-top:70px}
+.shot{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .lb{position:absolute;left:12px;top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:5px 10px;border-radius:999px}
+.shot .tx{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(26,3,47,.95) 60%);font-size:.85rem;color:var(--w-80)}
+.shot .tx b{display:block;color:#fff;font-family:var(--fd);font-size:1rem}
+.ring{position:absolute;border:3px solid var(--aqua);border-radius:50%;pointer-events:none}
+
+/* 04 COMPETENCIA */
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.zona>*{min-width:0}
+.map{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto}
+.map .ax{position:absolute;background:var(--line)}
+.map .ax.x{left:0;right:0;top:50%;height:1px}.map .ax.y{top:0;bottom:0;left:50%;width:1px}
+.map .frame{position:absolute;inset:0;border:1px solid var(--line-soft);border-radius:24px}
+.map .lab{position:absolute;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);font-weight:700}
+.map .pt{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;font-size:12.5px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:all .8s var(--ease)}
+.map.in .pt{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.map .pt::before{content:'';width:11px;height:11px;border-radius:50%;background:var(--violeta-claro);box-shadow:0 0 0 5px rgba(162,98,229,.2)}
+.map .pt.now{color:var(--w-65)}
+.map .pt.now::before{background:transparent;border:2px dashed var(--aqua);box-shadow:none}
+.map .pt.us{background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;animation:pulse 2.4s infinite 1.4s}
+.map .pt.us::before{display:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(116,250,227,.55)}50%{box-shadow:0 0 0 18px rgba(116,250,227,0)}}
+.comp{margin-top:34px;display:flex;flex-direction:column}
+.comp div{display:grid;grid-template-columns:.9fr 1.3fr .6fr;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:.9rem}
+.comp div b{font-family:var(--fd);font-weight:700}
+.comp div span{color:var(--w-65)}
+.comp div em{text-align:right;color:var(--w-80);font-family:var(--fd);font-weight:700}
+.comp div.us{border-top:2px solid var(--aqua)}
+.comp div.us span,.comp div.us em{color:var(--aqua)}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:80px}
+.free div{border-left:3px solid var(--aqua);padding-left:18px}
+.free i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.free h4{font-size:1.25rem;margin:8px 0 6px;line-height:1.12}
+.free p{font-size:.9rem;color:var(--w-65)}
+
+/* 05 IDEA */
+#idea{min-height:100vh;display:flex;align-items:center}
+#idea .ghost{font-size:24vw;bottom:-.12em;left:-.05em}
+.idea-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.idea-grid>*{min-width:0}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.stack .pillx{font-size:clamp(1.3rem,3.1vw,2.9rem);white-space:nowrap;padding:.2em .7em;opacity:0;transform:translateX(-60px);transition:all .9s var(--ease)}
+.stack.in .pillx{opacity:1;transform:none}
+.stack .pillx:nth-child(2){transition-delay:.15s;margin-left:1.4em}.stack .pillx:nth-child(3){transition-delay:.3s;margin-left:.5em}.stack .pillx:nth-child(4){transition-delay:.45s;margin-left:2.2em}
+.p1{background:var(--violeta-900);color:#fff}.p2{background:var(--aqua);color:var(--violeta)}.p3{background:var(--violeta-claro);color:#fff}.p4{background:#fff;color:var(--violeta)}
+.why{margin-top:30px;font-size:1rem;color:var(--w-80);max-width:560px}
+.why b{color:var(--aqua)}
+.layers{position:relative;display:flex;flex-direction:column}
+.layer{position:relative;padding:22px 26px 22px 80px;border-radius:24px;margin-top:-10px;transition:transform .4s var(--ease)}
+.layer:hover{transform:translateX(-8px)}
+.layer .k{position:absolute;left:24px;top:22px;font-family:var(--fd);font-weight:800;font-size:1.8rem;line-height:1}
+.layer h4{font-size:1.25rem;line-height:1.1}
+.layer p{font-size:.9rem;margin-top:4px}
+.layer small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.l1{background:var(--aqua);color:var(--tinta);z-index:3}.l1 .k,.l1 small{color:var(--violeta)}
+.l2{background:var(--violeta-claro);z-index:2;margin-left:22px}.l2 small,.l2 .k{color:var(--violeta-950)}
+.l3{background:var(--violeta-900);z-index:1;margin-left:44px}.l3 small,.l3 .k{color:var(--aqua)}.l3 p{color:var(--w-80)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:80px}
+.say>div{border-radius:24px;padding:26px}
+.say .no{background:rgba(0,0,0,.22);border:1px dashed var(--line)}
+.say .yes{background:#fff;color:var(--tinta)}
+.say i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.say .no i{color:var(--w-65)}.say .yes i{color:var(--violeta)}
+.say h4{font-size:1.3rem;line-height:1.15;margin:10px 0 8px}
+.say .no h4{text-decoration:line-through;text-decoration-color:var(--aqua);text-decoration-thickness:2px;color:var(--w-80)}
+.say p{font-size:.9rem}.say .no p{color:var(--w-65)}.say .yes p{color:rgba(18,18,18,.68)}
+
+/* 06 POR QUÉ POPCORN */
+.vs{margin-top:56px;background:#fff;border-radius:28px;overflow:hidden}
+.vs-row{display:grid;grid-template-columns:1fr 1.25fr;border-top:1px solid rgba(18,18,18,.07)}
+.vs-row:first-child{border-top:0}
+.vs-row>div{padding:18px 26px;font-size:.95rem}
+.vs-row .them{color:rgba(18,18,18,.55);position:relative;padding-left:56px}
+.vs-row .them::before{content:'';position:absolute;left:26px;top:24px;width:14px;height:2px;background:rgba(18,18,18,.35)}
+.vs-row .us{background:rgba(116,250,227,.14);color:var(--tinta);font-weight:500;position:relative;padding-left:56px}
+.vs-row .us::before{content:'';position:absolute;left:26px;top:22px;width:12px;height:6px;border-left:2.5px solid var(--violeta);border-bottom:2.5px solid var(--violeta);transform:rotate(-45deg)}
+.vs-row.hd>div{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding-top:20px;padding-bottom:14px}
+.vs-row.hd .them::before,.vs-row.hd .us::before{display:none}
+.vs-row.hd .us{color:var(--violeta)}
+.stats{display:flex;flex-wrap:wrap;gap:30px 60px;margin-top:60px}
+.stat b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(2.6rem,5vw,4rem);line-height:.9;color:var(--violeta);letter-spacing:-.04em}
+.stat span{display:block;font-size:.88rem;color:rgba(18,18,18,.6);margin-top:8px;max-width:220px}
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;align-items:center}
+.logos .lg{background:#fff;border-radius:14px;height:62px;padding:10px 20px;display:flex;align-items:center;border:1px solid rgba(18,18,18,.06)}
+.logos .lg img{max-height:38px;max-width:130px;width:auto}
+
+/* 07 ETAPAS */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;align-items:stretch}
+.stg{position:relative;border-radius:28px;padding:30px 26px;display:flex;flex-direction:column}
+.stg.s0{background:var(--aqua);color:var(--tinta)}
+.stg.s1{background:var(--violeta);color:#fff}
+.stg.s2{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stg .when{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.stg.s0 .when{color:var(--violeta)}.stg.s1 .when,.stg.s2 .when{color:var(--aqua)}
+.stg .k{font-family:var(--fd);font-weight:800;font-size:4.2rem;line-height:.9;letter-spacing:-.05em;margin-top:8px}
+.stg h3{font-size:1.55rem;line-height:1.05;margin-top:6px}
+.stg .goal{font-size:.92rem;margin-top:10px;opacity:.82}
+.stg ul{list-style:none;margin-top:18px;font-size:.88rem;flex:1}
+.stg li{padding:8px 0 8px 22px;border-top:1px solid rgba(255,255,255,.14);position:relative}
+.stg.s0 li{border-color:rgba(18,18,18,.12)}
+.stg li::before{content:'';position:absolute;left:2px;top:14px;width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.8}
+.stg .gate{margin-top:18px;border-radius:16px;padding:14px 16px;font-size:.84rem;background:rgba(0,0,0,.16)}
+.stg.s0 .gate{background:rgba(88,13,159,.1)}
+.stg .gate b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.arrowrow{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:34px;color:var(--w-65);font-size:.95rem;text-align:center}
+.arrowrow b{color:var(--aqua)}
+
+/* 08 PAUTA */
+.split{display:flex;height:64px;border-radius:999px;overflow:hidden;margin-top:50px}
+.split div{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:1.05rem;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.split.in div{transform:none}
+.split .b1{background:var(--violeta-claro);flex:20}.split .b2{background:var(--aqua);color:var(--tinta);flex:65;transition-delay:.15s}.split .b3{background:#fff;color:var(--violeta);flex:15;transition-delay:.3s}
+.split small{font-family:var(--ft);font-weight:500;font-size:.78rem;opacity:.8}
+.splitx{display:grid;grid-template-columns:20fr 65fr 15fr;gap:14px;margin-top:16px;font-size:.84rem;color:var(--w-65)}
+.splitx b{display:block;color:#fff;font-family:var(--fd);font-size:.95rem;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.chips .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-right:6px}
+.chips span.c{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.9rem}
+.sc-tab{margin-top:56px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:26px;padding:10px 24px;overflow-x:auto}
+.sc-tab table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+.sc-tab th{text-align:right;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);padding:16px 10px 12px;border-bottom:1px solid var(--line)}
+.sc-tab th:first-child,.sc-tab td:first-child{text-align:left}
+.sc-tab td{padding:11px 10px;border-bottom:1px solid var(--line-soft);text-align:right;color:var(--w-80)}
+.sc-tab td:first-child{color:var(--w-65)}
+.sc-tab tr.em td{font-family:var(--fd);font-weight:800;color:#fff;font-size:1rem}
+.sc-tab .hi{background:rgba(116,250,227,.1)}
+.sc-tab th.hi{color:var(--tinta);background:var(--aqua);border-radius:10px 10px 0 0}
+.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;margin-top:40px;align-items:stretch}
+.sim>div{border-radius:26px;padding:28px;min-width:0}
+.sim .ctl{background:var(--violeta-900)}
+.sim .out{background:#fff;color:var(--tinta)}
+.sim h4{font-size:1.2rem;line-height:1.15}
+.sim .grp{margin-top:20px}
+.sim .grp>span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:.88rem;transition:all .25s}
+.seg button.on{background:var(--aqua);border-color:var(--aqua);color:var(--tinta);font-weight:700}
+.out .small{color:rgba(18,18,18,.62);font-size:.9rem}
+.out .big{font-family:var(--fd);font-weight:800;font-size:clamp(3rem,6vw,4.6rem);line-height:.9;color:var(--violeta);letter-spacing:-.04em;margin-top:10px}
+.out .big small{font-size:.32em;letter-spacing:0;color:rgba(18,18,18,.6);margin-left:6px}
+.out p{font-size:.92rem;color:rgba(18,18,18,.68);margin-top:10px}
+.out .rows{margin-top:18px}
+.out .rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.out .rows b{font-family:var(--fd);font-weight:800}
+.curvebox{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cm{border-radius:20px;padding:20px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft)}
+.cm i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.cm b{display:block;font-family:var(--fd);font-size:1.1rem;margin:6px 0 4px}
+.cm .meter{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin:12px 0 10px;overflow:hidden}
+.cm .meter span{display:block;height:100%;background:var(--aqua);border-radius:9px}
+.cm p{font-size:.84rem;color:var(--w-65)}
+
+/* 09 CARRITOS */
+.carts{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start}
+.carts>*{min-width:0}
+.cbars{margin-top:30px}
+.cb{display:grid;grid-template-columns:70px 1fr 110px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(18,18,18,.08)}
+.cb span{font-family:var(--fd);font-weight:800;color:var(--violeta)}
+.cb .tr{height:16px;border-radius:999px;background:rgba(88,13,159,.08);overflow:hidden}
+.cb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--violeta),var(--violeta-claro));border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.cbars.in .tr i{transform:none}
+.cb b{font-family:var(--fd);font-weight:800;text-align:right}
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{background:#fff;border-radius:22px;padding:22px;border:1px solid rgba(18,18,18,.05);transition:transform .35s var(--ease),border-color .35s}
+.flow:hover{transform:translateY(-6px);border-color:var(--violeta)}
+.flow .ic{width:42px;height:42px;border-radius:12px;background:var(--violeta);color:var(--aqua);display:flex;align-items:center;justify-content:center}
+.flow h4{font-size:1.05rem;margin:14px 0 6px}
+.flow p{font-size:.86rem;color:rgba(18,18,18,.66)}
+.flow .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.flow .steps span{font-size:.74rem;background:rgba(88,13,159,.08);color:var(--violeta);border-radius:999px;padding:4px 10px;font-weight:700}
+
+/* 10 WEB */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:60px}
+.door{border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.door.b2b{background:#fff;color:var(--tinta)}
+.door.b2c{background:var(--violeta-900)}
+.door .who{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 12px;border-radius:999px}
+.door.b2b .who{background:var(--violeta);color:#fff}.door.b2c .who{background:var(--aqua);color:var(--tinta)}
+.door h3{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.05;margin-top:16px}
+.door>p{font-size:.95rem;margin-top:8px}
+.door.b2b>p{color:rgba(18,18,18,.66)}.door.b2c>p{color:var(--w-80)}
+.door ul{list-style:none;margin-top:18px;font-size:.9rem}
+.door li{padding:9px 0 9px 24px;position:relative;border-top:1px solid rgba(18,18,18,.08)}
+.door.b2c li{border-color:var(--line-soft);color:var(--w-80)}
+.door li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.door.b2c li::before{border-color:var(--aqua)}
+.browser{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid rgba(18,18,18,.1);background:#fafafa}
+.browser .bar{height:26px;background:#ececec;display:flex;gap:6px;align-items:center;padding:0 10px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#cfcfcf}
+.browser .pane{padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.browser .pane div{border-radius:8px;background:#fff;border:1px solid #eee;padding:6px;font-size:.66rem;color:#555;text-align:center}
+.browser .pane div img{aspect-ratio:1/1;object-fit:contain;width:100%;margin-bottom:4px}
+.browser .pane .x{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--violeta);color:#fff;border:0;font-weight:700;padding:8px 10px;font-size:.7rem}
+.browser .pane .x em{background:var(--aqua);color:var(--tinta);border-radius:99px;padding:2px 8px;font-style:normal}
+.locator{margin-top:22px;border-radius:14px;background:rgba(255,255,255,.06);padding:14px;position:relative;height:170px;overflow:hidden}
+.locator .srch{display:flex;gap:8px;align-items:center;background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font-size:.8rem;width:80%;position:relative;z-index:2}
+.locator .pin{position:absolute;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--aqua);box-shadow:0 0 0 6px rgba(116,250,227,.15)}
+.locator .card{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--tinta);border-radius:12px;padding:10px 12px;font-size:.72rem;width:56%;z-index:2}
+.locator .card b{display:block;font-family:var(--fd);font-size:.85rem}
+.webnote{margin-top:30px;display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--aqua);padding-left:18px;color:var(--w-80);max-width:900px}
+.webnote b{color:var(--aqua)}
+
+/* 11 CONTENIDO */
+#contenido{padding:0}
+.ct-hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;padding:120px 40px 80px}
+.ct-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.94) 0%,rgba(85,0,143,.76) 48%,rgba(85,0,143,.2) 100%)}
+.ct-hero .wrap{width:100%}
+.ct-body{background:var(--violeta-950);padding:90px 40px 110px}
+.aiv{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.aiv>*{min-width:0}
+.aiframe{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.aiframe img{width:100%}
+.aiframe .ring{left:27%;top:38%;width:50%;height:12%;transform:rotate(-6deg)}
+.aiframe .ring2{position:absolute;right:6%;bottom:9%;width:9%;aspect-ratio:1;border:3px solid var(--aqua);border-radius:50%}
+.aiframe .lb{position:absolute;left:14px;top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:5px 10px;border-radius:999px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px}
+.cc{border-radius:24px;padding:26px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);transition:transform .35s var(--ease),border-color .35s}
+.cc:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cc i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.cc h4{font-size:1.25rem;line-height:1.12;margin:10px 0 8px}
+.cc p{font-size:.88rem;color:var(--w-65)}
+.cc ul{list-style:none;margin-top:12px;font-size:.86rem;color:var(--w-80)}
+.cc li{padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--line-soft)}
+.cc li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--aqua)}
+
+/* 12 KPIs */
+.kpis{margin-top:56px;background:#fff;border-radius:28px;padding:8px 26px;overflow-x:auto}
+.kpis table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:680px}
+.kpis th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 10px 12px;border-bottom:2px solid rgba(88,13,159,.18)}
+.kpis td{padding:13px 10px;border-bottom:1px solid rgba(18,18,18,.07);color:rgba(18,18,18,.78);vertical-align:top}
+.kpis td:first-child{font-family:var(--fd);font-weight:700;color:var(--tinta)}
+.kpis td.now{color:var(--violeta);font-weight:700}
+.kpis td.none{color:rgba(18,18,18,.6)}
+
+/* 13 EXPERIENCIA */
+#experiencia{padding:0}
+.xp-hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:120px 40px 80px}
+.xp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.92) 0%,rgba(85,0,143,.72) 45%,rgba(85,0,143,.15) 100%)}
+.xp-hero .wrap{width:100%}
+.xp-body{background:var(--violeta-950);padding:90px 40px 110px}
+.vids{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.vid{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;color:#fff;text-align:left;aspect-ratio:16/10}
+.vid.big{grid-row:span 2;aspect-ratio:auto}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .9s var(--ease),opacity .4s}
+.vid:hover img{transform:scale(1.05);opacity:1}
+.vid .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 10px rgba(116,250,227,.22);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.vid .play::after{content:'';border-left:17px solid var(--tinta);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.vid .cp{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(26,3,47,.97) 55%);font-size:.85rem;color:var(--w-80)}
+.vid .cp b{display:block;font-family:var(--fd);font-size:1.05rem;color:#fff}
+.xp-body .logos .lg{border:0}
+.lightbox{position:fixed;inset:0;background:rgba(10,0,25,.94);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.on{display:flex}
+.lightbox .box{width:min(1100px,100%);aspect-ratio:16/9;position:relative}
+.lightbox iframe{width:100%;height:100%;border:0;border-radius:14px}
+.lightbox .x{position:absolute;top:-46px;right:0;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 15px;cursor:pointer}
+
+/* 14 INVERSIÓN */
+.combos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:44px}
+.combos .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta);margin-right:6px}
+.combo{position:relative;border:1.5px solid rgba(88,13,159,.25);background:#fff;border-radius:999px;padding:11px 20px;font-size:.92rem;cursor:pointer;color:var(--tinta);display:flex;gap:10px;align-items:baseline;transition:all .3s}
+.combo b{font-family:var(--fd);font-weight:800}
+.combo small{color:rgba(18,18,18,.55);font-size:.8rem}
+.combo em{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:3px 8px;border-radius:99px}
+.combo:hover{border-color:var(--violeta)}
+.blk{display:flex;gap:18px;align-items:flex-start;margin-top:72px}
+.blk .bn{flex:0 0 46px;height:46px;border-radius:50%;background:var(--violeta);color:#fff;font-family:var(--fd);font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.blk h3{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05;color:var(--tinta)}
+.blk p{font-size:.95rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:760px}
+.svc{margin-top:34px;padding-top:28px;border-top:1px solid rgba(18,18,18,.1)}
+.svc-h{display:grid;grid-template-columns:56px 1fr;gap:6px 14px;align-items:baseline}
+.svc-h .n{font-family:var(--fd);font-weight:800;font-size:1.05rem;color:var(--violeta)}
+.svc-h h3{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.08;color:var(--tinta)}
+.svc-h p{grid-column:2;font-size:.93rem;color:rgba(18,18,18,.65);max-width:800px}
+.svc-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.svc-ops.two{grid-template-columns:repeat(2,1fr)}
+.svc-op{position:relative;outline-offset:3px;background:#fff;border:2px solid transparent;border-radius:22px;padding:24px 22px 18px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;color:var(--tinta);min-width:0;text-align:left}
+.svc-op:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(88,13,159,.12)}
+.svc-op.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.18)}
+.svc-op .tag{position:absolute;top:-12px;left:20px;background:var(--aqua);color:var(--tinta);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px}
+.svc-op .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc-op .nm{font-family:var(--fd);font-weight:800;font-size:1.12rem;line-height:1.15}
+.svc-op .rd{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(18,18,18,.3)}
+.svc-op.chk .rd{border-radius:7px}
+.svc-op.sel .rd{border-color:var(--violeta);background:radial-gradient(circle,var(--violeta) 42%,transparent 48%)}
+.svc-op.chk.sel .rd{background:var(--violeta);box-shadow:inset 0 0 0 3px #fff}
+.svc-op .pr{font-family:var(--fd);font-weight:800;font-size:1.45rem;color:var(--violeta);margin-top:10px;line-height:1.1}
+.svc-op .pr small{display:block;font-family:var(--ft);font-weight:500;font-size:.76rem;color:rgba(18,18,18,.66);margin-top:4px}
+.svc-op ul{list-style:none;margin-top:14px;font-size:.86rem;flex:1}
+.svc-op li{padding:7px 0 7px 22px;border-top:1px solid rgba(18,18,18,.07);position:relative;line-height:1.4}
+.svc-op li::before{content:'';position:absolute;left:2px;top:13px;width:10px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.svc-op li.k{font-weight:700}
+.svc-op .need{margin-top:10px;font-size:.76rem;color:var(--violeta);font-weight:700}
+.svc-op .inc-l{display:block;margin-top:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.svc-op .inc-l+ul{margin-top:4px}
+.plazo,.noinc{font-size:.8rem;line-height:1.45;margin-top:8px;color:rgba(18,18,18,.68)}
+.plazo b,.noinc b{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px;color:var(--violeta)}
+.noinc b{color:rgba(18,18,18,.5)}
+.noinc{padding-top:8px;border-top:1px dashed rgba(18,18,18,.14)}
+.svc-note{margin-top:14px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:15px 17px;border:1.5px solid rgba(18,18,18,.1);border-radius:16px;cursor:pointer;transition:all .3s;background:#fff}
+.opt.sel{border-color:var(--violeta);background:rgba(88,13,159,.04)}
+.opt .rb{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid rgba(18,18,18,.3);margin-top:2px}
+.opt.sel .rb{border-color:var(--violeta);background:var(--violeta);box-shadow:inset 0 0 0 3px #fff}
+.opt b{display:block;font-size:.95rem}
+.opt span{font-size:.8rem;color:rgba(18,18,18,.58)}
+.badge2{display:inline-block;background:var(--aqua);color:var(--tinta);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:14px}
+.stepper .lb2{font-size:.78rem;color:rgba(18,18,18,.6);flex:1}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(88,13,159,.3);background:#fff;color:var(--violeta);font-size:1.1rem;font-weight:700;cursor:pointer}
+.stepper button:hover{border-color:var(--violeta)}
+.stepper output{font-family:var(--fd);font-weight:800;font-size:1.3rem;min-width:22px;text-align:center}
+.mediabox{margin-top:30px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}
+.mediabox h4{font-size:1.25rem;line-height:1.15;margin-top:8px}
+.mediabox p{font-size:.92rem;color:var(--w-80)}
+.mediabox ul{list-style:none;margin-top:10px}
+.mediabox li{padding:8px 0 8px 22px;border-top:1px solid var(--line-soft);position:relative;font-size:.9rem;color:var(--w-80)}
+.mediabox li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.sumx{margin-top:40px;background:var(--tinta);color:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+.sumx .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45)}
+#sumList{list-style:none;margin-top:10px;max-height:330px;overflow:auto}
+#sumList li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:.88rem;color:var(--w-80);align-items:baseline}
+#sumList li b{font-family:var(--fd);font-weight:800;color:#fff;white-space:nowrap}
+#sumList li.g{color:var(--aqua);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:0;padding:14px 0 2px}
+.sumx .empty{margin-top:12px;color:var(--w-65);font-size:.95rem}
+.sumtot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.sumtot .v{font-family:var(--fd);font-weight:800;font-size:1.6rem;white-space:nowrap;text-align:right}
+.sumtot .v.sm{font-size:1.1rem}
+.sumtot .v small{font-size:.72rem;font-weight:500;color:var(--w-65);font-family:var(--ft)}
+.sumtot .usd{margin:10px 0 18px;font-size:.8rem;color:var(--w-45)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;padding:16px 18px 16px 26px;border-radius:999px;transition:transform .3s;font-size:1rem}
+.cta:hover{transform:translateY(-3px)}
+.cta .ar{width:34px;height:34px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center}
+.cta.xl{font-size:1.25rem;padding:22px 22px 22px 34px}
+.cta.xl .ar{width:46px;height:46px}
+.minibar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:95;display:flex;gap:22px;align-items:center;background:var(--tinta);color:#fff;text-decoration:none;border-radius:999px;padding:12px 14px 12px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:.85rem;transition:transform .4s var(--ease);white-space:nowrap}
+.minibar{visibility:hidden;opacity:0}
+.minibar.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+.minibar b{font-family:var(--fd);font-size:1.05rem;margin-left:6px}
+.minibar em{font-style:normal;background:var(--aqua);color:var(--tinta);font-weight:700;border-radius:999px;padding:8px 14px}
+@media (max-width:640px){.minibar{gap:12px;padding:10px 10px 10px 16px;font-size:.75rem;width:calc(100% - 24px);justify-content:space-between}.minibar b{display:block;margin:0;font-size:.95rem}.minibar em{padding:7px 10px}}
+.fine{margin-top:18px;font-size:.8rem;color:rgba(18,18,18,.7);line-height:1.6}
+
+/* 15 CÓMO TRABAJAMOS */
+.how{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:start}
+.how>*{min-width:0}
+.team{display:flex;flex-direction:column;margin-top:30px}
+.team div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line-soft);font-size:.92rem;color:var(--w-80)}
+.team div b{color:#fff;font-family:var(--fd)}
+.team div i{font-style:normal;color:var(--aqua);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.nobill{margin-top:40px;background:rgba(0,0,0,.2);border-radius:24px;padding:24px}
+.nobill h4{font-size:1.1rem}
+.nobill ol{list-style:none;counter-reset:c;margin-top:10px}
+.nobill li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:.9rem;color:var(--w-80)}
+.nobill li::before{content:counter(c,decimal-leading-zero);font-family:var(--fd);font-weight:800;color:var(--aqua)}
+.nobill li.stop::before{content:'STOP';font-size:.62rem;letter-spacing:.06em;background:var(--aqua);color:var(--tinta);border-radius:99px;padding:3px 0;text-align:center;height:fit-content;margin-top:2px}
+.nobill li b{color:#fff}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.cond h4{font-size:1rem;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.cond h4::before{content:'';width:16px;height:3px;background:var(--aqua);border-radius:2px}
+.cond p{font-size:.88rem;color:var(--w-65)}
+
+/* 16 CIERRE */
+#cierre{min-height:100vh;display:flex;align-items:center;padding:140px 40px 70px}
+#cierre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cierre::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(26,3,47,.95),rgba(71,0,130,.84) 50%,rgba(88,13,159,.5))}
+#cierre .badge{left:auto;right:40px}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid var(--line)}
+.next div{padding:22px 22px 0 0}
+.next b{display:block;font-family:var(--fd);font-size:1.05rem;margin:8px 0 4px}
+.next i{font-style:normal;font-family:var(--fd);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua)}
+.next span{font-size:.88rem;color:var(--w-65)}
+.foot{margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.86rem;color:var(--w-65)}
+.foot img{height:40px;width:auto}
+
+/* responsive */
+@media (max-width:1050px){
+  .hero-l{width:100%;padding:150px 40px 40px}
+  #hero{flex-direction:column}
+  .hero-r{position:relative;right:auto;top:auto;bottom:auto;transform:none;width:calc(100% + 40px);max-width:none;margin:0 0 110px auto}
+  .prodstage{height:min(80vw,560px)}
+  .ctx,.zona,.idea-grid,.head2,.how,.carts,.aiv{grid-template-columns:1fr;gap:44px}
+  .map{margin:0 auto}
+  .cascade{grid-template-columns:1fr 1fr;row-gap:30px}
+  .finds,.cgrid{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:1fr 1fr}.shots .shot:first-child{grid-column:1/-1}
+  .stages{grid-template-columns:1fr}
+  .curvebox{grid-template-columns:1fr 1fr}
+  .sim{grid-template-columns:1fr}
+  .dots{display:none}
+  .svc-ops{grid-template-columns:1fr 1fr}
+  .mediabox,.sumx{grid-template-columns:1fr}
+  .sumx{position:relative;bottom:auto}
+}
+@media (max-width:640px){
+  section{padding:96px 16px}
+  .topbar,.topbar.scrolled{padding:10px 16px}
+  .badge{left:16px;padding:14px 14px 10px}.badge img{height:42px}
+  #cierre .badge{right:16px}
+  .hero-l{padding:120px 16px 30px}
+  .hero-r{width:calc(100% + 16px);margin-bottom:190px}
+  .hero-r .cap.a{left:8px!important}
+  .prodstage{height:110vw}
+  .urgent{padding:14px 16px;font-size:.86rem;flex-wrap:wrap;gap:8px}
+  .urgent .go{margin-left:0}
+  .free,.conds,.next,.finds,.cgrid,.shots,.say,.doors,.flows,.curvebox,.svc-ops,.svc-ops.two,.payrow{grid-template-columns:1fr}
+  .shots .shot:first-child{grid-column:auto}
+  .cascade{grid-template-columns:1fr 1fr}
+  .comp div{grid-template-columns:1fr 1fr}.comp div span{grid-column:1/-1;order:3}
+  .vs-row{grid-template-columns:1fr}.vs-row.hd .them{display:none}.vs-row.hd .us{display:none}
+  .vs-row .them{padding-bottom:6px}
+  .splitx{grid-template-columns:1fr;gap:8px}
+  .split div small{display:none}
+  .vids{grid-template-columns:1fr}.vid.big{grid-row:auto;aspect-ratio:16/10}
+  .ct-hero,.xp-hero{padding:110px 16px 60px}.ct-body,.xp-body{padding:70px 16px 90px}
+  #cierre{padding:120px 16px 60px}
+  .team div{grid-template-columns:1fr;gap:2px}
+  .cb{grid-template-columns:56px 1fr 90px}
+  .sumx{padding:24px 20px}
+  .sc-tab{padding:6px 12px}.sc-tab table{min-width:0;font-size:.8rem}.sc-tab th,.sc-tab td{padding:9px 6px}
+  .kpis{padding:6px 16px}.kpis table{min-width:0}.kpis thead{display:none}.kpis tr{display:block;padding:12px 0;border-bottom:1px solid rgba(18,18,18,.08)}.kpis td{display:block;border:0;padding:2px 0}
+  .kpis td.now::before,.kpis td.none::before{content:"Hoy: ";font-weight:500;color:rgba(18,18,18,.5)}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <img class="logo-pic" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+  <a class="topcta" href="#inversion">Armá tu plan</a>
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 01 HERO -->
+<section id="hero" data-label="Inicio">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="hero-l">
+    <span class="ghost">Essenze</span>
+    <div class="hero-kick r">Propuesta comercial · Real Essenze</div>
+    <h1 class="hero-t words" id="heroT"><span class="reg">Aromas que perduran.</span> <span class="hl">Clientes</span> <span class="it">que vuelven.</span></h1>
+    <p class="hero-sub r d3">Un plan por etapas para que Real Essenze venda en las 23 provincias sin depender de visitar cada comercio con la caja de muestras: medir bien, ordenar la base, sumar comercios nuevos y lograr que vuelvan a comprar.</p>
+    <div class="hero-meta r d4">
+      <span>Preparada para <b>Maximiliano Ferri</b></span>
+      <span>Fecha <b>27/11/2026</b></span>
+      <span>Válida hasta <b>07/12/2026</b></span>
+    </div>
+  </div>
+  <div class="hero-r zoom">
+    <div class="prodstage">
+      <figure class="big"><img src="img/re-difusores.jpg" alt="Línea de difusores Real Essenze con tapa de madera"><figcaption>Difusores con tapa de madera</figcaption></figure>
+      <figure><img src="img/re-textil-ambar.jpg" alt="Aromatizante textil Real Essenze 500 ml"><figcaption>Aromatizante textil</figcaption></figure>
+      <figure><img src="img/re-auto.jpg" alt="Ambientador de auto Real Essenze"><figcaption>Esencia propia</figcaption></figure>
+    </div>
+    <span class="cap a" style="left:-18px;top:16%">Fábrica</span>
+    <span class="cap v" style="left:30%;bottom:-14px">23 provincias</span>
+  </div>
+  <a class="urgent" href="#etapas"><span class="tag">Diciembre</span><span class="marq">Arrancamos midiendo y activando la base en las fiestas. Enero, a fondo.</span><span class="go">Ver el plan <span>→</span></span></a>
+</section>
+
+<!-- 02 LO QUE ESCUCHAMOS · modo C -->
+<section id="contexto" class="paper" data-label="Lo que escuchamos">
+  <span class="ghost" style="font-size:20vw;right:-.05em;top:-.1em">61M</span>
+  <div class="wrap">
+    <div class="eyebrow r">Lo que nos contaste</div>
+    <div class="ctx">
+      <div>
+        <div class="bignum r d1">$61<small>millones</small></div>
+        <p class="bignum-l r d2">en carritos abandonados en 30 días. <span class="reg">El problema no es que falte interés: falta lo que pasa después de que alguien entra.</span></p>
+        <div class="minis r d3">
+          <div class="mini"><b>7.600</b><span>contactos registrados en la tienda</span></div>
+          <div class="mini"><b>300</b><span>clientes activos estables (3,9% de los registrados)</span></div>
+          <div class="mini"><b>150–180</b><span>pedidos por mes</span></div>
+          <div class="mini"><b>23</b><span>provincias con presencia, sin problemas de producción ni de logística</span></div>
+          <div class="mini"><b>$600 mil</b><span>por mes de pauta, con el botón "Promocionar"</span></div>
+        </div>
+        <p class="src r">Datos informados por Real Essenze en la reunión del 19/11/2026. El 3,9% es cálculo nuestro sobre esos datos.</p>
+      </div>
+      <div class="quotes">
+        <h3 class="r">Y tres cosas que nos quedaron claras</h3>
+        <div class="q r d1">No buscamos solamente gestión de redes, sino un socio estratégico que nos ayude a aprovechar nuestra base de datos, aumentar el ticket promedio y escalar comercialmente.<b>Tu mensaje · 17/11</b></div>
+        <div class="q r d2">No quiero que el presupuesto sea austero, sino que ustedes me digan: tenemos que hacer esto, esto y esto.<b>Reunión · 19/11</b></div>
+        <div class="q r d3">Prefiero hacerlo de a poquito y bien que salir a correr y hacer lío.<b>Reunión · 19/11</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 DIAGNÓSTICO · modo deep -->
+<section id="diagnostico" class="deep" data-label="Diagnóstico">
+  <div class="rombos" style="right:-60px;top:-40px"></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Diagnóstico</div>
+        <h2 class="t-xl r d1"><span class="reg">La venta no se pierde arriba.</span> <span class="hl">Se pierde</span> <span class="it">en el medio.</span></h2>
+      </div>
+      <p class="lead r d2">Antes de proponer pauta miramos todo el recorrido: quién llega, quién se registra, quién compra y quién vuelve. Real Essenze ya tiene demanda. Lo que falla es filtrarla, convertirla y retenerla.</p>
+    </div>
+    <div class="cascade r">
+      <div class="cs"><div class="bar" style="height:300px">7.600</div><h4>Se registraron</h4><p>Comercios y consumidores mezclados: el registro pide solo un email.</p></div>
+      <div class="cs leak"><div class="bar" style="height:220px">$61 M</div><h4>Abrieron un carrito y no compraron</h4><p>En 30 días. Según tu equipo, muchos son consumidores que querían 2 difusores y chocan con el mínimo: lo medimos en la etapa 0.</p></div>
+      <div class="cs"><div class="bar" style="height:120px">300</div><h4>Compran de forma estable</h4><p>3,9% de los registrados. La venta depende de que Maxi los atienda uno por uno.</p></div>
+      <div class="cs leak"><div class="bar" style="height:60px">?</div><h4>Vuelven a comprar</h4><p>Todavía no tenemos el dato. Es el que más plata vale y el primero que vamos a ordenar.</p></div>
+    </div>
+    <div class="cascade-note r"><span>→</span><p>Por eso <b>no empezamos por "dar a conocer la marca"</b>. Si hoy duplicáramos el tráfico, duplicaríamos también los carritos abandonados. Primero se ordena el medio del embudo; después se acelera arriba.</p></div>
+
+    <div class="finds">
+      <div class="fd r"><div class="n">11<small>%</small></div><h4>La línea propia casi no se ve en la tienda</h4><p>37 de los 339 ítems del menú son de la línea aromática que fabrican. Los objetos de terceros son 117. Un comercio nuevo ve un bazar mayorista, no una fábrica de aromas.</p><span class="ev">Relevado en realessenze.com.ar · 26/11</span></div>
+      <div class="fd r d1"><div class="n">0</div><h4>Pruebas de que el aroma dura</h4><p>"Aromas que perduran" no tiene respaldo en ninguna parte del sitio: ni horas, ni testimonios, ni comercios que lo cuenten. La fabricación propia aparece solo en "Quiénes somos".</p><span class="ev">Relevado en el sitio · 26/11</span></div>
+      <div class="fd r d2"><div class="n">10<small>días</small></div><h4>Publicados, contra 3 a 4 reales</h4><p>El sitio promete hasta 10 días hábiles y hoy despachan en 3 o 4. Un comercio que compara con un distribuidor lo lee como una semana de desventaja.</p><span class="ev">/comocomprar vs. dato de la reunión</span></div>
+      <div class="fd r d3"><div class="n">$600<small>mil/mes</small></div><h4>De pauta sin forma de medirla</h4><p>"Promocionar" optimiza interacciones, no registros ni pedidos. Los píxeles los instaló un tercero y no se sabe a dónde apuntan: hoy nadie puede decir cuánto vendió esa inversión.</p><span class="ev">Dato de la reunión</span></div>
+      <div class="fd r d4"><div class="n">6<small>semanas</small></div><h4>Sin publicar en Instagram</h4><p>@realessenze tiene unos 13.600 seguidores y su última publicación es del 15 de octubre. Las distribuidoras la etiquetan, pero esa prueba social no llega al sitio.</p><span class="ev">Instagram · 26/11</span></div>
+      <div class="fd r d5"><div class="n">1</div><h4>Camino para el consumidor final: escribir por redes</h4><p>El que quiere comprar dos difusores no encuentra dónde. Esa demanda es oro para sumar comercios: "en tu zona te están buscando".</p><span class="ev">/puntosdeventa y /comocomprar</span></div>
+    </div>
+
+    <div class="shots">
+      <div class="shot r"><img src="img/sitio-home.jpg" alt="Home actual de realessenze.com.ar" loading="lazy"><span class="lb">Hoy</span><div class="tx"><b>La home</b>Un video de producto y "¡Incorporalos ya!", sin decir a quién le habla ni por qué elegirlos.</div></div>
+      <div class="shot r d1"><img src="img/re-tercero-floreros.jpg" alt="Floreros de terceros en la tienda" loading="lazy" style="object-position:center"><span class="lb">En la tienda</span><div class="tx"><b>El catálogo</b>Floreros, ojo turco y esotérico compiten con la línea propia.</div></div>
+      <div class="shot r d2"><img src="img/re-tercero-jarrones.jpg" alt="Producto de terceros en la tienda" loading="lazy"><span class="lb">Terceros</span><div class="tx"><b>Suben el ticket</b>Sirven, pero hoy tapan a la marca. Lo resolvemos en la arquitectura de la web, no sacándolos.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COMPETENCIA · modo D -->
+<section id="competencia" class="dark" data-label="Competencia">
+  <div class="wrap">
+    <div class="zona">
+      <div>
+        <div class="eyebrow r">Competencia</div>
+        <h2 class="t-lg r d1"><span class="reg">Dos gigantes, dos modelos.</span> <span class="hl">Ninguno demuestra</span> <span class="it">cuánto dura.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">Aromanza es una marca de Iluminarte, así que en la góndola compiten dos grupos, no tres. Uno vende la oportunidad de revender; el otro, precio y volumen. El lugar que queda libre es el que Real Essenze ya tiene en el producto y todavía no cuenta.</p>
+        <div class="comp r d3">
+          <div><b>Saphirus</b><span>Red de revendedores (más de 40.000), kits de inicio, academia, licencias y medios masivos. Vende la ganancia del revendedor.</span><em>197 mil</em></div>
+          <div><b>Iluminarte · Aromanza</b><span>Fábrica desde 1994, venta por bulto y por pallet, ofertas al costo. Vende precio y surtido.</span><em>778 mil</em></div>
+          <div><b>Sweet Sensation</b><span>Mezcla de productos parecida. Se dice premium, sin prueba.</span><em>19 mil</em></div>
+          <div class="us"><b>Real Essenze</b><span>Formula y fabrica su esencia. Textiles que duran. Hoy no lo demuestra en ningún lado.</span><em>13,6 mil</em></div>
+        </div>
+        <p class="src r">Seguidores de Instagram al 26/11/2026 (Iluminarte + Aromanza sumados). Saphirus: 57 millones de unidades vendidas en 2025 (El Cronista, 30/04/2026) y kits de $54.000 a $129.000 (iProfesional, 2026). La baja de hasta 60% en precios de Iluminarte es dato de Real Essenze: no hay precios públicos para verificarla.</p>
+      </div>
+      <div class="map r d2" id="map">
+        <div class="frame"></div><div class="ax x"></div><div class="ax y"></div>
+        <span class="lab" style="left:14px;top:50%;transform:translateY(-140%)">Compite por precio</span>
+        <span class="lab" style="right:14px;top:50%;transform:translateY(60%)">Compite por valor</span>
+        <span class="lab" style="left:50%;top:12px;transform:translateX(8px)">Mucho alcance</span>
+        <span class="lab" style="left:50%;bottom:12px;transform:translateX(8px)">Poco alcance</span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M44 82 Q 70 78 79 38" fill="none" stroke="#74FAE3" stroke-width=".6" stroke-dasharray="2 1.6" vector-effect="non-scaling-stroke"/></svg>
+        <span class="pt" style="left:22%;top:20%;transition-delay:.2s">Iluminarte · Aromanza</span>
+        <span class="pt" style="left:57%;top:14%;transition-delay:.35s">Saphirus</span>
+        <span class="pt" style="left:70%;top:63%;transition-delay:.5s">Sweet Sensation</span>
+        <span class="pt now" style="left:44%;top:82%;transition-delay:.65s">Real Essenze hoy</span>
+        <span class="pt us" style="left:79%;top:36%;transition-delay:.9s">El lugar libre</span>
+      </div>
+    </div>
+    <div class="free">
+      <div class="r"><i>Por qué no por precio</i><h4>Si el comercio te elige por precio, te deja por precio.</h4><p>El próximo pallet más barato se lo lleva. Iluminarte puede bajar 60% porque vende volumen desde hace treinta años; Real Essenze bajaría lo mismo sobre un margen que no lo aguanta.</p></div>
+      <div class="r d1"><i>Qué tomar de Saphirus</i><h4>Kits de inicio, material para el comercio y formación liviana.</h4><p>A la escala de Real Essenze y sin venta directa masiva: el comercio es el cliente, no un competidor.</p></div>
+      <div class="r d2"><i>El espacio libre</i><h4>Rendimiento demostrado, hablándole al dueño del comercio.</h4><p>"Tu cliente vuelve porque le duró." Nadie en la categoría lo prueba. Real Essenze puede hacerlo porque controla su esencia.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 POSICIONAMIENTO · modo A -->
+<section id="idea" class="vio" data-label="Posicionamiento">
+  <span class="ghost">perduran</span>
+  <div class="rombos" style="right:-40px;top:-40px"></div>
+  <div class="wrap" style="width:100%">
+    <div class="idea-grid">
+      <div>
+        <div class="eyebrow r">Posicionamiento</div>
+        <div class="stack" id="stack">
+          <span class="pillx p1">Formulamos la esencia.</span>
+          <span class="pillx p2">El aroma dura.</span>
+          <span class="pillx p3">Tu cliente vuelve.</span>
+          <span class="pillx p4">Vos vendés más.</span>
+        </div>
+        <p class="why r d2">La idea que ordena todo: <b>el aroma que hace volver</b>. Real Essenze no compite con quien vende más barato ni con quien promete más ganancia: es la marca que el comercio elige porque su cliente vuelve a buscarla. Eso le da sentido a "aromas que perduran" y le da al comercio una razón de negocio, no solo de gusto.</p>
+      </div>
+      <div class="layers r d2">
+        <div class="layer l1"><span class="k">01</span><small>Para el comercio</small><h4>Un producto que se recompra.</h4><p>Rotación, margen y un cliente que vuelve al local. El mensaje de la pauta de adquisición, por rubro.</p></div>
+        <div class="layer l2"><span class="k">02</span><small>Para el consumidor</small><h4>Un aroma que se nota al día siguiente.</h4><p>La pauta de marca le habla al consumidor y lo lleva al comercio más cercano: demanda en el punto de venta sin venderle directo.</p></div>
+        <div class="layer l3"><span class="k">03</span><small>Para el distribuidor</small><h4>Una fábrica con stock, despacho en días y material para vender.</h4><p>Kits, catálogo y programa de revendedores a escala.</p></div>
+      </div>
+    </div>
+    <div class="say">
+      <div class="no r"><i>Cómo no contarlo</i><h4>"Los grandes le compran la esencia a un esenciero; nosotros la hacemos."</h4><p>Es comparativo y choca con las marcas a las que Real Essenze les vende esencia. Lo sacamos de la conversación.</p></div>
+      <div class="yes r d1"><i>Cómo sí</i><h4>"Formulamos y fabricamos nuestra propia esencia. Por eso dura."</h4><p>Afirmativo, sin nombrar a nadie, y respaldado por una prueba de duración documentada (protocolo simple, en fábrica, filmado) antes de usarla en pauta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 POR QUÉ POPCORN · modo C -->
+<section id="porque" class="paper" data-label="Por qué Popcorn">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Por qué Popcorn</div>
+        <h2 class="t-xl r d1"><span class="reg">Vas a recibir varias propuestas.</span> <span class="hl">Compará esto</span> <span class="it">antes del precio.</span></h2>
+      </div>
+      <p class="lead r d2">Nos dijiste que cada agencia te deja algo distinto. Esto es lo que nosotros hacemos diferente, y lo podés comprobar en esta misma propuesta.</p>
+    </div>
+    <div class="vs r">
+      <div class="vs-row hd"><div class="them">Lo que suele llegar</div><div class="us">Lo que proponemos</div></div>
+      <div class="vs-row"><div class="them">Una lista de servicios con precio.</div><div class="us">Un diagnóstico con tus números antes de cobrar un peso: está en esta propuesta.</div></div>
+      <div class="vs-row"><div class="them">Pauta para "dar a conocer la marca".</div><div class="us">Pauta medida en clientes nuevos, costo por cliente y recompra. La marca entra, con el 20% y un objetivo concreto.</div></div>
+      <div class="vs-row"><div class="them">Una web más linda.</div><div class="us">Una web que filtra al comercio, le vende sola y deriva al consumidor a tus puntos de venta.</div></div>
+      <div class="vs-row"><div class="them">Herramientas grandes desde el día uno.</div><div class="us">Herramientas del tamaño de 150 a 180 pedidos por mes. HubSpot, cuando el volumen lo pida.</div></div>
+      <div class="vs-row"><div class="them">Rodajes tercerizados o videos hechos con IA.</div><div class="us">Producción audiovisual propia: filmamos tu fábrica, tu producto y tus comercios reales.</div></div>
+      <div class="vs-row"><div class="them">Todo junto, desde el primer mes.</div><div class="us">Por etapas, y se pasa de una a otra con números, no con fechas.</div></div>
+      <div class="vs-row"><div class="them">Un proveedor por canal, cada uno con su reporte.</div><div class="us">Un solo equipo, un solo tablero y una reunión mensual que termina en decisiones.</div></div>
+      <div class="vs-row"><div class="them">Hacer todo lo que se pide.</div><div class="us">Decirte también qué no hacer, aunque no lo facturemos: abajo hay siete cosas.</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat r"><b>15+</b><span>años haciendo crecer empresas medianas y grandes</span></div>
+      <div class="stat r d1"><b>160+</b><span>marcas acompañadas</span></div>
+      <div class="stat r d2"><b>360°</b><span>estrategia, pauta, web, contenido y producción audiovisual en un mismo equipo</span></div>
+    </div>
+    <div class="logos r">
+      <div class="lg"><img src="img/logos/esab.png" alt="ESAB" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/evel.png" alt="Evel" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/polimetal.png" alt="Polimetal" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/mitmaq.png" alt="Mitmaq" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/frambuesa.png" alt="Frambuesa Design" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/mercadocheque.png" alt="Mercado Cheque" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/transpack.png" alt="Transpack" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/northfield.png" alt="Northfield School" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 ETAPAS · modo deep -->
+<section id="etapas" class="deep" data-label="Plan por etapas">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">El plan</div>
+        <h2 class="t-xl r d1"><span class="reg">Tres etapas.</span> <span class="hl">Cada una</span> <span class="it">se gana con números.</span></h2>
+      </div>
+      <p class="lead r d2">Tu mensaje traía todo lo que tenías en la cabeza: SEO, GEO, CRM, email, automatizaciones, remarketing, píxeles, contenidos. Está todo acá, ordenado por lo que conviene hacer primero.</p>
+    </div>
+    <div class="stages">
+      <div class="stg s0 r">
+        <span class="when">Diciembre</span><span class="k">0</span><h3>Ordenar y medir</h3>
+        <p class="goal">Que cada peso de enero se pueda medir, y que las fiestas ya traigan pedidos de la base.</p>
+        <ul>
+          <li>Auditoría y reinstalación de píxeles, GA4 y conversiones (registro, pedido, valor)</li>
+          <li>Cuentas y accesos a nombre de Real Essenze</li>
+          <li>Auditoría de los $61 M en carritos y segmentación de los 7.600 contactos</li>
+          <li>Plataforma de marca: cómo contar la esencia propia</li>
+          <li>Campaña de fiestas a la base y a los carritos</li>
+          <li>Cambios rápidos: plazo real, filtro en el registro</li>
+        </ul>
+        <div class="gate"><b>Para pasar a la etapa 1</b>La medición registra pedidos con valor en Meta y Google, y la base queda segmentada.</div>
+      </div>
+      <div class="stg s1 r d1">
+        <span class="when">Enero a marzo</span><span class="k">1</span><h3>Construir el motor</h3>
+        <p class="goal">Sumar comercios nuevos todos los meses y que los actuales vuelvan a comprar solos.</p>
+        <ul>
+          <li>Pauta Meta + Google: 20% marca, 65% comercios nuevos, 15% remarketing</li>
+          <li>Automatizaciones de carrito, bienvenida, recompra e inactivos</li>
+          <li>Rediseño web B2B y B2C (sobre la versión 2 de VentasxMayor, si resuelve lo que hace falta)</li>
+          <li>Redes con contenido por rubro y producción en fábrica</li>
+          <li>Kit para comercios: catálogo, combos y material de venta</li>
+          <li>Dirección de crecimiento: tablero y reunión mensual</li>
+        </ul>
+        <div class="gate"><b>Para pasar a la etapa 2</b>Dos meses seguidos con costo por cliente nuevo estable y recompra medida.</div>
+      </div>
+      <div class="stg s2 r d2">
+        <span class="when">Desde abril</span><span class="k">2</span><h3>Escalar</h3>
+        <p class="goal">Multiplicar los puntos de venta sin multiplicar las visitas.</p>
+        <ul>
+          <li>Programa de revendedores y distribuidores a escala</li>
+          <li>SEO de contenidos y GEO sobre la web nueva</li>
+          <li>Material para el punto de venta: exhibidor y góndola</li>
+          <li>Más inversión en medios si el costo por cliente lo justifica</li>
+          <li>CRM más robusto cuando el volumen lo pida</li>
+          <li>Mercado Libre: lo evaluamos con los datos de la etapa 1</li>
+        </ul>
+        <div class="gate"><b>Por qué no antes</b>El SEO sobre la web actual se pierde con el rediseño, y un programa de revendedores necesita el kit y la web funcionando.</div>
+      </div>
+    </div>
+    <p class="arrowrow r"><span>Cada etapa tiene su lugar en la inversión.</span> <b>Podés arrancar solo con la etapa 0 y decidir la 1 con los primeros datos.</b></p>
+  </div>
+</section>
+
+<!-- 08 PAUTA · modo D -->
+<section id="pauta" class="dark" data-label="Pauta y proyección">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Pauta digital</div>
+        <h2 class="t-xl r d1"><span class="reg">El posicionamiento que buscás,</span> <span class="hl">convertido</span> <span class="it">en negocio.</span></h2>
+      </div>
+      <p class="lead r d2">Le damos a la marca una campaña propia, pero la mayor parte de la inversión va a conseguir comercios nuevos, con mensajes distintos para cada rubro y formularios con dos o tres preguntas que filtran antes de que te llegue el contacto.</p>
+    </div>
+    <div class="split" id="split"><div class="b1">20% <small>marca</small></div><div class="b2">65% <small>comercios nuevos</small></div><div class="b3">15% <small>remarketing</small></div></div>
+    <div class="splitx r">
+      <div><b>Reconocimiento</b>Al consumidor, en las zonas donde hay puntos de venta: genera demanda en el comercio sin venderle directo.</div>
+      <div><b>Adquisición mayorista</b>Meta y Google, con mensajes por rubro y formularios con preguntas de filtro. Lo que el comercio quiere saber: rotación, margen, mínimo y plazo.</div>
+      <div><b>Remarketing</b>Carritos, registrados sin compra y clientes inactivos.</div>
+    </div>
+    <div class="chips r"><span class="lab">Un mensaje para cada uno</span><span class="c">Bazares</span><span class="c">Perfumerías</span><span class="c">Regalerías</span><span class="c">Comercios holísticos y santerías</span><span class="c">Distribuidores</span></div>
+
+    <div class="sc-tab r">
+      <table>
+        <thead><tr><th>Por mes</th><th class="hi">Recomendado</th><th>Expansión</th></tr></thead>
+        <tbody>
+          <tr class="em"><td>Inversión en medios</td><td class="hi">$1.200.000</td><td>$2.400.000</td></tr>
+          <tr><td>Marca (20%)</td><td class="hi">$240.000</td><td>$480.000</td></tr>
+          <tr><td>Comercios nuevos (65%)</td><td class="hi">$780.000</td><td>$1.560.000</td></tr>
+          <tr><td>Remarketing (15%)</td><td class="hi">$180.000</td><td>$360.000</td></tr>
+          <tr class="em"><td>Comercios nuevos estimados</td><td class="hi">10,4</td><td>20,8</td></tr>
+          <tr class="em"><td>Primeras compras estimadas</td><td class="hi">$4,16 M</td><td>$8,32 M</td></tr>
+          <tr><td>Gestión de Popcorn (fijo)</td><td class="hi">$1.006.076 + IVA</td><td>$1.846.988 + IVA</td></tr>
+          <tr><td>Gestión de Popcorn (variable)</td><td class="hi">15% de los medios + IVA</td><td>15% de los medios + IVA</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src r">Supuestos de criterio de Popcorn, a validar en la etapa 0: costo por comercio nuevo de $75.000 y primera compra de $400.000. Son cuentas ilustrativas, no una promesa comercial. Medios netos, + impuestos y percepciones de las plataformas. No proponemos seguir con los $600.000 de hoy: alcanzan para aprender, no para sostener marca, adquisición y remarketing a la vez. Por eso el punto de partida es $1,2 M.</p>
+
+    <div class="sim r">
+      <div class="ctl">
+        <h4>¿Cuándo se recupera la inversión? Probá con tus números.</h4>
+        <div class="grp"><span>Escenario</span><div class="seg" data-k="sc"><button data-v="0" class="on">Recomendado</button><button data-v="1">Expansión</button></div></div>
+        <div class="grp"><span>Costo por comercio nuevo</span><div class="seg" data-k="cac"><button data-v="50000">$50.000</button><button data-v="75000" class="on">$75.000</button><button data-v="110000">$110.000</button></div></div>
+        <div class="grp"><span>Tu margen sobre la venta</span><div class="seg" data-k="mg"><button data-v=".3">30%</button><button data-v=".4" class="on">40%</button><button data-v=".5">50%</button></div></div>
+        <p class="src" style="margin-top:22px">Incluye medios, gestión mensual de Popcorn y el 15% variable. Ticket de primera compra: $400.000. No suma lo que aportan el remarketing ni la recuperación de carritos.</p>
+      </div>
+      <div class="out">
+        <span class="small">Cada comercio nuevo tiene que comprar</span>
+        <div class="big" id="simBig">1,4<small>veces</small></div>
+        <p id="simTx">para que el mes de pauta quede pagado con el margen de sus compras.</p>
+        <div class="rows">
+          <div><span>Comercios nuevos por mes</span><b id="simN">10</b></div>
+          <div><span>Primeras compras</span><b id="simV">$4,16 M</b></div>
+          <div><span>Margen de esas compras</span><b id="simM">$1,66 M</b></div>
+        </div>
+        <p style="margin-top:14px"><b>Por eso la recompra es parte del plan de pauta</b>: el comercio que vuelve a comprar es el que paga la inversión. Sin automatizaciones, la pauta trae clientes de una sola compra.</p>
+      </div>
+    </div>
+
+    <div class="curvebox">
+      <div class="cm r"><i>Diciembre · mes 0</i><b>Medir y fiestas</b><div class="meter"><span style="width:20%"></span></div><p>Pauta a la base y a los carritos. Lo que entra es de clientes que ya te conocen.</p></div>
+      <div class="cm r d1"><i>Enero · mes 1</i><b>Aprendizaje</b><div class="meter"><span style="width:50%"></span></div><p>Las campañas aprenden qué rubro y qué mensaje convierten. Esperamos cerca de la mitad de la proyección.</p></div>
+      <div class="cm r d2"><i>Febrero · mes 2</i><b>Ajuste</b><div class="meter"><span style="width:75%"></span></div><p>Se corta lo que no rinde y se mueve plata a lo que sí. Primeras recompras de los comercios de enero.</p></div>
+      <div class="cm r d3"><i>Marzo · mes 3</i><b>Decisión</b><div class="meter"><span style="width:100%"></span></div><p>Con costo por cliente real, decidimos juntos si sostener, subir o reasignar.</p></div>
+    </div>
+    <p class="src r">La curva es criterio de Popcorn para campañas de captación con medición nueva. Desde enero la reemplazamos por los datos reales de tu cuenta.</p>
+  </div>
+</section>
+
+<!-- 09 CARRITOS · modo C -->
+<section id="carritos" class="paper" data-label="Carritos y recompra">
+  <div class="wrap">
+    <div class="carts">
+      <div>
+        <div class="eyebrow r">Carritos y recompra</div>
+        <h2 class="t-lg r d1"><span class="reg">La plata más rápida</span> <span class="hl">ya está</span> <span class="it">en tu base.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">Sobre los $61 millones de carritos de los últimos 30 días, recuperar apenas el 5% son $3,05 M en pedidos: más de lo que cuesta un mes completo de pauta recomendada con su gestión. Primero separamos qué carritos son de comercios y cuáles de consumidores que nunca iban a poder comprar; después automatizamos.</p>
+        <div class="cbars r d3" id="cbars">
+          <div class="cb"><span>5%</span><div class="tr"><i style="width:33%"></i></div><b>$3,05 M</b></div>
+          <div class="cb"><span>10%</span><div class="tr"><i style="width:66%"></i></div><b>$6,1 M</b></div>
+          <div class="cb"><span>15%</span><div class="tr"><i style="width:100%"></i></div><b>$9,15 M</b></div>
+        </div>
+        <p class="src r">Escenarios sobre el valor informado, no una recuperación garantizada. Se cuentan solo pedidos efectivamente cobrados.</p>
+      </div>
+      <div class="flows">
+        <div class="flow r"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></svg></div><h4>Carrito abandonado</h4><p>Tres contactos por email y WhatsApp con el pedido listo para confirmar. Sin regalar descuentos de entrada.</p><div class="steps"><span>1 h</span><span>24 h</span><span>72 h</span></div></div>
+        <div class="flow r d1"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg></div><h4>Bienvenida con filtro</h4><p>¿Tenés comercio? Si sí, entra al circuito mayorista. Si no, lo mandamos al punto de venta más cercano.</p><div class="steps"><span>Comercio</span><span>Consumidor</span></div></div>
+        <div class="flow r d2"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h4>Recompra por ciclo</h4><p>Aviso cuando a cada comercio le toca reponer, según su propio historial, con lo que suele llevar y un complemento sugerido.</p><div class="steps"><span>Reposición</span><span>Venta cruzada</span></div></div>
+        <div class="flow r d3"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6M12 16v6M4.9 4.9l4.3 4.3M14.8 14.8l4.3 4.3M2 12h6M16 12h6"/></svg></div><h4>Reactivación de inactivos</h4><p>Para los que compraron y dejaron de hacerlo: novedades, un combo pensado para volver y un contacto personal si no responden.</p><div class="steps"><span>60 días</span><span>90 días</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 WEB · modo A -->
+<section id="web" class="vio" data-label="Web B2B y B2C">
+  <span class="ghost" style="font-size:22vw;right:-.06em;bottom:-.12em">web</span>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Web</div>
+        <h2 class="t-xl r d1"><span class="reg">Una web,</span> <span class="hl">dos puertas.</span> <span class="it">Ninguna se pierde.</span></h2>
+      </div>
+      <p class="lead r d2">No es un cambio estético: es repensar el recorrido para que la web atienda lo que hoy atiende Maxi por WhatsApp, y que el consumidor que llega por la marca termine comprando en un comercio tuyo.</p>
+    </div>
+    <div class="doors">
+      <div class="door b2b r">
+        <span class="who">Soy comercio</span>
+        <h3>Comprar por mayor en minutos.</h3>
+        <p>Para el que ya te compra y para el que llega por la pauta.</p>
+        <ul>
+          <li>Registro con dos preguntas: rubro y zona</li>
+          <li>La línea propia primero; terceros como complemento</li>
+          <li>Combos de inicio y packs por rubro</li>
+          <li>Venta cruzada: "los comercios que llevan esto, suman…"</li>
+          <li>Repetir el último pedido en un clic</li>
+          <li>Mínimo, plazo real y formas de pago a la vista</li>
+        </ul>
+        <div class="browser"><div class="bar"><i></i><i></i><i></i></div><div class="pane">
+          <div><img src="img/re-difusores.jpg" alt="">Difusores</div><div><img src="img/re-textil-ambar.jpg" alt="">Textil 500 ml</div><div><img src="img/re-auto.jpg" alt="">Auto</div>
+          <div class="x"><span>Repetir tu último pedido</span><em>1 clic</em></div>
+        </div></div>
+      </div>
+      <div class="door b2c r d1">
+        <span class="who">Quiero comprar</span>
+        <h3>Conocer la marca y encontrarla cerca.</h3>
+        <p>Para el que hoy se registra, ve el mínimo y se va.</p>
+        <ul>
+          <li>La historia: fábrica propia y esencia formulada en casa</li>
+          <li>La prueba de duración, en video</li>
+          <li>Beneficios por producto, sin lista de precios mayorista</li>
+          <li>Buscador de puntos de venta que funcione en las 23 provincias</li>
+        </ul>
+        <div class="locator">
+          <div class="srch">⌕ Luján, Buenos Aires</div>
+          <span class="pin" style="left:22%;top:56%"></span><span class="pin" style="left:42%;top:70%"></span><span class="pin" style="left:60%;top:48%"></span><span class="pin" style="left:34%;top:40%"></span>
+          <div class="card"><b>3 comercios a menos de 5 km</b>Bazar, perfumería y regalería con Real Essenze</div>
+        </div>
+      </div>
+    </div>
+    <div class="webnote r"><span>→</span><p><b>Primero evaluamos la versión 2 de VentasxMayor</b>, la que nos mostraste. Si resuelve lo que hace falta, armamos la tienda nueva ahí y migramos los contenidos: sin cambiar de plataforma ni sumar costos que no hacen falta.</p></div>
+  </div>
+</section>
+
+<!-- 11 CONTENIDO Y PRODUCCIÓN · modo B -->
+<section id="contenido" data-label="Contenido y producción">
+  <div class="ct-hero">
+    <img src="img/rodaje-camara.jpg" alt="Rodaje de Popcorn">
+    <span class="cap a" style="right:12%;top:26%">Fábrica</span><span class="cap v" style="right:24%;top:40%">Producto</span><span class="cap w" style="right:9%;top:54%">Comercios</span>
+    <div class="wrap">
+      <div class="eyebrow r">Contenido y producción</div>
+      <h2 class="t-xl r d1" style="max-width:860px"><span class="reg">Una marca que se llama Real</span> <span class="hl">tiene que mostrarse</span> <span class="it">real.</span></h2>
+      <p class="lead r d2" style="margin-top:20px">Tu diferencial es algo que se puede filmar: la fábrica, la esencia, el producto que dura y los comercios que lo venden. Ese material alimenta todo lo demás: pauta, redes, web y kit.</p>
+    </div>
+  </div>
+  <div class="ct-body">
+    <div class="wrap">
+      <div class="aiv">
+        <div class="aiframe r"><img src="img/sitio-video-ia.jpg" alt="Cuadro del video de la home actual" loading="lazy"><span class="lb">Video de la home, hoy</span><span class="ring"></span><span class="ring2"></span></div>
+        <div>
+          <h3 class="t-lg r" style="font-size:clamp(1.6rem,2.8vw,2.4rem)">El video principal del sitio está hecho con IA.</h3>
+          <p class="lead r d1" style="margin-top:16px">Se ve en la marca de agua y en las etiquetas: "Plehartomos de amaeínte y fola". Para una marca cuyo diferencial es la calidad real del producto, lo primero que se ve tiene que ser el producto de verdad. Lo reemplazamos en la primera jornada de producción.</p>
+        </div>
+      </div>
+      <div class="cgrid">
+        <div class="cc r"><i>Producción audiovisual</i><h4>Jornadas en fábrica y en comercios</h4><p>Con content creator y camarógrafo. De cada jornada salen videos para pauta, redes y web, y fotos de producto nuevas: las actuales son de 2021.</p><ul><li>El proceso de la esencia</li><li>La prueba de duración</li><li>Comercios que la venden</li></ul></div>
+        <div class="cc r d1"><i>Redes</i><h4>Instagram y Facebook, con contenido por rubro</h4><p>Contenido pensado para el que vende, no solo para el que compra, y las etiquetas de los distribuidores convertidas en prueba social.</p><ul><li>Reels de producto y de fábrica</li><li>Historias con novedades</li><li>Respuesta a mensajes y comentarios</li></ul></div>
+        <div class="cc r d2"><i>Kit para comercios</i><h4>Lo que el comercio necesita para vender</h4><p>Hoy hay dos "Combos emprendedores" sin desarrollar. El kit es la puerta de entrada de cada comercio nuevo.</p><ul><li>Catálogo comercial y presentación</li><li>Tres combos de inicio</li><li>Imágenes y textos listos para publicar</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 KPIs · modo C -->
+<section id="medicion" class="paper" data-label="Qué medimos">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Qué medimos</div>
+        <h2 class="t-xl r d1"><span class="reg">Clientes y recompra.</span> <span class="hl">No likes.</span></h2>
+      </div>
+      <p class="lead r d2">Varios de estos números hoy no existen. Por eso no te prometemos un ROAS: te prometemos medirlo bien desde diciembre y decidir con datos reales en marzo.</p>
+    </div>
+    <div class="kpis r">
+      <table>
+        <thead><tr><th>Indicador</th><th>Hoy</th><th>Cómo lo vamos a medir</th></tr></thead>
+        <tbody>
+          <tr><td>Comercios nuevos por mes</td><td class="none">Sin dato</td><td>Registro calificado que hace su primer pedido</td></tr>
+          <tr><td>Costo por comercio nuevo</td><td class="none">No se mide</td><td>Inversión en adquisición ÷ comercios nuevos, por rubro</td></tr>
+          <tr><td>Ticket de la primera compra</td><td class="none">Supuesto: $400.000</td><td>Pedidos de VentasxMayor por origen</td></tr>
+          <tr><td>Recompra a 90 días</td><td class="none">Sin dato</td><td>Base segmentada: nuevos vs. recurrentes</td></tr>
+          <tr><td>Carritos recuperados</td><td class="now">Muy baja, según tu equipo</td><td>Pedidos cobrados que vienen de los flujos automáticos</td></tr>
+          <tr><td>Pedidos por mes</td><td class="now">150 a 180</td><td>VentasxMayor, mes contra mes</td></tr>
+          <tr><td>Registros que son comercio</td><td class="none">Sin filtro</td><td>Pregunta en el registro</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src r">Un dato que nos ayuda desde el primer día: la clasificación de ventas de los últimos 6 meses en clientes nuevos y recurrentes que quedaste en preparar.</p>
+  </div>
+</section>
+
+<!-- 13 EXPERIENCIA · modo B -->
+<section id="experiencia" data-label="Experiencia">
+  <div class="xp-hero">
+    <img src="img/rodaje-monitor.jpg" alt="Rodaje de Popcorn">
+    <div class="wrap">
+      <div class="eyebrow r">Ya lo hicimos</div>
+      <h2 class="t-xl r d1" style="max-width:820px"><span class="reg">Filmamos fábricas,</span> <span class="hl">plantas y productos</span> <span class="it">con nuestro equipo.</span></h2>
+      <p class="lead r d2" style="margin-top:20px">Producción audiovisual propia, para marcas industriales y de consumo que venden a través de comercios y distribuidores.</p>
+    </div>
+  </div>
+  <div class="xp-body">
+    <div class="wrap">
+      <div class="vids">
+        <button class="vid big r d1" data-yt="ygXRXNBMte8" aria-label="Reel de rodajes Popcorn"><img src="img/reel-rodajes.jpg" alt="" loading="lazy" style="opacity:1"><span class="play" style="top:62%"></span></button>
+        <button class="vid r d2" data-yt="e5PzUpTQTl8"><img src="img/video-bolsaflex.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Bolsaflex</b>Institucional de manufactura</span></button>
+        <button class="vid r d3" data-yt="k_DQc9Jpurk"><img src="img/video-esab.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>ESAB</b>Lanzamiento de marca</span></button>
+        <button class="vid r d4" data-yt="q8NeP77_fKM" style="grid-column:span 2"><img src="img/reel-animacion.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Reel de animación</b>Motion para pauta y redes</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 INVERSIÓN · modo C -->
+<section id="inversion" class="paper" data-label="Inversión">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Inversión</div>
+        <h2 class="t-xl r d1"><span class="reg">Armá el plan</span> <span class="hl">etapa por etapa.</span></h2>
+      </div>
+      <p class="lead r d2">Empieza vacío: elegís cada servicio y abajo ves el total. Si querés, cargá nuestra recomendación y ajustala. La inversión en medios se paga aparte, directo a las plataformas.</p>
+    </div>
+    <div class="combos r">
+      <span class="lab">Atajos</span>
+      <button class="combo" data-combo="e0"><b>Solo etapa 0</b><small>diciembre</small></button>
+      <button class="combo" data-combo="rec"><b>Recomendación Popcorn</b><small>etapas 0 y 1</small><em>Recomendado</em></button>
+      <button class="combo" data-combo="clear"><b>Vaciar</b></button>
+    </div>
+
+    <!-- ETAPA 0 -->
+    <div class="blk r"><span class="bn">E0</span><div><h3>Etapa 0 · Ordenar y medir</h3><p>Pago único, en diciembre. La gestión de la campaña de fiestas está incluida en el start up.</p></div></div>
+    <div class="svc r"><div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="E01"><div class="top"><span class="nm">Start up de pauta y medición</span><span class="rd"></span></div><div class="pr" data-p="E01"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Auditoría de las cuentas de Meta y Google y de los píxeles actuales</li><li>Instalación de Meta Pixel (y API de conversiones si VentasxMayor lo permite), GA4 y Tag Manager</li><li>3 conversiones medidas: registro, inicio de pedido y pedido con valor</li><li>Cuentas y accesos a nombre de Real Essenze</li><li>Estrategia de medios del trimestre y 4 públicos: base, carritos, clientes activos y similares</li><li>6 creatividades para fiestas, con material existente</li><li>Gestión de la campaña de fiestas hasta el 31/12</li></ul>
+          <p class="plazo"><b>Entrega</b> 15 días hábiles desde el kickoff.</p><p class="noinc"><b>No incluye</b> la inversión en medios de diciembre (sugerimos $600.000), que ya lleva el 15% variable de gestión, ni desarrollos que tenga que hacer el proveedor de la plataforma.</p><span class="need">Necesario para cualquier escenario de pauta</span></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="E02"><span class="tag">Recomendado</span><div class="top"><span class="nm">Diagnóstico comercial y plataforma de marca</span><span class="rd"></span></div><div class="pr" data-p="E02"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Análisis de los carritos de los últimos 90 días: comercio o consumidor, monto y frecuencia</li><li>Segmentación de los 7.600 contactos en 5 grupos: activos, inactivos, registrados sin compra, consumidores y distribuidores</li><li>Mapa de clientes por rubro y por zona</li><li>Plataforma de marca: propuesta de valor, mensajes para 5 rubros y cómo contar la esencia propia</li><li>Protocolo de la prueba de duración</li><li>Plan por etapas con metas</li></ul>
+          <p class="plazo"><b>Entrega</b> documento y presentación en la primera semana de enero, con 2 reuniones de trabajo.</p><p class="noinc"><b>No incluye</b> cambios de identidad visual.</p></div>
+    </div></div>
+
+    <!-- MENSUAL -->
+    <div class="blk r"><span class="bn">E1</span><div><h3>Etapa 1 · Lo que se renueva cada mes</h3><p>Cada servicio se cobra desde que arranca: si empieza a mitad de mes, ese primer mes se cobra proporcional. Después se abona 100% por adelantado cada mes, al valor completo.</p></div></div>
+    <div class="svc r">
+      <div class="svc-h"><span class="n">01</span><h3>Gestión de pauta · Meta + Google</h3><p>Elegí un escenario. El fee de gestión es fijo; además se cobra un 15% variable sobre la inversión en plataformas efectivamente ejecutada, desde que arranca la pauta. Fijo más variable nunca supera la inversión en medios.</p></div>
+      <div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op" data-g="pauta" data-id="P2"><span class="tag">Recomendado</span><div class="top"><span class="nm">Recomendado</span><span class="rd"></span></div><div class="pr" data-p="P2"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Para $1.200.000 por mes de inversión en medios</li><li>Meta + Google: hasta 8 campañas activas (marca, comercios nuevos por rubro y remarketing)</li><li>Formularios con 2 o 3 preguntas de filtro</li><li>Mensajes para 5 rubros</li><li>4 creatividades nuevas por mes</li><li>Optimización dos veces por semana</li><li>Reporte quincenal y reunión mensual</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, desde enero.</p><p class="noinc"><b>No incluye</b> la inversión en medios ni rodajes (los videos salen de las jornadas).</p></div>
+        <div role="button" tabindex="0" class="svc-op" data-g="pauta" data-id="P3"><div class="top"><span class="nm">Expansión</span><span class="rd"></span></div><div class="pr" data-p="P3"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Para $2.400.000 por mes de inversión en medios</li><li>Meta + Google + YouTube: hasta 14 campañas activas</li><li>Mensajes por rubro y por región</li><li>8 creatividades nuevas por mes</li><li>Pruebas A/B continuas y optimización diaria</li><li>Reporte semanal y reunión mensual</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes. La sugerimos desde el segundo trimestre.</p><p class="noinc"><b>No incluye</b> la inversión en medios ni rodajes.</p></div>
+      </div>
+    </div>
+    <div class="svc r">
+      <div class="svc-h"><span class="n">02</span><h3>Redes orgánicas</h3><p>Al elegir una opción se suma el relanzamiento de redes (pago único).</p></div>
+      <div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op" data-g="redes" data-id="R1"><span class="tag">Recomendado</span><div class="top"><span class="nm">Esencial · Instagram + Facebook</span><span class="rd"></span></div><div class="pr" data-p="R1"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">12 publicaciones por mes: 8 piezas o carruseles + 4 reels</li><li>12 historias por mes</li><li>Calendario mensual aprobado antes del día 25</li><li>Community management de lunes a viernes, de 9 a 18: comentarios y mensajes, con las consultas comerciales derivadas a ventas</li><li>Reporte mensual</li></ul>
+          <p class="plazo"><b>Entrega</b> publicación desde la segunda quincena de enero.</p><p class="noinc"><b>No incluye</b> rodajes (los reels se editan con material de las jornadas o del banco) ni pauta.</p></div>
+        <div role="button" tabindex="0" class="svc-op" data-g="redes" data-id="R2"><div class="top"><span class="nm">Completo · + TikTok</span><span class="rd"></span></div><div class="pr" data-p="R2"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">16 publicaciones por mes: 10 piezas o carruseles + 6 reels</li><li>6 videos de TikTok (adaptaciones)</li><li>20 historias por mes</li><li>Una serie mensual pensada para comercios</li><li>Community management de lunes a sábado</li><li>Reporte y reunión mensual</li></ul>
+          <p class="plazo"><b>Entrega</b> publicación desde la segunda quincena de enero.</p><p class="noinc"><b>No incluye</b> rodajes ni pauta.</p></div>
+      </div>
+    </div>
+    <div class="svc r">
+      <div class="svc-h"><span class="n">03</span><h3>Recompra y dirección</h3><p>Email y automatizaciones suma la puesta en marcha de los flujos (pago único).</p></div>
+      <div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="CR"><span class="tag">Recomendado</span><div class="top"><span class="nm">Email y automatizaciones</span><span class="rd"></span></div><div class="pr" data-p="CR"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">2 newsletters por mes, segmentados (activos e inactivos)</li><li>1 envío de WhatsApp a la base por mes</li><li>Mantenimiento y ajuste de los 4 flujos automáticos</li><li>Informe mensual de pedidos recuperados</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, desde que se activan los flujos.</p><p class="noinc"><b>No incluye</b> licencias de herramientas ni créditos de envío.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="DG"><span class="tag">Recomendado</span><div class="top"><span class="nm">Dirección de crecimiento</span><span class="rd"></span></div><div class="pr" data-p="DG"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Reunión mensual de gestión (90 minutos) que termina con decisiones</li><li>Tablero integrado: comercios nuevos, costo por comercio, ticket, recompra, carritos recuperados y pedidos</li><li>Prioridades del mes y un único interlocutor que coordina todas las áreas</li><li>Revisión trimestral del plan</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, desde enero.</p><p class="noinc"><b>No incluye</b> el trabajo de las otras áreas: lo coordina, no lo reemplaza.</p></div>
+      </div>
+    </div>
+
+    <!-- ÚNICO ETAPA 1 -->
+    <div class="blk r"><span class="bn">E1</span><div><h3>Etapa 1 · Proyectos de pago único</h3><p>Se hacen una vez, entre enero y marzo.</p></div></div>
+    <div class="svc r"><div class="svc-ops">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="W"><span class="tag">Recomendado</span><div class="top"><span class="nm">Rediseño web B2B y B2C</span><span class="rd"></span></div><div class="pr" data-p="W"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Evaluación de la versión 2 de VentasxMayor</li><li>Arquitectura del catálogo (unos 280 productos), con la línea propia primero</li><li>Diseño de home, categoría, ficha, carrito y 6 páginas: historia y fábrica, prueba de duración, cómo comprar, puntos de venta, sumate como comercio y contacto</li><li>Textos de las categorías y de las fichas de la línea propia</li><li>Combos, venta cruzada y repetir pedido configurados</li><li>Buscador de puntos de venta</li><li>SEO base, medición y 2 rondas de cambios</li></ul>
+          <p class="plazo"><b>Entrega</b> 8 a 10 semanas.</p><p class="noinc"><b>No incluye</b> el costo de la plataforma, la migración técnica que hace el proveedor ni fotos nuevas (salen de las jornadas). Combos, venta cruzada y repetir pedido se resuelven con las funciones de VentasxMayor: el alcance final se confirma al evaluar la versión 2, en la primera semana.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="K"><span class="tag">Recomendado</span><div class="top"><span class="nm">Kit para comercios</span><span class="rd"></span></div><div class="pr" data-p="K"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Catálogo comercial en PDF, hasta 20 páginas</li><li>Presentación para distribuidores, 10 láminas</li><li>3 combos de inicio con su ficha</li><li>Guía de exhibición</li><li>Banco de 30 imágenes con textos listos para que el comercio publique</li><li>2 rondas de cambios</li></ul>
+          <p class="plazo"><b>Entrega</b> 4 semanas.</p><p class="noinc"><b>No incluye</b> impresión.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="RS"><div class="top"><span class="nm">Relanzamiento de redes</span><span class="rd"></span></div><div class="pr" data-p="RS"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Auditoría de Instagram y Facebook con estadísticas</li><li>Línea editorial con 4 pilares por rubro</li><li>Bio, destacados y portadas</li><li>6 plantillas de feed e historias</li><li>Primer calendario mensual</li></ul>
+          <p class="plazo"><b>Entrega</b> primera quincena de enero.</p><p class="noinc"><b>No incluye</b> pauta.</p><span class="need">Se suma con cualquier opción de redes</span></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="AU"><div class="top"><span class="nm">Puesta en marcha de automatizaciones</span><span class="rd"></span></div><div class="pr" data-p="AU"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">4 flujos por email y WhatsApp: carrito abandonado (3 contactos), bienvenida con filtro comercio/consumidor, recompra por ciclo y reactivación de inactivos</li><li>Hasta 12 mensajes redactados y diseñados</li><li>Segmentación, configuración y pruebas en la herramienta elegida</li><li>1 ronda de ajustes</li></ul>
+          <p class="plazo"><b>Entrega</b> 4 semanas, en enero.</p><p class="noinc"><b>No incluye</b> licencias de la herramienta de email o de WhatsApp. Los tiempos de cada contacto y los datos que usa el flujo se ajustan a lo que permita VentasxMayor, que evaluamos en la etapa 0.</p><span class="need">Se suma con Email y automatizaciones</span></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="ID"><span class="tag">Opcional</span><div class="top"><span class="nm">Actualización de identidad</span><span class="rd"></span></div><div class="pr" data-p="ID"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Sin cambiar el logo</li><li>Paleta, tipografías y estilo de fotografía de producto</li><li>Tono de voz</li><li>Aplicaciones en web, redes y material para comercios</li><li>Manual de uso digital (unas 20 páginas) y 2 rondas de cambios</li></ul>
+          <p class="plazo"><b>Entrega</b> 4 a 5 semanas, en paralelo con la arquitectura de la web. Si se suma, la entrega de la web se corre unas 3 semanas.</p><p class="noinc"><b>No incluye</b> rediseño del logo ni del packaging.</p></div>
+        <div class="svc-op" style="cursor:default"><div class="top"><span class="nm">Jornadas de producción</span></div><p class="svc-note" style="margin-top:6px">Elegí cuántas en el trimestre. Recomendamos una completa en enero.</p>
+          <div class="stepper"><span class="lb2"><b>Media jornada</b> · 4 h en fábrica o en un comercio de AMBA, con content creator y camarógrafo: hasta 5 videos editados, material para historias y 15 fotos · <b data-p="J1"></b> c/u</span><button data-step="J1" data-d="-1" aria-label="Quitar media jornada">−</button><output id="qJ1">0</output><button data-step="J1" data-d="1" aria-label="Sumar media jornada">+</button></div>
+          <div class="stepper"><span class="lb2"><b>Jornada completa</b> · 8 h en fábrica y 1 o 2 comercios, con content creator, camarógrafo y asistente: hasta 10 videos editados, material para historias y 30 fotos · <b data-p="J2"></b> c/u</span><button data-step="J2" data-d="-1" aria-label="Quitar jornada completa">−</button><output id="qJ2">0</output><button data-step="J2" data-d="1" aria-label="Sumar jornada completa">+</button></div>
+          <p class="plazo"><b>Entrega</b> se coordina en cada jornada según el uso del material. Incluye movilidad en AMBA.</p><p class="noinc"><b>No incluye</b> drone, locución, modelos ni viajes fuera de AMBA.</p>
+        </div>
+    </div></div>
+
+    <!-- ETAPA 2 -->
+    <div class="blk r"><span class="bn">E2</span><div><h3>Etapa 2 · Escalar, desde abril</h3><p>Podés dejarla para después: la decidimos juntos con los datos de la etapa 1. Los valores quedan de referencia.</p></div></div>
+    <div class="svc r"><div class="svc-ops">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="SG"><div class="top"><span class="nm">SEO y GEO · mensual</span><span class="rd"></span></div><div class="pr" data-p="SG"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">4 notas por mes: guías por rubro y por producto, de 800 a 1.200 palabras</li><li>Optimización de 10 fichas o categorías por mes</li><li>Informe mensual de posiciones en Google y menciones en buscadores con IA (ChatGPT, Gemini, Perplexity)</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, sobre la web nueva.</p><p class="noinc"><b>No incluye</b> pauta ni compra de enlaces.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="PV"><div class="top"><span class="nm">Programa de revendedores</span><span class="rd"></span></div><div class="pr" data-p="PV"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">3 niveles con beneficios y condiciones</li><li>Reglamento del programa</li><li>4 módulos de formación por WhatsApp, con textos y piezas</li><li>Kit de bienvenida digital</li><li>Diseño de la página de alta dentro de la web</li></ul>
+          <p class="plazo"><b>Entrega</b> 5 semanas.</p><p class="noinc"><b>No incluye</b> la gestión diaria del programa.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="PP"><div class="top"><span class="nm">Material para el punto de venta</span><span class="rd"></span></div><div class="pr" data-p="PP"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Gráfica de 1 modelo de exhibidor</li><li>Cartel de góndola</li><li>Probador y tarjeta de producto</li><li>Archivos listos para imprenta</li></ul>
+          <p class="plazo"><b>Entrega</b> 3 semanas.</p><p class="noinc"><b>No incluye</b> impresión ni fabricación.</p></div>
+    </div></div>
+
+    <div class="blk r"><span class="bn">$</span><div><h3>Forma de pago de los proyectos de pago único</h3><p>Lo mensual no tiene descuento: se abona al valor completo.</p></div></div>
+    <div class="payrow r">
+      <div class="opt sel" data-pay="ant" role="radio" tabindex="0"><span class="rb"></span><div><b>100% anticipado <span class="badge2">Valor preferencial</span></b><span>Sin costo financiero</span></div></div>
+      <div class="opt" data-pay="5050" role="radio" tabindex="0"><span class="rb"></span><div><b>50% al inicio + 50% al finalizar</b><span>O a los 30 días, lo que ocurra primero</span></div></div>
+    </div>
+
+    <div class="mediabox r">
+      <div><div class="eyebrow" style="color:var(--aqua)">Inversión en medios</div><h4>Se paga aparte, directo a Meta y Google.</h4></div>
+      <div>
+        <p id="mediaTx">Elegí un escenario de pauta para ver la inversión mensual sugerida.</p>
+        <ul><li>Los montos de medios son netos: las plataformas suman impuestos y percepciones (entre 40% y 52%), que en buena parte son computables (el IVA como crédito fiscal y las percepciones como pago a cuenta), según la situación impositiva de cada empresa.</li><li>En diciembre sugerimos sostener los $600.000 de hoy para la campaña de fiestas, con el 15% variable de gestión sobre lo ejecutado.</li><li>El fee de gestión, fijo más el variable, nunca supera la inversión en medios.</li></ul>
+      </div>
+    </div>
+
+    <div class="sumx r" id="sumx">
+      <div>
+        <div class="k">Tu plan</div>
+        <ul id="sumList"></ul>
+        <p class="empty" id="sumEmpty">Todavía no elegiste nada. Empezá por la etapa 0 o cargá nuestra recomendación.</p>
+      </div>
+      <div class="sumtot">
+        <div class="row"><span class="k">Pago único</span><span class="v sm" id="sumOne">$0</span></div>
+        <div class="row"><span class="k">Por mes, mes completo</span><span class="v" id="sumMonth">$0</span></div>
+        <div class="row"><span class="k">Etapa 2, desde abril</span><span class="v sm" id="sumE2">—</span></div>
+        <div class="row"><span class="k">Medios, aparte</span><span class="v sm" id="sumMedia">—</span></div>
+        <p class="usd" id="sumUsd"></p>
+        <a class="cta" id="mailto" href="#">Quiero avanzar <span class="ar">→</span></a>
+      </div>
+    </div>
+    <p class="fine">Valores en pesos argentinos + IVA, a valores de noviembre de 2026. Gestión de pauta: fee fijo + 15% variable sobre la inversión neta en medios ejecutada, que se factura a mes cerrado (+ impuestos y percepciones de las plataformas). Los servicios mensuales se cobran desde que arranca cada uno (el primer mes, proporcional a los días de servicio) y se abonan 100% por adelantado, del 1 al 10 de cada mes, al valor completo: el descuento por pago anticipado no aplica a lo recurrente. El 15% variable sobre la inversión en plataformas se cobra desde que arranca la pauta, incluida la campaña de fiestas de diciembre. Los honorarios se actualizan por IPC (INDEC) cada 3 meses. Referencia informativa a $1.500 por dólar; se factura en pesos. No incluye inversión en medios, licencias de herramientas de email o WhatsApp, créditos de envío, impresión ni fabricación de material, caché de modelos ni locución. Validez: 10 días, hasta el 07/12/2026.</p>
+  </div>
+</section>
+
+<!-- 15 CÓMO TRABAJAMOS · modo A -->
+<section id="condiciones" class="vio" data-label="Cómo trabajamos">
+  <div class="rombos" style="right:-40px;bottom:-40px"></div>
+  <div class="wrap how">
+    <div>
+      <div class="eyebrow r">Cómo trabajamos</div>
+      <h2 class="t-lg r d1"><span class="reg">Un solo equipo.</span> <span class="hl">Un solo tablero.</span></h2>
+      <div class="team r d2">
+        <div><i>Dirección de cuenta</i><span><b>Florencia Grigolatto</b> · Gerente General. Tu interlocutora y responsable del plan.</span></div>
+        <div><i>Paid Media</i><span><b>Lucía Brítez</b> · Coordinadora de Paid Media. Estrategia, campañas y medición.</span></div>
+        <div><i>Audiovisual y web</i><span><b>Demián Linetzky</b> · Director Ejecutivo. Producción y desarrollo.</span></div>
+        <div><i>Equipo</i><span>Diseño, contenidos, community management y edición.</span></div>
+      </div>
+      <div class="nobill r d3">
+        <h4>Siete recomendaciones que no facturamos</h4>
+        <ol>
+          <li class="stop"><span><b>Dejar de usar "Promocionar"</b> el día que arranca la pauta profesional: optimiza interacciones, no pedidos.</span></li>
+          <li><span><b>No contratar HubSpot todavía.</b> Para 150 a 180 pedidos por mes alcanza con lo que proponemos.</span></li>
+          <li><span><b>Publicar el plazo real</b> de despacho, con un margen prudente, en lugar de 10 días hábiles.</span></li>
+          <li><span><b>Agregar "¿Tenés comercio?"</b> al registro y derivar al consumidor a los puntos de venta.</span></li>
+          <li><span><b>No entrar en la guerra de precio por pallet.</b> Si hace falta competir, que sea con combos, no con lista.</span></li>
+          <li><span><b>Entregar exhibidores con un acuerdo:</b> dónde va, y foto de la instalación en 15 días.</span></li>
+          <li><span><b>Documentar la prueba de las 36 horas</b> antes de usarla en un anuncio.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="conds">
+      <div class="cond r d1"><h4>Cuentas a tu nombre</h4><p>Píxeles, cuentas publicitarias, Analytics y herramientas quedan a nombre de Real Essenze, con Popcorn como administrador. Si un día dejamos de trabajar juntos, todo queda con vos.</p></div>
+      <div class="cond r d2"><h4>Reporte y reunión</h4><p>Reporte de pauta según el escenario y una reunión mensual de gestión que siempre termina con al menos una decisión.</p></div>
+      <div class="cond r d3"><h4>Aprobaciones</h4><p>Nada se publica sin tu OK. Una ronda de cambios por pieza y por guion, con validación en 48 h hábiles.</p></div>
+      <div class="cond r d1"><h4>Usos y licencias</h4><p>Todo lo producido se puede usar en canales propios, pauta, web y material para comercios. Música e imágenes con licencia para esos usos.</p></div>
+      <div class="cond r d2"><h4>Banco de material</h4><p>Videos y fotos de cada jornada, seleccionados y etiquetados en una carpeta compartida.</p></div>
+      <div class="cond r d3"><h4>Lo que necesitamos de vos</h4><p>Accesos a VentasxMayor, Meta y Google, la clasificación de ventas de 6 meses, el listado de puntos de venta y una persona para validar en 48 h.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 CIERRE -->
+<section id="cierre" data-label="Próximos pasos">
+  <img src="img/re-difusores.jpg" alt="" style="object-fit:cover;filter:saturate(.9)">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <svg class="curve" id="curveEnd" viewBox="0 0 600 400" style="right:-60px;bottom:-40px;width:640px;height:420px;z-index:1"><path d="M40 380 C 180 180, 380 360, 580 60" stroke="#74FAE3" stroke-width="30" style="--len:900"/></svg>
+  <div class="wrap" style="width:100%">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="t-xxl r d1"><span class="reg">Las fiestas</span><br><span class="hl">ya empezaron.</span></h2>
+    <div class="next r d2">
+      <div><i>1</i><b>Armá tu plan</b><span>Propuesta válida hasta el 07/12/2026. Si querés, la repasamos juntos en una llamada.</span></div>
+      <div><i>2</i><b>Accesos</b><span>VentasxMayor, Meta, Google y la clasificación de ventas de 6 meses.</span></div>
+      <div><i>3</i><b>Etapa 0</b><span>Medición activa en 15 días hábiles desde el OK, y campaña de fiestas a la base en cuanto registra.</span></div>
+      <div><i>4</i><b>Enero</b><span>Arranca la etapa 1 con números para decidir.</span></div>
+    </div>
+    <div class="r d3" style="margin-top:46px"><a class="cta xl" id="mailto2" href="#">Hablemos de la propuesta <span class="ar">→</span></a></div>
+    <div class="foot"><img src="img/logo-popcorn-blanco.png" alt="Popcorn"><span>Florencia Grigolatto · Gerente General · florencia@somospopcorn.com</span><span>somospopcorn.com</span></div>
+  </div>
+</section>
+
+<a class="minibar" id="minibar" href="#sumx"><span>Pago único <b data-mb="one">$0</b></span><span>Por mes <b data-mb="mon">$0</b></span><em>Ver resumen ↓</em></a>
+<div class="lightbox" id="lb"><div class="box"><button class="x" id="lbx">Cerrar ✕</button><div id="lbin" style="width:100%;height:100%"></div></div></div>
+
+<script>
+(function(){
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
+  var fmtM=function(n){var m=n/1e6;return '$'+(Math.round(m*100)/100).toLocaleString('es-AR')+' M'};
+  /* título del hero palabra por palabra */
+  (function(){var h=document.getElementById('heroT'),i=0;
+    function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='w';s.style.transitionDelay=(0.08*i++)+'s';s.textContent=p;f.appendChild(s)});c.parentNode.replaceChild(f,c)}
+      else if(c.nodeType===1){walk(c)}})}
+    walk(h);setTimeout(function(){h.classList.add('in')},150)})();
+  /* topbar y progreso */
+  var tb=document.getElementById('topbar'),pg=document.getElementById('progress');
+  function onS(){var d=document.documentElement,y=d.scrollTop;pg.style.width=(y/(d.scrollHeight-d.clientHeight)*100)+'%';tb.classList.toggle('scrolled',y>window.innerHeight*.6)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  /* puntos de navegación */
+  var secs=[].slice.call(document.querySelectorAll('section[data-label]')),dots=document.getElementById('dots');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.label+'</span>';dots.appendChild(a);s._d=a});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){secs.forEach(function(s){s._d.classList.remove('active')});e.target._d.classList.add('active');dots.classList.toggle('on-light',e.target.classList.contains('paper'))}})},{rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(function(s){io2.observe(s)});
+  /* reveal */
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.15});
+  [].forEach.call(document.querySelectorAll('.r,.zoom,.stack,.map,.curve,.cascade,.split,.cbars'),function(el){ro.observe(el)});
+  /* videos */
+  var lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
+  [].forEach.call(document.querySelectorAll('[data-yt]'),function(b){b.addEventListener('click',function(){var id=b.dataset.yt;
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return}
+    lbin.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';lb.classList.add('on')})});
+  function closeLb(){lb.classList.remove('on');lbin.innerHTML=''}
+  document.getElementById('lbx').onclick=closeLb;document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+
+  /* ===== Valores del Cotizador (RealEssenze_Cotizador_Popcorn-Growth_Noviembre2026, 27/11/2026, v2) ===== */
+  var ONE={
+    E01:{n:'Start up de pauta y medición',full:1375866,ant:1334590},
+    E02:{n:'Diagnóstico comercial y plataforma de marca',full:2063560,ant:2001653},
+    W:{n:'Rediseño web B2B y B2C',full:4998897,ant:4848930},
+    K:{n:'Kit para comercios',full:1778390,ant:1725038},
+    RS:{n:'Relanzamiento de redes',full:965873,ant:936897},
+    AU:{n:'Puesta en marcha de automatizaciones',full:868603,ant:842545},
+    ID:{n:'Actualización de identidad',full:2050558,ant:1989041},
+    PV:{n:'Programa de revendedores',full:1506416,ant:1461224},
+    PP:{n:'Material para el punto de venta',full:923188,ant:895493},
+    J1:{n:'Media jornada de producción',full:1259803,ant:1222009},
+    J2:{n:'Jornada completa de producción',full:2506889,ant:2431682}
+  };
+  var MON={
+    P2:{n:'Pauta · escenario Recomendado',v:1006076,media:1200000},
+    P3:{n:'Pauta · escenario Expansión',v:1846988,media:2400000},
+    R1:{n:'Redes · Esencial',v:1783375},
+    R2:{n:'Redes · Completo',v:2332563},
+    CR:{n:'Email y automatizaciones',v:541888},
+    DG:{n:'Dirección de crecimiento',v:1235607},
+    SG:{n:'SEO y GEO',v:597922}
+  };
+  var ORDER_ONE=['E01','E02','RS','AU','W','K','ID'];
+  var ORDER_MON=['pauta','redes','CR','DG'];
+  var ORDER_E2=['PV','PP'];
+  var st={pauta:null,redes:null,chk:{},q:{J1:0,J2:0},pay:'ant'};
+  var REC={pauta:'P2',redes:'R1',chk:{E01:1,E02:1,CR:1,DG:1,W:1,K:1,RS:1,AU:1},q:{J1:0,J2:1}};
+  var E0={pauta:null,redes:null,chk:{E01:1,E02:1},q:{J1:0,J2:0}};
+
+  /* precios en las tarjetas */
+  function paintPrices(){var ant=st.pay==='ant';
+    [].forEach.call(document.querySelectorAll('[data-p]'),function(el){var id=el.dataset.p;
+      if(MON[id]){el.innerHTML=fmt(MON[id].v)+'<small>por mes + IVA'+(MON[id].media?' · + 15% variable sobre la inversión en plataformas':'')+'</small>'}
+      else if(ONE[id]){var v=ant?ONE[id].ant:ONE[id].full;
+        if(el.tagName==='B'){el.textContent=fmt(v)+' + IVA'}else{el.innerHTML=fmt(v)+'<small>pago único + IVA · '+(ant?'100% anticipado':'50% + 50%')+'</small>'}}})}
+
+  var cards=[].slice.call(document.querySelectorAll('.svc-op[data-id]'));
+  cards.forEach(function(c){c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});c.addEventListener('click',function(){var id=c.dataset.id,g=c.dataset.g;
+    if(g){st[g]=(st[g]===id)?null:id;
+      if(g==='pauta'&&st.pauta)st.chk.E01=1;
+      if(g==='redes'&&st.redes)st.chk.RS=1;
+    }else{
+      if(st.chk[id]){delete st.chk[id];
+        if(id==='E01')st.pauta=null;
+        if(id==='RS')st.redes=null;
+        if(id==='AU')delete st.chk.CR;
+      }else{st.chk[id]=1;if(id==='CR')st.chk.AU=1}
+    }
+    render()})});
+  [].forEach.call(document.querySelectorAll('[data-step]'),function(b){b.addEventListener('click',function(){var k=b.dataset.step;st.q[k]=Math.max(0,Math.min(6,st.q[k]+(+b.dataset.d)));render()})});
+  [].forEach.call(document.querySelectorAll('[data-pay]'),function(p){p.addEventListener('click',function(){st.pay=p.dataset.pay;render()});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.click()}})});
+  [].forEach.call(document.querySelectorAll('[data-combo]'),function(b){b.addEventListener('click',function(){var k=b.dataset.combo,src=k==='rec'?REC:(k==='e0'?E0:{pauta:null,redes:null,chk:{},q:{J1:0,J2:0}});
+    st.pauta=src.pauta;st.redes=src.redes;st.chk=JSON.parse(JSON.stringify(src.chk));st.q={J1:src.q.J1,J2:src.q.J2};render()})});
+
+  function render(){var ant=st.pay==='ant';
+    paintPrices();
+    cards.forEach(function(c){var id=c.dataset.id,g=c.dataset.g;c.classList.toggle('sel',g?st[g]===id:!!st.chk[id])});
+    [].forEach.call(document.querySelectorAll('[data-pay]'),function(x){x.classList.toggle('sel',x.dataset.pay===st.pay)});
+    document.getElementById('qJ1').textContent=st.q.J1;document.getElementById('qJ2').textContent=st.q.J2;
+    var one=[],mon=[],tOne=0,tMon=0;
+    ORDER_ONE.forEach(function(id){if(st.chk[id]){var v=ant?ONE[id].ant:ONE[id].full;one.push({t:ONE[id].n,v:v});tOne+=v}});
+    ['J1','J2'].forEach(function(id){if(st.q[id]){var v=(ant?ONE[id].ant:ONE[id].full)*st.q[id];one.push({t:ONE[id].n+' × '+st.q[id],v:v});tOne+=v}});
+    ORDER_MON.forEach(function(k){var id=(k==='pauta'||k==='redes')?st[k]:(st.chk[k]?k:null);if(id){mon.push({t:MON[id].n,v:MON[id].v});tMon+=MON[id].v}});
+    var e2=[],tE2one=0,tE2mon=0;
+    ORDER_E2.forEach(function(id){if(st.chk[id]){var v=ant?ONE[id].ant:ONE[id].full;e2.push({t:ONE[id].n+' (pago único)',v:v});tE2one+=v}});
+    if(st.chk.SG){e2.push({t:MON.SG.n+' (por mes)',v:MON.SG.v});tE2mon+=MON.SG.v}
+    var media=st.pauta?MON[st.pauta].media:0;
+    var h='';
+    if(one.length){h+='<li class="g">Pago único · '+(ant?'100% anticipado':'50% + 50%')+'</li>';one.forEach(function(i){h+='<li><span>'+i.t+'</span><b>'+fmt(i.v)+'</b></li>'});if(st.chk.E01)h+='<li><span>+ 15% variable sobre la inversión en plataformas desde diciembre</span><b>fórmula</b></li>'}
+    if(mon.length){h+='<li class="g">Por mes · mes completo</li>';mon.forEach(function(i){h+='<li><span>'+i.t+'</span><b>'+fmt(i.v)+'</b></li>'});if(st.pauta)h+='<li><span>+ 15% variable sobre la inversión en plataformas</span><b>fórmula</b></li>';h+='<li><span>El primer mes de cada servicio se prorratea según su arranque</span><b></b></li>'}
+    if(e2.length){h+='<li class="g">Etapa 2 · desde abril</li>';e2.forEach(function(i){h+='<li><span>'+i.t+'</span><b>'+fmt(i.v)+'</b></li>'})}
+    if(media){h+='<li class="g">Medios · se pagan a las plataformas</li><li><span>Meta + Google, por mes</span><b>'+fmt(media)+'</b></li>'}
+    document.getElementById('sumList').innerHTML=h;
+    document.getElementById('sumEmpty').style.display=(one.length||mon.length||e2.length)?'none':'block';
+    document.getElementById('sumE2').innerHTML=e2.length?((tE2one?fmt(tE2one)+' <small>único</small>':'')+(tE2one&&tE2mon?' + ':'')+(tE2mon?fmt(tE2mon)+' <small>/mes</small>':'')):'—';
+    var mb=document.getElementById('minibar');mb.querySelector('[data-mb=one]').textContent=fmt(tOne);mb.querySelector('[data-mb=mon]').textContent=fmt(tMon);mb._has=(one.length||mon.length||e2.length)>0;mbUpd();
+    document.getElementById('sumOne').innerHTML=tOne?fmt(tOne)+' <small>+ IVA</small>':'$0';
+    document.getElementById('sumMonth').innerHTML=fmt(tMon)+' <small>+ IVA</small>';
+    document.getElementById('sumMedia').innerHTML=media?fmt(media)+' <small>por mes</small>':'—';
+    document.getElementById('mediaTx').textContent=media?('Con el escenario elegido, la inversión sugerida es de '+fmt(media)+' por mes desde enero: 20% marca, 65% comercios nuevos y 15% remarketing.'):'Elegí un escenario de pauta para ver la inversión mensual sugerida.';
+    document.getElementById('sumUsd').textContent=tMon?('Referencia: ≈ USD '+Math.round(tMon/1500).toLocaleString('es-AR')+' por mes de honorarios, a $1.500 por dólar.'):'';
+    var body='Hola Florencia,\n\nQueremos avanzar con la propuesta de Popcorn para Real Essenze:\n\n';
+    if(one.length){body+='PAGO ÚNICO ('+(ant?'100% anticipado':'50% al inicio + 50% al finalizar')+')\n';one.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});if(st.chk.E01)body+='• + 15% variable sobre la inversión en plataformas desde diciembre\n';body+='Total: '+fmt(tOne)+' + IVA\n\n'}
+    if(mon.length){body+='POR MES (mes completo; el primer mes de cada servicio se prorratea según su arranque)\n';mon.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});if(st.pauta)body+='• + 15% variable sobre la inversión en plataformas\n';body+='Total: '+fmt(tMon)+' + IVA por mes\n\n'}
+    if(e2.length){body+='ETAPA 2 · DESDE ABRIL\n';e2.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});body+='\n'}
+    if(media)body+='INVERSIÓN EN MEDIOS (aparte): '+fmt(media)+' por mes\n\n';
+    body+='Quedamos atentos para coordinar los próximos pasos.\n';
+    var hr='mailto:florencia@somospopcorn.com?subject='+encodeURIComponent('Propuesta Real Essenze')+'&body='+encodeURIComponent(body);
+    document.getElementById('mailto').href=hr;document.getElementById('mailto2').href=hr}
+  var invS=document.getElementById('inversion'),sumS=document.getElementById('sumx'),inInv=false,inSum=false;
+  function mbUpd(){var mb=document.getElementById('minibar');mb.classList.toggle('on',!!mb._has&&inInv&&!inSum)}
+  new IntersectionObserver(function(es){es.forEach(function(e){if(e.target===invS)inInv=e.isIntersecting;else inSum=e.isIntersecting});mbUpd()},{threshold:0}).observe(invS);
+  new IntersectionObserver(function(es){es.forEach(function(e){inSum=e.isIntersecting});mbUpd()},{threshold:.15}).observe(sumS);
+  render();
+
+  /* ===== Simulador de recupero de la pauta ===== */
+  var SC=[{media:1200000,fee:1006076},{media:2400000,fee:1846988}],TICKET=400000;
+  var sim={sc:0,cac:75000,mg:.4};
+  [].forEach.call(document.querySelectorAll('.seg'),function(g){[].forEach.call(g.querySelectorAll('button'),function(b){b.addEventListener('click',function(){
+    sim[g.dataset.k]=+b.dataset.v;[].forEach.call(g.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b)});simR()})})});
+  function simR(){var s=SC[sim.sc],adq=s.media*.65,n=adq/sim.cac,ventas=n*TICKET,marg=ventas*sim.mg,cost=s.media+s.fee+s.media*.15,veces=cost/marg;
+    document.getElementById('simBig').innerHTML=(Math.round(veces*10)/10).toLocaleString('es-AR')+'<small>'+(veces<=1?'vez':'veces')+'</small>';
+    document.getElementById('simN').textContent=(Math.round(n*10)/10).toLocaleString('es-AR');
+    document.getElementById('simV').textContent=fmtM(ventas);
+    document.getElementById('simM').textContent=fmtM(marg);
+    document.getElementById('simTx').textContent=veces<=1?'Con la primera compra ya alcanza para pagar el mes de pauta.':'para que el mes de pauta quede pagado con el margen de sus compras.';
+    document.querySelector('.out .small').textContent=veces<=1?'Cada comercio nuevo paga el mes':'Cada comercio nuevo tiene que comprar'}
+  simR();
+})();
+</script>
+</body>
+</html>
