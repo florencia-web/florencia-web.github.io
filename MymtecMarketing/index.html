@@ -1,0 +1,1378 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mymtec · Propuesta de marketing Popcorn</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="Conocidos por DUX. Elegidos por los cuatro. · Propuesta Popcorn">
+<meta property="og:description" content="Plan de marketing comercial 2027 para Mymtec: estrategia, sitio por módulo, brochures por país, KV, contenido y eventos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --line:rgba(255,255,255,.16);--line-soft:rgba(255,255,255,.09);
+  --maxw:1200px;--ease:cubic-bezier(.22,.61,.36,1);
+  --fd:'Public Sans',Inter,system-ui,sans-serif;--ft:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:#fff;font-family:var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--fd);font-style:normal;font-weight:800}
+em,i{font-style:normal}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit}
+body::after{content:'';position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.45;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;transition:all .4s var(--ease);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.topbar.scrolled{background:rgba(26,3,47,.82);backdrop-filter:blur(14px);padding:11px 40px}
+.topbar .logo-pic{height:24px;width:auto;opacity:0;transition:opacity .4s}
+.topbar.scrolled .logo-pic{opacity:1}
+.topcta{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;opacity:0;transform:translateY(-6px);transition:all .4s}
+.topbar.scrolled .topcta{opacity:1;transform:none}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s}
+.dots a.active{background:var(--aqua);transform:scale(1.5)}
+.dots.on-light a{background:rgba(18,18,18,.22)}.dots.on-light a.active{background:var(--violeta)}
+.dots a span{position:absolute;right:18px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:var(--violeta-950);color:#fff;padding:4px 9px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span{opacity:1}
+
+/* base */
+section{position:relative;padding:120px 40px;overflow:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.paper{background:var(--papel);color:var(--tinta)}
+.dark{background:var(--negro)}
+.deep{background:var(--violeta-950)}
+.vio{background:linear-gradient(160deg,var(--violeta-grad-1),var(--violeta) 55%,var(--violeta-grad-2))}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.paper .eyebrow{color:var(--violeta)}
+.t-xxl{font-size:clamp(3rem,8.4vw,7.6rem);line-height:.92;letter-spacing:-.04em}
+.t-xl{font-size:clamp(2.3rem,5.4vw,4.8rem);line-height:.96;letter-spacing:-.035em}
+.t-lg{font-size:clamp(1.9rem,3.8vw,3.3rem);line-height:1;letter-spacing:-.025em}
+.reg{font-weight:400}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .12em;border-radius:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);border-radius:0;padding:0 .14em}
+.it{font-style:italic;font-weight:700;color:var(--aqua)}
+.paper .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);line-height:1.65;color:var(--w-80);max-width:640px}
+.paper .lead{color:rgba(18,18,18,.72)}
+.small{font-size:.82rem;color:var(--w-45)}
+.paper .small{color:rgba(18,18,18,.5)}
+.src{font-size:.74rem;color:var(--w-65);margin-top:14px;line-height:1.5}
+.paper .src{color:rgba(18,18,18,.66)}
+.pillx{display:inline-block;border-radius:999px;padding:.32em .95em;font-family:var(--fd);font-weight:800;line-height:1.1}
+.cap{position:absolute;font-size:12px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;font-weight:700;white-space:nowrap;z-index:4}
+.cap.a{background:var(--aqua);color:var(--violeta)}
+.cap.v{background:var(--violeta-900);color:var(--aqua)}
+.cap.w{background:#fff;color:var(--violeta)}
+.ct-caps{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.ct-caps .cap{position:static}
+.ghost{position:absolute;font-family:var(--fd);font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;z-index:0;letter-spacing:-.05em}
+.paper .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;width:300px;height:300px;opacity:.14;background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:26px 26px;pointer-events:none;-webkit-mask-image:radial-gradient(circle,#000,transparent 70%);mask-image:radial-gradient(circle,#000,transparent 70%)}
+.curve{position:absolute;pointer-events:none;z-index:1}
+.curve path{fill:none;stroke-linecap:round;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 2.2s var(--ease)}
+.curve.in path{stroke-dashoffset:0}
+.head2{display:grid;grid-template-columns:1.15fr .85fr;gap:60px;align-items:end}
+.head2>*{min-width:0}
+
+/* reveal */
+.r{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.r.in{opacity:1;transform:none}
+.zoom{opacity:0;transform:scale(.92);transition:all 1.2s var(--ease)}.zoom.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}.d6{transition-delay:.6s}
+.words .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(2deg);transition:all .8s var(--ease)}
+.words.in .w{opacity:1;transform:none}
+
+/* 01 HERO */
+#hero{min-height:100vh;padding:0;display:flex;align-items:stretch;background:linear-gradient(135deg,var(--violeta-950),var(--violeta-grad-1) 40%,var(--violeta))}
+.badge{position:absolute;top:0;left:40px;z-index:20;background:#fff;border-radius:0 0 26px 26px;padding:22px 20px 16px}
+.badge img{height:62px;width:auto}
+.hero-l{position:relative;z-index:5;width:50%;padding:150px 0 130px 40px;display:flex;flex-direction:column;justify-content:center}
+.hero-l .ghost{font-size:22vw;top:-.08em;left:-.06em}
+.hero-kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-bottom:26px}
+.hero-t{font-size:clamp(2.8rem,5.8vw,5.8rem);line-height:.93;letter-spacing:-.045em}
+.hero-t .reg{display:block}
+.hero-sub{margin-top:28px;font-size:clamp(1rem,1.25vw,1.18rem);line-height:1.6;color:var(--w-80);max-width:520px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:34px;font-size:12px;color:var(--w-65)}
+.hero-meta b{color:#fff;font-weight:500}
+.hero-r{position:absolute;right:0;top:120px;bottom:96px;width:46vw;max-width:820px;z-index:3;display:flex;align-items:center}
+.prodstage{position:relative;width:100%;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:1fr 1fr;gap:16px;height:min(100%,600px)}
+.prodstage figure{position:relative;border-radius:30px;overflow:hidden;background:#fff;box-shadow:0 40px 100px rgba(10,0,30,.5)}
+.prodstage figure img{width:100%;height:100%;object-fit:contain;padding:6%}
+.prodstage figure.big{grid-row:span 2;border-radius:34px 0 0 34px}
+.prodstage figure.big img{object-fit:cover;padding:0;transform:scale(1.04)}
+.prodstage figcaption{position:absolute;left:14px;bottom:14px;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--violeta-900);color:var(--aqua);padding:5px 11px;border-radius:999px}
+.urgent{position:absolute;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:center;gap:18px;padding:16px 40px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;font-size:.98rem}
+.urgent .tag{background:var(--tinta);color:var(--aqua);padding:5px 12px;border-radius:999px;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.urgent .go{margin-left:auto;display:inline-flex;align-items:center;gap:10px}
+.urgent .go span{width:30px;height:30px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.urgent:hover .go span{transform:translateX(5px)}
+
+/* 02 CONTEXTO */
+.ctx{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+.ctx>*{min-width:0}
+.bignum{font-family:var(--fd);font-weight:800;font-size:clamp(4rem,10.5vw,10rem);line-height:.82;letter-spacing:-.06em;color:var(--violeta)}
+.bignum small{font-size:.32em;letter-spacing:-.02em;margin-left:.1em}
+.bignum-l{font-family:var(--fd);font-size:clamp(1.3rem,2.2vw,1.9rem);line-height:1.15;font-weight:700;max-width:600px;margin-top:18px}
+.bignum-l .reg{color:rgba(18,18,18,.6)}
+.minis{display:flex;flex-wrap:wrap;gap:34px 46px;margin-top:46px;border-top:2px solid var(--tinta);padding-top:26px}
+.mini b{display:block;font-family:var(--fd);font-weight:800;font-size:2.1rem;line-height:1;color:var(--tinta)}
+.mini span{display:block;font-size:.88rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:200px}
+.quotes{display:flex;flex-direction:column;gap:14px}
+.quotes h3{font-size:1.15rem;margin-bottom:4px}
+.q{position:relative;background:#fff;border-radius:20px;padding:18px 20px 16px 54px;font-size:.95rem;color:rgba(18,18,18,.82)}
+.q::before{content:'“';position:absolute;left:16px;top:6px;font-family:var(--fd);font-weight:800;font-size:2.8rem;color:var(--violeta);line-height:1}
+.q b{display:block;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta);margin-top:8px}
+
+/* 03 DIAGNÓSTICO */
+.cascade{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:64px;align-items:end}
+.cs{position:relative;padding:0 18px 0 0}
+.cs .bar{border-radius:18px 18px 0 0;background:linear-gradient(180deg,var(--violeta-claro),var(--violeta));display:flex;align-items:flex-start;justify-content:center;padding-top:16px;font-family:var(--fd);font-weight:800;font-size:clamp(1.3rem,2.4vw,2.1rem);transform-origin:bottom;transform:scaleY(0);transition:transform 1.2s var(--ease)}
+.cascade.in .bar{transform:none}
+.cs:nth-child(2) .bar{transition-delay:.15s}.cs:nth-child(3) .bar{transition-delay:.3s}.cs:nth-child(4) .bar{transition-delay:.45s}
+.cs.leak .bar{background:linear-gradient(180deg,var(--aqua),var(--aqua-deep));color:var(--tinta)}
+.cs h4{font-size:1rem;margin-top:14px}
+.cs p{font-size:.84rem;color:var(--w-65);margin-top:4px}
+.cascade-note{margin-top:30px;display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--aqua);padding-left:18px;max-width:900px;color:var(--w-80)}
+.cascade-note b{color:var(--aqua)}
+.finds{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px}
+.fd{background:rgba(255,255,255,.045);border:1px solid var(--line-soft);border-radius:24px;padding:24px;transition:transform .35s var(--ease),border-color .35s}
+.fd:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.fd .n{font-family:var(--fd);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua)}
+.fd .n small{font-size:.45em;color:var(--w-65);margin-left:4px;letter-spacing:0}
+.fd h4{font-size:1.08rem;margin:12px 0 6px;line-height:1.2}
+.fd p{font-size:.88rem;color:var(--w-65)}
+.fd .ev{display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--violeta-claro)}
+.shots{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-top:70px}
+.shot{position:relative;border-radius:22px;overflow:hidden;background:#000;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .lb{position:absolute;left:12px;top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:5px 10px;border-radius:999px}
+.shot .tx{position:absolute;left:0;right:0;bottom:0;padding:40px 16px 14px;background:linear-gradient(transparent,rgba(26,3,47,.95) 60%);font-size:.85rem;color:var(--w-80)}
+.shot .tx b{display:block;color:#fff;font-family:var(--fd);font-size:1rem}
+.ring{position:absolute;border:3px solid var(--aqua);border-radius:50%;pointer-events:none}
+
+/* 04 COMPETENCIA */
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.zona>*{min-width:0}
+.map{position:relative;aspect-ratio:1/1;width:100%;max-width:560px;margin-left:auto}
+.map .ax{position:absolute;background:var(--line)}
+.map .ax.x{left:0;right:0;top:50%;height:1px}.map .ax.y{top:0;bottom:0;left:50%;width:1px}
+.map .frame{position:absolute;inset:0;border:1px solid var(--line-soft);border-radius:24px}
+.map .lab{position:absolute;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);font-weight:700}
+.map .pt{position:absolute;transform:translate(-50%,-50%) scale(.4);opacity:0;font-size:12.5px;font-weight:500;white-space:nowrap;display:flex;align-items:center;gap:7px;transition:all .8s var(--ease)}
+.map.in .pt{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.map .pt::before{content:'';width:11px;height:11px;border-radius:50%;background:var(--violeta-claro);box-shadow:0 0 0 5px rgba(162,98,229,.2)}
+.map .pt.now{color:var(--w-65)}
+.map .pt.now::before{background:transparent;border:2px dashed var(--aqua);box-shadow:none}
+.map .pt.us{background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px;font-weight:700;font-size:14px;animation:pulse 2.4s infinite 1.4s}
+.map .pt.us::before{display:none}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(116,250,227,.55)}50%{box-shadow:0 0 0 18px rgba(116,250,227,0)}}
+.comp{margin-top:34px;display:flex;flex-direction:column}
+.comp div{display:grid;grid-template-columns:.9fr 1.3fr .6fr;gap:16px;padding:12px 0;border-top:1px solid var(--line-soft);font-size:.9rem}
+.comp div b{font-family:var(--fd);font-weight:700}
+.comp div span{color:var(--w-65)}
+.comp div em{text-align:right;color:var(--w-80);font-family:var(--fd);font-weight:700}
+.comp div.us{border-top:2px solid var(--aqua)}
+.comp div.us span,.comp div.us em{color:var(--aqua)}
+.free{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:80px}
+.free div{border-left:3px solid var(--aqua);padding-left:18px}
+.free i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.free h4{font-size:1.25rem;margin:8px 0 6px;line-height:1.12}
+.free p{font-size:.9rem;color:var(--w-65)}
+
+/* 05 IDEA */
+#idea{min-height:100vh;display:flex;align-items:center}
+#idea .ghost{font-size:24vw;bottom:-.12em;left:-.05em}
+.idea-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.idea-grid>*{min-width:0}
+.stack{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.stack .pillx{font-size:clamp(1.3rem,3.1vw,2.9rem);white-space:nowrap;padding:.2em .7em;opacity:0;transform:translateX(-60px);transition:all .9s var(--ease)}
+.stack.in .pillx{opacity:1;transform:none}
+.stack .pillx:nth-child(2){transition-delay:.15s;margin-left:1.4em}.stack .pillx:nth-child(3){transition-delay:.3s;margin-left:.5em}.stack .pillx:nth-child(4){transition-delay:.45s;margin-left:2.2em}
+.p1{background:var(--violeta-900);color:#fff}.p2{background:var(--aqua);color:var(--violeta)}.p3{background:var(--violeta-claro);color:#fff}.p4{background:#fff;color:var(--violeta)}
+.why{margin-top:30px;font-size:1rem;color:var(--w-80);max-width:560px}
+.why b{color:var(--aqua)}
+.layers{position:relative;display:flex;flex-direction:column}
+.layer{position:relative;padding:22px 26px 22px 80px;border-radius:24px;margin-top:-10px;transition:transform .4s var(--ease)}
+.layer:hover{transform:translateX(-8px)}
+.layer .k{position:absolute;left:24px;top:22px;font-family:var(--fd);font-weight:800;font-size:1.8rem;line-height:1}
+.layer h4{font-size:1.25rem;line-height:1.1}
+.layer p{font-size:.9rem;margin-top:4px}
+.layer small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.l1{background:var(--aqua);color:var(--tinta);z-index:3}.l1 .k,.l1 small{color:var(--violeta)}
+.l2{background:var(--violeta-claro);z-index:2;margin-left:22px}.l2 small,.l2 .k{color:var(--violeta-950)}
+.l3{background:var(--violeta-900);z-index:1;margin-left:44px}.l3 small,.l3 .k{color:var(--aqua)}.l3 p{color:var(--w-80)}
+.say{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:80px}
+.say>div{border-radius:24px;padding:26px}
+.say .no{background:rgba(0,0,0,.22);border:1px dashed var(--line)}
+.say .yes{background:#fff;color:var(--tinta)}
+.say i{font-style:normal;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.say .no i{color:var(--w-65)}.say .yes i{color:var(--violeta)}
+.say h4{font-size:1.3rem;line-height:1.15;margin:10px 0 8px}
+.say .no h4{text-decoration:line-through;text-decoration-color:var(--aqua);text-decoration-thickness:2px;color:var(--w-80)}
+.say p{font-size:.9rem}.say .no p{color:var(--w-65)}.say .yes p{color:rgba(18,18,18,.68)}
+
+/* 06 POR QUÉ POPCORN */
+.vs{margin-top:56px;background:#fff;border-radius:28px;overflow:hidden}
+.vs-row{display:grid;grid-template-columns:1fr 1.25fr;border-top:1px solid rgba(18,18,18,.07)}
+.vs-row:first-child{border-top:0}
+.vs-row>div{padding:18px 26px;font-size:.95rem}
+.vs-row .them{color:rgba(18,18,18,.55);position:relative;padding-left:56px}
+.vs-row .them::before{content:'';position:absolute;left:26px;top:24px;width:14px;height:2px;background:rgba(18,18,18,.35)}
+.vs-row .us{background:rgba(116,250,227,.14);color:var(--tinta);font-weight:500;position:relative;padding-left:56px}
+.vs-row .us::before{content:'';position:absolute;left:26px;top:22px;width:12px;height:6px;border-left:2.5px solid var(--violeta);border-bottom:2.5px solid var(--violeta);transform:rotate(-45deg)}
+.vs-row.hd>div{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding-top:20px;padding-bottom:14px}
+.vs-row.hd .them::before,.vs-row.hd .us::before{display:none}
+.vs-row.hd .us{color:var(--violeta)}
+.stats{display:flex;flex-wrap:wrap;gap:30px 60px;margin-top:60px}
+.stat b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(2.6rem,5vw,4rem);line-height:.9;color:var(--violeta);letter-spacing:-.04em}
+.stat span{display:block;font-size:.88rem;color:rgba(18,18,18,.6);margin-top:8px;max-width:220px}
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px;align-items:center}
+.logos .lg{background:#fff;border-radius:14px;height:62px;padding:10px 20px;display:flex;align-items:center;border:1px solid rgba(18,18,18,.06)}
+.logos .lg img{max-height:38px;max-width:130px;width:auto}
+
+/* 07 ETAPAS */
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;align-items:stretch}
+.stg{position:relative;border-radius:28px;padding:30px 26px;display:flex;flex-direction:column}
+.stg.s0{background:var(--aqua);color:var(--tinta)}
+.stg.s1{background:var(--violeta);color:#fff}
+.stg.s2{background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.stg .when{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.stg.s0 .when{color:var(--violeta)}.stg.s1 .when,.stg.s2 .when{color:var(--aqua)}
+.stg .k{font-family:var(--fd);font-weight:800;font-size:4.2rem;line-height:.9;letter-spacing:-.05em;margin-top:8px}
+.stg h3{font-size:1.55rem;line-height:1.05;margin-top:6px}
+.stg .goal{font-size:.92rem;margin-top:10px;opacity:.82}
+.stg ul{list-style:none;margin-top:18px;font-size:.88rem;flex:1}
+.stg li{padding:8px 0 8px 22px;border-top:1px solid rgba(255,255,255,.14);position:relative}
+.stg.s0 li{border-color:rgba(18,18,18,.12)}
+.stg li::before{content:'';position:absolute;left:2px;top:14px;width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.8}
+.stg .gate{margin-top:18px;border-radius:16px;padding:14px 16px;font-size:.84rem;background:rgba(0,0,0,.16)}
+.stg.s0 .gate{background:rgba(88,13,159,.1)}
+.stg .gate b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+.arrowrow{display:flex;justify-content:center;gap:12px;align-items:center;margin-top:34px;color:var(--w-65);font-size:.95rem;text-align:center}
+.arrowrow b{color:var(--aqua)}
+
+/* 08 PAUTA */
+.split{display:flex;height:64px;border-radius:999px;overflow:hidden;margin-top:50px}
+.split div{display:flex;align-items:center;justify-content:center;gap:10px;font-family:var(--fd);font-weight:800;font-size:1.05rem;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.split.in div{transform:none}
+.split .b1{background:var(--violeta-claro);flex:20}.split .b2{background:var(--aqua);color:var(--tinta);flex:65;transition-delay:.15s}.split .b3{background:#fff;color:var(--violeta);flex:15;transition-delay:.3s}
+.split small{font-family:var(--ft);font-weight:500;font-size:.78rem;opacity:.8}
+.splitx{display:grid;grid-template-columns:20fr 65fr 15fr;gap:14px;margin-top:16px;font-size:.84rem;color:var(--w-65)}
+.splitx b{display:block;color:#fff;font-family:var(--fd);font-size:.95rem;margin-bottom:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.chips .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-right:6px}
+.chips span.c{border:1px solid var(--line);border-radius:999px;padding:9px 16px;font-size:.9rem}
+.sc-tab{margin-top:56px;background:rgba(255,255,255,.04);border:1px solid var(--line-soft);border-radius:26px;padding:10px 24px;overflow-x:auto}
+.sc-tab table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:620px}
+.sc-tab th{text-align:right;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);padding:16px 10px 12px;border-bottom:1px solid var(--line)}
+.sc-tab th:first-child,.sc-tab td:first-child{text-align:left}
+.sc-tab td{padding:11px 10px;border-bottom:1px solid var(--line-soft);text-align:right;color:var(--w-80)}
+.sc-tab td:first-child{color:var(--w-65)}
+.sc-tab tr.em td{font-family:var(--fd);font-weight:800;color:#fff;font-size:1rem}
+.sc-tab .hi{background:rgba(116,250,227,.1)}
+.sc-tab th.hi{color:var(--tinta);background:var(--aqua);border-radius:10px 10px 0 0}
+.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;margin-top:40px;align-items:stretch}
+.sim>div{border-radius:26px;padding:28px;min-width:0}
+.sim .ctl{background:var(--violeta-900)}
+.sim .out{background:#fff;color:var(--tinta)}
+.sim h4{font-size:1.2rem;line-height:1.15}
+.sim .grp{margin-top:20px}
+.sim .grp>span{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:8px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:transparent;color:#fff;border-radius:999px;padding:8px 15px;cursor:pointer;font-size:.88rem;transition:all .25s}
+.seg button.on{background:var(--aqua);border-color:var(--aqua);color:var(--tinta);font-weight:700}
+.out .small{color:rgba(18,18,18,.62);font-size:.9rem}
+.out .big{font-family:var(--fd);font-weight:800;font-size:clamp(3rem,6vw,4.6rem);line-height:.9;color:var(--violeta);letter-spacing:-.04em;margin-top:10px}
+.out .big small{font-size:.32em;letter-spacing:0;color:rgba(18,18,18,.6);margin-left:6px}
+.out p{font-size:.92rem;color:rgba(18,18,18,.68);margin-top:10px}
+.out .rows{margin-top:18px}
+.out .rows div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.out .rows b{font-family:var(--fd);font-weight:800}
+.curvebox{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cm{border-radius:20px;padding:20px;background:rgba(255,255,255,.045);border:1px solid var(--line-soft)}
+.cm i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.cm b{display:block;font-family:var(--fd);font-size:1.1rem;margin:6px 0 4px}
+.cm .meter{height:6px;border-radius:9px;background:rgba(255,255,255,.1);margin:12px 0 10px;overflow:hidden}
+.cm .meter span{display:block;height:100%;background:var(--aqua);border-radius:9px}
+.cm p{font-size:.84rem;color:var(--w-65)}
+
+/* 09 CARRITOS */
+.carts{display:grid;grid-template-columns:.95fr 1.05fr;gap:60px;align-items:start}
+.carts>*{min-width:0}
+.cbars{margin-top:30px}
+.cb{display:grid;grid-template-columns:70px 1fr 110px;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(18,18,18,.08)}
+.cb span{font-family:var(--fd);font-weight:800;color:var(--violeta)}
+.cb .tr{height:16px;border-radius:999px;background:rgba(88,13,159,.08);overflow:hidden}
+.cb .tr i{display:block;height:100%;background:linear-gradient(90deg,var(--violeta),var(--violeta-claro));border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s var(--ease)}
+.cbars.in .tr i{transform:none}
+.cb b{font-family:var(--fd);font-weight:800;text-align:right}
+.flows{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow{background:#fff;border-radius:22px;padding:22px;border:1px solid rgba(18,18,18,.05);transition:transform .35s var(--ease),border-color .35s}
+.flow:hover{transform:translateY(-6px);border-color:var(--violeta)}
+.flow .ic{width:42px;height:42px;border-radius:12px;background:var(--violeta);color:var(--aqua);display:flex;align-items:center;justify-content:center}
+.flow h4{font-size:1.05rem;margin:14px 0 6px}
+.flow p{font-size:.86rem;color:rgba(18,18,18,.66)}
+.flow .steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.flow .steps span{font-size:.74rem;background:rgba(88,13,159,.08);color:var(--violeta);border-radius:999px;padding:4px 10px;font-weight:700}
+
+/* 10 WEB */
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:60px}
+.door{border-radius:28px;padding:30px;position:relative;overflow:hidden}
+.door.b2b{background:#fff;color:var(--tinta)}
+.door.b2c{background:var(--violeta-900)}
+.door .who{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 12px;border-radius:999px}
+.door.b2b .who{background:var(--violeta);color:#fff}.door.b2c .who{background:var(--aqua);color:var(--tinta)}
+.door h3{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.05;margin-top:16px}
+.door>p{font-size:.95rem;margin-top:8px}
+.door.b2b>p{color:rgba(18,18,18,.66)}.door.b2c>p{color:var(--w-80)}
+.door ul{list-style:none;margin-top:18px;font-size:.9rem}
+.door li{padding:9px 0 9px 24px;position:relative;border-top:1px solid rgba(18,18,18,.08)}
+.door.b2c li{border-color:var(--line-soft);color:var(--w-80)}
+.door li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.door.b2c li::before{border-color:var(--aqua)}
+.browser{margin-top:22px;border-radius:14px;overflow:hidden;border:1px solid rgba(18,18,18,.1);background:#fafafa}
+.browser .bar{height:26px;background:#ececec;display:flex;gap:6px;align-items:center;padding:0 10px}
+.browser .bar i{width:8px;height:8px;border-radius:50%;background:#cfcfcf}
+.browser .pane{padding:14px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.browser .pane div{border-radius:8px;background:#fff;border:1px solid #eee;padding:6px;font-size:.66rem;color:#555;text-align:center}
+.browser .pane div img{aspect-ratio:1/1;object-fit:contain;width:100%;margin-bottom:4px}
+.browser .pane .x{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;background:var(--violeta);color:#fff;border:0;font-weight:700;padding:8px 10px;font-size:.7rem}
+.browser .pane .x em{background:var(--aqua);color:var(--tinta);border-radius:99px;padding:2px 8px;font-style:normal}
+.locator{margin-top:22px;border-radius:14px;background:rgba(255,255,255,.06);padding:14px;position:relative;height:170px;overflow:hidden}
+.locator .srch{display:flex;gap:8px;align-items:center;background:#fff;color:var(--tinta);border-radius:999px;padding:8px 14px;font-size:.8rem;width:80%;position:relative;z-index:2}
+.locator .pin{position:absolute;width:14px;height:14px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--aqua);box-shadow:0 0 0 6px rgba(116,250,227,.15)}
+.locator .card{position:absolute;right:14px;bottom:14px;background:#fff;color:var(--tinta);border-radius:12px;padding:10px 12px;font-size:.72rem;width:56%;z-index:2}
+.locator .card b{display:block;font-family:var(--fd);font-size:.85rem}
+.webnote{margin-top:30px;display:flex;gap:14px;align-items:flex-start;border-left:3px solid var(--aqua);padding-left:18px;color:var(--w-80);max-width:900px}
+.webnote b{color:var(--aqua)}
+
+/* 11 CONTENIDO */
+#contenido{padding:0}
+.ct-hero{position:relative;min-height:86vh;display:flex;align-items:flex-end;padding:120px 40px 80px}
+.ct-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ct-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.94) 0%,rgba(85,0,143,.76) 48%,rgba(85,0,143,.2) 100%)}
+.ct-hero .wrap{width:100%}
+.ct-body{background:var(--violeta-950);padding:90px 40px 110px}
+.aiv{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.aiv>*{min-width:0}
+.aiframe{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+.aiframe img{width:100%}
+.aiframe .ring{left:27%;top:38%;width:50%;height:12%;transform:rotate(-6deg)}
+.aiframe .ring2{position:absolute;right:6%;bottom:9%;width:9%;aspect-ratio:1;border:3px solid var(--aqua);border-radius:50%}
+.aiframe .lb{position:absolute;left:14px;top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:5px 10px;border-radius:999px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:80px}
+.cc{border-radius:24px;padding:26px;background:rgba(255,255,255,.05);border:1px solid var(--line-soft);transition:transform .35s var(--ease),border-color .35s}
+.cc:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cc i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.cc h4{font-size:1.25rem;line-height:1.12;margin:10px 0 8px}
+.cc p{font-size:.88rem;color:var(--w-65)}
+.cc ul{list-style:none;margin-top:12px;font-size:.86rem;color:var(--w-80)}
+.cc li{padding:6px 0 6px 18px;position:relative;border-top:1px solid var(--line-soft)}
+.cc li::before{content:'';position:absolute;left:0;top:14px;width:8px;height:2px;background:var(--aqua)}
+
+/* 12 KPIs */
+.kpis{margin-top:56px;background:#fff;border-radius:28px;padding:8px 26px;overflow-x:auto}
+.kpis table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:680px}
+.kpis th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 10px 12px;border-bottom:2px solid rgba(88,13,159,.18)}
+.kpis td{padding:13px 10px;border-bottom:1px solid rgba(18,18,18,.07);color:rgba(18,18,18,.78);vertical-align:top}
+.kpis td:first-child{font-family:var(--fd);font-weight:700;color:var(--tinta)}
+.kpis td.now{color:var(--violeta);font-weight:700}
+.kpis td.none{color:rgba(18,18,18,.6)}
+
+/* 13 EXPERIENCIA */
+#experiencia{padding:0}
+.xp-hero{position:relative;min-height:80vh;display:flex;align-items:flex-end;padding:120px 40px 80px}
+.xp-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.92) 0%,rgba(85,0,143,.72) 45%,rgba(85,0,143,.15) 100%)}
+.xp-hero .wrap{width:100%}
+.xp-body{background:var(--violeta-950);padding:90px 40px 110px}
+.vids{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:16px}
+.vid{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;background:#000;color:#fff;text-align:left;aspect-ratio:16/10}
+.vid.big{grid-row:span 2;aspect-ratio:auto}
+.vid.wide{grid-column:span 2}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85;transition:transform .9s var(--ease),opacity .4s}
+.vid:hover img{transform:scale(1.05);opacity:1}
+.vid .play{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 10px rgba(116,250,227,.22);display:flex;align-items:center;justify-content:center;transition:transform .3s}
+.vid:hover .play{transform:translate(-50%,-50%) scale(1.1)}
+.vid .play::after{content:'';border-left:17px solid var(--tinta);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.vid .cp{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;background:linear-gradient(transparent,rgba(26,3,47,.97) 55%);font-size:.85rem;color:var(--w-80)}
+.vid .cp b{display:block;font-family:var(--fd);font-size:1.05rem;color:#fff}
+.xp-body .logos .lg{border:0}
+.lightbox{position:fixed;inset:0;background:rgba(10,0,25,.94);z-index:400;display:none;align-items:center;justify-content:center;padding:24px}
+.lightbox.on{display:flex}
+.lightbox .box{width:min(1100px,100%);aspect-ratio:16/9;position:relative}
+.lightbox iframe{width:100%;height:100%;border:0;border-radius:14px}
+.lightbox .x{position:absolute;top:-46px;right:0;background:none;border:1px solid var(--line);color:#fff;border-radius:999px;padding:7px 15px;cursor:pointer}
+
+/* 14 INVERSIÓN */
+.combos{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:44px}
+.combos .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta);margin-right:6px}
+.combo{position:relative;border:1.5px solid rgba(88,13,159,.25);background:#fff;border-radius:999px;padding:11px 20px;font-size:.92rem;cursor:pointer;color:var(--tinta);display:flex;gap:10px;align-items:baseline;transition:all .3s}
+.combo b{font-family:var(--fd);font-weight:800}
+.combo small{color:rgba(18,18,18,.55);font-size:.8rem}
+.combo em{font-style:normal;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:3px 8px;border-radius:99px}
+.combo:hover{border-color:var(--violeta)}
+.blk{display:flex;gap:18px;align-items:flex-start;margin-top:72px}
+.blk .bn{flex:0 0 46px;height:46px;border-radius:50%;background:var(--violeta);color:#fff;font-family:var(--fd);font-weight:800;font-size:1.05rem;display:flex;align-items:center;justify-content:center}
+.blk h3{font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.05;color:var(--tinta)}
+.blk p{font-size:.95rem;color:rgba(18,18,18,.62);margin-top:6px;max-width:760px}
+.svc{margin-top:34px;padding-top:28px;border-top:1px solid rgba(18,18,18,.1)}
+.svc-h{display:grid;grid-template-columns:56px 1fr;gap:6px 14px;align-items:baseline}
+.svc-h .n{font-family:var(--fd);font-weight:800;font-size:1.05rem;color:var(--violeta)}
+.svc-h h3{font-size:clamp(1.3rem,2.2vw,1.7rem);line-height:1.08;color:var(--tinta)}
+.svc-h p{grid-column:2;font-size:.93rem;color:rgba(18,18,18,.65);max-width:800px}
+.svc-ops{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;align-items:stretch}
+.svc-ops.two{grid-template-columns:repeat(2,1fr)}
+.svc-op{position:relative;outline-offset:3px;background:#fff;border:2px solid transparent;border-radius:22px;padding:24px 22px 18px;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;color:var(--tinta);min-width:0;text-align:left}
+.svc-op:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(88,13,159,.12)}
+.svc-op.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.18)}
+.svc-op .tag{position:absolute;top:-12px;left:20px;background:var(--aqua);color:var(--tinta);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:5px 11px;border-radius:999px}
+.svc-op .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.svc-op .nm{font-family:var(--fd);font-weight:800;font-size:1.12rem;line-height:1.15}
+.svc-op .rd{flex:0 0 22px;width:22px;height:22px;border-radius:50%;border:2px solid rgba(18,18,18,.3)}
+.svc-op.chk .rd{border-radius:7px}
+.svc-op.sel .rd{border-color:var(--violeta);background:radial-gradient(circle,var(--violeta) 42%,transparent 48%)}
+.svc-op.chk.sel .rd{background:var(--violeta);box-shadow:inset 0 0 0 3px #fff}
+.svc-op .pr{font-family:var(--fd);font-weight:800;font-size:1.45rem;color:var(--violeta);margin-top:10px;line-height:1.1}
+.svc-op .pr small{display:block;font-family:var(--ft);font-weight:500;font-size:.76rem;color:rgba(18,18,18,.66);margin-top:4px}
+.svc-op ul{list-style:none;margin-top:14px;font-size:.86rem;flex:1}
+.svc-op li{padding:7px 0 7px 22px;border-top:1px solid rgba(18,18,18,.07);position:relative;line-height:1.4}
+.svc-op li::before{content:'';position:absolute;left:2px;top:13px;width:10px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.svc-op li.k{font-weight:700}
+.svc-op .need{margin-top:10px;font-size:.76rem;color:var(--violeta);font-weight:700}
+.svc-op .inc-l{display:block;margin-top:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.svc-op .inc-l+ul{margin-top:4px}
+.plazo,.noinc{font-size:.8rem;line-height:1.45;margin-top:8px;color:rgba(18,18,18,.68)}
+.plazo b,.noinc b{display:inline-block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;margin-right:6px;color:var(--violeta)}
+.noinc b{color:rgba(18,18,18,.5)}
+.noinc{padding-top:8px;border-top:1px dashed rgba(18,18,18,.14)}
+.svc-note{margin-top:14px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.payrow{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:15px 17px;border:1.5px solid rgba(18,18,18,.1);border-radius:16px;cursor:pointer;transition:all .3s;background:#fff}
+.opt.sel{border-color:var(--violeta);background:rgba(88,13,159,.04)}
+.opt .rb{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid rgba(18,18,18,.3);margin-top:2px}
+.opt.sel .rb{border-color:var(--violeta);background:var(--violeta);box-shadow:inset 0 0 0 3px #fff}
+.opt b{display:block;font-size:.95rem}
+.opt span{font-size:.8rem;color:rgba(18,18,18,.58)}
+.badge2{display:inline-block;background:var(--aqua);color:var(--tinta);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.stepper{display:flex;align-items:center;gap:12px;margin-top:14px}
+.stepper .lb2{font-size:.78rem;color:rgba(18,18,18,.6);flex:1}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(88,13,159,.3);background:#fff;color:var(--violeta);font-size:1.1rem;font-weight:700;cursor:pointer}
+.stepper button:hover{border-color:var(--violeta)}
+.stepper output{font-family:var(--fd);font-weight:800;font-size:1.3rem;min-width:22px;text-align:center}
+.mediabox{margin-top:30px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}
+.mediabox h4{font-size:1.25rem;line-height:1.15;margin-top:8px}
+.mediabox p{font-size:.92rem;color:var(--w-80)}
+.mediabox ul{list-style:none;margin-top:10px}
+.mediabox li{padding:8px 0 8px 22px;border-top:1px solid var(--line-soft);position:relative;font-size:.9rem;color:var(--w-80)}
+.mediabox li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.sumx{margin-top:40px;background:var(--tinta);color:#fff;border-radius:28px;padding:30px;display:grid;grid-template-columns:1.3fr 1fr;gap:34px}
+.sumx .k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45)}
+#sumList{list-style:none;margin-top:10px;max-height:330px;overflow:auto}
+#sumList li{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line-soft);font-size:.88rem;color:var(--w-80);align-items:baseline}
+#sumList li b{font-family:var(--fd);font-weight:800;color:#fff;white-space:nowrap}
+#sumList li.g{color:var(--aqua);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border:0;padding:14px 0 2px}
+.sumx .empty{margin-top:12px;color:var(--w-65);font-size:.95rem}
+.sumtot .row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px solid var(--line-soft)}
+.sumtot .v{font-family:var(--fd);font-weight:800;font-size:1.6rem;white-space:nowrap;text-align:right}
+.sumtot .v.sm{font-size:1.1rem}
+.sumtot .v small{font-size:.72rem;font-weight:500;color:var(--w-65);font-family:var(--ft)}
+.sumtot .usd{margin:10px 0 18px;font-size:.8rem;color:var(--w-45)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--aqua);color:var(--tinta);text-decoration:none;font-weight:700;padding:16px 18px 16px 26px;border-radius:999px;transition:transform .3s;font-size:1rem}
+.cta:hover{transform:translateY(-3px)}
+.cta .ar{width:34px;height:34px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center}
+.cta.xl{font-size:1.25rem;padding:22px 22px 22px 34px}
+.cta.xl .ar{width:46px;height:46px}
+.minibar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);z-index:95;display:flex;gap:22px;align-items:center;background:var(--tinta);color:#fff;text-decoration:none;border-radius:999px;padding:12px 14px 12px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);font-size:.85rem;transition:transform .4s var(--ease);white-space:nowrap}
+.minibar{visibility:hidden;opacity:0}
+.minibar.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+.minibar b{font-family:var(--fd);font-size:1.05rem;margin-left:6px}
+.minibar em{font-style:normal;background:var(--aqua);color:var(--tinta);font-weight:700;border-radius:999px;padding:8px 14px}
+@media (max-width:640px){.minibar{gap:12px;padding:10px 10px 10px 16px;font-size:.75rem;width:calc(100% - 24px);justify-content:space-between}.minibar b{display:block;margin:0;font-size:.95rem}.minibar em{padding:7px 10px}}
+.fine{margin-top:18px;font-size:.8rem;color:rgba(18,18,18,.7);line-height:1.6}
+
+/* 15 CÓMO TRABAJAMOS */
+.how{display:grid;grid-template-columns:.95fr 1.05fr;gap:70px;align-items:start}
+.how>*{min-width:0}
+.team{display:flex;flex-direction:column;margin-top:30px}
+.team div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:13px 0;border-top:1px solid var(--line-soft);font-size:.92rem;color:var(--w-80)}
+.team div b{color:#fff;font-family:var(--fd)}
+.team div i{font-style:normal;color:var(--aqua);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}
+.nobill{margin-top:40px;background:rgba(0,0,0,.2);border-radius:24px;padding:24px}
+.nobill h4{font-size:1.1rem}
+.nobill ol{list-style:none;counter-reset:c;margin-top:10px}
+.nobill li{counter-increment:c;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:.9rem;color:var(--w-80)}
+.nobill li::before{content:counter(c,decimal-leading-zero);font-family:var(--fd);font-weight:800;color:var(--aqua)}
+.nobill li.stop::before{content:'STOP';font-size:.62rem;letter-spacing:.06em;background:var(--aqua);color:var(--tinta);border-radius:99px;padding:3px 0;text-align:center;height:fit-content;margin-top:2px}
+.nobill li b{color:#fff}
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:26px 34px}
+.cond h4{font-size:1rem;margin-bottom:6px;display:flex;gap:10px;align-items:center}
+.cond h4::before{content:'';width:16px;height:3px;background:var(--aqua);border-radius:2px}
+.cond p{font-size:.88rem;color:var(--w-65)}
+
+/* 16 CIERRE */
+#cierre{min-height:100vh;display:flex;align-items:center;padding:140px 40px 70px}
+#cierre>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cierre::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,rgba(26,3,47,.95),rgba(71,0,130,.84) 50%,rgba(88,13,159,.5))}
+#cierre .badge{left:auto;right:40px}
+.next{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:50px;border-top:1px solid var(--line)}
+.next div{padding:22px 22px 0 0}
+.next b{display:block;font-family:var(--fd);font-size:1.05rem;margin:8px 0 4px}
+.next i{font-style:normal;font-family:var(--fd);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua)}
+.next span{font-size:.88rem;color:var(--w-65)}
+.foot{margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:.86rem;color:var(--w-65)}
+.foot img{height:40px;width:auto}
+
+
+/* ===== Mymtec · extras ===== */
+.hero-r .modstage{position:relative;width:100%;height:min(100%,600px);display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:1fr 1fr;gap:16px}
+.modstage figure{position:relative;border-radius:34px 0 0 34px;overflow:hidden;grid-row:span 2;box-shadow:0 40px 100px rgba(10,0,30,.5)}
+.modstage figure img{width:100%;height:100%;object-fit:cover}
+.modstage figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,.05),rgba(42,4,84,.55))}
+.modstage figcaption{position:absolute;left:16px;bottom:16px;z-index:2;font-size:11px;font-weight:700;letter-spacing:.04em;background:var(--violeta-900);color:var(--aqua);padding:5px 11px;border-radius:999px}
+.mcard{border-radius:26px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 80px rgba(10,0,30,.45)}
+.mcard small{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.mcard b{font-family:var(--fd);font-weight:800;font-size:clamp(2rem,3.4vw,3rem);line-height:.9;letter-spacing:-.04em}
+.mcard span{font-size:.86rem;line-height:1.35}
+.mcard.k1{background:var(--aqua);color:var(--tinta)}.mcard.k1 small{color:var(--violeta)}
+.mcard.k2{background:#fff;color:var(--tinta)}.mcard.k2 small{color:var(--violeta)}
+.mcard .st{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--violeta-900);color:var(--aqua);padding:4px 9px;border-radius:99px;align-self:flex-start}
+
+/* módulos: reconocimiento */
+.recog{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.rg{border-radius:22px;padding:22px;background:#fff;border:1px solid rgba(18,18,18,.06);position:relative;overflow:hidden}
+.rg .who{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(18,18,18,.55)}
+.rg b{display:block;font-family:var(--fd);font-weight:800;font-size:2rem;line-height:1;margin:8px 0 10px;color:var(--tinta)}
+.rg .lvl{height:8px;border-radius:9px;background:rgba(88,13,159,.1);overflow:hidden}
+.rg .lvl i{display:block;height:100%;border-radius:9px;background:var(--violeta)}
+.rg p{font-size:.84rem;color:rgba(18,18,18,.66);margin-top:10px}
+.rg .pr{font-size:.78rem;font-weight:700;color:var(--violeta);margin-top:10px}
+.rg.on{background:var(--violeta);border-color:var(--violeta)}
+.rg.on .who{color:var(--aqua)}.rg.on b{color:#fff}.rg.on p{color:var(--w-80)}.rg.on .lvl{background:rgba(255,255,255,.18)}.rg.on .lvl i{background:var(--aqua)}.rg.on .pr{color:var(--aqua)}
+
+/* puente: la palanca */
+.lever{margin-top:70px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:stretch}
+.lv{border-radius:24px;padding:24px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.lv.hi{background:var(--aqua);color:var(--tinta);border-color:var(--aqua)}
+.lv i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--aqua)}
+.lv.hi i{color:var(--violeta)}
+.lv h4{font-size:1.2rem;line-height:1.15;margin:8px 0 6px}
+.lv p{font-size:.88rem;color:var(--w-80)}
+.lv.hi p{color:rgba(18,18,18,.72)}
+.lvar{display:flex;align-items:center;justify-content:center}
+.lvar span{width:44px;height:44px;border-radius:999px;background:var(--aqua);color:var(--tinta);display:flex;align-items:center;justify-content:center;font-weight:700}
+
+/* web: selector de perfil */
+.route{margin-top:56px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:stretch}
+.route>*{min-width:0}
+.formbox{background:#fff;color:var(--tinta);border-radius:28px;padding:28px;box-shadow:0 40px 90px rgba(10,0,30,.35)}
+.formbox .fq{font-family:var(--fd);font-weight:800;font-size:1.35rem;line-height:1.1}
+.formbox .sub{font-size:.86rem;color:rgba(18,18,18,.6);margin-top:6px}
+.prof{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.prof button{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1.5px solid rgba(88,13,159,.2);background:#fff;border-radius:16px;padding:13px 16px;cursor:pointer;text-align:left;color:var(--tinta);font-size:.95rem;transition:all .25s}
+.prof button b{font-family:var(--fd)}
+.prof button em{font-style:normal;font-size:.74rem;font-weight:700;color:var(--violeta);background:rgba(88,13,159,.08);padding:4px 10px;border-radius:99px;white-space:nowrap}
+.prof button.on{border-color:var(--violeta);background:var(--violeta);color:#fff}
+.prof button.on em{background:var(--aqua);color:var(--tinta)}
+.formbox .tagout{margin-top:16px;font-size:.8rem;border-top:1px dashed rgba(18,18,18,.15);padding-top:12px;color:rgba(18,18,18,.66)}
+.formbox .tagout b{color:var(--violeta)}
+.modpage{border-radius:28px;overflow:hidden;background:var(--violeta-950);border:1px solid var(--line)}
+.modpage .bar{height:30px;background:rgba(255,255,255,.08);display:flex;gap:6px;align-items:center;padding:0 14px}
+.modpage .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.modpage .bar span{margin-left:12px;font-size:.72rem;color:var(--w-65)}
+.modpage .in{padding:24px}
+.modpage .mh{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.modpage .mh b{font-family:var(--fd);font-weight:800;font-size:2.2rem;line-height:.9;letter-spacing:-.04em}
+.modpage .mh small{display:block;font-size:.82rem;color:var(--w-65);margin-top:6px}
+.modpage .demo{margin-top:18px;border-radius:16px;aspect-ratio:16/7;background:linear-gradient(135deg,var(--violeta-900),var(--violeta));position:relative;overflow:hidden}
+.modpage .demo .ui{position:absolute;inset:14px 14px 14px 38%;border-radius:8px;background:rgba(255,255,255,.94);display:flex;flex-direction:column;gap:6px;padding:10px}
+.modpage .demo .ui i{display:block;height:6px;border-radius:4px;background:#dfe3ea}
+.modpage .demo .ui i.a{background:var(--aqua);width:45%}
+.modpage .demo .pl{position:absolute;left:14%;top:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--aqua);display:flex;align-items:center;justify-content:center}
+.modpage .demo .pl::after{content:'';border-left:14px solid var(--tinta);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.modpage .demo .dl{position:absolute;left:14px;bottom:12px;font-size:.68rem;color:#fff;background:rgba(0,0,0,.4);padding:3px 8px;border-radius:6px}
+.modpage ul{list-style:none;margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:.86rem}
+.modpage li{padding:8px 0 8px 20px;border-top:1px solid var(--line-soft);position:relative;color:var(--w-80)}
+.modpage li::before{content:'';position:absolute;left:2px;top:14px;width:9px;height:5px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.modpage .cta2{margin-top:16px;display:inline-flex;gap:10px;align-items:center;background:var(--aqua);color:var(--tinta);font-weight:700;font-size:.86rem;padding:10px 16px;border-radius:999px}
+
+/* brochures */
+.bros{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
+.bro{position:relative;aspect-ratio:3/4.1;border-radius:6px 18px 18px 6px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 26px 60px rgba(42,4,84,.22),inset 6px 0 0 rgba(0,0,0,.12);transition:transform .4s var(--ease)}
+.bro:hover{transform:translateY(-8px) rotate(-1deg)}
+.bro small{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;opacity:.85}
+.bro b{font-family:var(--fd);font-weight:800;font-size:clamp(1.8rem,3vw,2.6rem);line-height:.9;letter-spacing:-.04em}
+.bro span{font-size:.82rem;line-height:1.35}
+.bro .fl{display:flex;gap:5px;flex-wrap:wrap}
+.bro .fl em{font-style:normal;font-size:10px;font-weight:700;border-radius:99px;padding:3px 8px;background:rgba(255,255,255,.9);color:var(--violeta-900)}
+.bro.b1{background:#1d3f8f;color:#fff}
+.bro.b2{background:#2a7fb8;color:#fff}
+.bro.b3{background:#27b3a7;color:#fff}
+.bro.b3 .fl em{background:#fff;color:#1d3f8f}
+.bro.b4{background:#e9eef6;color:#121212;border:1px solid rgba(18,18,18,.08)}
+.bro.b4 .fl em{background:#1d3f8f;color:#fff}
+.ctry{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--tinta)}
+.ctry div{padding:18px 18px 0 0}
+.ctry i{font-style:normal;font-family:var(--fd);font-weight:800;font-size:2rem;line-height:1;color:var(--violeta)}
+.ctry b{display:block;font-family:var(--fd);font-size:1rem;margin:8px 0 4px}
+.ctry span{font-size:.86rem;color:rgba(18,18,18,.62)}
+.kv{margin-top:80px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.kv>*{min-width:0}
+.swatch{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.swatch div{border-radius:18px;aspect-ratio:1/1.15;padding:14px;display:flex;flex-direction:column;justify-content:flex-end;font-size:.78rem;font-weight:700}
+.swatch div small{display:block;font-weight:500;font-size:.7rem;opacity:.8}
+.kvrule{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.kvrule div{display:grid;grid-template-columns:120px 1fr;gap:12px;padding:10px 0;border-top:1px solid rgba(18,18,18,.08);font-size:.9rem;color:rgba(18,18,18,.72)}
+.kvrule div b{color:var(--tinta);font-family:var(--fd)}
+.kvrule div.no b{color:rgba(18,18,18,.45);text-decoration:line-through;text-decoration-color:var(--violeta)}
+
+/* valor de un cliente */
+.worth{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.wo{background:#fff;border-radius:22px;padding:22px;border:1px solid rgba(18,18,18,.06)}
+.wo i{font-style:normal;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.wo b{display:block;font-family:var(--fd);font-weight:800;font-size:2.2rem;line-height:1;margin:10px 0 6px;color:var(--tinta);letter-spacing:-.03em}
+.wo span{font-size:.84rem;color:rgba(18,18,18,.62)}
+.wo.on{background:var(--violeta);border-color:var(--violeta)}.wo.on i{color:var(--aqua)}.wo.on b{color:#fff}.wo.on span{color:var(--w-80)}
+
+.nopauta{margin-top:30px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;grid-template-columns:1fr 1.3fr;gap:28px}
+.nopauta h4{font-size:1.25rem;line-height:1.15;margin-top:8px}
+.nopauta p{font-size:.92rem;color:var(--w-80)}
+.nopauta ul{list-style:none;margin-top:10px}
+.nopauta li{padding:8px 0 8px 22px;border-top:1px solid var(--line-soft);position:relative;font-size:.9rem;color:var(--w-80)}
+.nopauta li::before{content:'';position:absolute;left:2px;top:15px;width:10px;height:5px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.stepgrp{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.stepgrp .svc-op{cursor:default}
+.svc-op .stepper{margin-top:10px;padding-top:10px;border-top:1px solid rgba(18,18,18,.07)}
+.svc-op .stepper:first-of-type{border-top:0}
+
+/* responsive */
+@media (max-width:1050px){
+  .hero-l{width:100%;padding:150px 40px 40px}
+  #hero{flex-direction:column}
+  .hero-r{position:relative;right:auto;top:auto;bottom:auto;transform:none;width:calc(100% + 40px);max-width:none;margin:0 0 110px auto}
+  .hero-r .modstage{height:min(80vw,560px)}
+  .ctx,.zona,.idea-grid,.head2,.how,.route,.kv{grid-template-columns:1fr;gap:44px}
+  .finds,.cgrid{grid-template-columns:1fr 1fr}
+  .recog,.bros{grid-template-columns:1fr 1fr}
+  .shots{grid-template-columns:1fr 1fr}.shots .shot:first-child{grid-column:1/-1}
+  .stages{grid-template-columns:1fr}
+  .lever{grid-template-columns:1fr}.lvar span{transform:rotate(90deg)}
+  .dots{display:none}
+  .svc-ops{grid-template-columns:1fr 1fr}
+  .nopauta,.sumx{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  section{padding:96px 16px}
+  .topbar,.topbar.scrolled{padding:10px 16px}
+  .badge{left:16px;padding:14px 14px 10px}.badge img{height:42px}
+  #cierre .badge{right:16px}
+  .hero-l{padding:120px 16px 30px}
+  .hero-r{width:calc(100% + 16px);margin-bottom:190px}
+  .hero-r .modstage{height:120vw}
+  .hero-r .cap.a{left:8px!important}
+  .urgent{padding:14px 16px;font-size:.86rem;flex-wrap:wrap;gap:8px}
+  .urgent .go{margin-left:0}
+  .free,.conds,.next,.finds,.cgrid,.shots,.say,.svc-ops,.svc-ops.two,.payrow,.worth,.stepgrp,.ctry{grid-template-columns:1fr}
+  .recog,.bros,.swatch{grid-template-columns:1fr 1fr}
+  .shots .shot:first-child{grid-column:auto}
+  .comp div{grid-template-columns:1fr 1fr}.comp div span{grid-column:1/-1;order:3}
+  .vs-row{grid-template-columns:1fr}.vs-row.hd .them{display:none}.vs-row.hd .us{display:none}
+  .vs-row .them{padding-bottom:6px}
+  .vids{grid-template-columns:1fr}.vid.big{grid-row:auto;aspect-ratio:16/10}.vid.wide{grid-column:auto}
+  .ct-hero,.xp-hero{padding:110px 16px 60px}.ct-body,.xp-body{padding:70px 16px 90px}
+  #cierre{padding:120px 16px 60px}
+  .team div{grid-template-columns:1fr;gap:2px}
+  .modpage ul{grid-template-columns:1fr}
+  .kvrule div{grid-template-columns:1fr;gap:2px}
+  .sumx{padding:24px 20px}
+  .kpis{padding:6px 16px}.kpis table{min-width:0}.kpis thead{display:none}.kpis tr{display:block;padding:12px 0;border-bottom:1px solid rgba(18,18,18,.08)}.kpis td{display:block;border:0;padding:2px 0}
+  .kpis td.now::before,.kpis td.none::before{content:"Hoy: ";font-weight:500;color:rgba(18,18,18,.5)}
+}
+.evl{list-style:none;margin:12px 0 0;padding:0}.evl li{padding:9px 0 9px 22px;border-top:1px solid rgba(18,18,18,.08);position:relative;font-size:.9rem;color:rgba(18,18,18,.78)}.evl li b{color:var(--tinta)}.evl li::before{content:'';position:absolute;left:2px;top:15px;width:9px;height:5px;border-left:2px solid var(--violeta);border-bottom:2px solid var(--violeta);transform:rotate(-45deg)}
+.evq{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:rgba(116,250,227,.22);border:1px solid rgba(88,13,159,.18);font-size:.9rem;color:var(--tinta)}.evq b{color:var(--violeta)}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <img class="logo-pic" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+  <a class="topcta" href="#inversion">Armá tu plan</a>
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 01 HERO -->
+<section id="hero" data-label="Inicio">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="hero-l">
+    <span class="ghost">Mymtec</span>
+    <div class="hero-kick r">Propuesta de marketing 2027 · Mymtec</div>
+    <h1 class="hero-t words" id="heroT"><span class="reg">Conocidos por DUX.</span> <span class="hl">Elegidos</span> <span class="it">por los cuatro.</span></h1>
+    <p class="hero-sub r d3">Un plan de marketing comercial para que importadores, exportadores y forwarders conozcan DUX GT y FUX como los despachantes ya conocen DUX, y para que cada consulta llegue ordenada, con perfil y módulo, lista para una demo.</p>
+    <div class="hero-meta r d4">
+      <span>Preparada para <b>Yesica Villione</b> · Responsable Comercial</span>
+      <span>Fecha <b>30/11/2026</b></span>
+      <span>Válida hasta <b>10/12/2026</b></span>
+    </div>
+  </div>
+  <div class="hero-r zoom">
+    <div class="modstage">
+      <figure><img src="img/puerto-aereo.jpg" alt="Terminal de contenedores vista desde arriba"><figcaption>Comercio exterior · AR · CL · UY · PY</figcaption></figure>
+      <div class="mcard k1"><small>Importadores y exportadores</small><div><b>DUX GT</b><span class="st">A impulsar</span></div><span>Seguimiento de cada operación sin depender de una planilla.</span></div>
+      <div class="mcard k2"><small>Agentes de carga y forwarders</small><div><b>FUX</b><span class="st">A impulsar</span></div><span>La gestión del forwarder, conectada con su despachante.</span></div>
+    </div>
+    <span class="cap a" style="left:-18px;top:14%">Desde 1989</span>
+    <span class="cap v" style="left:26%;bottom:-14px">4 módulos, 1 plataforma</span>
+  </div>
+  <a class="urgent" href="#plan"><span class="tag">Enero 2027</span><span class="marq">Kickoff en diciembre para arrancar el 4 de enero sin un mes en blanco.</span><span class="go">Ver el plan <span>→</span></span></a>
+</section>
+
+<!-- 02 LO QUE ESCUCHAMOS · papel -->
+<section id="contexto" class="paper" data-label="Lo que escuchamos">
+  <span class="ghost" style="font-size:20vw;right:-.05em;top:-.1em">1 de 4</span>
+  <div class="wrap">
+    <div class="eyebrow r">Lo que nos contaste</div>
+    <div class="ctx">
+      <div>
+        <div class="bignum r d1">1<small>de 4</small></div>
+        <p class="bignum-l r d2">módulos que el mercado reconoce. <span class="reg">A Mymtec la conocen por DUX y por el despachante que lo recomienda. FUX, DUX GT y DUXIM tienen producto, precio y clientes grandes, pero casi nadie los busca por su nombre.</span></p>
+        <div class="minis r d3">
+          <div class="mini"><b>37</b><span>años en el mercado, con un sistema que los despachantes recomiendan entre colegas</span></div>
+          <div class="mini"><b>24 h</b><span>de respuesta máxima garantizada por ticket. La meta nueva es una primera respuesta en 6 h</span></div>
+          <div class="mini"><b>4</b><span>países para los brochures: Argentina, Chile, Uruguay y Paraguay</span></div>
+          <div class="mini"><b>0</b><span>pauta activa hoy. El presupuesto de marketing es acotado y se puede evaluar</span></div>
+        </div>
+        <p class="src r">Datos informados por Mymtec en la reunión del 25/11/2026 y en el mensaje posterior.</p>
+      </div>
+      <div class="quotes">
+        <h3 class="r">Tres frases que ordenan la propuesta</h3>
+        <div class="q r d1">Las redes no tienen el impacto que queremos. Es más a título informativo. Nosotros queremos más estrategia de venta.<b>Reunión · 25/11</b></div>
+        <div class="q r d2">Me escriben: "sé que tienen un sistema, pero no sé si es de este o de aquel". Yo lo llamo y le pregunto: ¿sos despachante o forwarder?<b>Reunión · 25/11</b></div>
+        <div class="q r d3">Nunca tuve un importador con un sistema de gestión. Lo llevan todo a mano, con Excel.<b>Reunión · 25/11</b></div>
+      </div>
+    </div>
+
+    <div class="recog r">
+      <div class="rg on"><span class="who">Despachantes de aduana</span><b>DUX</b><div class="lvl"><i style="width:85%"></i></div><p>Posicionado. Llega por recomendación y por los eventos del sector.</p><span class="pr">≈ $400.000 por mes</span></div>
+      <div class="rg"><span class="who">Despachantes · conexión con la Aduana</span><b>DUXIM</b><div class="lvl"><i style="width:35%"></i></div><p>Algo conocido. Sus ventajas frente a operar directo en el sistema de la Aduana no se cuentan.</p><span class="pr">Valor a confirmar</span></div>
+      <div class="rg"><span class="who">Agentes de carga y forwarders</span><b>FUX</b><div class="lvl"><i style="width:15%"></i></div><p>Poco conocido. En el rubro, la referencia hoy es otro sistema.</p><span class="pr">≈ $380.000 por mes</span></div>
+      <div class="rg"><span class="who">Importadores y exportadores</span><b>DUX GT</b><div class="lvl"><i style="width:8%"></i></div><p>Casi sin clientes de este perfil, salvo empresas grandes. El módulo está listo y no se está usando.</p><span class="pr">≈ $700.000 por mes</span></div>
+    </div>
+    <p class="src r">Barras de reconocimiento: lectura cualitativa de lo conversado en la reunión, no una medición. Precios mensuales informados por Mymtec.</p>
+  </div>
+</section>
+
+<!-- 03 DIAGNÓSTICO · deep -->
+<section id="diagnostico" class="deep" data-label="Diagnóstico">
+  <div class="rombos" style="right:-60px;top:-40px"></div>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Diagnóstico</div>
+        <h2 class="t-xl r d1"><span class="reg">El producto está.</span> <span class="hl">El camino a la demo,</span> <span class="it">no.</span></h2>
+      </div>
+      <p class="lead r d2">Antes de la reunión relevamos el sitio, las redes, la pauta del rubro y a la competencia. El problema no es la cantidad de publicaciones: es que el interesado no tiene dónde entender cada módulo, ni cómo pedir una demo, y nadie puede medir lo que pasa en el medio.</p>
+    </div>
+    <div class="finds">
+      <div class="fd r"><div class="n">0</div><h4>Páginas propias por módulo</h4><p>El sitio es una sola página con anclas. Quien llega no distingue DUX de FUX ni de DUX GT, y Google no tiene una página para mostrar cuando alguien busca un sistema para forwarders o para importadores.</p><span class="ev">Sitio relevado · 18/11</span></div>
+      <div class="fd r d1"><div class="n">1</div><h4>Formulario para cuatro públicos</h4><p>Genérico y con campos en inglés ("Phone", "Message"). Por eso las consultas llegan mezcladas y hay que llamar a cada una para saber qué es.</p><span class="ev">Sitio + reunión</span></div>
+      <div class="fd r d2"><div class="n">0</div><h4>Herramientas de medición</h4><p>No hay Analytics, Tag Manager ni píxeles en el sitio. Hoy nadie puede decir cuántas consultas trae la web, de dónde llegan ni qué módulo piden.</p><span class="ev">Código del sitio · 18/11</span></div>
+      <div class="fd r d3"><div class="n">0</div><h4>Clientes a la vista</h4><p>Ni logos, ni casos, ni testimonios. Trabajan con empresas grandes y no se ve. La competencia muestra listas de clientes y cifras.</p><span class="ev">Sitio + competencia</span></div>
+      <div class="fd r d4"><div class="n">2021</div><h4>A dónde lleva el link de Instagram</h4><p>Las publicaciones invitan a "agendar una demo gratuita", y el link del perfil lleva a una nota de 2021.</p><span class="ev">Instagram · 18/11</span></div>
+      <div class="fd r d5"><div class="n">4<small>×</small></div><h4>Más interacción en eventos que en producto</h4><p>Las publicaciones del encuentro de despachantes y del aniversario del CDA Córdoba sumaron 24 y 17 me gusta; las de producto, entre 4 y 6. El sector responde a lo que pasa en el sector.</p><span class="ev">Instagram, 22/10 al 17/11</span></div>
+    </div>
+    <div class="shots">
+      <div class="shot r"><img src="img/mym-instagram.jpg" alt="Perfil de Instagram de Mymtec" loading="lazy"><span class="lb">Hoy</span><div class="tx"><b>Instagram</b>Prolijo y constante. Lo que más rinde son los eventos y las personas, no las placas con fotos de banco.</div></div>
+      <div class="shot r d1"><img src="img/mym-youtube.jpg" alt="Canal de YouTube de Mymtec" loading="lazy"><span class="lb">YouTube</span><div class="tx"><b>Un año sin videos</b>El último es el lanzamiento de DUX 3. Ya muestra la "Plataforma Mymtec": es la idea para todo el sitio.</div></div>
+      <div class="shot r d2"><img src="img/puerto-grua.jpg" alt="Grúa de contenedores sobre un buque" loading="lazy"><span class="lb">LinkedIn</span><div class="tx"><b>1.004 seguidores</b>Ninguna publicación supera las 10 reacciones y repite a Instagram. Es donde se informa quien decide.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 COMPETENCIA · dark -->
+<section id="competencia" class="dark" data-label="Competencia">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Competencia</div>
+        <h2 class="t-lg r d1"><span class="reg">Cada competidor tiene un producto.</span> <span class="hl">Mymtec tiene los tres</span> <span class="it">y no lo cuenta.</span></h2>
+      </div>
+      <p class="lead r d2">El rubro comunica poco en digital. Eso es una oportunidad: lo que se ordene en 2027 se nota rápido. Pero los nuevos llegan con prueba gratis, precio publicado e inteligencia artificial en el discurso.</p>
+    </div>
+    <div class="comp r d2" style="margin-top:40px">
+      <div><b>RUTAR</b><span>Compite con DUX. Inteligencia artificial, precio publicado y 14 días de prueba gratis. Es lo nuevo.</span><em>Amenaza alta</em></div>
+      <div><b>AVG Sistemas</b><span>Compite con DUX. Sitio rediseñado en 2026, demo y una lista de unos 39 estudios clientes.</span><em>Amenaza alta</em></div>
+      <div><b>Kipin</b><span>Compite con FUX. Es la referencia que nombran los forwarders. Muestra logos y cifras, y tiene anuncios en Google.</span><em>Alta en forwarders</em></div>
+      <div class="us"><b>Mymtec</b><span>El único con productos propios para despachante, forwarder e importador. Instagram activo. Sin prueba de clientes ni camino a la demo.</span><em>3 de 3</em></div>
+    </div>
+    <p class="src r">Relevamiento de Popcorn del 18/11/2026 (sitios, redes, Biblioteca de anuncios de Meta y Centro de transparencia de Google). Las búsquedas del rubro en Google están casi sin competencia paga.</p>
+    <div class="free">
+      <div class="r"><i>Espacio libre 01</i><h4>La operación conectada.</h4><p>Despachante, forwarder e importador viendo la misma operación. Solo Mymtec tiene los productos para sostenerlo.</p></div>
+      <div class="r d1"><i>Espacio libre 02</i><h4>Inteligencia artificial con respaldo.</h4><p>Los nuevos tienen IA y no trayectoria. Los de siempre, trayectoria y no IA. DUX 3 tiene las dos cosas.</p></div>
+      <div class="r d2"><i>Espacio libre 03</i><h4>La voz que explica los cambios.</h4><p>ARCA saca resoluciones seguidas y la Aduana se despapeliza. Ningún proveedor explica qué cambia y cómo resolverlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 POSICIONAMIENTO · vio -->
+<section id="idea" class="vio" data-label="Posicionamiento">
+  <span class="ghost">conectada</span>
+  <div class="rombos" style="right:-40px;top:-40px"></div>
+  <div class="wrap" style="width:100%">
+    <div class="idea-grid">
+      <div>
+        <div class="eyebrow r">Posicionamiento</div>
+        <div class="stack" id="stack">
+          <span class="pillx p1">El despachante usa DUX.</span>
+          <span class="pillx p2">El forwarder, FUX.</span>
+          <span class="pillx p3">El importador, DUX GT.</span>
+          <span class="pillx p4">Todos ven lo mismo.</span>
+        </div>
+        <p class="why r d2">La idea que ordena todo: <b>una plataforma, toda la operación conectada</b>. Mymtec deja de ser "el sistema de despachantes" y pasa a ser la plataforma donde cada actor del comercio exterior trabaja con su módulo y ve, en el momento, lo que hace el otro. Es lo que nos contaste en la reunión y lo que ningún competidor puede decir.</p>
+      </div>
+      <div class="layers r d2">
+        <div class="layer l1"><span class="k">01</span><small>Para el importador y el exportador · DUX GT</small><h4>Saber dónde está tu carga sin llamar a nadie.</h4><p>Ver en tu sistema lo que tu despachante carga en el suyo, y dejar la planilla.</p></div>
+        <div class="layer l2"><span class="k">02</span><small>Para el forwarder · FUX</small><h4>Tu operación y la de tu despachante, en un mismo circuito.</h4><p>Con el mismo soporte que ya eligen los despachantes.</p></div>
+        <div class="layer l3"><span class="k">03</span><small>Para el despachante · DUX y DUXIM</small><h4>Lo que ya usás, ahora conectado con tus clientes.</h4><p>Y un servicio más para ofrecerles a los importadores que atendés.</p></div>
+      </div>
+    </div>
+    <div class="lever">
+      <div class="lv r"><i>Lo que ya tienen</i><h4>Despachantes que usan DUX y lo recomiendan.</h4><p>Es el canal que hoy trae los clientes, de boca en boca.</p></div>
+      <div class="lvar r d1"><span>→</span></div>
+      <div class="lv r d1"><i>Lo que les falta a ellos</i><h4>Importadores que operan a ciegas.</h4><p>Cada despachante atiende varios importadores que siguen sus cargas en Excel y lo llaman para preguntar.</p></div>
+      <div class="lvar r d2"><span>→</span></div>
+      <div class="lv hi r d2"><i>La palanca</i><h4>Que el despachante recomiende DUX GT.</h4><p>Un programa de recomendación con beneficio para el despachante y para su cliente. La mecánica se diseña en la estrategia y se valida con 3 despachantes antes de lanzarla.</p></div>
+    </div>
+    <div class="say">
+      <div class="no r"><i>Cómo no contarlo</i><h4>"Menos tareas repetitivas, menos errores, más tranquilidad."</h4><p>Lo puede firmar cualquier sistema de gestión. No dice para quién es ni qué cambia.</p></div>
+      <div class="yes r d1"><i>Cómo sí</i><h4>"Tu despachante usa DUX. Con DUX GT ves lo mismo que él, en el momento."</h4><p>Concreto, para un perfil y con una razón para cambiar. Lo validamos con el equipo técnico antes de publicarlo.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 POR QUÉ POPCORN · papel -->
+<section id="porque" class="paper" data-label="Por qué Popcorn">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Por qué Popcorn</div>
+        <h2 class="t-xl r d1"><span class="reg">Vas a comparar varias propuestas.</span> <span class="hl">Compará esto</span> <span class="it">antes del precio.</span></h2>
+      </div>
+      <p class="lead r d2">Nos pediste una agencia con mirada comercial y que proponga, no que espere el pedido. Esto es lo que hacemos distinto, y lo podés comprobar en esta misma propuesta.</p>
+    </div>
+    <div class="vs r">
+      <div class="vs-row hd"><div class="them">Lo que suele llegar</div><div class="us">Lo que proponemos</div></div>
+      <div class="vs-row"><div class="them">Publicaciones informativas, con una cantidad por mes.</div><div class="us">Contenido con objetivo comercial: cada pieza lleva a la página de un módulo y a una demo.</div></div>
+      <div class="vs-row"><div class="them">Medir a la agencia por lo que publica.</div><div class="us">Medir demos pedidas por módulo, por país y por origen. Desde enero.</div></div>
+      <div class="vs-row"><div class="them">Una agencia que espera que le pidan.</div><div class="us">Un equipo que propone: eventos, casos, acciones fuera de lo digital y un plan de recomendación entre despachantes.</div></div>
+      <div class="vs-row"><div class="them">Un proveedor para redes, otro para la web y otro para video.</div><div class="us">Estrategia, diseño, web, contenido y producción audiovisual en un solo equipo. Los videos demo que ya les propusimos encajan acá.</div></div>
+      <div class="vs-row"><div class="them">Aprender el rubro con el cliente pagando.</div><div class="us">Llegamos con los deberes hechos: SIM, ARCA, desregulación del despachante y competencia relevada.</div></div>
+      <div class="vs-row"><div class="them">Hacer todo lo que se pide.</div><div class="us">Decirte también qué no hacer, aunque no lo facturemos. Hay siete puntos más abajo.</div></div>
+    </div>
+    <div class="stats">
+      <div class="stat r"><b>15+</b><span>años haciendo crecer empresas medianas y grandes</span></div>
+      <div class="stat r d1"><b>160+</b><span>marcas acompañadas, con foco en B2B, industria y salud</span></div>
+      <div class="stat r d2"><b>360°</b><span>estrategia, contenido, web, diseño y producción audiovisual en un mismo equipo</span></div>
+    </div>
+    <div class="logos r">
+      <div class="lg"><img src="img/logos/transpack.png" alt="Transpack" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/esab.png" alt="ESAB" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/polimetal.png" alt="Polimetal" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/mitmaq.png" alt="Mitmaq" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/evel.png" alt="Evel" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/austral.png" alt="Hospital Universitario Austral" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/fleni.png" alt="Fleni" loading="lazy"></div>
+      <div class="lg"><img src="img/logos/northfield.png" alt="Northfield School" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 PLAN · deep -->
+<section id="plan" class="deep" data-label="El plan">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">El plan</div>
+        <h2 class="t-xl r d1"><span class="reg">Primero ordenar.</span> <span class="hl">Después mostrar.</span> <span class="it">Recién ahí acelerar.</span></h2>
+      </div>
+      <p class="lead r d2">Lo ordenamos por lo que conviene hacer primero. Si hoy se sumaran visitas o pauta, llegarían a un sitio donde no se entiende cada módulo y a un formulario que mezcla todo.</p>
+    </div>
+    <div class="stages">
+      <div class="stg s0 r">
+        <span class="when">Enero</span><span class="k">1</span><h3>Ordenar y medir</h3>
+        <p class="goal">Que desde el primer mes se sepa cuántas consultas llegan, de dónde y para qué módulo.</p>
+        <ul>
+          <li>Estrategia comercial 2027: públicos, mensajes por módulo y por país</li>
+          <li>Medición en el sitio actual, para tener la línea de base</li>
+          <li>Actualización del KV, sin tocar el logo</li>
+          <li>Redes con la línea nueva desde la segunda quincena</li>
+        </ul>
+        <div class="gate"><b>Para pasar a la etapa 2</b>Estrategia aprobada por la dirección y medición registrando consultas.</div>
+      </div>
+      <div class="stg s1 r d1">
+        <span class="when">Febrero y marzo</span><span class="k">2</span><h3>Mostrar cada módulo</h3>
+        <p class="goal">Que cada perfil encuentre su módulo, lo entienda y pida una demo sin llamar.</p>
+        <ul>
+          <li>Sitio nuevo con una página por módulo y formulario por perfil</li>
+          <li>Brochures por módulo, en versión para cada país</li>
+          <li>Primeros casos de clientes y logos con permiso</li>
+          <li>Los videos demo, publicados en cada página</li>
+        </ul>
+        <div class="gate"><b>Para pasar a la etapa 3</b>Sitio online y consultas llegando clasificadas por perfil y país.</div>
+      </div>
+      <div class="stg s2 r d2">
+        <span class="when">Desde abril</span><span class="k">3</span><h3>Acelerar</h3>
+        <p class="goal">Más demos de FUX y DUX GT, con los canales que ya probaron que funcionan.</p>
+        <ul>
+          <li>Eventos con kit, cobertura y seguimiento de cada contacto</li>
+          <li>Programa de recomendación entre despachantes</li>
+          <li>Newsletter y notas sobre cambios de ARCA y del SIM</li>
+          <li>Pauta, solo si los datos de la etapa 2 la justifican</li>
+        </ul>
+        <div class="gate"><b>Por qué no antes</b>Sin páginas por módulo ni medición, la pauta paga visitas que no se pueden convertir ni contar.</div>
+      </div>
+    </div>
+    <p class="arrowrow r"><span>Cada pieza tiene su lugar en la inversión.</span> <b>Podés arrancar con lo esencial y sumar el resto con los primeros datos.</b></p>
+  </div>
+</section>
+
+<!-- 08 WEB · vio -->
+<section id="web" class="vio" data-label="Web por módulo">
+  <span class="ghost" style="font-size:22vw;right:-.06em;bottom:-.12em">web</span>
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Sitio</div>
+        <h2 class="t-xl r d1"><span class="reg">Cuatro módulos,</span> <span class="hl">cuatro puertas.</span> <span class="it">Una sola plataforma.</span></h2>
+      </div>
+      <p class="lead r d2">Lo que planteó Demián en la reunión: que cada módulo tenga su página, con su video y su formulario. Probá cómo cambia el recorrido cuando el sitio pregunta primero quién sos.</p>
+    </div>
+    <div class="route r">
+      <div class="formbox">
+        <p class="fq">¿Cómo trabajás en el comercio exterior?</p>
+        <p class="sub">La primera pregunta del sitio nuevo. Elegí una opción.</p>
+        <div class="prof" id="prof">
+          <button data-m="0" class="on"><b>Soy importador o exportador</b><em>DUX GT</em></button>
+          <button data-m="1"><b>Soy agente de carga o forwarder</b><em>FUX</em></button>
+          <button data-m="2"><b>Soy despachante de aduana</b><em>DUX · DUXIM</em></button>
+        </div>
+        <p class="tagout" id="tagout">La consulta te llega etiquetada: <b>Importador · DUX GT · Argentina</b>. Antes de llamar ya sabés qué mostrar.</p>
+      </div>
+      <div class="modpage">
+        <div class="bar"><i></i><i></i><i></i><span id="mpUrl">mymtec.com.ar/dux-gt</span></div>
+        <div class="in">
+          <div class="mh"><div><b id="mpName">DUX GT</b><small id="mpFor">Para importadores y exportadores</small></div><span class="cap a" style="position:static">Demo en video</span></div>
+          <div class="demo"><span class="pl"></span><div class="ui"><i class="a"></i><i></i><i style="width:80%"></i><i style="width:60%"></i><i></i></div><span class="dl" id="mpDemo">Demo DUX GT · recorrido completo</span></div>
+          <ul id="mpList">
+            <li>Seguimiento de cada operación</li><li>Lo que carga tu despachante, en tu sistema</li><li>Facturación conectada con ARCA</li><li>Casos de clientes del rubro</li>
+          </ul>
+          <span class="cta2">Pedí una demo de DUX GT →</span>
+        </div>
+      </div>
+    </div>
+    <div class="webnote r"><span>→</span><p><b>El video de cada página es la demo de la propuesta audiovisual</b> que les enviamos. Si avanzan con las dos, se producen en paralelo y el sitio sale con las demos publicadas. Si no, cada página lleva capturas guionadas del sistema y se suma el video después.</p></div>
+  </div>
+</section>
+
+<!-- 09 BROCHURES Y KV · papel -->
+<section id="brochures" class="paper" data-label="Brochures y KV">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Brochures por país</div>
+        <h2 class="t-xl r d1"><span class="reg">Un brochure por módulo,</span> <span class="hl">en el idioma</span> <span class="it">de cada país.</span></h2>
+      </div>
+      <p class="lead r d2">Lo que nos pediste después de la reunión: actualizar los brochures de cada producto y armar versiones dirigidas a Argentina, Chile, Uruguay y Paraguay. Proponemos una versión maestra por módulo y adaptaciones por país, para no rehacer cuatro veces lo mismo.</p>
+    </div>
+    <div class="bros">
+      <div class="bro b1 r"><small>Despachantes</small><b>DUX</b><span>Operatoria aduanera, control de gestión y soporte real.</span><div class="fl"><em>AR</em><em>CL</em><em>UY</em><em>PY</em></div></div>
+      <div class="bro b2 r d1"><small>Despachantes · Aduana</small><b>DUXIM</b><span>Lo que suma frente a operar directo en el sistema aduanero.</span><div class="fl"><em>AR</em><em>CL</em><em>UY</em><em>PY</em></div></div>
+      <div class="bro b3 r d2"><small>Forwarders</small><b>FUX</b><span>La gestión del agente de carga, conectada con su despachante.</span><div class="fl"><em>AR</em><em>CL</em><em>UY</em><em>PY</em></div></div>
+      <div class="bro b4 r d3"><small>Importadores y exportadores</small><b>DUX GT</b><span>Cada operación a la vista, sin planillas.</span><div class="fl"><em>AR</em><em>CL</em><em>UY</em><em>PY</em></div></div>
+    </div>
+    <div class="ctry r">
+      <div><i>01</i><b>Versión maestra</b><span>Una por módulo, para Argentina: problema que resuelve, cómo funciona, funciones, soporte, casos y QR a la demo.</span></div>
+      <div><i>02</i><b>Adaptación por país</b><span>Organismos y normativa que se citan, vocabulario local, casos del país si los hay y contacto.</span></div>
+      <div><i>03</i><b>Dos formatos</b><span>PDF liviano para mandar por WhatsApp o mail, y archivo listo para imprenta.</span></div>
+      <div><i>04</i><b>Qué va a cada país</b><span>Lo definimos juntos en la primera semana: no todos los módulos tienen que estar en los cuatro mercados.</span></div>
+    </div>
+
+    <div class="kv">
+      <div>
+        <div class="eyebrow r">Key visual</div>
+        <h3 class="t-lg r d1"><span class="reg">Actualizamos el KV.</span> <span class="hl">El logo queda.</span></h3>
+        <p class="lead r d2" style="margin-top:18px">Nos dijiste que el logo no es prioridad, y estamos de acuerdo. Lo que sí hace falta es que los cuatro módulos se vean como una familia, que cada uno se reconozca a primera vista y que las piezas muestren gente y operación real.</p>
+        <div class="kvrule r d3">
+          <div><b>Familia</b><span>Un color por módulo dentro de la paleta de Mymtec, con el mismo sistema de títulos y placas.</span></div>
+          <div><b>Fotografía</b><span>Eventos, equipo y clientes reales: es lo que mejor rinde en sus redes.</span></div>
+          <div class="no"><b>Banco genérico</b><span>Menos barcos y camiones de stock: los usa cualquier empresa del rubro.</span></div>
+          <div><b>Plantillas</b><span>10 plantillas editables para LinkedIn e Instagram, para que el equipo también pueda usarlas.</span></div>
+        </div>
+      </div>
+      <div class="swatch r d2">
+        <div style="background:#1d3f8f;color:#fff">DUX<small>color de referencia</small></div>
+        <div style="background:#2a7fb8;color:#fff">DUXIM<small>color de referencia</small></div>
+        <div style="background:#27b3a7;color:#fff">FUX<small>color de referencia</small></div>
+        <div style="background:#e9eef6;color:#121212">DUX GT<small>color de referencia</small></div>
+      </div>
+    </div>
+    <p class="src r">Tapas de brochures y colores: ilustración del criterio, tomados de la gama azul y turquesa que hoy usa Mymtec. La paleta final sale del trabajo de actualización del KV.</p>
+  </div>
+</section>
+
+<!-- 10 CONTENIDO Y EVENTOS -->
+<section id="contenido" data-label="Contenido y eventos">
+  <div class="ct-hero">
+    <img src="img/rodaje-camara.jpg" alt="Equipo de Popcorn en un rodaje">
+    <div class="wrap">
+      <div class="eyebrow r">Contenido y eventos</div>
+      <h2 class="t-xl r d1" style="max-width:900px"><span class="reg">Donde mejor les va</span> <span class="hl">es en los eventos.</span> <span class="it">Ahí empezamos.</span></h2>
+      <p class="lead r d2" style="margin-top:20px">Las publicaciones de eventos rinden cuatro veces más que las de producto, y en el último encuentro de despachantes salieron consultas nuevas. Proponemos llevar esa lógica a todo: personas reales, clientes que cuentan cómo trabajan y una agenda propia del sector.</p>
+      <div class="ct-caps r d3"><span class="cap a">LinkedIn primero</span><span class="cap v">Casos de clientes</span><span class="cap w">Eventos del sector</span></div>
+    </div>
+  </div>
+  <div class="ct-body">
+    <div class="wrap">
+      <div class="cgrid">
+        <div class="cc r"><i>Redes</i><h4>LinkedIn como canal principal</h4><p>Es donde se informan los que deciden la compra de un sistema. Instagram queda para equipo, cultura y eventos.</p><ul><li>Una línea editorial por módulo</li><li>Un vocero de la empresa con voz propia</li><li>Cada pieza con un destino: una página o una demo</li></ul></div>
+        <div class="cc r d1"><i>Prueba social</i><h4>Un caso de cliente por mes</h4><p>Lo que planteaste: mostrar a los clientes fuertes. Empezamos por los que den permiso y por el perfil que más cuesta vender.</p><ul><li>Problema, cómo lo resolvieron y resultado</li><li>Testimonios grabados en los eventos</li><li>Logos en el sitio, con autorización</li></ul></div>
+        <div class="cc r d2"><i>Eventos</i><h4>Antes, durante y después</h4><p>Para el evento de forwarders que viene y para la agenda 2027. Las libretas que pensaste entran acá, con un QR que lleva a FUX.</p><ul><li>Kit: stand, flyers por módulo y merchandising</li><li>Cobertura en el momento</li><li>Seguimiento de cada contacto que se acercó</li></ul></div>
+        <div class="cc r"><i>Newsletter</i><h4>Volver a enviarlo, con un objetivo</h4><p>Hoy lo arma atención al cliente cuando puede. Proponemos un envío mensual con una sección por perfil.</p><ul><li>Novedades del sistema y de la normativa</li><li>Un caso y una invitación a demo</li></ul></div>
+        <div class="cc r d1"><i>Notas</i><h4>Qué cambió en ARCA y en el SIM</h4><p>El tema que más mueve el cambio de sistema y que ningún proveedor explica. Alimenta el sitio, LinkedIn y el newsletter.</p><ul><li>Dos notas por mes, validadas por el equipo de Mymtec</li></ul></div>
+        <div class="cc r d2"><i>Fuera de lo digital</i><h4>Recomendación entre despachantes</h4><p>La idea de fidelización que conversamos con Demián: que el despachante que ya usa DUX gane algo cuando su cliente se suma a DUX GT.</p><ul><li>Mecánica y beneficios en la estrategia</li><li>Prueba con 3 despachantes antes de lanzar</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 KPIs · papel -->
+<section id="medicion" class="paper" data-label="Qué medimos">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Qué medimos</div>
+        <h2 class="t-xl r d1"><span class="reg">Demos pedidas.</span> <span class="hl">No me gusta.</span></h2>
+      </div>
+      <p class="lead r d2">Varios de estos números hoy no existen. Por eso no prometemos una cantidad de consultas: en enero medimos la línea de base y en abril fijamos las metas con vos y con la dirección.</p>
+    </div>
+    <div class="kpis r">
+      <table>
+        <thead><tr><th>Indicador</th><th>Hoy</th><th>Cómo lo vamos a medir</th></tr></thead>
+        <tbody>
+          <tr><td>Demos pedidas por mes, por módulo</td><td class="none">Sin dato</td><td>Formularios por perfil y botón de demo de cada página</td></tr>
+          <tr><td>Consultas que llegan clasificadas</td><td class="none">Ninguna: llegan mezcladas</td><td>Perfil, módulo y país obligatorios en cada formulario</td></tr>
+          <tr><td>Origen de cada consulta</td><td class="none">No se mide</td><td>Analytics, Tag Manager y links con seguimiento en redes, newsletter, brochures y eventos</td></tr>
+          <tr><td>Clientes nuevos de FUX y DUX GT por trimestre</td><td class="none">Dato de Mymtec</td><td>Cruce con el registro comercial que lleva el equipo</td></tr>
+          <tr><td>Contactos de eventos que piden demo</td><td class="none">No se registra</td><td>Formulario de evento con QR y seguimiento a los 7 días</td></tr>
+          <tr><td>Interacción en LinkedIn</td><td class="now">Menos de 10 reacciones por publicación</td><td>Mes contra mes, separando el perfil de la empresa y el del vocero</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="worth">
+      <div class="wo on r"><i>Un cliente nuevo de DUX GT</i><b>$8,4 M</b><span>por año en abono, a $700.000 por mes</span></div>
+      <div class="wo r d1"><i>Un cliente nuevo de DUX</i><b>$4,8 M</b><span>por año en abono, a unos $400.000 por mes</span></div>
+      <div class="wo r d2"><i>Un cliente nuevo de FUX</i><b>$4,6 M</b><span>por año en abono, a unos $380.000 por mes</span></div>
+    </div>
+    <p class="src r">Cálculo nuestro con los precios mensuales informados por Mymtec, sin ajustes ni descuentos. Es facturación, no margen: sirve para dimensionar cuántos clientes nuevos hacen falta para que el plan se pague, no como promesa de resultado.</p>
+  </div>
+</section>
+
+<!-- 12 EXPERIENCIA -->
+<section id="experiencia" data-label="Experiencia">
+  <div class="xp-hero">
+    <img src="img/rodaje-monitor.jpg" alt="Monitor de rodaje de Popcorn">
+    <div class="wrap">
+      <div class="eyebrow r">Ya lo hicimos</div>
+      <h2 class="t-xl r d1" style="max-width:860px"><span class="reg">Contamos productos técnicos</span> <span class="hl">para que se entiendan</span> <span class="it">y se vendan.</span></h2>
+      <p class="lead r d2" style="margin-top:20px">Industria, logística y servicios B2B: marcas que venden a empresas y necesitan explicar algo complejo en poco tiempo.</p>
+    </div>
+  </div>
+  <div class="xp-body">
+    <div class="wrap">
+      <div class="vids">
+        <button class="vid big r d1" data-yt="ygXRXNBMte8" aria-label="Reel de rodajes Popcorn"><img src="img/reel-rodajes.jpg" alt="" loading="lazy" style="opacity:1"><span class="play" style="top:62%"></span></button>
+        <button class="vid r d2" data-yt="e5PzUpTQTl8"><img src="img/video-bolsaflex.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Bolsaflex</b>Institucional de manufactura</span></button>
+        <button class="vid r d3" data-yt="k_DQc9Jpurk"><img src="img/video-esab.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>ESAB</b>Lanzamiento de marca</span></button>
+        <button class="vid wide r d4" data-yt="q8NeP77_fKM"><img src="img/reel-animacion.jpg" alt="" loading="lazy"><span class="play"></span><span class="cp"><b>Reel de animación</b>Motion para explicar procesos y sistemas</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 INVERSIÓN · papel -->
+<section id="inversion" class="paper" data-label="Inversión">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Inversión</div>
+        <h2 class="t-xl r d1"><span class="reg">Armá el plan</span> <span class="hl">a tu medida.</span></h2>
+      </div>
+      <p class="lead r d2">Empieza vacío: elegís cada servicio y abajo ves el total. Si querés, cargá nuestra recomendación y ajustala.</p>
+    </div>
+    <div class="combos r">
+      <span class="lab">Atajos</span>
+            <button class="combo" data-combo="rec"><b>Recomendación Popcorn</b><small>el plan completo</small><em>Recomendado</em></button>
+      <button class="combo" data-combo="clear"><b>Vaciar</b></button>
+    </div>
+
+    <!-- ARRANQUE -->
+    <div class="blk r"><span class="bn">01</span><div><h3>Arranque · pago único</h3><p>Se hace en enero y es la base de todo lo demás.</p></div></div>
+    <div class="svc r"><div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="E1"><span class="tag">Recomendado</span><div class="top"><span class="nm">Estrategia comercial 2027 y medición</span><span class="rd"></span></div><div class="pr" data-p="E1"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Entrevistas con el equipo comercial y con atención al cliente</li><li>Posicionamiento de la plataforma y mensajes para cada módulo y para cada país</li><li>Mapa de públicos: despachantes, forwarders, importadores y exportadores, y las cámaras que los reúnen</li><li>Mecánica del programa de recomendación entre despachantes</li><li>Agenda de eventos 2027 y plan de contenidos del primer trimestre</li><li>Analytics, Tag Manager y Search Console en el sitio actual, con la consulta como conversión</li><li>Tablero de indicadores y presentación a la dirección</li></ul>
+          <p class="plazo"><b>Entrega</b> 3 semanas desde el kickoff, con 2 reuniones de trabajo.</p><p class="noinc"><b>No incluye</b> cambios en el sitio actual más allá de la medición.</p><span class="need">Base de todos los demás servicios</span></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="E2"><span class="tag">Recomendado</span><div class="top"><span class="nm">Actualización del KV</span><span class="rd"></span></div><div class="pr" data-p="E2"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Sin cambiar el logo</li><li>Un color por módulo dentro de la paleta de Mymtec, para que los cuatro se lean como familia</li><li>Tipografías, íconos por módulo y estilo de fotografía</li><li>10 plantillas editables para LinkedIn e Instagram</li><li>Guía de uso digital, de unas 15 páginas</li><li>2 rondas de cambios</li></ul>
+          <p class="plazo"><b>Entrega</b> 4 a 5 semanas, en paralelo con la estrategia.</p><p class="noinc"><b>No incluye</b> rediseño del logo ni de los logos de cada módulo.</p></div>
+    </div></div>
+
+    <!-- PROYECTOS -->
+    <div class="blk r"><span class="bn">02</span><div><h3>Proyectos · pago único</h3><p>Se hacen una vez, entre febrero y marzo. Los brochures se eligen por unidad; los eventos se cotizan cuando se definen.</p></div></div>
+    <div class="svc r"><div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="W"><span class="tag">Recomendado</span><div class="top"><span class="nm">Sitio nuevo, con una página por módulo</span><span class="rd"></span></div><div class="pr" data-p="W"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">Home + 6 subpáginas + Contacto</li><li>Home de la plataforma con la pregunta "¿cómo trabajás?"</li><li>4 páginas de módulo (DUX, DUXIM, FUX y DUX GT) con espacio para la demo en video, funciones, preguntas frecuentes y formulario propio</li><li>Página de empresa y clientes: 37 años, equipo, soporte y casos</li><li>Página de novedades para las notas</li><li>Página de contacto</li><li>Formularios que llegan con perfil, módulo y país, con aviso de privacidad</li><li>Textos de todas las páginas, SEO base por módulo y medición</li><li>WordPress actualizado y 2 rondas de cambios</li></ul>
+          <p class="plazo"><b>Entrega</b> 8 a 10 semanas desde la aprobación de la estrategia.</p><p class="noinc"><b>No incluye</b> hosting ni dominio, los videos demo (propuesta audiovisual aparte), versiones del sitio por país ni traducciones.</p></div>
+        <div class="svc-op" style="cursor:default"><div class="top"><span class="nm">Brochures por módulo y por país</span></div><p class="svc-note" style="margin-top:6px">Elegí cuántos. Sugerimos las 4 versiones maestras y empezar las de cada país por DUX GT y FUX, los módulos a impulsar.</p>
+          <div class="stepper"><span class="lb2"><b>Versión maestra</b> · por módulo, para Argentina, hasta 8 páginas, en PDF digital e imprenta, 2 rondas de cambios · <b data-p="BM"></b> c/u</span><button data-step="BM" data-d="-1" aria-label="Quitar versión maestra">−</button><output id="qBM">0</output><button data-step="BM" data-d="1" aria-label="Sumar versión maestra">+</button></div>
+          <div class="stepper"><span class="lb2"><b>Adaptación para Chile</b> · por módulo · <b data-p="BC"></b> c/u</span><button data-step="BC" data-d="-1" aria-label="Quitar adaptación Chile">−</button><output id="qBC">0</output><button data-step="BC" data-d="1" aria-label="Sumar adaptación Chile">+</button></div>
+          <div class="stepper"><span class="lb2"><b>Adaptación para Uruguay</b> · por módulo · <b data-p="BU"></b> c/u</span><button data-step="BU" data-d="-1" aria-label="Quitar adaptación Uruguay">−</button><output id="qBU">0</output><button data-step="BU" data-d="1" aria-label="Sumar adaptación Uruguay">+</button></div>
+          <div class="stepper"><span class="lb2"><b>Adaptación para Paraguay</b> · por módulo · <b data-p="BP"></b> c/u</span><button data-step="BP" data-d="-1" aria-label="Quitar adaptación Paraguay">−</button><output id="qBP">0</output><button data-step="BP" data-d="1" aria-label="Sumar adaptación Paraguay">+</button></div>
+          <p class="plazo"><b>Entrega</b> versiones maestras en 3 semanas desde el KV; cada adaptación, 1 semana después de aprobada su maestra.</p><p class="noinc"><b>No incluye</b> impresión ni traducción a otro idioma. El contenido técnico de cada país lo valida Mymtec.</p>
+        </div>
+        <div class="svc-op" style="cursor:default"><div class="top"><span class="nm">Eventos</span></div><p class="svc-note" style="margin-top:6px">Por evento. Sugerimos empezar por el de forwarders.</p>
+          <ul class="evl"><li><b>Kit de evento</b> · diseño de stand o banner, flyer por módulo, merchandising (como las libretas), tarjeta con QR a la demo y placa para redes, listos para imprenta</li><li><b>Cobertura de evento</b> · con content creator y asistente: historias en vivo, fotos seleccionadas y videos cortos editados</li></ul>
+          <p class="evq"><b>Se cotiza oportunamente</b>, cuando se defina cada evento: el valor depende del tipo de evento, la duración y las piezas que necesite.</p>
+          <p class="plazo"><b>Entrega</b> el kit, 2 semanas antes del evento. El material de la cobertura se coordina según su uso.</p><p class="noinc"><b>No incluye</b> impresión, producción del stand, viajes fuera de AMBA ni filmación con camarógrafo.</p>
+        </div>
+    </div></div>
+
+    <!-- MENSUAL -->
+    <div class="blk r"><span class="bn">03</span><div><h3>Lo que se renueva cada mes</h3><p>Desde enero. Se abona 100% por adelantado, al valor completo: el descuento por pago anticipado no aplica a lo mensual.</p></div></div>
+    <div class="svc r">
+      <div class="svc-h"><span class="n">A</span><h3>Comunicación comercial</h3><p>LinkedIn e Instagram, con Facebook como réplica.</p></div>
+      <div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="M1"><span class="tag">Recomendado</span><div class="top"><span class="nm">Plan Comercial</span><span class="rd"></span></div><div class="pr" data-p="M1"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">12 publicaciones por mes: 8 piezas o carruseles y 4 videos cortos</li><li>8 historias por mes</li><li>1 caso de cliente por mes: entrevista virtual de 30 minutos, carrusel y publicación en LinkedIn</li><li>2 publicaciones por mes para el perfil de LinkedIn de un vocero</li><li>Calendario mensual aprobado antes de que empiece el mes siguiente</li><li>Reunión mensual de gestión con tablero de consultas y demos por módulo y origen</li><li>Revisión trimestral del plan</li></ul>
+          <p class="plazo"><b>Entrega</b> publicación desde la segunda quincena de enero.</p><p class="noinc"><b>No incluye</b> pauta ni rodajes: los videos se editan con material de eventos, de las demos o del banco de Mymtec.</p></div>
+        
+      </div>
+    </div>
+    <div class="svc r">
+      <div class="svc-h"><span class="n">B</span><h3>Para sumar</h3><p>Se pueden agregar desde el primer mes o más adelante.</p></div>
+      <div class="svc-ops two">
+        <div role="button" tabindex="0" class="svc-op chk" data-id="NL"><div class="top"><span class="nm">Newsletter mensual</span><span class="rd"></span></div><div class="pr" data-p="NL"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">1 envío por mes con una sección por perfil</li><li>Diseño de la plantilla y textos</li><li>Novedades del sistema y de la normativa, un caso y una invitación a demo</li><li>Informe de aperturas y clics</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, desde febrero.</p><p class="noinc"><b>No incluye</b> los créditos de Doppler: se cotizan aparte, según el tamaño de la base de datos.</p></div>
+        <div role="button" tabindex="0" class="svc-op chk" data-id="NO"><div class="top"><span class="nm">Notas sobre normativa</span><span class="rd"></span></div><div class="pr" data-p="NO"></div>
+          <span class="inc-l">Incluye</span><ul><li class="k">2 notas por mes sobre cambios de ARCA, el SIM y la ventanilla única</li><li>Imagen de portada y publicación en el sitio</li><li>Adaptación para LinkedIn y para el newsletter</li></ul>
+          <p class="plazo"><b>Entrega</b> mes a mes, una vez que el sitio nuevo esté online.</p><p class="noinc"><b>No incluye</b> asesoramiento normativo: el contenido técnico lo valida Mymtec.</p></div>
+      </div>
+    </div>
+
+    <div class="blk r"><span class="bn">$</span><div><h3>Forma de pago de lo que es pago único</h3><p>Lo mensual no tiene descuento: se abona al valor completo.</p></div></div>
+    <div class="payrow r">
+      <div class="opt sel" data-pay="ant" role="radio" tabindex="0"><span class="rb"></span><div><b>100% anticipado <span class="badge2">Valor preferencial</span></b><span>Sin costo financiero</span></div></div>
+      <div class="opt" data-pay="5050" role="radio" tabindex="0"><span class="rb"></span><div><b>50% al inicio + 50% al finalizar</b><span>O a los 30 días, lo que ocurra primero</span></div></div>
+    </div>
+
+    <div class="nopauta r">
+      <div><div class="eyebrow" style="color:var(--aqua)">Pauta digital</div><h4>Todavía no. Y te explicamos por qué.</h4></div>
+      <div>
+        <p>Algunas propuestas te van a sugerir arrancar con anuncios. En un rubro de nicho, que pocos buscan en Google, la pauta paga visitas que hoy llegarían a un sitio que no explica cada módulo y que no mide nada.</p>
+        <ul><li>Primero, páginas por módulo y medición. Después, pauta con un objetivo claro.</li><li>En abril, con los datos de la etapa 2, proponemos una prueba acotada en Google y LinkedIn. Las búsquedas del rubro hoy casi no tienen competencia paga.</li><li>No forma parte de esta inversión: si se decide, la cotizamos aparte.</li></ul>
+      </div>
+    </div>
+
+    <div class="sumx r" id="sumx">
+      <div>
+        <div class="k">Tu plan</div>
+        <ul id="sumList"></ul>
+        <p class="empty" id="sumEmpty">Todavía no elegiste nada. Empezá por la estrategia o cargá una de nuestras combinaciones.</p>
+      </div>
+      <div class="sumtot">
+        <div class="row"><span class="k">Pago único</span><span class="v sm" id="sumOne">$0</span></div>
+        <div class="row"><span class="k">Por mes, mes completo</span><span class="v" id="sumMonth">$0</span></div>
+        <p class="usd" id="sumUsd"></p>
+        <a class="cta" id="mailto" href="#">Quiero avanzar <span class="ar">→</span></a>
+      </div>
+    </div>
+    <p class="fine">Valores en pesos argentinos + IVA, a valores de noviembre de 2026. Lo mensual se cobra desde que arranca cada servicio (el primer mes, proporcional a los días de servicio) y se abona 100% por adelantado, del 1 al 10 de cada mes, al valor completo: el descuento por pago anticipado no aplica a lo recurrente. Los honorarios mensuales se actualizan por IPC (INDEC) cada 3 meses. Referencia informativa a $1.500 por dólar; se factura en pesos. No incluye impresión, producción de stands, hosting, pauta ni los videos demo (propuesta audiovisual aparte). Validez: 10 días, hasta el 10/12/2026.</p>
+  </div>
+</section>
+
+<!-- 14 CÓMO TRABAJAMOS · vio -->
+<section id="condiciones" class="vio" data-label="Cómo trabajamos">
+  <div class="rombos" style="right:-40px;bottom:-40px"></div>
+  <div class="wrap how">
+    <div>
+      <div class="eyebrow r">Cómo trabajamos</div>
+      <h2 class="t-lg r d1"><span class="reg">Cerca, con agenda</span> <span class="hl">y con propuestas.</span></h2>
+      <div class="nobill r d3">
+        <h4>Siete recomendaciones que no facturamos</h4>
+        <ol>
+          <li><span><b>Cambiar el link del perfil de Instagram</b>, que hoy lleva a una nota de 2021, por la página de contacto.</span></li>
+          <li><span><b>Unificar la antigüedad:</b> el sitio dice "30 años" y "desde 1989"; las redes, 37.</span></li>
+          <li><span><b>Reemplazar AFIP por ARCA</b> y corregir los errores de tipeo del sitio actual.</span></li>
+          <li><span><b>Pedirles a 5 clientes permiso</b> para mostrar su logo. Es una decisión de la dirección y conviene empezar ya.</span></li>
+          <li><span><b>Pasar los campos del formulario a castellano</b> y sumar la pregunta "¿sos despachante, forwarder o importador?".</span></li>
+          <li class="stop"><span><b>Dejar de medir las redes por cantidad de publicaciones.</b> Más volumen sin un destino no suma consultas.</span></li>
+          <li class="stop"><span><b>Dejar de usar fotos de banco</b> de barcos y camiones como imagen principal. Las fotos propias de eventos rinden más.</span></li>
+        </ol>
+      </div>
+    </div>
+    <div class="conds">
+      <div class="cond r d1"><h4>Cuentas a nombre de Mymtec</h4><p>Analytics, Tag Manager, redes y sitio quedan a nombre de Mymtec, con Popcorn como administrador.</p></div>
+      <div class="cond r d2"><h4>Reunión mensual</h4><p>En el Plan Comercial, una reunión de gestión por mes que siempre termina con al menos una decisión.</p></div>
+      <div class="cond r d3"><h4>Aprobaciones</h4><p>Nada se publica sin tu OK. Calendario aprobado antes de que empiece el mes siguiente y validación de piezas en 48 h hábiles.</p></div>
+      <div class="cond r d1"><h4>Usos</h4><p>Todo lo producido se puede usar en redes, sitio, brochures, eventos y presentaciones comerciales.</p></div>
+      <div class="cond r d2"><h4>Transición</h4><p>Pedimos los accesos y los archivos actuales en diciembre, para que el 1 de enero no quede nada colgado.</p></div>
+      <div class="cond r d3"><h4>Lo que necesitamos de ustedes</h4><p>Accesos al sitio y a las redes, archivos de marca y brochures actuales, la agenda de eventos 2027, clientes que puedan aparecer y una persona para validar en 48 h.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 CIERRE -->
+<section id="cierre" data-label="Próximos pasos">
+  <img src="img/puerto-buque.jpg" alt="" style="object-fit:cover">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <svg class="curve" id="curveEnd" viewBox="0 0 600 400" style="right:-60px;bottom:-190px;width:640px;height:420px;z-index:1"><path d="M40 380 C 180 180, 380 360, 580 60" stroke="#74FAE3" stroke-width="30" style="--len:900"/></svg>
+  <div class="wrap" style="width:100%">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="t-xxl r d1"><span class="reg">Que enero arranque</span><br><span class="hl">con todo en marcha.</span></h2>
+    <div class="next r d2">
+      <div><i>1</i><b>Leé y armá tu plan</b><span>Propuesta válida hasta el 10/12/2026. La podés compartir con la dirección.</span></div>
+      <div><i>2</i><b>La repasamos juntos</b><span>Una reunión para resolver dudas y ajustar el alcance.</span></div>
+      <div><i>3</i><b>Kickoff en diciembre</b><span>Accesos, archivos actuales y agenda de eventos.</span></div>
+      <div><i>4</i><b>4 de enero</b><span>Arrancan la estrategia, la medición y el KV.</span></div>
+    </div>
+    <div class="r d3" style="margin-top:46px"><a class="cta xl" id="mailto2" href="#">Hablemos de la propuesta <span class="ar">→</span></a></div>
+    <div class="foot"><img src="img/logo-popcorn-blanco.png" alt="Popcorn"><span>Florencia Grigolatto · Gerente General · florencia@somospopcorn.com</span><span>Demián Linetzky · Director Ejecutivo · demianlinet@somospopcorn.com</span></div>
+  </div>
+</section>
+
+<a class="minibar" id="minibar" href="#sumx"><span>Pago único <b data-mb="one">$0</b></span><span>Por mes <b data-mb="mon">$0</b></span><em>Ver resumen ↓</em></a>
+<div class="lightbox" id="lb"><div class="box"><button class="x" id="lbx">Cerrar ✕</button><div id="lbin" style="width:100%;height:100%"></div></div></div>
+
+<script>
+(function(){
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('es-AR')};
+  (function(){var h=document.getElementById('heroT'),i=0;
+    function walk(n){[].slice.call(n.childNodes).forEach(function(c){
+      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(p));return}var s=document.createElement('span');s.className='w';s.style.transitionDelay=(0.08*i++)+'s';s.textContent=p;f.appendChild(s)});c.parentNode.replaceChild(f,c)}
+      else if(c.nodeType===1){walk(c)}})}
+    walk(h);setTimeout(function(){h.classList.add('in')},150)})();
+  var tb=document.getElementById('topbar'),pg=document.getElementById('progress');
+  function onS(){var d=document.documentElement,y=d.scrollTop;pg.style.width=(y/(d.scrollHeight-d.clientHeight)*100)+'%';tb.classList.toggle('scrolled',y>window.innerHeight*.6)}
+  window.addEventListener('scroll',onS,{passive:true});onS();
+  var secs=[].slice.call(document.querySelectorAll('section[data-label]')),dots=document.getElementById('dots');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.label+'</span>';dots.appendChild(a);s._d=a});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){secs.forEach(function(s){s._d.classList.remove('active')});e.target._d.classList.add('active');dots.classList.toggle('on-light',e.target.classList.contains('paper'))}})},{rootMargin:'-45% 0px -45% 0px'});
+  secs.forEach(function(s){io2.observe(s)});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.15});
+  [].forEach.call(document.querySelectorAll('.r,.zoom,.stack,.curve'),function(el){ro.observe(el)});
+  var lb=document.getElementById('lb'),lbin=document.getElementById('lbin');
+  [].forEach.call(document.querySelectorAll('[data-yt]'),function(b){b.addEventListener('click',function(){var id=b.dataset.yt;
+    if(location.protocol==='file:'){window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');return}
+    lbin.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>';lb.classList.add('on')})});
+  function closeLb(){lb.classList.remove('on');lbin.innerHTML=''}
+  document.getElementById('lbx').onclick=closeLb;document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb()});lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+
+  /* selector de perfil (sección web) */
+  var MODS=[
+    {n:'DUX GT',f:'Para importadores y exportadores',u:'mymtec.com.ar/dux-gt',t:'Importador · DUX GT · Argentina',l:['Seguimiento de cada operación','Lo que carga tu despachante, en tu sistema','Facturación conectada con ARCA','Casos de clientes del rubro']},
+    {n:'FUX',f:'Para agentes de carga y forwarders',u:'mymtec.com.ar/fux',t:'Forwarder · FUX · Argentina',l:['Gestión de la operación del forwarder','Conexión con el despachante','Soporte con respuesta en el día','Casos de agentes de carga']},
+    {n:'DUX',f:'Para despachantes de aduana · con DUXIM',u:'mymtec.com.ar/dux',t:'Despachante · DUX y DUXIM · Argentina',l:['Operatoria aduanera e interfaz con el SIM','Control de gestión y rentabilidad','DUXIM: lo que suma frente a operar directo','Inteligencia artificial en DUX 3']}
+  ];
+  [].forEach.call(document.querySelectorAll('#prof button'),function(b){b.addEventListener('click',function(){var m=MODS[+b.dataset.m];
+    [].forEach.call(document.querySelectorAll('#prof button'),function(x){x.classList.toggle('on',x===b)});
+    document.getElementById('mpName').textContent=m.n;document.getElementById('mpFor').textContent=m.f;document.getElementById('mpUrl').textContent=m.u;
+    document.getElementById('mpDemo').textContent='Demo '+m.n+' · recorrido completo';
+    document.querySelector('.modpage .cta2').textContent='Pedí una demo de '+m.n+' →';
+    document.getElementById('mpList').innerHTML=m.l.map(function(x){return '<li>'+x+'</li>'}).join('');
+    document.getElementById('tagout').innerHTML='La consulta te llega etiquetada: <b>'+m.t+'</b>. Antes de llamar ya sabés qué mostrar.'})});
+
+  /* ===== Valores del Cotizador (Mymtec_Cotizador_Popcorn-Marketing2027_Noviembre2026, 30/11/2026) ===== */
+  var ONE={
+    E1:{n:'Estrategia comercial 2027 y medición',full:2043980,ant:1982660},
+    E2:{n:'Actualización del KV',full:1928704,ant:1870843},
+    W:{n:'Sitio nuevo, con una página por módulo',full:4230069,ant:4103167},
+    BM:{n:'Brochure · versión maestra',full:840221,ant:815014},
+    BC:{n:'Brochure · adaptación Chile',full:222233,ant:215566},
+    BU:{n:'Brochure · adaptación Uruguay',full:222233,ant:215566},
+    BP:{n:'Brochure · adaptación Paraguay',full:222233,ant:215566}
+  };
+  var MON={
+    M1:{n:'Plan Comercial',v:2641092},
+    NL:{n:'Newsletter mensual',v:340511},
+    NO:{n:'Notas sobre normativa',v:292063}
+  };
+  var ORDER_ONE=['E1','E2','W'],ORDER_Q=['BM','BC','BU','BP'];
+  var Q0=function(){return {BM:0,BC:0,BU:0,BP:0}};
+  var st={plan:null,chk:{},q:Q0(),pay:'ant'};
+  var REC={plan:null,chk:{E1:1,E2:1,W:1,M1:1},q:{BM:4,BC:2,BU:2,BP:2}};
+  var MAX={BM:4,BC:4,BU:4,BP:4};
+
+  function paintPrices(){var ant=st.pay==='ant';
+    [].forEach.call(document.querySelectorAll('[data-p]'),function(el){var id=el.dataset.p;
+      if(MON[id]){el.innerHTML=fmt(MON[id].v)+'<small>por mes + IVA</small>'}
+      else if(ONE[id]){var v=ant?ONE[id].ant:ONE[id].full;
+        if(el.tagName==='B'){el.textContent=fmt(v)+' + IVA'}else{el.innerHTML=fmt(v)+'<small>pago único + IVA · '+(ant?'100% anticipado':'50% + 50%')+'</small>'}}})}
+
+  var cards=[].slice.call(document.querySelectorAll('.svc-op[data-id]'));
+  cards.forEach(function(c){c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}});c.addEventListener('click',function(){var id=c.dataset.id,g=c.dataset.g;
+    if(g){st[g]=(st[g]===id)?null:id}else{if(st.chk[id])delete st.chk[id];else st.chk[id]=1}
+    render()})});
+  [].forEach.call(document.querySelectorAll('[data-step]'),function(b){b.addEventListener('click',function(){var k=b.dataset.step;st.q[k]=Math.max(0,Math.min(MAX[k],st.q[k]+(+b.dataset.d)));render()})});
+  [].forEach.call(document.querySelectorAll('[data-pay]'),function(p){p.addEventListener('click',function(){st.pay=p.dataset.pay;render()});p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();p.click()}})});
+  [].forEach.call(document.querySelectorAll('[data-combo]'),function(b){b.addEventListener('click',function(){var k=b.dataset.combo,src=k==='rec'?REC:{plan:null,chk:{},q:Q0()};
+    st.plan=src.plan;st.chk=JSON.parse(JSON.stringify(src.chk));st.q=JSON.parse(JSON.stringify(src.q));render()})});
+
+  function render(){var ant=st.pay==='ant';
+    paintPrices();
+    cards.forEach(function(c){var id=c.dataset.id,g=c.dataset.g;c.classList.toggle('sel',g?st[g]===id:!!st.chk[id])});
+    [].forEach.call(document.querySelectorAll('[data-pay]'),function(x){x.classList.toggle('sel',x.dataset.pay===st.pay)});
+    ORDER_Q.forEach(function(k){document.getElementById('q'+k).textContent=st.q[k]});
+    var one=[],mon=[],tOne=0,tMon=0,tFull=0;
+    ORDER_ONE.forEach(function(id){if(st.chk[id]){var v=ant?ONE[id].ant:ONE[id].full;one.push({t:ONE[id].n,v:v});tOne+=v;tFull+=ONE[id].full}});
+    ORDER_Q.forEach(function(id){if(st.q[id]){var v=(ant?ONE[id].ant:ONE[id].full)*st.q[id];one.push({t:ONE[id].n+' × '+st.q[id],v:v});tOne+=v;tFull+=ONE[id].full*st.q[id]}});
+    if(st.plan){mon.push({t:MON[st.plan].n,v:MON[st.plan].v});tMon+=MON[st.plan].v}
+    ['M1','NL','NO'].forEach(function(id){if(st.chk[id]){mon.push({t:MON[id].n,v:MON[id].v});tMon+=MON[id].v}});
+    var h='';
+    if(one.length){h+='<li class="g">Pago único · '+(ant?'100% anticipado':'50% + 50%')+'</li>';one.forEach(function(i){h+='<li><span>'+i.t+'</span><b>'+fmt(i.v)+'</b></li>'})}
+    if(mon.length){h+='<li class="g">Por mes · mes completo</li>';mon.forEach(function(i){h+='<li><span>'+i.t+'</span><b>'+fmt(i.v)+'</b></li>'});h+='<li><span>El primer mes de cada servicio se prorratea según su arranque</span><b></b></li>'}
+    document.getElementById('sumList').innerHTML=h;
+    document.getElementById('sumEmpty').style.display=(one.length||mon.length)?'none':'block';
+    var mb=document.getElementById('minibar');mb.querySelector('[data-mb=one]').textContent=fmt(tOne);mb.querySelector('[data-mb=mon]').textContent=fmt(tMon);mb._has=(one.length||mon.length)>0;mbUpd();
+    document.getElementById('sumOne').innerHTML=tOne?fmt(tOne)+' <small>+ IVA</small>':'$0';
+    document.getElementById('sumMonth').innerHTML=fmt(tMon)+' <small>+ IVA</small>';
+    var usd=[];if(tOne)usd.push('≈ USD '+Math.round(tFull/1500).toLocaleString('es-AR')+' de pago único');if(tMon)usd.push('≈ USD '+Math.round(tMon/1500).toLocaleString('es-AR')+' por mes');
+    document.getElementById('sumUsd').textContent=usd.length?('Referencia: '+usd.join(' y ')+', a $1.500 por dólar sobre el valor completo.'):'';
+    var body='Hola Florencia y Demián,\n\nQueremos avanzar con la propuesta de marketing de Popcorn para Mymtec:\n\n';
+    if(one.length){body+='PAGO ÚNICO ('+(ant?'100% anticipado':'50% al inicio + 50% al finalizar')+')\n';one.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});body+='Total: '+fmt(tOne)+' + IVA\n\n'}
+    if(mon.length){body+='POR MES (mes completo; el primer mes de cada servicio se prorratea según su arranque)\n';mon.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});body+='Total: '+fmt(tMon)+' + IVA por mes\n\n'}
+    body+='Quedamos atentos para coordinar los próximos pasos.\n';
+    var hr='mailto:florencia@somospopcorn.com?cc=demianlinet@somospopcorn.com&subject='+encodeURIComponent('Propuesta de marketing 2027 · Mymtec')+'&body='+encodeURIComponent(body);
+    document.getElementById('mailto').href=hr;document.getElementById('mailto2').href=hr}
+  var invS=document.getElementById('inversion'),sumS=document.getElementById('sumx'),inInv=false,inSum=false;
+  function mbUpd(){var mb=document.getElementById('minibar');mb.classList.toggle('on',!!mb._has&&inInv&&!inSum)}
+  new IntersectionObserver(function(es){es.forEach(function(e){inInv=e.isIntersecting});mbUpd()},{threshold:0}).observe(invS);
+  new IntersectionObserver(function(es){es.forEach(function(e){inSum=e.isIntersecting});mbUpd()},{threshold:.15}).observe(sumS);
+  render();
+})();
+</script>
+</body>
+</html>
