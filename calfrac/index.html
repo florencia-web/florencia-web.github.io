@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calfrac Argentina · Redes y contenido — Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;--ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans',Inter,system-ui,sans-serif;
+  --font-text:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800}
+em,i{font-style:normal}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 var(--line-soft)}
+.brand-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px;font-weight:500}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.topbar .logo{height:26px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots.on-light a{background:rgba(18,18,18,.25)}
+.dots.on-light a.active{background:var(--violeta);box-shadow:none}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dots a:hover span{opacity:1}
+
+/* secciones y modos */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.m-violeta{background:radial-gradient(1100px 700px at 80% -10%,rgba(162,98,229,.45),transparent 60%),linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-negro{background:radial-gradient(900px 600px at 15% 0%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.m-profundo{background:linear-gradient(170deg,var(--violeta-900),var(--violeta-950))}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.m-papel .sfoot{color:rgba(18,18,18,.45)} .m-papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.m-papel .eyebrow{color:var(--violeta)} .m-papel .eyebrow::before{box-shadow:none}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.h-lg{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.15;font-weight:700}
+.light{font-weight:400}
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);color:var(--tinta);padding:0 .14em;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--w-80);max-width:62ch;margin-top:22px}
+.m-papel .lead{color:rgba(18,18,18,.75)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* recursos gráficos */
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;z-index:1;letter-spacing:-.03em}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;right:0;bottom:0;width:340px;height:260px;opacity:.16;pointer-events:none;z-index:1;
+  background-image:linear-gradient(45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(-45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%)}
+.curva{position:absolute;pointer-events:none;z-index:1}
+.badge{position:absolute;top:0;left:38px;background:#fff;border-radius:0 0 22px 22px;padding:26px 20px 18px;z-index:5}
+.badge img{height:22px}
+.pill{display:inline-block;border-radius:999px;padding:.38em 1em;font-size:13px;font-weight:500;letter-spacing:.04em}
+.pill.aq{background:var(--aqua);color:var(--violeta-900)}
+.pill.vp{background:var(--violeta-900);color:var(--aqua)}
+.pill.vc{background:var(--violeta-claro);color:#fff}
+.pill.wb{background:#fff;color:var(--violeta);border:1.5px solid var(--violeta)}
+.pill.ln{border:1px solid var(--line);color:var(--w-80)}
+
+/* hero */
+#hero{padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.hero-sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--w-80);max-width:50ch;margin-top:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:3/3.4;box-shadow:0 30px 80px rgba(26,3,47,.55);border:1px solid var(--line)}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero-photo .cap{position:absolute;left:-26px;bottom:34px}
+.hero-photo .cap2{position:absolute;right:-14px;top:30px}
+.meta{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:70px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.meta div{background:rgba(42,4,84,.55);padding:16px 18px}
+.meta small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:5px}
+.meta b{font-weight:500;font-size:14px}
+
+/* diagnóstico */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:46px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos figure{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photos img{width:100%;height:300px;object-fit:cover}
+.photos figcaption{position:absolute;left:12px;bottom:12px}
+.finds{display:grid;gap:14px}
+.find{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px 22px;transition:all .35s var(--ease)}
+.find:hover{transform:translateY(-4px);border-color:var(--aqua-line)}
+.find .n{font-family:var(--font-display);font-weight:800;font-size:2.1rem;line-height:1;color:var(--aqua-bright);min-width:62px}
+.find h4{font-size:1.02rem;margin-bottom:4px}
+.find p{font-size:.92rem;color:var(--w-65)}
+.circle{position:relative;display:inline-block}
+.circle svg{position:absolute;left:-10%;top:-28%;width:120%;height:160%;pointer-events:none}
+
+/* tesis */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:30px 28px;transition:all .35s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:rgba(116,250,227,.12);color:var(--aqua);display:grid;place-items:center;margin-bottom:20px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--w-65);font-size:.95rem}
+.from-to{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.arrow-pill{width:52px;height:34px;border-radius:999px;border:1.5px solid var(--aqua);display:grid;place-items:center;color:var(--aqua)}
+
+/* grilla */
+.grilla-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:40px}
+.timeline{margin-top:10px}
+.bar{display:flex;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(88,13,159,.15)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.seg-a{background:var(--violeta);color:#fff}
+.seg-b{background:var(--violeta-claro);color:#fff}
+.seg-c{background:var(--aqua);color:var(--violeta-900)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:rgba(18,18,18,.5);margin-top:8px;letter-spacing:.08em}
+.legend{display:grid;gap:14px;margin-top:30px}
+.lg{display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:18px 20px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.lg:hover{transform:translateY(-4px);border-color:var(--violeta-claro)}
+.lg i{width:16px;height:16px;border-radius:5px;margin-top:4px}
+.lg h4{font-size:1.02rem;margin-bottom:3px}
+.lg p{font-size:.9rem;color:rgba(18,18,18,.68)}
+.lg .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);font-weight:700;display:block;margin-bottom:4px}
+/* TV mockup */
+.tv{background:#111;border-radius:18px;padding:12px 12px 26px;box-shadow:0 40px 80px rgba(18,18,18,.28);position:relative}
+.tv::after{content:'';position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:linear-gradient(#222,#111);border-radius:0 0 10px 10px}
+.screen{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#FBF7F2;color:#2B2B2B;font-family:var(--font-text)}
+.slide{position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .8s var(--ease)}
+.slide.on{opacity:1}
+.slide .kick{font-size:clamp(9px,1vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#8A6E5A;font-weight:700;margin-bottom:.8em}
+.slide .q{font-family:var(--font-display);font-weight:800;font-size:clamp(15px,2.2vw,28px);line-height:1.1;max-width:18ch}
+.slide .opts{display:flex;gap:10px;margin-top:1.1em}
+.slide .opts span{border:2px solid #2B2B2B;border-radius:999px;padding:.35em 1.1em;font-size:clamp(10px,1.1vw,14px);font-weight:700}
+.slide .opts span.ok{background:#2B2B2B;color:#FBF7F2}
+.slide .ans{font-size:clamp(10px,1.05vw,13px);margin-top:1em;max-width:42ch;color:#555}
+.slide .brand{position:absolute;right:5%;bottom:7%;font-size:clamp(8px,.9vw,11px);letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#8A6E5A}
+.slide .timer{position:absolute;left:0;bottom:0;height:5px;background:#C9A88E;width:0}
+.slide.on .timer{animation:t 4.2s linear forwards}
+@keyframes t{to{width:100%}}
+.slide.s2{background:#EFE6DC}
+.slide.s3{background:#2E2A27;color:#FBF7F2}.slide.s3 .kick,.slide.s3 .brand{color:#D9BFA9}
+.mock-note{font-size:12px;color:rgba(18,18,18,.55);margin-top:44px;text-align:center}
+
+/* estacionalidad */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.season{border-radius:24px;padding:28px 24px;position:relative;overflow:hidden;border:1px solid var(--line-soft);background:var(--card);transition:all .35s var(--ease)}
+.season:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.season .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.season h3{font-size:1.5rem;margin:6px 0 2px}
+.season .focus{display:inline-block;margin:10px 0 16px}
+.season ul{list-style:none;display:grid;gap:9px}
+.season li{font-size:.9rem;color:var(--w-80);padding-left:16px;position:relative}
+.season li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.season .triv{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.season .triv b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+.season svg.sic{position:absolute;right:18px;top:20px;width:30px;height:30px;color:var(--aqua);opacity:.8}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.plan{background:#fff;color:var(--tinta);border-radius:26px;padding:32px 28px;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(88,13,159,.07)}
+.plan:hover{transform:translateY(-6px)}
+.plan.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.2)}
+.plan .rb{position:absolute;right:24px;top:28px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.plan.sel .rb{border-color:var(--violeta);background:var(--violeta)}
+.plan.sel .rb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.plan .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.plan h3{font-size:1.6rem;margin:6px 0 4px}
+.plan .desc{font-size:.9rem;color:rgba(18,18,18,.62);min-height:3em}
+.plan .price{font-family:var(--font-display);font-weight:800;font-size:2.3rem;margin-top:22px;letter-spacing:-.02em}
+.plan .price small{display:block;margin-top:6px;font-size:.9rem;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.85rem;font-weight:500;color:rgba(18,18,18,.55);letter-spacing:0}
+.plan dl{margin-top:20px;display:grid;gap:0;border-top:1px solid rgba(18,18,18,.08)}
+.plan dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.plan dt{color:rgba(18,18,18,.62)} .plan dd{font-weight:700;text-align:right}
+.plan .rec{position:absolute;top:-13px;left:26px}
+.startup{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px}
+.startup .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.startup h4{font-size:1.15rem}
+.startup p{font-size:.9rem;color:var(--w-80)}
+.startup .amt{font-family:var(--font-display);font-weight:800;font-size:1.9rem;text-align:right;white-space:nowrap}
+.startup .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:var(--aqua)}
+.summary{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px 28px;border:1px solid rgba(18,18,18,.07)}
+.summary .sel-txt{font-size:.95rem;color:rgba(18,18,18,.7)} .summary .sel-txt b{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--aqua);color:var(--violeta-900);font-weight:700;font-size:15px;padding:16px 26px;border-radius:999px;text-decoration:none;transition:all .3s var(--ease);border:0;cursor:pointer;font-family:var(--font-text)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(116,250,227,.35)}
+.btn svg{width:18px;height:18px}
+.btn.v{background:var(--violeta);color:#fff}
+.fine{font-size:12.5px;color:rgba(18,18,18,.55);margin-top:16px;line-height:1.6}
+
+.custom{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--negro);color:#fff;border-radius:26px;padding:40px 44px;position:relative;overflow:hidden}
+.custom::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:22px solid var(--violeta);opacity:.8}
+.custom>*{position:relative;z-index:1}
+.custom-t{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.02em}
+.custom-s{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.15;margin-top:12px;color:var(--w-80)}
+.hiv{color:var(--violeta)}
+.compare{margin-top:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;background:#fff;border-radius:26px;padding:34px 36px;border:1px solid rgba(18,18,18,.07)}
+.cmp-t{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+.cmp-head p{font-size:.95rem;color:rgba(18,18,18,.68);margin-top:10px}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cmp-col{border-radius:20px;padding:22px 18px;background:var(--papel);text-align:center}
+.cmp-col small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.55);font-weight:700}
+.cmp-col b{display:block;font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1.05;margin-top:6px;color:rgba(18,18,18,.45)}
+.cmp-col span{font-size:.85rem;color:rgba(18,18,18,.6)}
+.cmp-col em{display:block;font-size:.78rem;color:rgba(18,18,18,.5);margin-top:10px}
+.cmp-col.best{background:var(--violeta);color:#fff}
+.cmp-col.best small,.cmp-col.best span,.cmp-col.best em{color:var(--w-80)}
+.cmp-col.best b{color:var(--aqua)}
+@media (max-width:980px){.compare{grid-template-columns:1fr}}
+@media (max-width:600px){.cmp-grid{grid-template-columns:1fr}.compare{padding:26px 22px}}
+.license{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:22px 30px;border:1.5px dashed rgba(88,13,159,.35)}
+.license .ic{width:50px;height:50px;border-radius:14px;background:rgba(88,13,159,.1);color:var(--violeta);display:grid;place-items:center}
+.license h4{font-size:1.08rem}.license p{font-size:.9rem;color:rgba(18,18,18,.65)}
+.license .amt{font-family:var(--font-display);font-weight:800;font-size:1.7rem;text-align:right;white-space:nowrap;color:var(--violeta)}
+.license .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+@media (max-width:600px){.license{grid-template-columns:1fr}.license .amt{text-align:left}}
+.clients{margin-top:70px}
+.cli-t{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.05;letter-spacing:-.02em}
+.cli-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.cli{min-height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;padding:14px;text-align:center;transition:all .35s var(--ease)}
+.cli:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cli span{font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+@media (max-width:980px){.cli-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cli-grid{grid-template-columns:repeat(2,1fr)}}
+/* alcance */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.panel{border-radius:24px;padding:32px 30px;border:1px solid var(--line-soft)}
+.panel.good{background:rgba(116,250,227,.06);border-color:var(--aqua-line)}
+.panel.warn{background:var(--card)}
+.panel h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel h3 svg{width:22px;height:22px}
+.panel.good h3{color:var(--aqua)}
+.panel ul{list-style:none;display:grid;gap:12px}
+.panel li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.panel li svg{width:18px;height:18px;margin-top:3px}
+.panel.good li svg{color:var(--aqua)} .panel.warn li svg{color:var(--w-45)}
+.rights{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:24px 30px}
+.rights .ic{width:50px;height:50px;border-radius:14px;background:var(--violeta);color:var(--aqua);display:grid;place-items:center}
+.rights h4{font-size:1.05rem} .rights p{font-size:.92rem;color:rgba(18,18,18,.7)}
+
+/* ejemplos */
+.reel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-top:40px}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,var(--violeta-900),var(--violeta) 60%,var(--violeta-claro));display:grid;place-items:center;text-decoration:none}
+.reel .rings{position:absolute;inset:0}
+.reel .rings i{position:absolute;left:50%;top:50%;border:1px solid rgba(116,250,227,.25);border-radius:50%;transform:translate(-50%,-50%)}
+.reel .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reel:hover .poster{transform:scale(1.04)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,.15) 30%,rgba(42,4,84,.85) 100%);z-index:1}
+.reel .word{z-index:2;position:absolute;left:28px;bottom:22px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1}
+.reel .word small{display:block;font-family:var(--font-text);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
+.play{width:92px;height:92px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;position:relative;z-index:2;transition:transform .35s var(--ease);box-shadow:0 0 0 14px rgba(116,250,227,.15)}
+.reel:hover .play{transform:scale(1.08)}
+.play svg{width:34px;height:34px;margin-left:5px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.step{background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.step .k{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--violeta);line-height:1}
+.step h4{font-size:1.05rem;margin:14px 0 6px}
+.step p{font-size:.9rem;color:rgba(18,18,18,.65)}
+
+/* cierre */
+#cierre{text-align:center}
+.close-title{font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:1;letter-spacing:-.025em}
+.sign{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--w-65);font-size:14px}
+.sign img{height:40px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+.card .ph,.season .ph{margin:-30px -28px 22px;height:190px;overflow:hidden;border-radius:22px 22px 0 0}
+.season .ph{margin:-28px -24px 20px;height:150px;border-radius:24px 24px 0 0}
+.card .ph img,.season .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img,.season:hover .ph img{transform:scale(1.05)}
+.season .sic{z-index:2;background:rgba(18,18,22,.55);border-radius:10px;padding:4px}
+.card{overflow:hidden}.season{overflow:hidden}
+.close-bg{position:absolute;inset:0;z-index:0}
+.close-bg img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.close-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,22,.78),rgba(18,18,22,.92) 70%),linear-gradient(135deg,rgba(71,0,130,.55),transparent 60%)}
+@media (max-width:980px){
+  .hero-grid,.diag-grid,.grilla-wrap,.reel-grid{grid-template-columns:1fr}
+  .pillars,.plans{grid-template-columns:1fr}
+  .seasons,.steps{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr}
+  .dots{display:none}
+  .hero-photo{max-width:420px}
+}
+@media (max-width:600px){
+  section{padding:110px 20px 90px}
+  .topbar{padding:16px 20px}.topbar.scrolled{padding:10px 20px}
+  .brand-tag{display:none}
+  .seasons,.steps,.photos{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .startup{grid-template-columns:1fr;text-align:left}.startup .amt{text-align:left}
+  .rights{grid-template-columns:1fr}
+  .sfoot{left:20px;right:20px;font-size:9px}
+  .badge{left:20px}
+  .hero-photo .cap{left:-6px}.hero-photo .cap2{right:-4px}
+}
+
+/* ===== módulos propios ===== */
+.understood{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.u{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:26px 24px;transition:all .35s var(--ease);position:relative}
+.u:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.u .k{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua-bright);letter-spacing:-.02em}
+.u .k small{font-size:.9rem;color:var(--w-65);font-weight:500;font-family:var(--font-text);letter-spacing:0;margin-left:6px}
+.u h4{font-size:1.08rem;margin:14px 0 6px}
+.u p{font-size:.92rem;color:var(--w-65)}
+.reading{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:24px;padding:26px 32px}
+.reading .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.reading h3{font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.1}
+.reading p{font-size:.95rem;margin-top:6px;color:rgba(42,4,84,.85)}
+.src{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45);margin-top:22px}
+.m-papel .src{color:rgba(18,18,18,.45)}
+
+/* redes: tres columnas con número */
+.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.net{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;transition:all .35s var(--ease)}
+.net:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.net .hd{display:flex;align-items:center;justify-content:space-between}
+.net .hd span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.net .big{font-family:var(--font-display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.02em}
+.net .big small{display:block;font-family:var(--font-text);font-size:.82rem;font-weight:500;color:var(--w-65);letter-spacing:0;margin-top:6px}
+.vs{display:grid;gap:10px}
+.vs .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.88rem;color:var(--w-80)}
+.vs .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:99px;background:var(--aqua)}
+.vs .bar2 i.low{background:var(--violeta-claro)}
+.vs b{font-family:var(--font-display);font-weight:800}
+.net .lect{font-size:.88rem;color:var(--w-65);border-top:1px dashed var(--line);padding-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+
+/* hallazgos con foto insertada (modo E) */
+.e-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:44px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 30px 80px rgba(26,3,47,.5)}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.collage .cap{position:absolute;left:-18px;bottom:-16px}
+.collage .cap2{position:absolute;right:-14px;top:-16px}
+
+/* estrategia por red */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.role{background:#fff;border-radius:26px;padding:30px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease);display:flex;flex-direction:column}
+.role:hover{transform:translateY(-6px);border-color:var(--violeta-claro);box-shadow:0 24px 50px rgba(88,13,159,.12)}
+.role .net-n{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.role h3{font-size:1.5rem;margin:6px 0 16px;line-height:1.05}
+.role dl{display:grid;gap:12px}
+.role dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700}
+.role dd{font-size:.92rem;color:rgba(18,18,18,.8);margin-top:2px}
+.role .ph2{height:150px;border-radius:18px;overflow:hidden;margin:-8px -6px 18px}
+.role .ph2 img{width:100%;height:100%;object-fit:cover}
+.role.later{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+
+/* ejes de contenido */
+.ejes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}
+.eje{border-radius:24px;overflow:hidden;position:relative;min-height:420px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;transition:all .35s var(--ease)}
+.eje:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.eje img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eje::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,0) 25%,rgba(42,4,84,.88) 62%,rgba(26,3,47,.97) 100%)}
+.eje .tx{position:relative;z-index:2;padding:20px 18px}
+.eje .when{display:inline-block;margin-bottom:10px}
+.eje h3{font-size:1.15rem;line-height:1.1;margin-bottom:6px}
+.eje p{font-size:.84rem;color:var(--w-80)}
+.clima{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid var(--aqua-line);background:rgba(116,250,227,.06);border-radius:22px;padding:22px 26px}
+.clima .ic{width:50px;height:50px;border-radius:14px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.clima h4{font-size:1.05rem}.clima p{font-size:.92rem;color:var(--w-80)}
+
+/* metodología */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:46px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:20px 18px;position:relative;transition:all .35s var(--ease)}
+.node:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.node .when{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.node h4{font-size:1rem;margin:8px 0 5px}
+.node p{font-size:.84rem;color:var(--w-65)}
+.arrow{display:grid;place-items:center;width:34px;color:var(--aqua);flex:0 0 34px}
+.arrow svg{width:20px;height:20px}
+.method-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method-photos img{width:100%;border-radius:22px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover}
+.meth-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:start;margin-top:10px}
+.promise{display:grid;gap:12px;margin-top:26px}
+.promise div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.promise svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+/* planes */
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
+.plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
+.plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
+.plan ul.inc li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.9rem;color:rgba(18,18,18,.8)}
+.plan ul.inc svg{width:16px;height:16px;color:var(--violeta);margin-top:3px}
+.both{margin-top:20px;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.both .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.both h4{font-size:1.1rem}.both p{font-size:.92rem;color:var(--w-80)}
+.mods{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+.mods>.mod{grid-column:span 3}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;margin-bottom:34px}
+.idea{display:flex;flex-direction:column;background:transparent;border-radius:20px;padding:22px 20px;border:2px dashed rgba(88,13,159,.28)}
+.idea .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.idea h4{font-size:1.02rem;margin:6px 0;line-height:1.15}
+.idea ul{list-style:none;display:grid;gap:7px;margin:8px 0 16px}
+.idea li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.idea li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.idea .ip{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-size:.82rem;font-weight:700;color:var(--violeta)}
+.mod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);position:relative}
+.mod:hover{transform:translateY(-4px)}
+.mod.sel{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.16)}
+.mod .cb{position:absolute;right:18px;top:20px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.mod.sel .cb{background:var(--violeta);border-color:var(--violeta)}
+.mod.sel .cb::after{content:'';width:9px;height:5px;border-left:2.5px solid var(--aqua);border-bottom:2.5px solid var(--aqua);transform:rotate(-45deg) translate(1px,-1px)}
+.mod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.mod h4{font-size:1.02rem;margin:6px 34px 6px 0;line-height:1.15}
+.mod p{font-size:.86rem;color:rgba(18,18,18,.65)}
+.subt{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-top:44px;letter-spacing:-.01em}
+.subt small{display:block;font-family:var(--font-text);font-weight:500;font-size:.9rem;color:rgba(18,18,18,.6);letter-spacing:0;margin-top:4px}
+
+
+/* casos y trabajos */
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.caso .reel{background-size:cover;background-position:center}
+.caso h3{font-size:1.25rem;margin:18px 0 6px}
+.caso p{font-size:.95rem;color:var(--w-65)}
+.caso-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.caso .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--w-80);background:transparent}
+.work .shots.two img{object-position:center top;height:300px}
+.works{display:grid;gap:22px;margin-top:44px}
+.work{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:26px;padding:24px;transition:all .35s var(--ease)}
+.work:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.work .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.work h3{font-size:1.5rem;margin:6px 0 8px}
+.work p{font-size:.93rem;color:var(--w-80)}
+.work .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.work .shots.two{grid-template-columns:repeat(2,1fr)}
+.work .shots img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.work .vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.work .vids .reel{border-radius:16px}
+.work .vids .play{width:62px;height:62px;box-shadow:0 0 0 9px rgba(116,250,227,.15)}
+.work .vids .word{left:16px;bottom:12px;font-size:1.3rem}
+@media (max-width:600px){.work .vids{grid-template-columns:1fr}}
+.bridge{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:22px;padding:22px 28px}
+.bridge b{font-family:var(--font-display);font-weight:800;font-size:1.15rem}
+.bridge p{font-size:.95rem}
+.rs-start{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;background:var(--aqua);color:var(--violeta-900);border-radius:16px;padding:14px 20px}
+.rs-start[hidden]{display:none}
+.rs-start span{font-size:.92rem;font-weight:500}
+.rs-start b{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+@media (max-width:980px){.casos,.work{grid-template-columns:1fr}.work .shots img{height:200px}}
+@media (max-width:600px){.bridge{grid-template-columns:1fr}.work .shots{grid-template-columns:repeat(2,1fr)}.work .shots img:nth-child(3){display:none}}
+/* pauta */
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:18px 18px;transition:all .35s var(--ease)}
+.chk:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.chk h4{font-size:.98rem;display:flex;gap:10px;align-items:center}
+.chk h4 svg{width:18px;height:18px;color:var(--aqua);flex:0 0 18px}
+.chk p{font-size:.84rem;color:var(--w-65);margin-top:6px}
+.loop{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:26px;padding:30px 28px}
+.loop .stp{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.loop .stp:last-child{border-bottom:0}
+.loop .stp b{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--aqua-bright);line-height:1}
+.loop .stp h4{font-size:1rem}.loop .stp p{font-size:.88rem;color:var(--w-65)}
+
+/* medición */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.kpi{background:#fff;border-radius:24px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.kpi:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.kpi .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.kpi h3{font-size:1.3rem;margin:6px 0 14px}
+.kpi ul{list-style:none;display:grid;gap:9px}
+.kpi li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.kpi li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.dash{margin-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--violeta-900);color:#fff;border-radius:26px;padding:30px 32px}
+.dash h4{font-size:1.25rem}.dash p{font-size:.92rem;color:var(--w-80);margin-top:8px}
+.wf{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wf .top{display:flex;gap:8px;margin-bottom:14px}
+.wf .top span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--w-65)}
+.wf .top span.on{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua);font-weight:700}
+.wf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wf .tiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px}
+.wf .tiles small{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-45)}
+.wf .tiles b{font-family:var(--font-display);font-size:1.2rem;color:var(--aqua)}
+.wf .bars{display:flex;align-items:flex-end;gap:7px;height:90px}
+.wf .bars i{flex:1;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.25));border-radius:6px 6px 2px 2px}
+.wf .note{font-size:10.5px;color:var(--w-45);margin-top:10px;text-align:right}
+
+/* etapas */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line-soft);border-radius:24px;padding:26px 22px;transition:all .35s var(--ease)}
+.stage:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.stage .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.stage h3{font-size:1.45rem;margin:6px 0 10px}
+.stage p{font-size:.9rem;color:var(--w-80)}
+.stage .gate{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.stage .gate b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+
+/* responsabilidades */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.who{background:#fff;color:var(--tinta);border-radius:24px;padding:26px 28px}
+.who h4{font-size:1.1rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.who h4 span{width:10px;height:10px;border-radius:50%;background:var(--violeta)}
+.who ul{list-style:none;display:grid;gap:9px}
+.who li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.who li::before{content:'→';position:absolute;left:0;color:var(--violeta);font-weight:700}
+
+/* por qué popcorn */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:rgba(255,255,255,.05)}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--aqua-bright);line-height:1;display:block}
+.stat span{font-size:.86rem;color:var(--w-80)}
+.reasons{display:grid;gap:12px;margin-top:26px}
+.reasons div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.reasons svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+.hero-photo .frame.wide{aspect-ratio:4/4.3}
+@media (max-width:980px){
+  .understood,.nets,.roles,.kpis,.mods{grid-template-columns:1fr 1fr}
+  .mods>.mod{grid-column:auto}
+  .ideas{grid-template-columns:1fr 1fr}
+  .ideas>.idea:last-child{grid-column:1/-1}
+  .ejes{grid-template-columns:1fr 1fr}
+  .e-grid,.meth-grid,.audit,.dash,.why,.plans2,.dual{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .arrow{display:none}.pipe{gap:12px}
+}
+@media (max-width:600px){
+  .understood,.nets,.roles,.kpis,.mods,.ejes,.stages,.checks,.stats{grid-template-columns:1fr}
+  .ideas{grid-template-columns:1fr}
+  .ideas>.idea:last-child{grid-column:auto}
+  .reading,.clima,.both{grid-template-columns:1fr}
+  .eje{min-height:340px}
+  .collage .cap{left:-4px}.collage .cap2{right:-4px}
+}
+
+.finds .find .n{min-width:108px;font-size:1.75rem}
+@media (max-width:600px){.finds .find{flex-direction:column;gap:8px}.finds .find .n{min-width:0}}
+/* v2 · inversión armable */
+.plan ul.inc li span b{color:var(--tinta)}
+.plan .price{font-size:2rem;margin-top:auto;padding-top:22px}
+.plans2 .plan:not(.sel){box-shadow:0 10px 30px rgba(88,13,159,.05)}
+.nets-table{margin-top:20px;background:#fff;border-radius:22px;border:1px solid rgba(18,18,18,.07);overflow-x:auto}
+.nets-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.nets-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 20px;border-bottom:1px solid rgba(18,18,18,.08)}
+.nets-table td{padding:13px 20px;border-bottom:1px solid rgba(18,18,18,.06);color:rgba(18,18,18,.8)}
+.nets-table td:first-child{font-weight:700;color:var(--tinta)}
+.nets-table tr:last-child td{border-bottom:0}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.prod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);display:flex;flex-direction:column;transition:all .3s var(--ease)}
+.prod.on{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.14)}
+.prod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.prod h4{font-size:1.1rem;margin:6px 0 10px;line-height:1.15}
+.prod ul,.mod ul,.arranque ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.prod li,.mod li,.arranque li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.prod li::before,.mod li::before,.arranque li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.prod .unit{margin-top:auto;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta);padding-top:12px;border-top:1px solid rgba(18,18,18,.08)}
+.prod .unit small{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+.prod .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--papel);border-radius:14px;padding:10px 12px}
+.prod .qty>span{font-size:.86rem;font-weight:700;color:var(--tinta)}
+.prod .vol{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--violeta);background:rgba(88,13,159,.07);border-radius:10px;padding:7px 10px}
+.prod .sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.prod .sub b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:rgba(18,18,18,.35)}
+.prod.on .sub b{color:var(--violeta)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--violeta);background:#fff;color:var(--violeta);font-size:1.15rem;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--violeta);color:#fff}
+.stepper button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--violeta)}
+.stepper .q{min-width:22px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.arranque{margin-top:20px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;background:#fff;border-radius:24px;padding:28px 30px;border:1px solid rgba(18,18,18,.07);align-items:center}
+.arranque h4{font-size:1.15rem;margin-bottom:12px}
+.arranque li b{color:var(--tinta)}
+.pays{display:grid;gap:12px}
+.pay{background:var(--papel);border-radius:18px;padding:16px 18px}
+.pay:first-child{background:var(--violeta);color:#fff}
+.pay small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}
+.pay b{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+.pay span{display:block;font-size:.8rem;opacity:.8}
+.mod{display:flex;flex-direction:column}
+.mod ul{margin-top:8px}
+.mod .mp{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--tinta)}
+.mod .mp small{display:block;font-family:var(--font-text);font-size:.76rem;font-weight:500;color:rgba(18,18,18,.55)}
+.resumen{margin-top:28px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;gap:22px}
+.resumen .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.rs-head p{margin-top:8px;font-size:1rem;color:var(--w-80)}
+.rs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rs-cols[hidden],.rs-col[hidden]{display:none}
+.rs-col{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.rs-col h5{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);font-weight:700;margin-bottom:10px;font-family:var(--font-text)}
+.rs-col ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.rs-col li{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;color:var(--w-80)}
+.rs-col li b{font-weight:700;color:#fff;white-space:nowrap}
+.rs-tot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rs-tot span{font-size:.85rem;color:var(--w-65);width:100%}
+.rs-tot b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--aqua);line-height:1.1}
+.rs-tot small{font-size:.8rem;color:var(--w-65)}
+.resumen .btn{justify-self:end}
+.resumen .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+@media (max-width:980px){.prods,.arranque{grid-template-columns:1fr}.resumen .btn{justify-self:stretch;justify-content:center}}
+@media (max-width:600px){.resumen{padding:22px 18px}}
+
+/* Calfrac */
+.accts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.acct{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:20px;transition:all .35s var(--ease)}
+.acct:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.acct .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.acct b{font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.acct .h{font-size:.88rem;color:var(--aqua-bright)}
+.acct .d{font-size:.84rem;color:var(--w-65)}
+@media (max-width:980px){.accts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.accts{grid-template-columns:1fr}.nets-table table{min-width:0;font-size:.8rem}.nets-table th,.nets-table td{padding:10px 10px}}
+
+.find .n{white-space:nowrap}
+.prod .stepper button:disabled{opacity:.3;cursor:default}
+.hero-photo .cap{max-width:90%}
+
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta comercial · Calfrac Well Services Argentina · Redes y contenido</div>
+  <img class="logo" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="ghost" aria-hidden="true">Calfrac</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow r">Propuesta comercial · Confidencial</div>
+        <h1 class="h-xl r d1"><span class="light">Que las operadoras</span> <span class="hl">conozcan</span> <span class="light">a Calfrac</span> <span class="it">y los técnicos quieran trabajar ahí.</span></h1>
+        <p class="hero-sub r d2">Un equipo que propone, planifica, produce y mide las redes de Calfrac Argentina, con la tecnología y la gente de Vaca Muerta como protagonistas.</p>
+        <div class="hero-tags r d3">
+          <span class="pill aq">Estrategia y planificación</span>
+          <span class="pill vc">Producción en Neuquén y Buenos Aires</span>
+          <span class="pill wb">Diseño</span>
+          <span class="pill ln">Reportes para la gerencia</span>
+        </div>
+      </div>
+      <div class="hero-photo r d2">
+        <div class="frame wide"><img src="img/hero-coiled.jpg" alt="Unidad de coiled tubing de Calfrac operando en Vaca Muerta al atardecer"></div>
+        <span class="pill vp cap2">En Argentina desde 2008</span>
+        <span class="pill aq cap">Fractura · Cementación · Coiled tubing · Wireline</span>
+      </div>
+    </div>
+    <div class="meta r d4">
+      <div><small>Preparada para</small><b>Calfrac Argentina · Comunicación</b></div>
+      <div><small>Por</small><b>Popcorn</b></div>
+      <div><small>Fecha</small><b>30/11/2026</b></div>
+      <div><small>Válida hasta</small><b>18/12/2026</b></div>
+      <div><small>Contacto</small><b>Demián Linetzky</b></div>
+    </div>
+  </div>
+  <svg class="curva" style="right:-120px;bottom:-140px;width:520px" viewBox="0 0 500 400" fill="none" aria-hidden="true"><path d="M20 380 C 120 120, 320 60, 480 30" stroke="#fff" stroke-opacity=".9" stroke-width="22" stroke-linecap="round"/></svg>
+</section>
+
+<!-- LO QUE ENTENDIMOS -->
+<section id="entendimos" class="m-profundo" data-label="Lo que entendimos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que entendimos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La base está. Falta <span class="hl">quien la piense</span> <span class="it">y la sostenga.</span></h2>
+    <div class="understood">
+      <div class="u r d1"><div class="k">2</div><h4>Dos objetivos, ninguno es vender</h4><p>Reconocimiento en la industria y una empresa atractiva para trabajar. Los contratos se licitan con cinco o seis operadoras y los cierran los account managers.</p></div>
+      <div class="u r d2"><div class="k">Techo</div><h4>Más que un proveedor que ejecuta</h4><p>Hoy Calfrac le indica al proveedor qué publicar. Busca lo inverso: un equipo que proponga, mire a la competencia y suba el nivel de diseño.</p></div>
+      <div class="u r d3"><div class="k">4</div><h4>Cuatro líneas de negocio</h4><p>Fractura, cementación, coiled tubing y wireline. Cuando el material de una línea se mezcla con el de otra, en el rubro se nota enseguida.</p></div>
+      <div class="u r d1"><div class="k">1</div><h4>Un analista audiovisual en Neuquén</h4><p>Graba capacitaciones, eventos y el video de fin de año. Ese material está pensado para otros fines y las redes lo aprovechan como pueden.</p></div>
+      <div class="u r d2"><div class="k">0</div><h4>Herramientas con IA</h4><p>La política de la compañía bloqueó la plataforma donde se aprobaba el calendario. El circuito nuevo tiene que funcionar con lo que habilita IT.</p></div>
+      <div class="u r d3"><div class="k">Canva</div><h4>Sin diseñador en el equipo</h4><p>Las piezas se resuelven en Canva. El logo ya está en vectores; falta quien arme placas y presentaciones con el mismo criterio todo el mes.</p></div>
+    </div>
+    <div class="reading r d4">
+      <span class="tag">Nuestra lectura</span>
+      <div><h3>El sistema visual es coherente y el contenido de personas ya funciona. Lo que falta es estrategia, producción propia y un circuito que no dependa de una sola persona.</h3><p>Lo que se planifica y se aprueba tiene que salir, aunque Comunicación esté de vacaciones o sea feriado.</p></div>
+    </div>
+    <p class="src r">Fuente: reunión del 26/11/2026</p>
+  </div>
+  <div class="sfoot"><span>Contexto del pedido</span><span class="num">01 — Lo que entendimos</span></div>
+</section>
+
+<!-- CONTEXTO DE MERCADO -->
+<section id="contexto" class="m-violeta" data-label="Contexto">
+  <div class="ghost" aria-hidden="true">Vaca Muerta</div>
+  <div class="wrap">
+    <div class="eyebrow r">El contexto · Vaca Muerta 2026</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Más fractura que nunca. <span class="hl">Más competencia</span> <span class="it">por cada etapa.</span></h2>
+    <div class="understood">
+      <div class="u r d1"><div class="k">24.028</div><h4>Etapas de fractura de enero a octubre</h4><p>Ya superan las 23.894 de todo 2025. La actividad crece y se proyecta otro salto para 2027.</p></div>
+      <div class="u r d2"><div class="k">51%</div><h4>De la actividad, repartida entre varias operadoras</h4><p>Vista, PAE, Shell, Chevron y el resto. Cada contrato se gana por licitación, y la reputación técnica llega antes que la oferta.</p></div>
+      <div class="u r d3"><div class="k">4</div><h4>Servicios en una sola división</h4><p>Fractura, cementación, coiled tubing y wireline. Calfrac Argentina es la única división de la compañía que da los cuatro, con equipos construidos en el país.</p></div>
+      <div class="u r d1"><div class="k">IVM</div><h4>Una cantera de talento propia</h4><p>Calfrac es sponsor del Instituto Vaca Muerta, que proyecta formar entre 2.000 y 3.000 técnicos por año.</p></div>
+      <div class="u r d2"><div class="k">2,3%</div><h4>Desocupación en Neuquén–Plottier</h4><p>La más baja del país. Operadores, mecánicos, choferes e ingenieros se disputan entre todas las empresas de la cuenca.</p></div>
+      <div class="u r d3"><div class="k">2027</div><h4>Más equipos, más gente</h4><p>Calfrac evalúa un tercer set de fractura y suma unidades de coiled tubing y wireline. Cada equipo nuevo necesita personas para operarlo.</p></div>
+    </div>
+    <div class="reading r d4">
+      <span class="tag">Lo que esto significa</span>
+      <div><h3>Las redes no ganan una licitación. Pero hacen dos trabajos que sí suman.</h3><p>Que la operadora llegue a la mesa conociendo la tecnología de Calfrac, y que el técnico que duda entre cinco empresas elija trabajar acá.</p></div>
+    </div>
+    <p class="src r">Fuentes: informes de fractura de Luciano Fucello (NCS Multistage) vía Ámbito (10/11/2026) · INDEC vía LM Neuquén · El Economista (12/02/2026) · Más Energía, AOG Patagonia 2026 (23/10/2026)</p>
+  </div>
+  <div class="sfoot"><span>Mercado y talento</span><span class="num">02 — Contexto</span></div>
+</section>
+
+<!-- DIAGNÓSTICO POR RED -->
+<section id="diagnostico" class="m-negro" data-label="Diagnóstico">
+  <div class="wrap">
+    <div class="eyebrow r">Diagnóstico · Qué hay hoy en cada red</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Una audiencia grande <span class="hl">y un archivo</span> <span class="it">listo para usar.</span></h2>
+    <div class="nets">
+      <div class="net r d1">
+        <div class="hd"><span>LinkedIn</span><span class="pill ln">Calfrac Argentina</span></div>
+        <div class="big">67.219<small>seguidores · la audiencia más grande de Calfrac en Argentina</small></div>
+        <div class="vs">
+          <div class="row">Programa Ingenieros Trainee 2026 (septiembre de 2026)<b>295</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Publicación institucional (2023)<b>112</b></div><div class="bar2"><i class="low" style="width:38%"></i></div>
+        </div>
+        <div class="lect">Reacciones por publicación. Es el canal más grande y el que leen operadoras y profesionales. Los comentarios son, sobre todo, consultas de candidatos: una oportunidad para responder y derivar.</div>
+      </div>
+      <div class="net r d2">
+        <div class="hd"><span>Instagram</span><span class="pill ln">@calfrac.arg</span></div>
+        <div class="big">13.260<small>seguidores · 288 publicaciones</small></div>
+        <div class="vs">
+          <div class="row">Personas (5 publicaciones)<b>248</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Tecnología y operación (8)<b>137</b></div><div class="bar2"><i class="low" style="width:55%"></i></div>
+          <div class="row">Institucional (17)<b>101</b></div><div class="bar2"><i class="low" style="width:41%"></i></div>
+        </div>
+        <div class="lect">Mediana de "me gusta" por eje en las últimas 30 publicaciones. Lo que más rinde es la gente; lo que más se publica, lo institucional.</div>
+      </div>
+      <div class="net r d3">
+        <div class="hd"><span>YouTube</span><span class="pill ln">Calfrac Argentina</span></div>
+        <div class="big">56<small>videos · más de 48.000 reproducciones en total</small></div>
+        <div class="vs">
+          <div class="row">Primer simul frac slip stream en Argentina<b>7.400</b></div><div class="bar2"><i style="width:100%"></i></div>
+          <div class="row">Video de Calfrac para la AOG 2024<b>1.000</b></div><div class="bar2"><i class="low" style="width:14%"></i></div>
+          <div class="row">"5 preguntas sobre Calfrac"<b>292</b></div><div class="bar2"><i class="low" style="width:4%"></i></div>
+        </div>
+        <div class="lect">Reproducciones. La tecnología contada en video también es lo más visto acá. Y hay formatos que ya funcionaron, como "Un día con…" y "5 preguntas", para retomar.</div>
+      </div>
+    </div>
+    <p class="src r">Fuente: relevamiento Popcorn de los perfiles públicos al 30/11/2026. Instagram: últimas 30 publicaciones, del 31/08 al 26/11, clasificadas así: personas, cuando una persona o el equipo es protagonista; tecnología y operación, equipos, procesos y seguridad; institucional, eventos, visitas, ferias, charlas y patrocinios. Sin acceso a estadísticas internas.</p>
+  </div>
+  <div class="sfoot"><span>Relevamiento de redes · noviembre 2026</span><span class="num">03 — Diagnóstico</span></div>
+</section>
+
+<!-- HALLAZGOS -->
+<section id="hallazgos" class="m-violeta" data-label="Hallazgos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que muestran los números</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Lo que más rinde es <span class="hl">la gente</span> <span class="it">y la tecnología en video.</span></h2>
+    <div class="e-grid">
+      <div class="collage r d2">
+        <img src="img/feed-1.jpg" alt="Publicación sobre la participación en un summit del sector">
+        <img src="img/feed-2.jpg" alt="Resumen de las jornadas de AOG Patagonia">
+        <img src="img/feed-3.jpg" alt="Placa de las charlas técnicas en AOG">
+        <img src="img/feed-4.jpg" alt="Carrusel sobre fractura hidráulica">
+        <img src="img/feed-5.jpg" alt="Una empleada con su certificación">
+        <img src="img/feed-6.jpg" alt="Reel de wireline en campo">
+        <span class="pill aq cap">Así se ve hoy el feed</span>
+        <span class="pill vp cap2">30 publicaciones en 88 días</span>
+      </div>
+      <div class="finds r d3">
+        <div class="find"><div class="n">39.104</div><div><h4>Reproducciones del reel de wireline</h4><p>Diez veces la mediana de los reels de la cuenta (3.891). Fue además la publicación con más "me gusta" y más comentarios del período.</p></div></div>
+        <div class="find"><div class="n">57%</div><div><h4>Del feed es institucional</h4><p>Eventos, visitas, ferias y charlas. Cuando la foto muestra al equipo, rinde: las ferias de empleo sumaron 207 y 387 "me gusta". Cuando es una placa de charla, no: entre 48 y 142.</p></div></div>
+        <div class="find"><div class="n">7 de 30</div><div><h4>Publicaciones en video</h4><p>El formato que más alcance trajo ocupa menos de un cuarto del feed.</p></div></div>
+        <div class="find"><div class="n">2,4</div><div><h4>Publicaciones por semana</h4><p>Con producción propia se puede llegar a tres o cuatro sin depender del material que llega de Neuquén.</p></div></div>
+        <div class="find"><div class="n">0</div><div><h4>Links a las búsquedas en Instagram</h4><p>El portal de búsquedas de Argentina no aparece en la bio. Hoy se llega por la web global, en inglés. Es una mejora sin costo (sección 08).</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Hallazgos cuantificados</span><span class="num">04 — Hallazgos</span></div>
+</section>
+
+<!-- LA IDEA -->
+<section id="tesis" class="m-profundo" data-label="La idea">
+  <div class="ghost" aria-hidden="true">Desde adentro</div>
+  <div class="wrap">
+    <div class="eyebrow r">La idea</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Mostrar Vaca Muerta <span class="hl">desde adentro.</span></h2>
+    <p class="lead r d2">La industria sabe que Calfrac tiene bombas y sets. Lo que no ve es cómo trabaja: la gente que opera, los equipos que arma en el país y lo que la distingue como la única división de la compañía con cuatro servicios. La propuesta es contar eso, con producción propia y un rol claro para cada red.</p>
+    <div class="from-to r d2">
+      <span class="pill ln">Contar dónde estuvimos</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Contar qué sabemos</span>
+      <span class="pill ln">Material pensado para otros fines</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Una guía de tomas por mes</span>
+      <span class="pill ln">Publicar</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Responder y medir</span>
+    </div>
+    <div class="pillars">
+      <div class="card r d2"><div class="ph"><img src="img/eje-gente.jpg" alt="Cuadrilla de Calfrac en una locación de Vaca Muerta" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.1a4 4 0 0 1 0 7.8M22 21v-2a4 4 0 0 0-3-3.9"/></svg></div><h3>La gente del set</h3><p>Operadores, ingenieros y mecánicos de cada línea, contando su trabajo en primera persona. Es lo que más rinde hoy y lo que más necesita la marca empleadora.</p></div>
+      <div class="card r d3"><div class="ph"><img src="img/eje-tecnologia.jpg" alt="Operario de Calfrac en una operación de wireline" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h3>Tecnología que se ve</h3><p>Wireline, bombas con dual fuel, récords de bombeo y equipos armados en Argentina, contados en video y con el dato técnico a la vista.</p></div>
+      <div class="card r d4"><div class="ph"><img src="img/eje-industria.jpg" alt="Equipo de Calfrac en una exposición del sector" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div><h3>Expertos, no asistentes</h3><p>Los eventos se cuentan con la gente adelante: de cada charla sale una voz, una idea y un dato. Los líderes técnicos, en cámara.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">05 — Enfoque</span></div>
+</section>
+
+<!-- ESTRATEGIA POR RED -->
+<section id="estrategia" class="m-papel" data-label="Estrategia">
+  <div class="ghost" aria-hidden="true">Un rol</div>
+  <div class="wrap">
+    <div class="eyebrow r">Estrategia</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Cada red con <span class="hl">su público</span> <span class="it">y su objetivo.</span></h2>
+    <p class="lead r d2">El material se produce una vez y se adapta a cada red. Cambia qué se publica, cómo se cuenta y qué se le pide a quien lo ve.</p>
+    <div class="roles">
+      <div class="role r d2">
+        <div class="ph2"><img src="img/hero-coiled.jpg" alt="Unidad de coiled tubing de Calfrac" style="object-position:center 60%"></div>
+        <span class="net-n">LinkedIn</span>
+        <h3>Industria y profesionales</h3>
+        <dl>
+          <div><dt>A quién</dt><dd>Operadoras, ingenieros y profesionales del sector, y los perfiles profesionales que Calfrac busca.</dd></div>
+          <div><dt>Qué decimos</dt><dd>Tecnología, operación, récords, la mirada de los líderes, las búsquedas profesionales y las novedades de Calfrac en el mundo.</dd></div>
+          <div><dt>Qué pedimos</dt><dd>Seguir la página, compartir y postularse.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Seguidores y visitantes que trabajan en operadoras, alcance de las piezas técnicas y postulaciones.</dd></div>
+        </dl>
+      </div>
+      <div class="role r d3">
+        <div class="ph2"><img src="img/feria-empleo.jpg" alt="Equipo de Calfrac en la feria de empleo del Instituto Vaca Muerta" style="object-position:center 35%"></div>
+        <span class="net-n">Instagram</span>
+        <h3>Talento y cultura</h3>
+        <dl>
+          <div><dt>A quién</dt><dd>Técnicos y estudiantes de la cuenca, y las familias de quienes trabajan en Calfrac.</dd></div>
+          <div><dt>Qué decimos</dt><dd>El día a día en la base y en el pozo, la gente, la formación y los logros.</dd></div>
+          <div><dt>Qué pedimos</dt><dd>Seguir la cuenta y entrar a las búsquedas.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Alcance en Neuquén, reproducciones y clics a las búsquedas.</dd></div>
+        </dl>
+      </div>
+      <div class="role later r d4">
+        <div class="ph2"><img src="img/base-ivm.jpg" alt="Equipo de perforación y base en Neuquén" style="object-position:center 40%"></div>
+        <span class="net-n">YouTube · Archivo</span>
+        <h3>Las piezas largas</h3>
+        <dl>
+          <div><dt>Para qué</dt><dd>Ordenar los 56 videos que ya existen y alojar las piezas largas: AOG, institucionales y el podcast.</dd></div>
+          <div><dt>Qué decimos</dt><dd>Lo que no entra en 30 segundos: entrevistas, charlas técnicas, tutoriales y conversaciones.</dd></div>
+          <div><dt>Cuándo</dt><dd>Se reactiva con el podcast o con la AOG Expo 2027.</dd></div>
+          <div><dt>Qué medimos</dt><dd>Reproducciones y tiempo de visualización.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <p class="fine r">La página de Facebook de Calfrac Argentina queda fuera de esta propuesta. La web es global y la gestiona Canadá.</p>
+  </div>
+  <div class="sfoot"><span>Estrategia por canal</span><span class="num">06 — Estrategia</span></div>
+</section>
+
+<!-- EJES DE CONTENIDO -->
+<section id="contenido" class="m-negro" data-label="Contenido">
+  <div class="wrap">
+    <div class="eyebrow r">Contenido</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cinco ejes para que cada línea <span class="hl">tenga su lugar</span> <span class="it">en el feed.</span></h2>
+    <div class="ejes">
+      <div class="eje r d1"><img src="img/eje-gente.jpg" alt="Cuadrilla de Calfrac" loading="lazy"><div class="tx"><span class="pill aq when">Personas</span><h3>La gente del set</h3><p>Series en primera persona por línea: quién es, qué hace y cómo llegó. Retoma el formato "Un día con…".</p></div></div>
+      <div class="eje r d2"><img src="img/eje-tecnologia.jpg" alt="Operación de wireline" loading="lazy"><div class="tx"><span class="pill vc when">Tecnología</span><h3>Tecnología que se ve</h3><p>Equipos, procesos y récords explicados en 30 segundos, con el dato técnico validado por cada línea.</p></div></div>
+      <div class="eje r d3"><img src="img/eje-operacion.jpg" alt="Unidad de cementación de Calfrac" loading="lazy"><div class="tx"><span class="pill vp when">Operación</span><h3>Operación y seguridad</h3><p>Cómo se trabaja en el pozo: cementación, coiled tubing, fractura y las prácticas de seguridad que no se negocian.</p></div></div>
+      <div class="eje r d4"><img src="img/eje-talento.jpg" alt="Técnicos de Calfrac trabajando en campo" loading="lazy"><div class="tx"><span class="pill aq when">Talento</span><h3>Talento y formación</h3><p>Búsquedas, pasantías, el programa trainee, las ferias de empleo y el Instituto Vaca Muerta.</p></div></div>
+      <div class="eje r d5"><img src="img/eje-industria.jpg" alt="Calfrac en una exposición del sector" loading="lazy"><div class="tx"><span class="pill vc when">Industria</span><h3>Industria y vocería</h3><p>AOG, charlas técnicas y la mirada de los líderes de Calfrac sobre Vaca Muerta.</p></div></div>
+    </div>
+    <div class="clima r d3">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><path d="M9 14l2 2 4-4"/></svg></div>
+      <div><h4>Una línea, una carpeta y un validador</h4><p>Catalogamos el material por línea de negocio y cada pieza técnica pasa por un referente de esa línea antes de publicarse. Así ningún equipo de otra línea aparece en una pieza de fractura.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Línea editorial</span><span class="num">07 — Contenido</span></div>
+</section>
+
+<!-- DECISIONES SIN COSTO -->
+<section id="sincosto" class="m-profundo" data-label="Sin costo">
+  <div class="wrap">
+    <div class="eyebrow r">Antes de invertir</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres decisiones <span class="hl">que no cuestan</span> <span class="it">un peso.</span></h2>
+    <p class="lead r d2">No todo lo que recomendamos lo hacemos nosotros. Estas tres mejoras dependen de Calfrac y conviene tomarlas antes de empezar.</p>
+    <div class="pillars">
+      <div class="card r d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Un link directo a las búsquedas</h3><p>Que Recursos Humanos publique las búsquedas de Argentina en español y que el enlace esté en la bio de Instagram y en LinkedIn. Si no, el interés que generen las redes no tiene dónde convertirse en postulación.</p></div>
+      <div class="card r d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg></div><h3>Facebook en pausa</h3><p>Una página sin actividad le resta a la marca. Conviene dejarla en pausa, con un enlace a Instagram y LinkedIn, antes que sostener una tercera red.</p></div>
+      <div class="card r d4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></div><h3>Menos placas, más gente</h3><p>Los eventos se siguen cubriendo, pero con el equipo adelante. Las placas de charlas son lo que menos rinde en la cuenta; las fotos del equipo en las ferias, de lo que más.</p></div>
+    </div>
+    <p class="src r">Y una cuarta, sobre la pauta, en la sección 13.</p>
+  </div>
+  <div class="sfoot"><span>Recomendaciones sin costo</span><span class="num">08 — Sin costo</span></div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="metodo" class="m-violeta" data-label="Cómo trabajamos">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo trabajamos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Lo que se aprueba, <span class="hl">sale.</span> <span class="it">Aunque sea feriado.</span></h2>
+    <div class="pipe r d2">
+      <div class="node"><span class="when">Cada mes</span><h4>Planificación</h4><p>Reunión con Comunicación e institucionales para cerrar el calendario del mes siguiente.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Antes de grabar</span><h4>Guía de tomas</h4><p>Qué grabar en Neuquén y en Buenos Aires, para el analista audiovisual y para nuestras jornadas.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Producción</span><h4>Edición y diseño</h4><p>Material propio, del analista y del archivo, sobre el sistema visual de Calfrac.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">48 h para aprobar</span><h4>Aprobación</h4><p>En un calendario compartido de Excel o PowerPoint en Microsoft 365. Cada línea valida lo técnico.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Todos los días</span><h4>Publicación y control</h4><p>Publicamos y verificamos cada publicación el mismo día, también en feriados. La comunidad se responde en el día hábil.</p></div>
+    </div>
+    <div class="meth-grid">
+      <div class="promise r d3">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Lo aprobado sale.</b> Programamos y controlamos cada publicación. Si algo falla un feriado, lo resolvemos nosotros: nadie tiene que prender la computadora en vacaciones.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Solo herramientas que habilita IT.</b> El calendario y las aprobaciones viven en Microsoft 365, sin plataformas con inteligencia artificial.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Proponemos sin que nos pidan:</b> qué publicar, qué formato repetir, qué hace la competencia y qué conviene dejar de hacer.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>El analista de Neuquén, como aliado.</b> Le damos una guía de tomas y editamos su material. Cuando haga falta más, viajamos.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Una comunidad que recibe respuesta.</b> Comentarios y mensajes con respuesta en el día hábil, y las consultas laborales derivadas a Recursos Humanos con un texto acordado.</span></div>
+      </div>
+      <div class="method-photos r d4">
+        <img src="img/bolsaflex-laminacion.jpg" alt="Rodaje de Popcorn en una planta industrial: operario en la línea de laminación">
+        <img src="img/campo-visita.jpg" alt="Recorrida del equipo de Calfrac por la base en Neuquén">
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Metodología Popcorn</span><span class="num">09 — Cómo trabajamos</span></div>
+</section>
+
+<!-- CASOS DE ÉXITO -->
+<section id="casos" class="m-negro" data-label="Casos">
+  <div class="ghost" aria-hidden="true">Casos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Casos y cuentas</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Lo cuentan <span class="hl">nuestros clientes.</span></h2>
+    <p class="lead r d2">Tres clientes cuentan en primera persona cómo es trabajar con Popcorn. Y un ejemplo del formato que proponemos para que la industria hable de Calfrac: testimonios de clientes, producidos para una empresa B2B.</p>
+    <div class="casos">
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=AN4Tn3pOzYM" target="_blank" rel="noopener" aria-label="Ver en YouTube: Hospital Universitario Austral"><img class="poster" src="img/yt-austral.jpg" alt="Caso de éxito del Hospital Universitario Austral" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Hablemos con Popcorn · Caso de éxito</small>Hospital Austral</span></a>
+      <h3>Hospital Universitario Austral · Salud</h3><p>Una institución grande, con muchas áreas y públicos, donde trabajamos cartelería digital y comunicación. En el video, el equipo del hospital cuenta en primera persona cómo es trabajar con Popcorn.</p><div class="caso-tags"><span class="chip">Cartelería digital</span><span class="chip">Comunicación</span><span class="chip">Testimonio</span></div>
+    </div>
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=Dt1DuVVA3ls" target="_blank" rel="noopener" aria-label="Ver en YouTube: CentraLab"><img class="poster" src="img/yt-centralab.jpg" alt="Caso de éxito de CentraLab" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Hablemos con Popcorn · Caso de éxito</small>CentraLab</span></a>
+      <h3>CentraLab · Laboratorio clínico</h3><p>Un laboratorio con más de 20 sedes en la Ciudad de Buenos Aires. Renovamos sus redes y producimos piezas pensadas para cada barrio donde tiene sede. En el video, el cliente cuenta el trabajo en conjunto.</p><div class="caso-tags"><span class="chip">Redes</span><span class="chip">Contenido</span><span class="chip">Testimonio</span></div>
+    </div>
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=JR5h0oaR02k&amp;list=PLzcpuXtX6jpzTR0vkFy3nmwVI_-3dGGUQ" target="_blank" rel="noopener" aria-label="Ver en YouTube: Kanji"><img class="poster" src="img/yt-kanji.jpg" alt="Kanji" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Hablemos con Popcorn · Cápsula 3</small>Kanji</span></a>
+      <h3>Kanji · Electrodomésticos</h3><p>Una marca con la que trabajamos estrategia, contenido, comunidad e influencers. En la cápsula, el cliente cuenta cómo es el trabajo con el equipo.</p><div class="caso-tags"><span class="chip">Estrategia</span><span class="chip">Contenido</span><span class="chip">Comunidad</span></div>
+    </div>
+    <div class="caso r">
+      <a class="reel" href="https://www.youtube.com/watch?v=4ibyQZDUy7A" target="_blank" rel="noopener" aria-label="Ver en YouTube: Datawise y Banco Galicia"><img class="poster" src="img/yt-nubax-galicia.jpg" alt="Caso de éxito de Datawise con Banco Galicia" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Testimonio de cliente · B2B</small>Datawise · Banco Galicia</span></a>
+      <h3>Datawise (hoy Nubax) · Tecnología B2B</h3><p>Una serie de casos de éxito donde los clientes de Datawise, como Banco Galicia, cuentan el trabajo en conjunto. Es el formato que proponemos para que una operadora hable de Calfrac.</p><div class="caso-tags"><span class="chip">Producción</span><span class="chip">Testimonios</span><span class="chip">B2B</span></div>
+    </div>
+    </div>
+    <div class="subt r" style="color:#fff">Cuentas que gestionamos hoy<small style="color:var(--w-65)">Para ver el trabajo en vivo. Son marcas industriales y de servicios B2B, como Calfrac.</small></div>
+    <div class="accts r d2">
+      <a class="acct" href="https://www.instagram.com/mitmaquinarias_sa/" target="_blank" rel="noopener"><span class="tag">Industria alimentaria</span><b>Mitmaq</b><span class="h">@mitmaquinarias_sa</span><span class="d">Maquinaria e insumos para la industria. Redes y cobertura de ferias.</span></a>
+      <a class="acct" href="https://www.instagram.com/polimetalprocesos.sa/" target="_blank" rel="noopener"><span class="tag">Metalurgia</span><b>Polimetal</b><span class="h">@polimetalprocesos.sa</span><span class="d">Corte láser, plegado y distribución de acero. Redes y video de planta.</span></a>
+      <a class="acct" href="https://www.instagram.com/condelectric/" target="_blank" rel="noopener"><span class="tag">Automatización industrial</span><b>Condelectric</b><span class="h">@condelectric</span><span class="d">Distribución B2B de automatización y control. Contenido técnico.</span></a>
+      <a class="acct" href="https://www.instagram.com/transpackinternational/" target="_blank" rel="noopener"><span class="tag">Servicios</span><b>Transpack</b><span class="h">@transpackinternational</span><span class="d">Mudanzas internacionales. Redes en Instagram, Facebook y LinkedIn.</span></a>
+    </div>
+  </div>
+  <div class="sfoot"><span>Clientes que nos eligen</span><span class="num">10 — Casos</span></div>
+</section>
+
+<!-- TRABAJOS -->
+<section id="trabajos" class="m-violeta" data-label="Trabajos">
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Trabajos realizados</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Industria, redes y video. <span class="it">Hechos por Popcorn.</span></h2>
+    <div class="works">
+      <div class="work r">
+        <div><span class="tag">Industria · Packaging flexible</span><h3>Bolsaflex</h3><p>Video institucional y fotografía de planta: las máquinas, la gente y el producto terminado, contados con calidad.</p></div>
+        <div class="shots"><img src="img/bolsaflex-confeccion.jpg" alt="Bolsaflex, área de confección" loading="lazy"><img src="img/bolsaflex-laminacion.jpg" alt="Bolsaflex, operario en laminación" loading="lazy"><img src="img/bolsaflex-producto.jpg" alt="Bolsaflex, foto de producto" loading="lazy"></div>
+      </div>
+      <div class="work work-video r">
+        <div><span class="tag">Producción audiovisual · Industria</span><h3>Videos de marca</h3><p>Un lanzamiento de marca para Esab, en soldadura industrial, y un video institucional para Libus, en seguridad industrial. De la idea al rodaje y la edición.</p></div>
+        <div class="vids"><a class="reel" href="https://www.youtube.com/watch?v=k_DQc9Jpurk&amp;list=PLzcpuXtX6jpyCUDvgxizCvaYCnA9GfmH5" target="_blank" rel="noopener" aria-label="Ver en YouTube: Esab"><img class="poster" src="img/yt-esab.jpg" alt="Esab" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Lanzamiento de marca</small>Esab</span></a><a class="reel" href="https://www.youtube.com/watch?v=-wWuVl2vQSk&amp;list=PLzcpuXtX6jpyCUDvgxizCvaYCnA9GfmH5" target="_blank" rel="noopener" aria-label="Ver en YouTube: Libus"><img class="poster" src="img/yt-libus.jpg" alt="Libus" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Video institucional</small>Libus</span></a></div>
+      </div>
+      <div class="work r">
+        <div><span class="tag">Servicios · Mudanzas internacionales</span><h3>Transpack</h3><p>Identidad de marca, línea gráfica de redes y anuncios. Piezas que explican un servicio complejo de forma simple.</p></div>
+        <div class="shots"><img src="img/transpack-post1.jpg" alt="Transpack, publicación sobre relocation" loading="lazy"><img src="img/transpack-post2.jpg" alt="Transpack, publicación de marca" loading="lazy"><img src="img/transpack-post3.jpg" alt="Transpack, publicación sobre mudanzas internacionales" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="bridge r"><b>Lo mismo, en Vaca Muerta.</b><p>Ya filmamos plantas industriales, máquinas y operarios. Es el oficio que proponemos para la base de Neuquén y las locaciones: mostrar la gente y la tecnología que hay detrás de cada etapa.</p></div>
+  </div>
+  <div class="sfoot"><span>Portfolio Popcorn</span><span class="num">11 — Trabajos</span></div>
+</section>
+
+<!-- INVERSIÓN -->
+<section id="planes" class="m-papel" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Armá tu propuesta</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Elijan un plan <span class="it">y sumen lo que necesiten.</span></h2>
+    <p class="lead r d2">La base es uno de los dos planes de gestión de redes. Sobre esa base se agregan la producción y los módulos que quieran evaluar. El resumen del final se actualiza con cada elección, y cualquier servicio se puede sumar o quitar más adelante.</p>
+
+    <div class="subt r">1. Gestión de redes<small>Fee mensual. Elijan uno: incluye estrategia, planificación, edición, diseño, publicación, comunidad y reportes en Instagram y LinkedIn.</small></div>
+    <div class="plans2 r d3" id="plans">
+      <div class="plan" data-plan="Plan Esencial" data-price="1898000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span>
+        <span class="name">Plan Esencial</span>
+        <h3>Ordenar y sostener</h3>
+        <p class="desc">El ritmo de hoy, con estrategia, más video y un circuito que no depende de una persona.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>12 publicaciones por mes en Instagram</b> (3 por semana): 4 reels y 8 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 12 en LinkedIn</b>, reescritas para su público, con el dato técnico y las etiquetas que correspondan.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias en Instagram</b> dos veces por semana (unas 8 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Guía de tomas mensual y <b>edición del material del analista de Neuquén</b> y del archivo. Los reels salen de ese material: si un mes no alcanza, se reemplazan por carruseles o se suma una jornada.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Comunidad: respuesta a comentarios y mensajes en el día hábil, y derivación de consultas laborales.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación y reunión mensual, calendario en Microsoft 365 y reporte mensual con lectura.</span></li>
+        </ul>
+        <div class="price">$1.898.000<small>por mes + IVA</small></div>
+      </div>
+      <div class="plan" data-plan="Plan Integral" data-price="2619000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span>
+        <span class="name">Plan Integral</span>
+        <h3>Posicionar</h3>
+        <p class="desc">Más frecuencia, formatos fijos de personas y tecnología, y una lectura de la competencia todos los meses.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>16 publicaciones por mes en Instagram</b> (4 por semana): 7 reels y 9 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 16 en LinkedIn</b>, reescritas para su público.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias en Instagram</b> tres veces por semana (unas 12 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Dos formatos fijos que se reconocen en el feed:</b> uno de personas, como "Un día con…", y uno de tecnología, con un equipo o un proceso explicado en 30 segundos. Vuelven todos los meses con el mismo nombre y su propio diseño, para que la audiencia los identifique y espere la próxima entrega.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Benchmark mensual</b> de competidores y referentes del sector, con recomendaciones.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Todo lo del Plan Esencial, con <b>planificación y reunión cada dos semanas</b> e informe trimestral para la gerencia.</span></li>
+        </ul>
+        <div class="price">$2.619.000<small>por mes + IVA</small></div>
+      </div>
+    </div>
+
+    <div class="nets-table r d2">
+      <table>
+        <thead><tr><th>Contenidos por mes</th><th>Plan Esencial</th><th>Plan Integral</th></tr></thead>
+        <tbody>
+          <tr><td>Instagram · feed</td><td>12 (4 reels + 8 carruseles o placas)</td><td>16 (7 reels + 9 carruseles o placas)</td></tr>
+          <tr><td>LinkedIn · feed</td><td>12, reescritas para LinkedIn</td><td>16, reescritas para LinkedIn</td></tr>
+          <tr><td>Historias de Instagram</td><td>2 por semana · unas 8</td><td>3 por semana · unas 12</td></tr>
+          <tr><td>Formatos fijos de personas y tecnología</td><td>—</td><td>2</td></tr>
+          <tr><td>Reuniones de planificación</td><td>1 por mes</td><td>Cada dos semanas</td></tr>
+          <tr><td>Reportes</td><td>Mensual</td><td>Mensual, benchmark e informe trimestral</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="subt r">2. Producción<small>Sumen las jornadas que quieran. El material que generan se aprovecha dentro del plan elegido: hoy, el contenido depende de lo que llega de Neuquén.</small></div>
+    <div class="prods r d2">
+      <div class="prod" data-key="p1" data-max="4" data-freq="mes" data-name="Media jornada en Buenos Aires" data-unit="jornada" data-price="2457000">
+        <span class="tag">Media jornada (hasta 4 horas) · por mes</span><h4>Media jornada en Buenos Aires</h4>
+        <ul><li>En la oficina de Buenos Aires o en un evento: entrevistas, testimonios, vocería y equipo.</li><li>Guion previo trabajado con Comunicación.</li><li>Camarógrafo profesional con cámara, luces y micrófonos, coordinador audiovisual, asistente de rodaje y content creator para el material de historias.</li><li>Entrega: hasta 4 videos editados, material para historias y 15 fotos.</li></ul>
+        <div class="unit">$2.457.000 <small>cada jornada + IVA</small></div>
+        <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
+        <div class="sub">Subtotal por mes <b class="st">$0</b></div>
+      </div>
+      <div class="prod" data-key="p2" data-max="1" data-freq="bim" data-name="Viaje de producción a Neuquén" data-unit="viaje" data-price="4562000">
+        <span class="tag">Jornada completa · cada dos meses</span><h4>Viaje de producción a Neuquén</h4>
+        <ul><li>Preproducción con dirección creativa y con el área de seguridad: permisos, inducción y plan de tomas por línea de negocio.</li><li>Una jornada en la base o en una locación autorizada, con coordinador audiovisual, camarógrafo profesional, asistente de rodaje, content creator y drone si la locación lo permite.</li><li>Entrega: hasta 6 videos editados, 30 fotos y un banco de tomas catalogado para los meses siguientes.</li><li>Seguros, viáticos y traslados en Neuquén incluidos. Pasajes y alojamiento se facturan al costo, con presupuesto previo.</li></ul>
+        <div class="unit">$4.562.000 <small>cada viaje + IVA</small></div>
+        <div class="qty"><span>Viajes cada dos meses</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar el viaje">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar el viaje">+</button></div></div>
+        <div class="sub">Subtotal cada dos meses <b class="st">$0</b></div>
+      </div>
+    </div>
+
+    <div class="subt r">3. Arranque<small>Pago único, el mes 0. Se suma con cualquiera de los dos planes: es la base sobre la que se planifica, se produce y se mide todo lo demás.</small></div>
+    <div class="arranque r d2">
+      <div>
+        <h4>Puesta a punto de la cuenta</h4>
+        <ul>
+          <li><b>Kickoff y accesos:</b> reunión de arranque con Comunicación, institucionales y el analista audiovisual; accesos a Instagram, LinkedIn y Meta.</li>
+          <li><b>Auditoría de Instagram y LinkedIn con estadísticas internas:</b> qué ejes, formatos y días rinden, y la línea de base para medir.</li>
+          <li><b>Línea editorial:</b> los cinco ejes, el tono, el rol de cada red y los formatos fijos, integrados al manual de redes que ya tienen.</li>
+          <li><b>Protocolo de comunidad y crisis:</b> respuestas acordadas para candidatos, comentarios sensibles y cuándo escalar.</li>
+          <li><b>Plantillas sobre el sistema visual de Calfrac:</b> placas, carruseles, portadas de reels e historias.</li>
+          <li><b>Banco de material:</b> catálogo de los crudos por línea de negocio y fecha, y la primera guía de tomas para Neuquén.</li>
+          <li><b>Calendario y circuito de aprobación en Microsoft 365</b>, y tablero de reportes conectado.</li>
+        </ul>
+      </div>
+      <div class="pays">
+        <div class="pay"><small>100% anticipado</small><b>$1.949.000</b><span>+ IVA · valor preferencial</span></div>
+        <div class="pay"><small>50% al inicio + 50% a los 30 días</small><b>$2.009.000</b><span>+ IVA</span></div>
+      </div>
+    </div>
+
+    <div class="subt r">4. Módulos opcionales<small>Se suman a cualquiera de los dos planes. Tocá los que quieran evaluar.</small></div>
+    <div class="mods r d2" id="mods">
+      <div class="mod" data-mod="Bolsa mensual de diseño" data-freq="mes" data-price="513000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · mensual</span><h4>Bolsa mensual de diseño</h4>
+        <ul><li>Para lo que hoy se resuelve en Canva: presentaciones, flyers, piezas para eventos, merchandising y señalética.</li><li>Equivale a unas 6 piezas simples o 2 complejas por mes, como un brochure de 8 páginas.</li><li>Pedidos por mail; piezas simples en 72 horas.</li><li>No es acumulable de un mes a otro.</li></ul>
+        <div class="mp">$513.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-mod="Kit de marca Argentina" data-freq="uni" data-price="1016000" data-price2="1048000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · pago único</span><h4>Kit de marca Argentina</h4>
+        <ul><li>Biblioteca de marca ordenada: el logo en todas sus versiones y formatos, con sus usos, lista para imprenta, merchandising y proveedores.</li><li>Plantillas de PowerPoint y Word.</li><li>Firma de mail y fondos para Teams.</li><li>Guía de uso de una página para proveedores, sobre el manual global.</li></ul>
+        <div class="mp">$1.016.000<small>100% anticipado · o $1.048.000 en 50/50 · + IVA</small></div></div>
+    </div>
+
+    <div class="subt r">5. Ideas para más adelante<small>No forman parte de esta propuesta. Las dejamos planteadas para cotizarlas cuando decidan avanzar con cada una.</small></div>
+    <div class="ideas r d2">
+      <div class="idea"><span class="tag">Producción</span><h4>Podcast de Calfrac</h4>
+        <ul><li>Formato, nombre e identidad visual del podcast.</li><li>Un piloto de 3 episodios: un especialista técnico, un colaborador y un invitado de la industria.</li><li>Grabación en una jornada en Buenos Aires y cápsulas para redes; publicación en YouTube.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Evento</span><h4>Cobertura AOG Expo 2027</h4>
+        <ul><li>Del 20 al 23 de septiembre de 2027 en La Rural: cobertura en el stand.</li><li>Camarógrafo y content creator, con historias en vivo.</li><li>Reel resumen, reels de charlas o entrevistas y fotos editadas, en 72 horas.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Pauta</span><h4>Campañas de búsqueda laboral</h4>
+        <ul><li>Para una búsqueda difícil: campaña en Meta y LinkedIn, segmentada por zona y perfil.</li><li>Piezas de la campaña y link medido al portal de búsquedas.</li><li>30 días de gestión y reporte de postulaciones (ver sección 13).</li></ul>
+        <div class="ip">Se cotiza por búsqueda, cuando haga falta</div></div>
+    </div>
+
+    <div class="resumen r d3" id="resumen">
+      <div class="rs-head"><span class="tag">Tu propuesta</span><p id="rsEmpty">Todavía no eligieron nada. Empiecen por un plan de gestión.</p></div>
+      <div class="rs-cols" id="rsCols" hidden>
+        <div class="rs-col"><h5>Cada mes</h5><ul id="rsMes"></ul><div class="rs-tot"><span>Total mensual</span><b id="tMes">$0</b><small>+ IVA</small></div></div>
+        <div class="rs-col" id="rsBimCol" hidden><h5>Cada dos meses</h5><ul id="rsBim"></ul><div class="rs-tot"><span>Total</span><b id="tBim">$0</b><small>+ IVA · más pasajes y alojamiento al costo</small></div></div>
+        <div class="rs-col"><h5>Pagos únicos</h5><ul id="rsUni"></ul><div class="rs-tot"><span>Total 100% anticipado</span><b id="tUni">$0</b><small id="tUniD">+ IVA</small></div></div>
+      </div>
+      <a class="btn" id="mailBtn" href="#" aria-disabled="true">Quiero avanzar con esta propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="fine r">Todos los valores son en pesos, + IVA, a valores de noviembre de 2026, y se actualizan por IPC cada tres meses. Los servicios mensuales y los viajes de producción se abonan por adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. Los pasajes y el alojamiento de los viajes a Neuquén se facturan al costo, con presupuesto previo. La inversión en medios la paga Calfrac directamente a cada plataforma. Propuesta válida hasta el 18/12/2026.</p>
+  </div>
+  <div class="sfoot"><span>Planes, producción y módulos</span><span class="num">12 — Inversión</span></div>
+</section>
+
+<!-- PAUTA -->
+<section id="pauta" class="m-negro" data-label="Pauta">
+  <div class="wrap">
+    <div class="eyebrow r">Pauta · nuestra recomendación</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Para la marca, hoy no. <span class="hl">Para buscar talento,</span> <span class="it">sí.</span></h2>
+    <p class="lead r d2">No tiene sentido pautar por pautar. Con cinco o seis operadoras que contratan por licitación, pagar alcance para llegar a ellas es invertir en lo que LinkedIn orgánico, la vocería y los account managers ya hacen mejor. Donde la pauta sí rinde es en las búsquedas difíciles: llegar a técnicos de la cuenca que todavía no siguen a Calfrac.</p>
+    <div class="audit">
+      <div class="checks r d2">
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Por zona</h4><p>Neuquén, Añelo, Plottier, Cipolletti y las localidades donde Calfrac necesita gente.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Por perfil</h4><p>Oficios técnicos, mecánicos, choferes, ingenieros y estudiantes avanzados.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Meta y LinkedIn</h4><p>Meta para oficios técnicos de la región; LinkedIn para perfiles profesionales.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Medida en postulaciones</h4><p>Con un link medido al portal, para saber cuántas postulaciones trajo cada campaña.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Solo cuando hace falta</h4><p>Se activa por búsqueda, no como un gasto fijo mensual.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Inversión proporcionada</h4><p>Recomendamos invertir en medios al menos lo mismo que cuesta la gestión de la campaña.</p></div>
+      </div>
+      <div class="loop r d3">
+        <div class="stp"><b>01</b><div><h4>Recursos Humanos define la búsqueda</h4><p>Perfil, zona, plazo y cuántas personas hacen falta.</p></div></div>
+        <div class="stp"><b>02</b><div><h4>Campaña en marcha en 5 días hábiles</h4><p>Piezas, segmentación y link medido, con aprobación de Comunicación.</p></div></div>
+        <div class="stp"><b>03</b><div><h4>30 días de gestión y reporte</h4><p>Postulaciones, costo por postulación y aprendizajes para la próxima búsqueda.</p></div></div>
+        <p class="fine" style="color:var(--w-65)">Se cotiza por búsqueda cuando haga falta. La gestión se cobra por campaña, más un 15% sobre la inversión en medios ejecutada, que se factura a mes cerrado. La inversión la paga Calfrac a la plataforma, + impuestos y percepciones; buena parte se recupera como crédito fiscal o pago a cuenta, según el caso.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Idea para más adelante · campañas de búsqueda</span><span class="num">13 — Pauta</span></div>
+</section>
+
+<!-- MEDICIÓN -->
+<section id="medicion" class="m-papel" data-label="Medición">
+  <div class="ghost" aria-hidden="true">Datos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Seguimiento y resultados</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Números que se pueden <span class="hl">llevar a la gerencia,</span> <span class="it">no solo "me gusta".</span></h2>
+    <div class="kpis">
+      <div class="kpi r d1"><span class="tag">Talento</span><h3>Lo que mide la marca empleadora</h3><ul><li>Postulaciones que llegan desde las redes, con link medido</li><li>Alcance y seguidores nuevos en Neuquén</li><li>Consultas de candidatos respondidas</li><li>Visitas al portal de búsquedas</li></ul></div>
+      <div class="kpi r d2"><span class="tag">Industria</span><h3>Lo que mide el reconocimiento</h3><ul><li>Seguidores y visitantes de LinkedIn que trabajan en operadoras</li><li>Alcance de las piezas técnicas</li><li>Interacción de profesionales del sector</li><li>Menciones en medios especializados</li></ul></div>
+      <div class="kpi r d3"><span class="tag">Contenido</span><h3>Lo que mide cada pieza</h3><ul><li>Alcance y reproducciones por eje y formato</li><li>Guardados y compartidos</li><li>Las 3 mejores y las 3 peores del mes, con su lectura</li><li>Publicaciones hechas contra planificadas</li></ul></div>
+    </div>
+    <div class="dash r d4">
+      <div><h4>Un informe para justificar cada peso</h4><p>Cada mes, un reporte con lectura y próximos pasos. Cada trimestre, un resumen pensado para la gerencia: qué cambió contra el punto de partida y qué conviene hacer después. LinkedIn muestra en qué empresas trabajan los seguidores y visitantes: ahí se ve si las operadoras están mirando.</p></div>
+      <div class="wf" aria-hidden="true">
+        <div class="top"><span class="on">Mensual</span><span>Trimestral</span><span>Anual</span></div>
+        <div class="tiles"><div><small>Postulaciones</small><b>▲</b></div><div><small>Operadoras</small><b>▲</b></div><div><small>Alcance</small><b>▲</b></div></div>
+        <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i style="height:45%"></i><i style="height:63%"></i><i style="height:58%"></i><i style="height:74%"></i><i style="height:69%"></i><i style="height:86%"></i></div>
+        <div class="note">Maqueta ilustrativa del tablero</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Medición</span><span class="num">14 — Resultados</span></div>
+</section>
+
+<!-- ETAPAS -->
+<section id="etapas" class="m-violeta" data-label="Etapas">
+  <div class="ghost" aria-hidden="true">2027</div>
+  <div class="wrap">
+    <div class="eyebrow r">Plan por etapas · primer semestre de 2027</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cada etapa se gana <span class="hl">con un resultado,</span> <span class="it">no con el calendario.</span></h2>
+    <div class="stages">
+      <div class="stage r d1"><span class="when">Mes 0 · enero</span><h3>Ordenar</h3><p>Accesos, auditoría con estadísticas, línea editorial, protocolo, plantillas, catálogo de material y calendario en Microsoft 365.</p><div class="gate"><b>Para avanzar</b>El primer mes de contenido aprobado.</div></div>
+      <div class="stage r d2"><span class="when">Meses 1 y 2</span><h3>Aprender</h3><p>Probamos ejes, formatos y días. Primeras jornadas de producción y primer viaje a Neuquén, si se eligen.</p><div class="gate"><b>Para avanzar</b>Saber qué eje trae más alcance en Neuquén y cuál, más interacción de profesionales.</div></div>
+      <div class="stage r d3"><span class="when">Meses 3 y 4</span><h3>Optimizar</h3><p>Más de lo que funciona. Formatos fijos en marcha y piezas técnicas en LinkedIn.</p><div class="gate"><b>Para avanzar</b>Más postulaciones desde las redes que en el punto de partida.</div></div>
+      <div class="stage r d4"><span class="when">Meses 5 y 6</span><h3>Escalar</h3><p>Informe semestral y, si deciden avanzar, cotización del podcast y de la cobertura de la AOG Expo 2027.</p><div class="gate"><b>Para la gerencia</b>Datos para decidir la inversión del segundo semestre.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Hoja de ruta</span><span class="num">15 — Etapas</span></div>
+</section>
+
+<!-- ALCANCE -->
+<section id="alcance" class="m-profundo" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1">Qué incluye y qué <span class="hl">no incluye.</span></h2>
+    <div class="scope">
+      <div class="panel good r d2">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Estrategia, línea editorial y planificación de Instagram y LinkedIn.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Edición, diseño, textos, publicación y respuesta a la comunidad, según el plan.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Guía de tomas para el analista de Neuquén y edición de su material.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Producción propia, según las jornadas y viajes que se sumen.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Reporte mensual con lectura y recomendaciones.</li>
+        </ul>
+      </div>
+      <div class="panel warn r d3">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>No incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Facebook y la web global de Calfrac.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La selección y la respuesta de postulaciones: las gestiona Recursos Humanos.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Pasajes y alojamiento de los viajes a Neuquén, que se facturan al costo.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La inversión en medios.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>El diseño y la construcción del stand de AOG: si lo necesitan, se cotiza aparte.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Videos de capacitación técnica: si los necesitan, los cotizamos por proyecto.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Lo que figura como módulo opcional, salvo que se sume, y las ideas para más adelante: podcast, AOG Expo 2027 y campañas de búsqueda.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dual">
+      <div class="who r d3"><h4><span></span>Calfrac aporta</h4><ul><li>Accesos a Instagram, LinkedIn y Meta</li><li>Una persona de referencia en Comunicación</li><li>Un referente técnico por línea de negocio</li><li>Aprobación de contenidos en 48 horas</li><li>Permisos, inducción de seguridad y elementos de protección para grabar en la base y en locaciones</li><li>Acceso al material del analista y al banco de crudos</li></ul></div>
+      <div class="who r d4"><h4><span style="background:var(--aqua-deep)"></span>Popcorn aporta</h4><ul><li>Un equipo con estrategia, producción, diseño y medición</li><li>Una persona de contacto que conoce la cuenta</li><li>El calendario cerrado con anticipación</li><li>La guía de tomas de cada mes</li><li>Reportes con lectura y propuestas para hacer lo que nadie del sector hace</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">16 — Alcance</span></div>
+</section>
+
+<!-- POR QUÉ POPCORN -->
+<section id="popcorn" class="m-violeta" data-label="Por qué Popcorn">
+  <div class="ghost" aria-hidden="true">Socios</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="why">
+      <div>
+        <div class="eyebrow r">Por qué Popcorn</div>
+        <h2 class="h-lg r d1" style="max-width:18ch">No somos ejecutores. <span class="hl">Somos socios</span> <span class="it">del negocio.</span></h2>
+        <div class="reasons r d2">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Nacimos como productora audiovisual.</b> Grabar en una planta, una base o un stand es nuestro oficio de origen, y viajamos seguido con nuestros clientes.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Experiencia en comunicación técnica y B2B,</b> donde un dato mal contado se nota y la confianza se construye con el tiempo.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Equipo de Paid Media propio,</b> para recomendar pauta solo cuando sirve.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Pocos clientes, bien atendidos.</b> Elegimos con quién trabajar para darle a cada cuenta el tiempo que necesita.</span></div>
+        </div>
+      </div>
+      <div class="r d3">
+        <div class="method-photos" style="grid-template-columns:1fr">
+          <img src="img/popcorn-equipo.jpg" alt="Equipo de Popcorn trabajando en la oficina" style="aspect-ratio:4/4.4">
+        </div>
+        <div class="stats">
+          <div class="stat"><b>15+</b><span>años de trayectoria</span></div>
+          <div class="stat"><b>160+</b><span>marcas acompañadas</span></div>
+          <div class="stat"><b>360°</b><span>estrategia, contenido, medios y producción</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">17 — Por qué Popcorn</span></div>
+</section>
+
+<!-- PRÓXIMOS PASOS -->
+<section id="pasos" class="m-papel" data-label="Próximos pasos">
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1">Cómo <span class="hl">arrancamos.</span></h2>
+    <div class="steps">
+      <div class="step r d1"><div class="k">01</div><h4>Revisan la propuesta</h4><p>Comunicación e institucionales la leen con tiempo y nos marcan dudas o ajustes.</p></div>
+      <div class="step r d2"><div class="k">02</div><h4>Reunión presencial</h4><p>Con Demián y Florencia, para presentar el enfoque y armar juntos la combinación.</p></div>
+      <div class="step r d3"><div class="k">03</div><h4>Presentación a la gerencia</h4><p>Antes del 18 de diciembre. Si sirve, preparamos un resumen para justificar el cambio.</p></div>
+      <div class="step r d4"><div class="k">04</div><h4>Arranque en enero</h4><p>Kickoff, accesos, puesta a punto y el primer mes de contenido aprobado.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">18 — Próximos pasos</span></div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre" class="m-negro" data-label="Cierre">
+  <div class="close-bg" aria-hidden="true"><img src="img/campo-visita.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Siguiente paso</div>
+    <h2 class="close-title r d1">Ustedes ponen la operación.<br>Nosotros, el equipo que <span class="hl" style="white-space:nowrap">la cuenta.</span></h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center">Elegimos juntos el ritmo de producción y en enero las redes de Calfrac Argentina arrancan con estrategia, planificación y datos.</p>
+    <div class="r d3" style="margin-top:34px"><a class="btn" id="mailBtn2" href="#">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sign r d4">
+      <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+      <div>Demián Linetzky · Executive Director &nbsp;·&nbsp; Florencia Grigolatto · Gerente General</div>
+      <div class="contact"><span class="pill ln">demianlinet@somospopcorn.com</span><span class="pill ln">florencia@somospopcorn.com</span><span class="pill ln">somospopcorn.com</span></div>
+      <div style="font-size:12px;color:var(--w-45)">Propuesta válida hasta el 18/12/2026 · Valores + IVA</div>
+    </div>
+  </div>
+  <svg class="curva" style="left:-80px;bottom:-60px;width:460px" viewBox="0 0 500 300" fill="none" aria-hidden="true"><path d="M10 280 C 140 80, 300 40, 490 60" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));dots.classList.toggle('on-light',e.target.classList.contains('m-papel'));}}),{threshold:.5});
+sections.forEach(s=>act.observe(s));
+
+/* propuesta armable: plan + producción + arranque + módulos + resumen + mailto */
+const TO='demianlinet@somospopcorn.com',CC='florencia@somospopcorn.com';
+const ARR=1949000,ARR2=2009000;
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const plans=[...document.querySelectorAll('.plan')],mods=[...document.querySelectorAll('.mod')],prods=[...document.querySelectorAll('.prod')];
+const plan=()=>plans.find(p=>p.classList.contains('sel'));
+const qty=p=>+p.querySelector('.q').textContent;
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function pickPlan(i){plans.forEach((q,k)=>{q.classList.toggle('sel',k===i);q.setAttribute('aria-checked',k===i);});}
+function li(t,v){return '<li><span>'+esc(t)+'</span><b>'+fmt(v)+'</b></li>';}
+function refresh(){
+  const P=plan();
+  const mes=[],uni=[],bim=[];let uni2=0;
+  if(P)mes.push([P.dataset.plan,+P.dataset.price]);
+  prods.forEach(p=>{
+    const q=qty(p),v=q*p.dataset.price;
+    p.classList.toggle('on',q>0);
+    p.querySelector('.st').textContent=fmt(v);
+    p.querySelector('[data-d="-1"]').disabled=q===0;
+    p.querySelector('[data-d="1"]').disabled=q>=+(p.dataset.max||8);
+    if(q)(p.dataset.freq==='bim'?bim:mes).push([p.dataset.name+(q>1?' × '+q:''),v]);
+  });
+  if(P){uni.push(['Arranque · puesta a punto',ARR]);uni2+=ARR2;}
+  mods.filter(m=>m.classList.contains('sel')).forEach(m=>{
+    const v=+m.dataset.price,f=m.dataset.freq;
+    if(f==='mes')mes.push([m.dataset.mod,v]);
+    else if(f==='bim')bim.push([m.dataset.mod,v]);
+    else{uni.push([m.dataset.mod,v]);uni2+=+m.dataset.price2;}
+  });
+  const sum=a=>a.reduce((s,x)=>s+x[1],0);
+  const extra=mes.length>(P?1:0)||bim.length||uni.length>(P?1:0);
+  const any=!!P||extra;
+  const empty=document.getElementById('rsEmpty');
+  empty.textContent=!any?'Todavía no eligieron nada. Empiecen por un plan de gestión.':'Falta elegir un plan de gestión para completar la propuesta.';
+  empty.hidden=!!P;
+  document.getElementById('rsCols').hidden=!any;
+  document.getElementById('rsMes').innerHTML=mes.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin servicios mensuales</span></li>';
+  document.getElementById('rsUni').innerHTML=uni.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin pagos únicos</span></li>';
+  document.getElementById('rsBim').innerHTML=bim.map(x=>li(x[0],x[1])).join('');
+  document.getElementById('rsBimCol').hidden=!bim.length;
+  document.getElementById('tMes').textContent=fmt(sum(mes));
+  document.getElementById('tUni').textContent=fmt(sum(uni));
+  document.getElementById('tUniD').textContent='+ IVA · o '+fmt(uni2)+' en 50/50';
+  document.getElementById('tBim').textContent=fmt(sum(bim));
+  const btn=document.getElementById('mailBtn');btn.setAttribute('aria-disabled',P?'false':'true');
+  const lines=[];
+  if(mes.length)lines.push('Cada mes:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA','');
+  if(bim.length)lines.push('Cada dos meses:',...bim.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(bim))+' + IVA, más pasajes y alojamiento al costo','');
+  if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
+  const subject='Calfrac × Popcorn · '+(P?P.dataset.plan:'Propuesta de redes y contenido');
+  const body='Hola Demián,\n\nVimos la propuesta de redes y contenido y queremos avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos.';
+  const href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  btn.href=href;const b2=document.getElementById('mailBtn2');if(b2)b2.href=P?href:'#planes';
+}
+plans.forEach((p,i)=>{const pick=()=>{pickPlan(i);refresh();};
+  p.addEventListener('click',pick);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+prods.forEach(p=>p.querySelectorAll('.stepper button').forEach(b=>b.addEventListener('click',()=>{
+  p.querySelector('.q').textContent=Math.max(0,Math.min(+(p.dataset.max||8),qty(p)+(+b.dataset.d)));refresh();})));
+mods.forEach(m=>{const tg=()=>{m.classList.toggle('sel');m.setAttribute('aria-checked',m.classList.contains('sel'));refresh();};
+  m.addEventListener('click',tg);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+refresh();
+</script>
+</body>
+</html>
