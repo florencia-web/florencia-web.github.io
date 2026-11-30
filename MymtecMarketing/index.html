@@ -627,6 +627,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
 .bro.b4 .fl em{background:#1d3f8f;color:#fff}
 .ctry{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--tinta)}
 .ctry div{padding:18px 18px 0 0}
+.ctry.three{grid-template-columns:repeat(3,1fr)}
 .ctry i{font-style:normal;font-family:var(--fd);font-weight:800;font-size:2rem;line-height:1;color:var(--violeta)}
 .ctry b{display:block;font-family:var(--fd);font-size:1rem;margin:8px 0 4px}
 .ctry span{font-size:.86rem;color:rgba(18,18,18,.62)}
@@ -686,7 +687,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
   .hero-r .cap.a{left:8px!important}
   .urgent{padding:14px 16px;font-size:.86rem;flex-wrap:wrap;gap:8px}
   .urgent .go{margin-left:0}
-  .free,.conds,.next,.finds,.cgrid,.shots,.say,.svc-ops,.svc-ops.two,.payrow,.worth,.stepgrp,.ctry{grid-template-columns:1fr}
+  .free,.conds,.next,.finds,.cgrid,.shots,.say,.svc-ops,.svc-ops.two,.payrow,.worth,.stepgrp,.ctry,.ctry.three{grid-template-columns:1fr}
   .recog,.bros,.swatch{grid-template-columns:1fr 1fr}
   .shots .shot:first-child{grid-column:auto}
   .comp div{grid-template-columns:1fr 1fr}.comp div span{grid-column:1/-1;order:3}
@@ -741,11 +742,16 @@ section{position:relative;padding:120px 40px;overflow:hidden}
   <a class="urgent" href="#plan"><span class="tag">Enero 2027</span><span class="marq">Kickoff en diciembre para arrancar el 4 de enero sin un mes en blanco.</span><span class="go">Ver el plan <span>→</span></span></a>
 </section>
 
-<!-- 02 LO QUE NOS CONTASTE · papel -->
+<!-- 02 PUNTO DE PARTIDA · papel -->
 <section id="contexto" class="paper" data-label="Punto de partida">
   <div class="wrap">
-    <div class="eyebrow r">Lo que nos contaste</div>
-    <h2 class="t-lg r d1" style="max-width:980px"><span class="reg">A Mymtec la conocen por DUX.</span> <span class="it">A los otros tres módulos casi nadie los busca por su nombre.</span></h2>
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Punto de partida</div>
+        <h2 class="t-xl r d1"><span class="reg">El producto está.</span> <span class="hl">El camino a la demo,</span> <span class="it">no.</span></h2>
+      </div>
+      <p class="lead r d2" style="color:rgba(18,18,18,.72)">A Mymtec la conocen por DUX. A FUX, DUX GT y DUXIM casi nadie los busca por su nombre: quien llega no tiene dónde entender cada módulo ni cómo pedir una demo, y nadie puede medir lo que pasa en el medio.</p>
+    </div>
     <div class="recog r">
       <div class="rg on"><span class="who">Despachantes de aduana</span><b>DUX</b><div class="lvl"><i style="width:85%"></i></div><p>Posicionado. Llega por recomendación y por los eventos del sector.</p><span class="pr">≈ $400.000 por mes</span></div>
       <div class="rg"><span class="who">Despachantes · conexión con la Aduana</span><b>DUXIM</b><div class="lvl"><i style="width:35%"></i></div><p>Algo conocido. Sus ventajas frente a operar directo en el sistema de la Aduana no se cuentan.</p><span class="pr">Valor a confirmar</span></div>
@@ -753,25 +759,11 @@ section{position:relative;padding:120px 40px;overflow:hidden}
       <div class="rg"><span class="who">Importadores y exportadores</span><b>DUX GT</b><div class="lvl"><i style="width:8%"></i></div><p>Casi sin clientes de este perfil, salvo empresas grandes. El módulo está listo y no se está usando.</p><span class="pr">≈ $700.000 por mes</span></div>
     </div>
     <p class="src r">Barras de reconocimiento: lectura cualitativa de lo conversado en la reunión, no una medición. Precios mensuales informados por Mymtec.</p>
-  </div>
-</section>
-
-<!-- 03 DIAGNÓSTICO · deep -->
-<section id="diagnostico" class="deep" data-label="Diagnóstico">
-  <div class="rombos" style="right:-60px;top:-40px"></div>
-  <div class="wrap">
-    <div class="head2">
-      <div>
-        <div class="eyebrow r">Diagnóstico</div>
-        <h2 class="t-xl r d1"><span class="reg">El producto está.</span> <span class="hl">El camino a la demo,</span> <span class="it">no.</span></h2>
-      </div>
-      <p class="lead r d2">El problema no es la cantidad de publicaciones: quien llega no tiene dónde entender cada módulo ni cómo pedir una demo, y nadie puede medir lo que pasa en el medio. El rubro comunica poco en digital, así que lo que se ordene en 2027 se nota rápido.</p>
+    <div class="ctry three r">
+      <div><i>0</i><b>Páginas por módulo</b><span>El sitio es una sola página: no se distingue DUX de FUX ni de DUX GT, y Google no tiene qué mostrar cuando alguien busca un sistema para forwarders o importadores.</span></div>
+      <div><i>1</i><b>Formulario para cuatro públicos</b><span>Las consultas llegan mezcladas y hay que llamar a cada una para saber qué es.</span></div>
+      <div><i>0</i><b>Herramientas de medición</b><span>Sin Analytics ni Tag Manager: hoy no se sabe cuántas consultas trae la web, de dónde llegan ni qué módulo piden.</span></div>
     </div>
-    <div class="finds">
-      <div class="fd r"><div class="n">0</div><h4>Páginas propias por módulo</h4><p>El sitio es una sola página con anclas. Quien llega no distingue DUX de FUX ni de DUX GT, y Google no tiene una página para mostrar cuando alguien busca un sistema para forwarders o para importadores.</p><span class="ev">Sitio relevado · 18/11</span></div>
-      <div class="fd r d1"><div class="n">1</div><h4>Formulario para cuatro públicos</h4><p>Genérico y con campos en inglés ("Phone", "Message"). Por eso las consultas llegan mezcladas y hay que llamar a cada una para saber qué es.</p><span class="ev">Sitio + reunión</span></div>
-      <div class="fd r d2"><div class="n">0</div><h4>Herramientas de medición</h4><p>No hay Analytics, Tag Manager ni píxeles en el sitio. Hoy nadie puede decir cuántas consultas trae la web, de dónde llegan ni qué módulo piden.</p><span class="ev">Código del sitio · 18/11</span></div>
-      </div>
   </div>
 </section>
 
@@ -783,7 +775,7 @@ section{position:relative;padding:120px 40px;overflow:hidden}
         <div class="eyebrow r">El plan</div>
         <h2 class="t-xl r d1"><span class="reg">Primero ordenar.</span> <span class="hl">Después mostrar.</span> <span class="it">Recién ahí acelerar.</span></h2>
       </div>
-      <p class="lead r d2">Lo ordenamos por lo que conviene hacer primero. Si hoy se sumaran visitas o pauta, llegarían a un sitio donde no se entiende cada módulo y a un formulario que mezcla todo.</p>
+      <p class="lead r d2">La idea que ordena todo: <b>una plataforma, toda la operación conectada</b>. El despachante usa DUX, el forwarder FUX, el importador DUX GT, y todos ven lo mismo. Lo hacemos en este orden porque sumar visitas o pauta hoy llevaría a un sitio que no explica cada módulo.</p>
     </div>
     <div class="stages">
       <div class="stg s0 r">
@@ -821,38 +813,6 @@ section{position:relative;padding:120px 40px;overflow:hidden}
       </div>
     </div>
     <p class="arrowrow r"><span>Cada pieza tiene su lugar en la inversión.</span> <b>Abajo, en la inversión, elegís qué sumar y cuándo.</b></p>
-  </div>
-</section>
-
-<!-- 05 POSICIONAMIENTO · vio -->
-<section id="idea" class="vio" data-label="Posicionamiento">
-  <span class="ghost">conectada</span>
-  <div class="rombos" style="right:-40px;top:-40px"></div>
-  <div class="wrap" style="width:100%">
-    <div class="idea-grid">
-      <div>
-        <div class="eyebrow r">Posicionamiento</div>
-        <div class="stack" id="stack">
-          <span class="pillx p1">El despachante usa DUX.</span>
-          <span class="pillx p2">El forwarder, FUX.</span>
-          <span class="pillx p3">El importador, DUX GT.</span>
-          <span class="pillx p4">Todos ven lo mismo.</span>
-        </div>
-        <p class="why r d2">La idea que ordena todo: <b>una plataforma, toda la operación conectada</b>. Mymtec deja de ser "el sistema de despachantes" y pasa a ser la plataforma donde cada actor del comercio exterior trabaja con su módulo y ve, en el momento, lo que hace el otro. Es lo que nos contaste en la reunión y lo que ningún competidor puede decir.</p>
-      </div>
-      <div class="layers r d2">
-        <div class="layer l1"><span class="k">01</span><small>Para el importador y el exportador · DUX GT</small><h4>Saber dónde está tu carga sin llamar a nadie.</h4><p>Ver en tu sistema lo que tu despachante carga en el suyo, y dejar la planilla.</p></div>
-        <div class="layer l2"><span class="k">02</span><small>Para el forwarder · FUX</small><h4>Tu operación y la de tu despachante, en un mismo circuito.</h4><p>Con el mismo soporte que ya eligen los despachantes.</p></div>
-        <div class="layer l3"><span class="k">03</span><small>Para el despachante · DUX y DUXIM</small><h4>Lo que ya usás, ahora conectado con tus clientes.</h4><p>Y un servicio más para ofrecerles a los importadores que atendés.</p></div>
-      </div>
-    </div>
-    <div class="lever">
-      <div class="lv r"><i>Lo que ya tienen</i><h4>Despachantes que usan DUX y lo recomiendan.</h4><p>Es el canal que hoy trae los clientes, de boca en boca.</p></div>
-      <div class="lvar r d1"><span>→</span></div>
-      <div class="lv r d1"><i>Lo que les falta a ellos</i><h4>Importadores que operan a ciegas.</h4><p>Cada despachante atiende varios importadores que siguen sus cargas en Excel y lo llaman para preguntar.</p></div>
-      <div class="lvar r d2"><span>→</span></div>
-      <div class="lv hi r d2"><i>La palanca</i><h4>Que el despachante recomiende DUX GT.</h4><p>Un programa de recomendación con beneficio para el despachante y para su cliente. La mecánica se diseña en la estrategia y se valida con 3 despachantes antes de lanzarla.</p></div>
-    </div>
   </div>
 </section>
 
@@ -937,31 +897,6 @@ section{position:relative;padding:120px 40px;overflow:hidden}
       </div>
     </div>
     <p class="src r">Tapas de brochures y colores: ilustración del criterio, tomados de la gama azul y turquesa que hoy usa Mymtec. La paleta final sale del trabajo de actualización del KV.</p>
-  </div>
-</section>
-
-<!-- 10 CONTENIDO Y EVENTOS -->
-<section id="contenido" data-label="Contenido y eventos">
-  <div class="ct-hero">
-    <img src="img/rodaje-camara.jpg" alt="Equipo de Popcorn en un rodaje">
-    <div class="wrap">
-      <div class="eyebrow r">Contenido y eventos</div>
-      <h2 class="t-xl r d1" style="max-width:900px"><span class="reg">Donde mejor les va</span> <span class="hl">es en los eventos.</span> <span class="it">Ahí empezamos.</span></h2>
-      <p class="lead r d2" style="margin-top:20px">Las publicaciones de eventos rinden cuatro veces más que las de producto, y en el último encuentro de despachantes salieron consultas nuevas. Proponemos llevar esa lógica a todo: personas reales, clientes que cuentan cómo trabajan y una agenda propia del sector.</p>
-      <div class="ct-caps r d3"><span class="cap a">LinkedIn primero</span><span class="cap v">Casos de clientes</span><span class="cap w">Eventos del sector</span></div>
-    </div>
-  </div>
-  <div class="ct-body">
-    <div class="wrap">
-      <div class="cgrid">
-        <div class="cc r"><i>Redes</i><h4>LinkedIn como canal principal</h4><p>Es donde se informan los que deciden la compra de un sistema. Instagram queda para equipo, cultura y eventos.</p><ul><li>Una línea editorial por módulo</li><li>Un vocero de la empresa con voz propia</li><li>Cada pieza con un destino: una página o una demo</li></ul></div>
-        <div class="cc r d1"><i>Prueba social</i><h4>Un caso de cliente por mes</h4><p>Lo que planteaste: mostrar a los clientes fuertes. Empezamos por los que den permiso y por el perfil que más cuesta vender.</p><ul><li>Problema, cómo lo resolvieron y resultado</li><li>Testimonios grabados en los eventos</li><li>Logos en el sitio, con autorización</li></ul></div>
-        <div class="cc r d2"><i>Eventos</i><h4>Antes, durante y después</h4><p>Para el evento de forwarders que viene y para la agenda 2027. Las libretas que pensaste entran acá, con un QR que lleva a FUX.</p><ul><li>Kit: stand, flyers por módulo y merchandising</li><li>Cobertura en el momento</li><li>Seguimiento de cada contacto que se acercó</li></ul></div>
-        <div class="cc r"><i>Newsletter</i><h4>Volver a enviarlo, con un objetivo</h4><p>Hoy lo arma atención al cliente cuando puede. Proponemos un envío mensual con una sección por perfil.</p><ul><li>Novedades del sistema y de la normativa</li><li>Un caso y una invitación a demo</li></ul></div>
-        <div class="cc r d1"><i>Notas</i><h4>Qué cambió en ARCA y en el SIM</h4><p>El tema que más mueve el cambio de sistema y que ningún proveedor explica. Alimenta el sitio, LinkedIn y el newsletter.</p><ul><li>Dos notas por mes, validadas por el equipo de Mymtec</li></ul></div>
-        <div class="cc r d2"><i>Fuera de lo digital</i><h4>Recomendación entre despachantes</h4><p>La idea de fidelización que conversamos con Demián: que el despachante que ya usa DUX gane algo cuando su cliente se suma a DUX GT.</p><ul><li>Mecánica y beneficios en la estrategia</li><li>Prueba con 3 despachantes antes de lanzar</li></ul></div>
-      </div>
-    </div>
   </div>
 </section>
 
