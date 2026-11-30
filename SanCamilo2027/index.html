@@ -536,6 +536,9 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 .gal-split.b{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
 .gal-split .gal-txt h3{margin-top:0!important}
 .gal-split .gallery.g2b{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gallery.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gal-split.g4s{grid-template-columns:minmax(0,.55fr) minmax(0,2fr)}
+.gal-split.b{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
 .gal-split .heads{grid-template-columns:minmax(0,1fr)}
 .gal-split.b > div > h3{margin-top:0!important}
 .mock figure img{max-height:540px;width:auto;margin:0 auto;border-radius:18px}
@@ -572,7 +575,8 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 @media (max-width:1099px){.steps.s4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.steps.s4{grid-template-columns:minmax(0,1fr)}}@media (max-width:1099px){
   .topbar .tag{display:none}
-  .gal-split,.gal-split.b{grid-template-columns:minmax(0,1fr)}
+  .gal-split,.gal-split.b,.gal-split.g4s{grid-template-columns:minmax(0,1fr)}
+  .gallery.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mock figure img{max-height:none;width:100%}
 }
 @media (max-width:600px){
@@ -594,7 +598,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 <nav class="toc" id="toc" aria-label="Índice"><button class="btn close">Cerrar</button><div class="in"><div class="eyebrow">Índice</div><ol></ol></div></nav>
 
 <main class="deck" id="deck">
-<section class="slide s-violet hero opener" id="inicio" data-n="1" data-sec="" data-label="Inicio" aria-roledescription="slide" aria-label="1 de 67">
+<section class="slide s-violet hero opener" id="inicio" data-n="1" data-sec="" data-label="Inicio" aria-roledescription="slide" aria-label="1 de 68">
   <div class="curve" aria-hidden="true"></div><div class="fit">
   <div class="wrap split">
     <div>
@@ -612,7 +616,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " id="resumen" data-n="2" data-sec="" data-label="La estrategia en una página" aria-roledescription="slide" aria-label="2 de 67">
+<section class="slide s-paper " id="resumen" data-n="2" data-sec="" data-label="La estrategia en una página" aria-roledescription="slide" aria-label="2 de 68">
 <div class="fit">
     <div class="head">
       <div class="eyebrow">La estrategia en una página</div>
@@ -631,7 +635,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="3" data-sec="" data-label="" aria-roledescription="slide" aria-label="3 de 67">
+<section class="slide s-paper " data-n="3" data-sec="" data-label="" aria-roledescription="slide" aria-label="3 de 68">
 <div class="fit">
 <div class="eyebrow">La estrategia en una página</div>
 <div class="summary">
@@ -659,7 +663,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet opener" id="encontramos" data-n="4" data-sec="1 · Qué encontramos" data-label="1 · Qué encontramos" aria-roledescription="slide" aria-label="4 de 67">
+<section class="slide s-violet opener" id="encontramos" data-n="4" data-sec="1 · Qué encontramos" data-label="1 · Qué encontramos" aria-roledescription="slide" aria-label="4 de 68">
 <div class="ghost" aria-hidden="true">Diagnóstico</div><div class="fit">
     <div class="head">
       <div class="eyebrow">1 · Qué encontramos</div>
@@ -670,7 +674,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="5" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="5 de 67">
+<section class="slide s-violet " data-n="5" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="5 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="sub"><h3 class="h3">Lo que la gente opina en Google</h3></div>
@@ -698,15 +702,15 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="6" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="6 de 67">
+<section class="slide s-violet " data-n="6" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="6 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
 <div class="sub"><h3 class="h3">Lo que la gente opina en Google</h3></div>
-<div class="grid g2"><div class="card"><div class="stat"><span class="n">97 <small>de cada 100</small></span></div><p class="body" style="margin-top:14px">San Camilo responde 97 de cada 100 opiniones, en 0 a 3 días<span class="fn"><a href="#f1">1</a></span>. Algunas opiniones críticas recientes sobre temas sensibles todavía no tienen respuesta.</p></div><div class="card"><div class="k">Ángel Gallardo 899 · Mahatma Gandhi 572</div><p class="body">La clínica tiene dos fichas en Google para la misma manzana: Ángel Gallardo 899 y Mahatma Gandhi 572, a dos minutos a pie. La de Mahatma Gandhi 572 figura como Consultorios Externos y tiene 4,6 sobre 109 opiniones, pero todavía no está reclamada desde la cuenta de la clínica: no tiene teléfono, horario ni web<span class="fn"><a href="#f1">1</a></span>.</p></div></div>
+<div class="grid g2"><div class="card"><div class="stat"><span class="n">2 <small>fichas</small></span></div><p class="body" style="margin-top:14px">La clínica tiene dos fichas en Google para la misma manzana: Ángel Gallardo 899 y Mahatma Gandhi 572, a dos minutos a pie.</p></div><div class="card"><div class="k">Mahatma Gandhi 572</div><p class="body">Figura como Consultorios Externos y tiene 4,6 sobre 109 opiniones, pero todavía no está reclamada desde la cuenta de la clínica: no tiene teléfono, horario ni web<span class="fn"><a href="#f1">1</a></span>.</p></div></div>
 </div>
 </section>
 
-<section class="slide s-violet " data-n="7" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="7 de 67">
+<section class="slide s-violet " data-n="7" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="7 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="sub"><h3 class="h3">Lo que pasa cuando alguien busca en Google</h3></div>
@@ -729,7 +733,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="8" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="8 de 67">
+<section class="slide s-violet " data-n="8" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="8 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
 <div class="sub"><h3 class="h3">Lo que pasa cuando alguien busca en Google</h3></div>
@@ -753,7 +757,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="9" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="9 de 67">
+<section class="slide s-violet " data-n="9" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="9 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="sub"><h3 class="h3">Cómo se presenta cada institución</h3></div>
@@ -769,7 +773,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet statement" data-n="10" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="10 de 67">
+<section class="slide s-violet statement" data-n="10" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="10 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="card" style="margin-top:22px;border-color:var(--aqua-line)">
@@ -779,7 +783,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="11" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="11 de 67">
+<section class="slide s-violet " data-n="11" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="11 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="sub"><h3 class="h3">Quién responde a la publicidad</h3></div>
@@ -816,7 +820,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="12" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="12 de 67">
+<section class="slide s-violet " data-n="12" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="12 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
         <div class="sub"><h3 class="h3">Lo que pasa con la publicidad digital</h3></div>
@@ -845,7 +849,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="13" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="13 de 67">
+<section class="slide s-violet " data-n="13" data-sec="1 · Qué encontramos" data-label="" aria-roledescription="slide" aria-label="13 de 68">
 <div class="fit">
 <div class="eyebrow">1 · Qué encontramos</div>
 <div class="sub"><h3 class="h3">Lo que pasa con la publicidad digital</h3></div>
@@ -867,7 +871,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-dark opener" data-n="14" data-sec="1 · Qué encontramos" data-label="La conclusión" aria-roledescription="slide" aria-label="14 de 67">
+<section class="slide s-dark opener" data-n="14" data-sec="1 · Qué encontramos" data-label="La conclusión" aria-roledescription="slide" aria-label="14 de 68">
 <div class="fit">
   <div class="wrap" style="max-width:980px">
     <div class="eyebrow">La conclusión</div>
@@ -877,7 +881,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper opener" id="mejoras" data-n="15" data-sec="2 · Mejorar resultados" data-label="2 · Mejorar resultados" aria-roledescription="slide" aria-label="15 de 67">
+<section class="slide s-paper opener" id="mejoras" data-n="15" data-sec="2 · Mejorar resultados" data-label="2 · Mejorar resultados" aria-roledescription="slide" aria-label="15 de 68">
 <div class="ghost" aria-hidden="true">Mejoras</div><div class="fit">
     <div class="head">
       <div class="eyebrow">2 · Propuesta para mejorar resultados</div>
@@ -887,7 +891,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="16" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="16 de 67">
+<section class="slide s-paper " data-n="16" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="16 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
         <div class="sub"><h3 class="h3">Respuesta a opiniones críticas</h3></div>
@@ -905,7 +909,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="17" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="17 de 67">
+<section class="slide s-paper " data-n="17" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="17 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
 <div class="sub"><h3 class="h3">Respuesta a opiniones críticas</h3></div>
@@ -919,7 +923,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="18" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="18 de 67">
+<section class="slide s-paper " data-n="18" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="18 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
         <div class="sub"><h3 class="h3">Fichas de Google</h3></div>
@@ -942,7 +946,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="19" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="19 de 67">
+<section class="slide s-paper " data-n="19" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="19 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
         <div class="sub"><h3 class="h3">Un criterio único de contacto</h3></div>
@@ -955,7 +959,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="20" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="20 de 67">
+<section class="slide s-paper " data-n="20" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="20 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
 <div class="sub"><h3 class="h3">Un criterio único de contacto</h3></div>
@@ -967,11 +971,11 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
           <div class="row"><span class="nm">Endoscopía</span><span class="now">Otro WhatsApp, mail o en Informes</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">WhatsApp de turnos</span></div>
           <div class="row"><span class="nm">Radiología simple</span><span class="now">Sin turno; teléfono propio para consultas</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">Sin turno; consultas por el WhatsApp de turnos</span></div>
           <div class="row"><span class="nm">Donación de sangre</span><span class="now">Teléfono o mail propios</span><span class="arr"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="new">WhatsApp de turnos o teléfono</span></div>        </div>
-        <p class="muted small" style="margin-top:14px"><b>Cómo se mide:</b> consultas por canal cada mes. Si el criterio funciona, crecen el turno online y el WhatsApp, y baja la carga del 0810.</p>
+        <p class="muted small" style="margin-top:14px"><b>Cómo se mide:</b> consultas por canal y tiempo de primera respuesta del WhatsApp de turnos, cada mes. Si el criterio funciona, crecen el turno online y el WhatsApp, y baja la carga del 0810 sin que crezca la espera en el WhatsApp.</p>
 </div>
 </section>
 
-<section class="slide s-paper " data-n="21" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="21 de 67">
+<section class="slide s-paper " data-n="21" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="21 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
         <div class="sub"><h3 class="h3">Espera telefónica del 0810</h3></div>
@@ -985,7 +989,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="22" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="22 de 67">
+<section class="slide s-paper " data-n="22" data-sec="2 · Mejorar resultados" data-label="" aria-roledescription="slide" aria-label="22 de 68">
 <div class="fit">
 <div class="eyebrow">2 · Mejorar resultados</div>
       <div class="split" style="align-items:center">
@@ -1002,7 +1006,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet opener" id="publicidad" data-n="23" data-sec="3 · Publicidad digital" data-label="3 · Publicidad digital" aria-roledescription="slide" aria-label="23 de 67">
+<section class="slide s-violet opener" id="publicidad" data-n="23" data-sec="3 · Publicidad digital" data-label="3 · Publicidad digital" aria-roledescription="slide" aria-label="23 de 68">
 <div class="ghost" aria-hidden="true">Publicidad</div><div class="fit">
     <div class="head">
       <div class="eyebrow">3 · Publicidad digital (Google y Meta)</div>
@@ -1012,7 +1016,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="24" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="24 de 67">
+<section class="slide s-violet " data-n="24" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="24 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
       <div class="split">
@@ -1032,7 +1036,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="25" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="25 de 67">
+<section class="slide s-violet " data-n="25" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="25 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
         <div class="sub"><h3 class="h3">Prioridades por servicio</h3></div>
@@ -1046,7 +1050,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet statement" data-n="26" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="26 de 67">
+<section class="slide s-violet statement" data-n="26" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="26 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
       <div class="card" style="border-color:var(--aqua-line)">
@@ -1056,7 +1060,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="27" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="27 de 67">
+<section class="slide s-violet " data-n="27" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="27 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
         <div class="sub"><h3 class="h3">Cómo proponemos organizar las campañas</h3></div>
@@ -1085,7 +1089,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="28" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="28 de 67">
+<section class="slide s-violet " data-n="28" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="28 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
 <div class="sub"><h3 class="h3">Cómo proponemos organizar las campañas</h3></div>
@@ -1110,7 +1114,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="29" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="29 de 67">
+<section class="slide s-violet " data-n="29" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="29 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
         <div class="sub"><h3 class="h3">Cómo vamos a medir</h3></div>
@@ -1127,7 +1131,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="30" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="30 de 67">
+<section class="slide s-violet " data-n="30" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="30 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
         <div class="sub"><h3 class="h3">Lo que necesitamos de la clínica</h3></div>
@@ -1144,7 +1148,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="31" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="31 de 67">
+<section class="slide s-violet " data-n="31" data-sec="3 · Publicidad digital" data-label="" aria-roledescription="slide" aria-label="31 de 68">
 <div class="fit">
 <div class="eyebrow">3 · Publicidad digital</div>
         <div class="sub"><h3 class="h3">Inversión</h3></div>
@@ -1186,7 +1190,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper opener" id="imagen" data-n="32" data-sec="4 · Cómo se ve San Camilo" data-label="4 · Cómo se ve San Camilo" aria-roledescription="slide" aria-label="32 de 67">
+<section class="slide s-paper opener" id="imagen" data-n="32" data-sec="4 · Cómo se ve San Camilo" data-label="4 · Cómo se ve San Camilo" aria-roledescription="slide" aria-label="32 de 68">
 <div class="fit">
     <div class="head">
       <div class="eyebrow">4 · Cómo queremos que se vea San Camilo</div>
@@ -1204,7 +1208,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="33" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="33 de 67">
+<section class="slide s-paper " data-n="33" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="33 de 68">
 <div class="fit">
 <div class="eyebrow">4 · Cómo se ve San Camilo</div>
     <div class="grid g2" style="margin-top:24px;gap:clamp(24px,4vw,48px)">
@@ -1223,7 +1227,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="34" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="34 de 67">
+<section class="slide s-paper " data-n="34" data-sec="4 · Cómo se ve San Camilo" data-label="" aria-roledescription="slide" aria-label="34 de 68">
 <div class="fit">
 <div class="eyebrow">4 · Cómo se ve San Camilo</div>
     <div class="minor" style="margin-top:24px">
@@ -1234,7 +1238,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet opener" id="comunicacion" data-n="35" data-sec="5 · Propuesta de comunicación" data-label="5 · Propuesta de comunicación" aria-roledescription="slide" aria-label="35 de 67">
+<section class="slide s-violet opener" id="comunicacion" data-n="35" data-sec="5 · Propuesta de comunicación" data-label="5 · Propuesta de comunicación" aria-roledescription="slide" aria-label="35 de 68">
 <div class="ghost" aria-hidden="true">Una idea</div><div class="fit">
     <div class="head">
       <div class="eyebrow">5 · Propuesta de comunicación</div>
@@ -1249,7 +1253,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="36" data-sec="5 · Propuesta de comunicación" data-label="Propuesta A" aria-roledescription="slide" aria-label="36 de 67">
+<section class="slide s-violet " data-n="36" data-sec="5 · Propuesta de comunicación" data-label="Propuesta A" aria-roledescription="slide" aria-label="36 de 68">
 <div class="fit">
 <article class="prop a">
       <div class="prop-head">
@@ -1273,7 +1277,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="37" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="37 de 67">
+<section class="slide s-violet " data-n="37" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="37 de 68">
 <div class="fit">
 <article class="prop a">
 <div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
@@ -1288,11 +1292,11 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="38" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="38 de 67">
+<section class="slide s-violet " data-n="38" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="38 de 68">
 <div class="fit">
 <article class="prop a">
 <div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
-<div class="gal-split"><div class="gal-txt">
+<div class="gal-split g4s"><div class="gal-txt">
       <h3 class="h4" style="margin:36px 0 14px;color:var(--violeta)">Cómo se vería</h3>
       <p class="cap">Bocetos con fotos reales del equipo y el sistema visual de la clínica. Las fotos finales salen de la jornada audiovisual.</p>
       <div class="secondary">
@@ -1300,16 +1304,16 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
         <p>La identidad se mantiene: logo, azul corporativo, Noto Sans y fotos reales de la clínica. Proponemos usar <b>fotos donde se vean gestos de cuidado y las manos del equipo,</b> con una frase destacada en celeste, y la misma firma en todas las piezas: «Más de 65 años al servicio de la vida».</p>
       </div>
 </div><div>
-      <div class="gallery g3">
+      <div class="gallery g4">
         <figure><img src="img/A1_cardiologia.jpg" alt="Boceto A, cardiología: «Te escuchamos el corazón. Con el corazón.»" width="1080" height="1350" loading="lazy"></figure>
         <figure><img src="img/A2_guardia.jpg" alt="Boceto A, guardia: «De día o de noche, hay manos que te reciben.»" width="1080" height="1350" loading="lazy"></figure>
-        <figure><img src="img/A3_consultorios.jpg" alt="Boceto A, consultorios: «Manos que te explican antes de empezar.»" width="1080" height="1350" loading="lazy"></figure>
+        <figure><img src="img/A3_consultorios.jpg" alt="Boceto A, consultorios: «Manos que te explican antes de empezar.»" width="1080" height="1350" loading="lazy"></figure><figure><img src="img/A4_donacion.jpg" alt="Boceto A, donaciones: «Más corazón en las manos. También en las tuyas.»" width="1080" height="1350" loading="lazy"></figure>
       </div>
 </div></div></article>
 </div>
 </section>
 
-<section class="slide s-violet " data-n="39" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="39 de 67">
+<section class="slide s-violet " data-n="39" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="39 de 68">
 <div class="fit">
 <article class="prop a">
 <div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
@@ -1338,7 +1342,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="40" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="40 de 67">
+<section class="slide s-violet " data-n="40" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="40 de 68">
 <div class="fit">
 <article class="prop a">
 <div class="prop-head mini"><span class="lab">Propuesta A · «Más corazón en las manos»</span><span class="pill vio">Recomendada</span></div>
@@ -1364,7 +1368,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="41" data-sec="5 · Propuesta de comunicación" data-label="Propuesta B" aria-roledescription="slide" aria-label="41 de 67">
+<section class="slide s-violet " data-n="41" data-sec="5 · Propuesta de comunicación" data-label="Propuesta B" aria-roledescription="slide" aria-label="41 de 68">
 <div class="fit">
 <article class="prop b">
       <div class="prop-head"><span class="lab">Propuesta B</span></div>
@@ -1385,7 +1389,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="42" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="42 de 67">
+<section class="slide s-violet " data-n="42" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="42 de 68">
 <div class="fit">
 <article class="prop b">
 <div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
@@ -1401,15 +1405,15 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="43" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="43 de 67">
+<section class="slide s-violet " data-n="43" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="43 de 68">
 <div class="fit">
 <article class="prop b">
 <div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
 <div class="gal-split b"><div>
       <h3 class="h4" style="margin:36px 0 14px;color:var(--aqua)">Cómo se vería</h3>
-      <div class="gallery g2b">
+      <div class="gallery g3">
         <figure><img src="img/B1_institucional.jpg" alt="Boceto B, institucional: «Desde 1961, lo que necesitás para cuidarte.»" width="1080" height="1350" loading="lazy"></figure>
-        <figure><img src="img/B2_diagnostico.jpg" alt="Boceto B, diagnóstico: «La orden, el estudio y quien lo lee.»" width="1080" height="1350" loading="lazy"></figure>
+        <figure><img src="img/B2_diagnostico.jpg" alt="Boceto B, diagnóstico: «La orden, el estudio y quien lo lee.»" width="1080" height="1350" loading="lazy"></figure><figure><img src="img/B3_donacion.jpg" alt="Boceto B, donaciones: «Tu aporte. Quirófanos nuevos. Quienes te operan. Todo, en San Camilo.»" width="1080" height="1350" loading="lazy"></figure>
       </div>
       <p class="cap">Bocetos con fotos reales de la clínica y su sistema visual.</p>
 </div><div>
@@ -1423,7 +1427,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " data-n="44" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="44 de 67">
+<section class="slide s-violet " data-n="44" data-sec="5 · Propuesta de comunicación" data-label="" aria-roledescription="slide" aria-label="44 de 68">
 <div class="fit">
 <article class="prop b">
 <div class="prop-head mini"><span class="lab">Propuesta B · «Todo, en San Camilo.»</span></div>
@@ -1448,7 +1452,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-dark opener" id="jornada" data-n="45" data-sec="6 · La jornada audiovisual" data-label="6 · La jornada audiovisual" aria-roledescription="slide" aria-label="45 de 67">
+<section class="slide s-dark opener" id="jornada" data-n="45" data-sec="6 · La jornada audiovisual" data-label="6 · La jornada audiovisual" aria-roledescription="slide" aria-label="45 de 68">
 <div class="fit">
     <div class="head">
       <div class="eyebrow">6 · La jornada audiovisual</div>
@@ -1458,7 +1462,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-dark " data-n="46" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="46 de 67">
+<section class="slide s-dark " data-n="46" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="46 de 68">
 <div class="fit">
 <div class="eyebrow">6 · La jornada audiovisual</div>
     <div class="split" style="align-items:stretch">
@@ -1472,7 +1476,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-dark " data-n="47" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="47 de 67">
+<section class="slide s-dark " data-n="47" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="47 de 68">
 <div class="fit">
 <div class="eyebrow">6 · La jornada audiovisual</div>
     <div class="card" style="margin-top:24px"><div class="k">Qué cuenta</div><p class="body">El manifiesto de la propuesta elegida (sección 5), de 30 a 45 segundos, filmado en la clínica con su propio equipo.</p></div>
@@ -1489,7 +1493,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-dark " data-n="48" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="48 de 67">
+<section class="slide s-dark " data-n="48" data-sec="6 · La jornada audiovisual" data-label="" aria-roledescription="slide" aria-label="48 de 68">
 <div class="fit">
 <div class="eyebrow">6 · La jornada audiovisual</div>
     <div class="card" style="margin-top:24px"><div class="k">Dónde se amplifica</div>
@@ -1511,7 +1515,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper opener" id="web" data-n="49" data-sec="7 · La nueva web" data-label="7 · La nueva web" aria-roledescription="slide" aria-label="49 de 67">
+<section class="slide s-paper opener" id="web" data-n="49" data-sec="7 · La nueva web" data-label="7 · La nueva web" aria-roledescription="slide" aria-label="49 de 68">
 <div class="ghost" aria-hidden="true">Web</div><div class="fit">
 <div class="split web-open" style="align-items:center">
     <div class="head">
@@ -1530,7 +1534,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="50" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="50 de 67">
+<section class="slide s-paper " data-n="50" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="50 de 68">
 <div class="fit">
 <div class="eyebrow">7 · La nueva web</div>
     <div class="split" style="margin-top:24px">
@@ -1552,7 +1556,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="51" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="51 de 67">
+<section class="slide s-paper " data-n="51" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="51 de 68">
 <div class="fit">
 <div class="eyebrow">7 · La nueva web</div>
     <div class="stack" style="margin-top:24px">
@@ -1578,7 +1582,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " data-n="52" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="52 de 67">
+<section class="slide s-paper " data-n="52" data-sec="7 · La nueva web" data-label="" aria-roledescription="slide" aria-label="52 de 68">
 <div class="fit">
 <div class="eyebrow">7 · La nueva web</div>
     <h3 class="h3" style="margin:24px 0 10px">Páginas para lo que queremos potenciar</h3>
@@ -1589,11 +1593,11 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
       <div class="card lift"><div class="k">Chequeos</div><p class="h4" style="margin-bottom:8px">Integral, de la mujer y urológico</p><p class="body small">Qué incluye cada uno, cuánto dura y cómo se pide.</p></div>
       <div class="card lift"><div class="k">Prácticas cardiológicas</div><p class="h4" style="margin-bottom:8px">Una página por práctica</p><p class="body small">Ecodoppler, holter, ergometría y ecocardiograma; qué es, cómo se prepara, cuánto dura y cómo sacar turno. Son las palabras exactas que la gente busca.</p></div>
     </div>
-    <p class="body" style="margin-top:22px">Cada página cierra con preguntas frecuentes: cómo me preparo, qué coberturas aceptan, cuándo tengo el resultado. Esas respuestas son las que Google toma para sus resúmenes con inteligencia artificial, que hoy ya nombran a San Camilo para «guardia 24 horas Villa Crespo» y «chequeo médico completo CABA»<span class="fn"><a href="#f3">3</a></span>. Además, cada página repite los datos de contacto (WhatsApp, teléfono y dirección): quien llega desde Google o desde un anuncio los tiene a mano sin buscarlos, y pide el turno con un paso menos.</p>
+    <p class="body" style="margin-top:22px">Cada página cierra con preguntas frecuentes: cómo me preparo, qué coberturas aceptan, cuándo tengo el resultado. El título principal de cada página (H1) es el nombre del servicio, tal como la gente lo busca, y cada pregunta frecuente va como subtítulo (H2). Esas respuestas son las que Google toma para sus resúmenes con inteligencia artificial, que hoy ya nombran a San Camilo para «guardia 24 horas Villa Crespo» y «chequeo médico completo CABA»<span class="fn"><a href="#f3">3</a></span>. Además, cada página repite los datos de contacto (WhatsApp, teléfono y dirección): quien llega desde Google o desde un anuncio los tiene a mano sin buscarlos, y pide el turno con un paso menos.</p>
 </div>
 </section>
 
-<section class="slide s-deep opener" id="oportunidades" data-n="53" data-sec="8 · Oportunidades adicionales" data-label="8 · Oportunidades adicionales" aria-roledescription="slide" aria-label="53 de 67">
+<section class="slide s-deep opener" id="oportunidades" data-n="53" data-sec="8 · Oportunidades adicionales" data-label="8 · Oportunidades adicionales" aria-roledescription="slide" aria-label="53 de 68">
 <div class="ghost" aria-hidden="true">Oportunidades</div><div class="fit">
     <div class="head">
       <div class="eyebrow">8 · Oportunidades adicionales</div>
@@ -1609,13 +1613,13 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " id="op-pantallas" data-n="54" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="54 de 67">
+<section class="slide s-deep " id="op-pantallas" data-n="54" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="54 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
         <div class="grid g3" style="margin-bottom:22px">
           <div class="card"><div class="k">Objetivo</div><p class="body small">Que el tiempo de espera informe, ordene y muestre los servicios con turnos, y que en la guardia baje la frustración de no saber cómo funciona la atención.</p></div>
-          <div class="card"><div class="k">Cómo</div><p class="body small">Musux instala las pantallas, y Popcorn arma el sistema de contenidos, diseña las piezas y las actualiza. Ubicaciones sugeridas: guardia, consultorios externos, laboratorio y diagnóstico por imágenes.</p></div>
+          <div class="card"><div class="k">Cómo</div><p class="body small">Con un sistema de contenidos actualizados cada mes. Ubicaciones sugeridas: guardia, consultorios externos, laboratorio y diagnóstico por imágenes.</p></div>
           <div class="card"><div class="k">El sistema</div><p class="body small">Series temáticas según el objetivo, con un mismo diseño, que rotan en un ciclo de unos 15 minutos.</p></div>
         </div>
         <div class="grid g2" style="margin-top:22px">
@@ -1625,7 +1629,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="55" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="55 de 67">
+<section class="slide s-deep " data-n="55" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="55 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
@@ -1641,7 +1645,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="56" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="56 de 67">
+<section class="slide s-deep " data-n="56" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="56 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
@@ -1651,7 +1655,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="57" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="57 de 67">
+<section class="slide s-deep " data-n="57" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="57 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">1</span><h3 class="h3">Pantallas en las salas de espera</h3></div>
@@ -1666,7 +1670,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " id="op-opiniones" data-n="58" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="58 de 67">
+<section class="slide s-deep " id="op-opiniones" data-n="58" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="58 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">2</span><h3 class="h3">Más opiniones en Google y encuesta de satisfacción</h3></div>
@@ -1681,7 +1685,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="59" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="59 de 67">
+<section class="slide s-deep " data-n="59" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="59 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">2</span><h3 class="h3">Más opiniones en Google y encuesta de satisfacción</h3></div>
@@ -1693,7 +1697,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
               <li>El mismo QR en las pantallas de las salas de espera.</li>
               <li>Un mensaje de WhatsApp o un mail al día siguiente de la atención, con la encuesta.</li>
             </ul>
-            <p class="body small">Al terminar, la encuesta invita a todos a dejar su opinión en Google, porque Google pide que la invitación llegue a todos los pacientes por igual. A quienes califican con 6 o menos, además, los contacta Atención al Paciente dentro de las 72 horas: muchas veces el problema se resuelve antes de convertirse en una opinión pública.</p>
+            <p class="body small">Al terminar, la encuesta invita a dejar su opinión en Google a quienes se atendieron en San Camilo tres veces o más, porque son los que mejor conocen la clínica. El criterio es la cantidad de visitas y es independiente del puntaje, porque Google exige que la invitación sea la misma sin importar lo que cada paciente opinó. A quienes califican con 6 o menos, además, los contacta Atención al Paciente dentro de las 72 horas: muchas veces el problema se resuelve antes de convertirse en una opinión pública.</p>
             <p class="body small"><b>Respuesta:</b> todas las opiniones se responden con el protocolo de la sección 2.</p>
             <p class="body small"><b>Cómo se mide:</b> opiniones nuevas por mes en cada ficha, calificación de las últimas 50 (meta: 3,9 o más en junio de 2027) y puntaje promedio de la encuesta, por servicio.</p>
           </div>
@@ -1712,7 +1716,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " id="op-financiadores" data-n="60" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="60 de 67">
+<section class="slide s-deep " id="op-financiadores" data-n="60" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="60 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">3</span><h3 class="h3">Prepagas y financiadores</h3></div>
@@ -1730,22 +1734,31 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="61" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="61 de 67">
+<section class="slide s-deep " data-n="61" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="61 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">3</span><h3 class="h3">Prepagas y financiadores</h3></div>
         <div class="grid g3">
           <div class="card lift"><div class="k">Todo el año</div><p class="h4" style="margin-bottom:8px">El contenido del Encuentro</p><p class="body small">Cortes de un minuto de cada panel para LinkedIn y YouTube, y un resumen con las conclusiones para quienes participaron.</p></div>
-          <div class="card lift"><div class="k">Trimestral</div><p class="h4" style="margin-bottom:8px">Un boletín para financiadores</p><p class="body small">Capacidad nueva (camas, quirófanos, laboratorio con resultados en 24 horas, hemodinamia), servicios con turnos y novedades del equipo médico. Va por mail a los contactos de cada financiador y se publica en LinkedIn, donde la clínica tiene 62,4 mil seguidores.</p></div>
+          <div class="card lift"><div class="k">Trimestral</div><p class="h4" style="margin-bottom:8px">Retomar el boletín para financiadores</p><p class="body small">Capacidad nueva (camas, quirófanos, laboratorio con resultados en 24 horas, hemodinamia), servicios con turnos y novedades del equipo médico. Va por mail a los contactos de cada financiador y se publica en LinkedIn, donde la clínica tiene 62,4 mil seguidores.</p></div>
           <div class="card lift"><div class="k">Con uno o dos financiadores</div><p class="h4" style="margin-bottom:8px">Publicidad cruzada</p><p class="body small">Con los que más pacientes derivan, una acción conjunta de prevención, por ejemplo un chequeo con cupo. El financiador la comunica a sus afiliados de la zona y San Camilo pone la capacidad y la campaña. Para el afiliado: <b>«Tu chequeo, con tu prepaga, en San Camilo»</b>.</p></div>
-          <div class="card lift"><div class="k">A mitad de año</div><p class="h4" style="margin-bottom:8px">El III Encuentro, con fecha anticipada</p><p class="body small">Fecha y temario publicados a mitad de año, y convocatoria con publicidad en LinkedIn para los cargos de prestaciones y auditoría médica de prepagas y obras sociales.</p></div>
-          <div class="card lift"><div class="k">Fin de año</div><p class="h4" style="margin-bottom:8px">Tarjeta y regalos</p><p class="body small">La tarjeta y los regalos a financiadores cierran el año con el mismo mensaje.</p></div>
-          <div class="card" style="border-color:var(--aqua-line)"><div class="k">Cómo se mide</div><p class="body small">Pacientes por financiador por mes, asistentes al III Encuentro y aperturas del boletín.</p></div>
-        </div>
+</div>
 </div>
 </section>
 
-<section class="slide s-deep " id="op-marca" data-n="62" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="62 de 67">
+<section class="slide s-deep " data-n="62" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="62 de 68">
+<div class="fit">
+<div class="eyebrow">8 · Oportunidades adicionales</div>
+        <div class="opp-h"><span class="n">3</span><h3 class="h3">Prepagas y financiadores</h3></div>
+        <div class="grid g3">
+          <div class="card lift"><div class="k">A mitad de año</div><p class="h4" style="margin-bottom:8px">El III Encuentro, con fecha anticipada</p><p class="body small">Fecha y temario publicados a mitad de año, y convocatoria con publicidad en LinkedIn para los cargos de prestaciones y auditoría médica de prepagas y obras sociales.</p></div>
+          <div class="card lift"><div class="k">Fin de año</div><p class="h4" style="margin-bottom:8px">Tarjeta y regalos</p><p class="body small">La tarjeta y los regalos a financiadores cierran el año con el mismo mensaje.</p></div><div class="card lift"><div class="k">Desarrollo de fondos</div><p class="h4" style="margin-bottom:8px">Empresas que donan</p><p class="body small">Una invitación a las empresas de la zona y a los proveedores para acompañar la renovación de los quirófanos: una carpeta breve con el proyecto, los informes de transparencia y el beneficio impositivo; su nombre entre las empresas que acompañan, en la web y en el Encuentro; y un informe anual de en qué se usó cada aporte. Se difunde por LinkedIn.</p></div>
+          <div class="card" style="border-color:var(--aqua-line);grid-column:1/-1"><div class="k">Cómo se mide</div><p class="body small">Pacientes por financiador por mes, asistentes al III Encuentro, aperturas del boletín y empresas que donan.</p></div>
+</div>
+</div>
+</section>
+
+<section class="slide s-deep " id="op-marca" data-n="63" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="63 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">4</span><h3 class="h3">Marca personal del equipo médico</h3></div>
@@ -1756,7 +1769,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " data-n="63" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="63 de 67">
+<section class="slide s-deep " data-n="64" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="64 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">4</span><h3 class="h3">Marca personal del equipo médico</h3></div>
@@ -1789,7 +1802,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-deep " id="op-newsletter" data-n="64" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="64 de 67">
+<section class="slide s-deep " id="op-newsletter" data-n="65" data-sec="8 · Oportunidades adicionales" data-label="" aria-roledescription="slide" aria-label="65 de 68">
 <div class="fit">
 <div class="eyebrow">8 · Oportunidades adicionales</div>
         <div class="opp-h"><span class="n">5</span><h3 class="h3">Newsletter: envíos automáticos</h3></div>
@@ -1803,7 +1816,7 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-paper " id="anio" data-n="65" data-sec="9 · El año en una mirada" data-label="9 · El año en una mirada" aria-roledescription="slide" aria-label="65 de 67">
+<section class="slide s-paper " id="anio" data-n="66" data-sec="9 · El año en una mirada" data-label="9 · El año en una mirada" aria-roledescription="slide" aria-label="66 de 68">
 <div class="fit">
     <div class="head">
       <div class="eyebrow">9 · El año en una mirada</div>
@@ -1822,23 +1835,23 @@ body{overscroll-behavior:none;background:var(--violeta-950)}
 </div>
 </section>
 
-<section class="slide s-violet " id="decisiones" data-n="66" data-sec="10 · Lo que necesitamos que decidan" data-label="10 · Lo que necesitamos que decidan" aria-roledescription="slide" aria-label="66 de 67">
+<section class="slide s-violet " id="decisiones" data-n="67" data-sec="10 · Lo que necesitamos que decidan" data-label="10 · Lo que necesitamos que decidan" aria-roledescription="slide" aria-label="67 de 68">
 <div class="ghost" aria-hidden="true">Decidir</div><div class="fit">
     <div class="head">
       <div class="eyebrow">10 · Lo que necesitamos que decidan</div>
-      <h2 class="h2">Cinco decisiones para <span class="hl">arrancar en enero</span></h2>
+      <h2 class="h2">Cinco decisiones para <span class="hl">arrancar</span></h2>
     </div>
     <div class="dec">
       <div class="card"><span class="t">Elegir la propuesta de comunicación</span><span class="d">A «Más corazón en las manos» o B «Todo, en San Camilo».</span></div>
       <div class="card"><span class="t">Aprobar el reordenamiento de la publicidad</span><span class="d">Y elegir el escenario de inversión.</span></div>
-      <div class="card"><span class="t">Enviar los datos de la sección 3</span><span class="d">Antes del 15 de diciembre, para medir pacientes desde enero.</span></div>
-      <div class="card"><span class="t">Confirmar la jornada audiovisual</span><span class="d">A fines de febrero, para el lanzamiento de la web en marzo.</span></div>
+      <div class="card"><span class="t">Enviar los datos de la sección 3</span><span class="d">Para medir pacientes desde el primer mes.</span></div>
+      <div class="card"><span class="t">Confirmar la jornada audiovisual</span><span class="d">Para contar con material propio desde el inicio de la temporada, en marzo.</span></div>
       <div class="card"><span class="t">Elegir qué oportunidades adicionales avanzan en 2027</span><span class="d">Pantallas, opiniones y encuesta, financiadores, marca personal y newsletter.</span></div>
     </div>
 </div>
 </section>
 
-<section class="slide s-dark " id="fuentes" data-n="67" data-sec="11 · Supuestos y fuentes" data-label="11 · Supuestos y fuentes" aria-roledescription="slide" aria-label="67 de 67">
+<section class="slide s-dark " id="fuentes" data-n="68" data-sec="11 · Supuestos y fuentes" data-label="11 · Supuestos y fuentes" aria-roledescription="slide" aria-label="68 de 68">
 <div class="fit">
     <div class="eyebrow">11 · Supuestos y fuentes</div>
     <div class="fine">
