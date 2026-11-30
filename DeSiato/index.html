@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Siato × Popcorn · Estudio de mercado y propuesta</title>
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="De alfajor que se vende a marca que se pide · Propuesta Popcorn">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta canónica Popcorn — brand.json (tokens del sitio) + piezas 2026 */
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-claro:#A262E5;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+  --logo-w:url("data:image/png;base64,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");
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display)}
+em,i{font-style:normal}
+b,strong{font-weight:700}
+
+/* ===== topbar / progreso / dots ===== */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:13px 38px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.brand-tag{font-family:var(--font-text);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.logo-pic{height:26px;width:auto;display:block}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease);box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:all .25s var(--ease)}
+.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ===== secciones y modos ===== */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:130px 38px 110px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.m-violeta{background:linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+.m-profundo{background:linear-gradient(170deg,var(--violeta-900) 0%,var(--violeta-950) 100%)}
+.m-negro{background:radial-gradient(900px 600px at 85% 10%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.m-papel .sfoot{color:rgba(18,18,18,.45)}
+.m-papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.m-papel .eyebrow{color:var(--violeta)}
+.m-papel .eyebrow::before{background:var(--violeta);box-shadow:none}
+
+.h-xl{font-weight:800;font-size:clamp(2.8rem,7vw,6rem);line-height:1.04;letter-spacing:-.03em}
+.h-lg{font-weight:800;font-size:clamp(2.1rem,4.6vw,3.7rem);line-height:1.1;letter-spacing:-.02em}
+.h-md{font-weight:700;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.12}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .16em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;color:var(--aqua)}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(1.04rem,1.5vw,1.25rem);color:var(--w-80);max-width:720px;line-height:1.65}
+.m-papel .lead{color:rgba(18,18,18,.75)}
+.small{font-size:.92rem;color:var(--w-65)}
+.m-papel .small{color:rgba(18,18,18,.6)}
+
+/* fantasma + rombos + curva */
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;z-index:0;pointer-events:none;letter-spacing:-.03em}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.1)}
+.rombos{position:absolute;width:260px;height:260px;z-index:0;opacity:.18;pointer-events:none;background-image:linear-gradient(45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(-45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%);background-size:36px 36px}
+.curva{position:absolute;z-index:1;pointer-events:none}
+
+/* reveal */
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* grillas y cards */
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 26px;transition:transform .35s var(--ease),border-color .35s var(--ease),background .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua-line);background:rgba(255,255,255,.07)}
+.card h3{font-size:1.18rem;font-weight:700;margin:14px 0 8px;line-height:1.2}
+.card p{font-size:.95rem;color:var(--w-65)}
+.m-papel .card{background:#fff;border-color:rgba(18,18,18,.08)}
+.m-papel .card:hover{border-color:var(--violeta)}
+.m-papel .card p{color:rgba(18,18,18,.65)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(116,250,227,.12);color:var(--aqua)}
+.ico svg{width:22px;height:22px}
+.m-papel .ico{background:rgba(88,13,159,.08);color:var(--violeta)}
+.num-tag{font-weight:700;font-size:.8rem;letter-spacing:.14em;color:var(--aqua)}
+.m-papel .num-tag{color:var(--violeta)}
+
+/* pills */
+.pill-stack{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pill{display:inline-block;border-radius:999px;padding:.32em .95em;font-family:var(--font-display);font-weight:800;line-height:1.05;letter-spacing:-.02em}
+.p-prof{background:var(--violeta-900);color:#fff}
+.p-aqua{background:var(--aqua);color:var(--violeta-900)}
+.p-claro{background:var(--violeta-claro);color:#fff}
+.p-borde{background:#fff;color:var(--violeta);border:2px solid var(--violeta)}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--w-80);border:1px solid var(--line);padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.04)}
+.arrow-pill{display:inline-flex;align-items:center;justify-content:center;width:64px;height:34px;border-radius:999px;border:2px solid var(--aqua);color:var(--aqua)}
+.arrow-pill svg{width:20px;height:20px}
+
+/* hero */
+#hero{padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-sub{margin-top:28px;font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--w-80);max-width:600px;line-height:1.6}
+.hero-tags{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.alfajor-obj{width:100%;max-width:440px;margin:0 auto;filter:drop-shadow(0 40px 60px rgba(10,0,30,.55));animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(-1deg)}}
+.capsula{position:absolute;z-index:3;border-radius:999px;padding:.45em 1.1em;font-weight:700;font-size:.9rem;white-space:nowrap}
+.cap-v{background:var(--violeta-900);color:var(--aqua)}
+.cap-a{background:var(--aqua);color:var(--violeta-900)}
+.meta{margin-top:56px;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.meta div{padding:16px 18px 16px 0}
+.meta .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:5px}
+.meta .v{font-size:.95rem;font-weight:500}
+.badge{position:absolute;top:0;left:38px;z-index:4;background:#fff;border-radius:0 0 22px 22px;padding:26px 20px 18px;box-shadow:0 18px 40px rgba(10,0,30,.25)}
+.badge img{height:54px;display:block}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.stat{border-top:2px solid var(--aqua);padding-top:16px}
+.m-papel .stat{border-top-color:var(--violeta)}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,4vw,3.2rem);line-height:1;letter-spacing:-.03em;color:var(--aqua-bright)}
+.m-papel .stat .v{color:var(--violeta)}
+.stat .l{margin-top:8px;font-size:.92rem;color:var(--w-65)}
+.m-papel .stat .l{color:rgba(18,18,18,.65)}
+.src{margin-top:26px;font-size:.78rem;color:var(--w-45)}
+.src a{color:var(--w-65)}
+
+/* datos categoría */
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.dato{border:1px solid var(--line);border-radius:22px;padding:26px;background:rgba(255,255,255,.03);transition:all .35s var(--ease)}
+.dato:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.dato .v{font-family:var(--font-display);font-weight:800;font-size:clamp(2.1rem,4vw,3rem);color:var(--aqua-bright);line-height:1;letter-spacing:-.03em}
+.dato .t{margin-top:10px;font-weight:700}
+.dato p{margin-top:6px;font-size:.92rem;color:var(--w-65)}
+.dato.wide{grid-column:span 3;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;background:rgba(116,250,227,.06);border-color:var(--aqua-line)}
+
+/* hallazgos */
+.find{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}
+.find:last-child{border-bottom:none}
+.find .n{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--aqua);line-height:1}
+.find h3{font-size:1.15rem;margin-bottom:6px}
+.find p{color:var(--w-65);font-size:.95rem}
+.frame{border-radius:28px;background:#fff;color:var(--tinta);padding:30px;position:relative;box-shadow:0 30px 70px rgba(10,0,30,.35)}
+.frame .bar{display:flex;gap:6px;margin-bottom:18px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#e4e4e0}
+.store-row{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px dashed #ddd;font-size:.95rem}
+.store-row .p{font-weight:700}
+.store-row .bad{color:#E5484D;font-weight:700;font-size:.85rem;display:flex;align-items:center;gap:6px}
+.store-row .ok{color:var(--violeta);font-weight:700}
+.mano{position:relative;display:inline-block}
+.mano svg{position:absolute;left:-8%;top:-22%;width:116%;height:144%;pointer-events:none}
+
+/* tesis push pull */
+.pp{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch;margin-top:50px}
+.pp .side{border-radius:26px;padding:30px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.pp .side.a{background:var(--aqua);color:var(--violeta-900);border:none}
+.pp .side.a p,.pp .side.a li{color:rgba(42,4,84,.85)}
+.pp .center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-width:170px}
+.pp .center .core{width:150px;height:150px;border-radius:50%;background:#fff;color:var(--violeta);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.1;padding:18px;box-shadow:0 0 0 10px rgba(255,255,255,.08),0 0 0 22px rgba(255,255,255,.04)}
+.pp h3{font-size:1.4rem;margin:10px 0 12px}
+.pp ul{list-style:none;display:grid;gap:9px}
+.pp li{padding-left:22px;position:relative;font-size:.96rem;color:var(--w-80)}
+.pp li::before{content:'';position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:2px solid currentColor}
+.pp .side.a li::before{border-color:var(--violeta-900)}
+
+/* territorios */
+.terr{border-radius:26px;padding:30px 28px;background:#fff;border:1px solid rgba(18,18,18,.08);display:flex;flex-direction:column;gap:12px;transition:all .35s var(--ease);position:relative;overflow:hidden}
+.terr:hover{transform:translateY(-6px);border-color:var(--violeta)}
+.terr .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.terr h3{font-size:1.5rem;line-height:1.08}
+.terr p{color:rgba(18,18,18,.7);font-size:.95rem}
+.terr .ref{margin-top:auto;font-size:.82rem;padding-top:14px;border-top:1px solid rgba(18,18,18,.08);color:rgba(18,18,18,.55)}
+.terr.t2{background:var(--violeta);color:#fff;border:none}
+.terr.t2 .lbl{color:var(--aqua)}.terr.t2 p{color:var(--w-80)}.terr.t2 .ref{color:var(--w-65);border-top-color:var(--line)}
+.terr.t3{background:var(--aqua);border:none}
+.terr.t3 .lbl{color:var(--violeta-900)}.terr.t3 p{color:rgba(42,4,84,.8)}.terr.t3 .ref{color:rgba(42,4,84,.6);border-top-color:rgba(42,4,84,.15)}
+
+/* dos marcas */
+.marcas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:46px}
+.marca{border-radius:26px;padding:32px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.marca.b{border-color:var(--aqua-line);background:rgba(116,250,227,.05)}
+.marca h3{font-size:1.6rem;margin:8px 0 10px}
+.marca .rol{display:inline-block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:5px 12px;border-radius:999px;background:var(--violeta);color:#fff}
+.marca.b .rol{background:var(--aqua);color:var(--violeta-900)}
+.marca dl{display:grid;grid-template-columns:120px 1fr;gap:10px 16px;margin-top:18px;font-size:.94rem}
+.marca dt{color:var(--w-45);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;padding-top:2px}
+.marca dd{color:var(--w-80)}
+.alerta{margin-top:22px;border-radius:22px;padding:24px 26px;border:1px solid rgba(245,165,36,.45);background:rgba(245,165,36,.07);display:grid;grid-template-columns:44px 1fr;gap:16px}
+.alerta .ico{background:rgba(245,165,36,.15);color:#F5A524}
+.alerta h4{font-size:1.05rem;margin-bottom:6px}
+.alerta p{font-size:.93rem;color:var(--w-80)}
+
+/* metodologia */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:50px;position:relative}
+.node{position:relative;padding:0 14px 0 0}
+.node .dotn{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--violeta-900);border:2px solid var(--aqua);color:var(--aqua);font-weight:700;position:relative;z-index:2}
+.node::after{content:'';position:absolute;left:54px;right:0;top:27px;height:2px;background:linear-gradient(90deg,var(--aqua),rgba(116,250,227,.2))}
+.node:last-child::after{display:none}
+.node h3{margin-top:18px;font-size:1.08rem}
+.node p{margin-top:6px;font-size:.9rem;color:var(--w-65);padding-right:10px}
+.node .when{display:inline-block;margin-top:10px;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--aqua)}
+
+/* timeline */
+.tl{margin-top:46px;display:grid;gap:0;border-left:2px solid var(--aqua-line);margin-left:10px}
+.tli{position:relative;padding:0 0 30px 34px}
+.tli::before{content:'';position:absolute;left:-9px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 5px rgba(116,250,227,.15)}
+.tli .w{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.tli h3{font-size:1.2rem;margin:4px 0 6px}
+.tli p{color:var(--w-65);font-size:.95rem;max-width:720px}
+
+/* modulos (seleccion) */
+.mods{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:40px}
+.mod{position:relative;cursor:pointer;background:#fff;border:2px solid rgba(18,18,18,.08);border-radius:24px;padding:28px 28px 24px 28px;transition:all .3s var(--ease);user-select:none}
+.mod:hover{transform:translateY(-5px);border-color:var(--violeta-claro)}
+.mod.on{border-color:var(--violeta);box-shadow:0 18px 40px rgba(88,13,159,.16)}
+.mod .chk{position:absolute;top:24px;right:24px;width:28px;height:28px;border-radius:9px;border:2px solid rgba(18,18,18,.25);display:grid;place-items:center;transition:all .25s}
+.mod.on .chk{background:var(--violeta);border-color:var(--violeta);color:var(--aqua)}
+.mod .chk svg{width:16px;height:16px;opacity:0}
+.mod.on .chk svg{opacity:1}
+.mod .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-right:40px}
+.mod .code{font-weight:700;font-size:.8rem;letter-spacing:.14em;color:var(--violeta)}
+.mod .type{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(88,13,159,.08);color:var(--violeta);font-weight:700}
+.mod .type.mes{background:var(--aqua);color:var(--violeta-900)}
+.mod .type.sep{background:var(--violeta-900);color:var(--aqua)}
+.mod h3{font-size:1.35rem;margin:12px 0 8px;line-height:1.15}
+.mod p{font-size:.94rem;color:rgba(18,18,18,.7)}
+.mod ul{list-style:none;margin-top:14px;display:grid;gap:7px}
+.mod li{font-size:.9rem;padding-left:20px;position:relative;color:rgba(18,18,18,.8)}
+.mod li::before{content:'';position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--aqua-deep);transform:rotate(45deg)}
+.mod .out{margin-top:14px;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-size:.84rem;color:rgba(18,18,18,.55)}
+.mod .out b{color:var(--violeta)}
+.mod.rec::before{content:'Base';position:absolute;top:-12px;left:24px;background:var(--aqua);color:var(--violeta-900);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.selbar{margin-top:30px;border-radius:24px;background:var(--violeta-900);color:#fff;padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:22px;flex-wrap:wrap}
+.selbar .s{font-size:1rem;color:var(--w-80)}
+.selbar .s b{color:var(--aqua)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--aqua);color:var(--violeta-900);font-weight:700;font-size:1rem;padding:15px 26px;border-radius:999px;text-decoration:none;transition:all .3s var(--ease)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(116,250,227,.3)}
+.btn svg{width:20px;height:20px}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.cond div{background:#fff;border-radius:18px;padding:18px 20px;font-size:.9rem;color:rgba(18,18,18,.7);border:1px solid rgba(18,18,18,.06)}
+.cond b{display:block;color:var(--tinta);margin-bottom:4px}
+
+/* kpis */
+.kpi-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.kcol{border-radius:24px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.kcol .h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.1rem;margin-bottom:16px}
+.kcol .h span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(116,250,227,.12);color:var(--aqua)}
+.kpi{padding:12px 0;border-top:1px solid var(--line-soft)}
+.kpi b{display:block;font-size:.98rem}
+.kpi small{color:var(--w-65);font-size:.86rem}
+.bars{display:flex;align-items:flex-end;gap:8px;height:90px;margin-top:22px}
+.bars i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.25))}
+
+/* alcance */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
+.scol{border-radius:24px;padding:28px}
+.scol.yes{background:rgba(116,250,227,.08);border:1px solid var(--aqua-line)}
+.scol.no{background:rgba(255,255,255,.03);border:1px solid var(--line)}
+.scol h3{font-size:1.15rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.scol ul{list-style:none;display:grid;gap:10px}
+.scol li{font-size:.94rem;color:var(--w-80);padding-left:26px;position:relative}
+.scol.yes li::before{content:'';position:absolute;left:0;top:.35em;width:14px;height:8px;border-left:2px solid var(--aqua);border-bottom:2px solid var(--aqua);transform:rotate(-45deg)}
+.scol.no li::before{content:'';position:absolute;left:2px;top:.62em;width:12px;height:2px;background:var(--w-45)}
+.need{margin-top:20px;border-radius:24px;background:#fff;color:var(--tinta);padding:28px 30px}
+.need h3{font-size:1.15rem;margin-bottom:14px;color:var(--violeta)}
+.need .g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.need .g div{font-size:.9rem;color:rgba(18,18,18,.75);padding:14px;border-radius:14px;background:var(--papel)}
+.need .g b{display:block;color:var(--tinta);margin-bottom:3px}
+
+/* etapa 2 */
+.e2{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.e2 .card{border-style:dashed}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.step{border-radius:22px;padding:26px;background:rgba(255,255,255,.04);border:1px solid var(--line);transition:all .35s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;font-weight:800;font-family:var(--font-display)}
+.step h3{margin:16px 0 6px;font-size:1.1rem}
+.step p{font-size:.92rem;color:var(--w-65)}
+.close-sign{margin-top:70px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.close-sign img{height:44px}
+.close-sign .t{font-size:.85rem;color:var(--w-65);letter-spacing:.06em}
+
+/* responsive */
+@media (max-width:980px){
+  .hero-grid,.split,.pp,.marcas,.scope{grid-template-columns:1fr}
+  .g3,.g4,.datos,.kpi-cols,.e2,.steps,.need .g,.cond{grid-template-columns:1fr 1fr}
+  .dato.wide{grid-column:span 2}
+  .meta{grid-template-columns:repeat(2,1fr)}
+  .pipe{grid-template-columns:1fr;gap:26px}
+  .node::after{display:none}
+  .mods{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .pp .center{min-width:0}
+  .dots{display:none}
+}
+@media (max-width:620px){
+  section{padding:110px 20px 90px}
+  .topbar{padding:16px 20px}.topbar.scrolled{padding:12px 20px}
+  .brand-tag{display:none}
+  .g2,.g3,.g4,.datos,.kpi-cols,.e2,.steps,.need .g,.cond{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr 1fr}.meta div{padding:10px 10px 10px 0}
+  .dato.wide{grid-column:span 1;grid-template-columns:1fr}
+  .sfoot{left:20px;right:20px;font-size:9px}
+  .sfoot span:first-child{display:none}
+  .badge{left:20px;padding:20px 14px 12px}.badge img{height:40px}
+  .capsula{font-size:.78rem}
+  .marca dl{grid-template-columns:1fr}
+  .ghost{font-size:6rem}
+}
+
+/* ===== v2: estudio de mercado + creativo ===== */
+.ph{border-radius:24px;overflow:hidden;position:relative;background:#000;box-shadow:0 28px 60px rgba(10,0,30,.35)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover}
+.ph .cap{position:absolute;left:14px;bottom:14px;right:14px;font-size:.78rem;color:#fff;background:rgba(26,3,47,.78);backdrop-filter:blur(6px);padding:8px 12px;border-radius:12px}
+.ph.sq{aspect-ratio:1/1}.ph.wide{aspect-ratio:16/10}.ph.tall{aspect-ratio:4/5}
+.hero-photo{position:relative}
+.hero-photo .ph{transform:rotate(3deg)}
+.hero-photo .ph.b{position:absolute;width:46%;left:-12%;bottom:-8%;transform:rotate(-6deg);border:6px solid #fff}
+.src-note{font-size:.72rem;color:var(--w-45);margin-top:8px}
+.m-papel .src-note{color:rgba(18,18,18,.45)}
+
+.story{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.quote-big{font-family:var(--font-display);font-weight:800;font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.12;letter-spacing:-.02em}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.fact{border-radius:18px;padding:18px;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.fact .v{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--aqua-bright);line-height:1}
+.fact .l{font-size:.86rem;color:var(--w-65);margin-top:6px}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;margin-top:34px;border-radius:20px;border:1px solid var(--line)}
+.m-papel .tbl-wrap{border-color:rgba(18,18,18,.1);background:#fff}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem;min-width:820px}
+table.t th{text-align:left;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:14px 14px;color:var(--aqua);background:rgba(255,255,255,.04);border-bottom:1px solid var(--line)}
+.m-papel table.t th{color:var(--violeta);background:rgba(88,13,159,.05);border-bottom-color:rgba(18,18,18,.08)}
+table.t td{padding:13px 14px;border-bottom:1px solid var(--line-soft);color:var(--w-80);vertical-align:top}
+.m-papel table.t td{color:rgba(18,18,18,.78);border-bottom-color:rgba(18,18,18,.06)}
+table.t tr.me td{background:rgba(116,250,227,.08);color:#fff;font-weight:500}
+.m-papel table.t tr.me td{background:rgba(116,250,227,.25);color:var(--tinta)}
+.ok{color:var(--aqua-bright);font-weight:700}.no{color:#F5A524;font-weight:700}
+.m-papel .ok{color:var(--aqua-deep)}
+
+/* mapa posicionamiento */
+.mapa{position:relative;aspect-ratio:16/10;border-radius:26px;background:#fff;color:var(--tinta);overflow:hidden;margin-top:34px}
+.mapa .ax{position:absolute;background:rgba(18,18,18,.15)}
+.mapa .ax.x{left:6%;right:6%;top:50%;height:2px}
+.mapa .ax.y{top:8%;bottom:8%;left:50%;width:2px}
+.mapa .lab{position:absolute;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(18,18,18,.5)}
+.mapa .dot{position:absolute;transform:translate(-50%,-50%);padding:7px 13px;border-radius:999px;font-weight:700;font-size:.85rem;white-space:nowrap;background:var(--papel);border:1px solid rgba(18,18,18,.15)}
+.mapa .dot.ds{background:var(--violeta);color:#fff;border:none;box-shadow:0 0 0 8px rgba(88,13,159,.15);font-size:.95rem}
+.mapa .zone{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(116,250,227,.55),rgba(116,250,227,0) 70%)}
+
+/* feeds */
+.feeds{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.feed{display:flex;flex-direction:column;gap:12px}
+.feed .ph{aspect-ratio:3/2;border-radius:18px}
+.feed h3{font-size:1.1rem}
+.feed .k{display:flex;flex-wrap:wrap;gap:6px}
+.feed .k span{font-size:.72rem;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--w-80)}
+.feed p{font-size:.86rem;color:var(--w-65)}
+.feed.me .ph{outline:3px solid var(--aqua);outline-offset:3px}
+
+.webs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+.web{border-radius:18px;overflow:hidden;background:#fff;color:var(--tinta);box-shadow:0 20px 50px rgba(10,0,30,.25)}
+.web .bar{display:flex;gap:6px;padding:10px 12px;background:#ECECEA;align-items:center}
+.web .bar i{width:9px;height:9px;border-radius:50%;background:#cfcfcb}
+.web .bar span{margin-left:8px;font-size:.7rem;color:#666;font-family:var(--font-text)}
+.web img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.web .d{padding:16px 18px}
+.web .d h4{font-size:1rem;margin-bottom:6px}
+.web .d p{font-size:.85rem;color:rgba(18,18,18,.68)}
+
+/* ecosistema */
+.eco{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:30px}
+.eco .n{border-radius:18px;padding:18px;background:rgba(255,255,255,.05);border:1px solid var(--line);position:relative}
+.eco .n .t{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.eco .n h4{margin:8px 0 6px;font-size:1rem}
+.eco .n p{font-size:.84rem;color:var(--w-65)}
+.eco .n .now{margin-top:10px;font-size:.78rem;color:#F5A524}
+.eco .n .to{margin-top:4px;font-size:.78rem;color:var(--aqua-bright)}
+
+/* pauta */
+.adproof{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;margin-top:34px}
+.adproof .ph{max-width:340px;aspect-ratio:auto}
+.scen{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+.sc{border-radius:24px;padding:26px;background:#fff;border:2px solid rgba(18,18,18,.08);position:relative}
+.sc.rec{border-color:var(--violeta);box-shadow:0 18px 40px rgba(88,13,159,.16)}
+.sc.rec::before{content:'Recomendado';position:absolute;top:-12px;left:22px;background:var(--aqua);color:var(--violeta-900);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.sc .nm{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.sc .inv{font-family:var(--font-display);font-weight:800;font-size:2rem;letter-spacing:-.02em;margin:6px 0 2px;color:var(--tinta)}
+.sc .usd{font-size:.82rem;color:rgba(18,18,18,.55)}
+.sc .split{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:16px 0 8px;gap:0}
+.sc .split i{display:block}
+.sc .lg{display:flex;justify-content:space-between;font-size:.78rem;color:rgba(18,18,18,.6)}
+.sc ul{list-style:none;margin-top:16px;display:grid;gap:9px}
+.sc li{font-size:.86rem;color:rgba(18,18,18,.78);padding-top:9px;border-top:1px solid rgba(18,18,18,.07)}
+.sc li b{color:var(--tinta)}
+.prec{display:inline-block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:1px;font-weight:700}
+.prec.f{background:rgba(116,250,227,.35);color:var(--violeta-900)}
+.prec.c{background:rgba(88,13,159,.1);color:var(--violeta)}
+.risk{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.risk div{border-radius:16px;padding:16px 18px;background:#fff;border:1px solid rgba(18,18,18,.07);font-size:.86rem;color:rgba(18,18,18,.72)}
+.risk b{display:block;color:var(--tinta);margin-bottom:4px}
+
+/* dirección visual */
+.keep{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.keep .col{border-radius:22px;padding:24px}
+.keep .col.k1{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.keep .col.k2{background:rgba(116,250,227,.08);border:1px solid var(--aqua-line)}
+.keep h3{font-size:1.1rem;margin-bottom:12px}
+.keep li{font-size:.92rem;color:var(--w-80);margin:8px 0 0 18px}
+.swatches{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.sw{width:74px}
+.sw i{display:block;height:54px;border-radius:12px;border:1px solid var(--line)}
+.sw span{display:block;font-size:.7rem;color:var(--w-65);margin-top:5px}
+
+.mocks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+.mock{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/5;background:#0E0C0A;color:#F4E6C3;box-shadow:0 24px 50px rgba(0,0,0,.35)}
+.mock img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mock .sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,0) 18%,rgba(10,8,6,0) 40%,rgba(10,8,6,.9) 100%)}
+.mock .tx{position:absolute;left:18px;right:18px;bottom:18px}
+.mock .kick{font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:#D6A64A;font-weight:700}
+.mock .ttl{font-family:var(--font-display);font-weight:800;font-size:1.45rem;line-height:1.05;margin-top:6px;letter-spacing:-.01em}
+.mock .ttl em{color:#D6A64A;font-style:normal}
+.mock .hdl{position:absolute;top:14px;left:16px;font-size:.72rem;color:rgba(244,230,195,.85);display:flex;align-items:center;gap:7px}
+.mock .hdl i{width:20px;height:20px;border-radius:50%;background:#D6A64A;display:inline-block}
+.mock .chispa{position:absolute;right:-30px;top:-30px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,170,60,.55),rgba(255,120,20,0) 65%)}
+.mock.paper{background:#F4E6C3;color:#14110D}
+.mock.paper .ttl em{color:#9C6B1E}
+.mock .btnm{display:inline-block;margin-top:10px;background:#D6A64A;color:#14110D;font-weight:700;font-size:.78rem;padding:7px 12px;border-radius:999px}
+.mock-cap{font-size:.8rem;color:var(--w-65);margin-top:8px}
+
+.exh{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.exhib{border-radius:24px;background:linear-gradient(180deg,#1A1612,#0E0C0A);padding:28px;display:flex;align-items:flex-end;justify-content:center;min-height:300px;position:relative;overflow:hidden}
+.exhib .box{width:78%;background:#14110D;border:2px solid #D6A64A;border-radius:14px 14px 6px 6px;padding:16px 16px 10px;position:relative}
+.exhib .box .hd{background:#D6A64A;color:#14110D;font-family:var(--font-display);font-weight:800;text-align:center;border-radius:8px;padding:8px;font-size:1.05rem;letter-spacing:.04em}
+.exhib .box .sub{text-align:center;color:#F4E6C3;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin:8px 0}
+.exhib .row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.exhib .row i{height:42px;border-radius:6px;background:linear-gradient(135deg,#B8862E,#F0CF7A 45%,#9C6B1E)}
+.exhib .row i.s{background:linear-gradient(135deg,#9a9a9a,#efefef 45%,#8a8a8a)}
+.exhib .tag2{position:absolute;top:18px;left:18px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#D6A64A}
+.land{border-radius:24px;background:#fff;color:var(--tinta);overflow:hidden}
+.land .bar{display:flex;gap:6px;padding:10px 12px;background:#ECECEA}
+.land .bar i{width:9px;height:9px;border-radius:50%;background:#cfcfcb}
+.land .in{padding:22px}
+.land .blk{border-radius:10px;background:#F1EFEA;margin-top:10px;padding:12px;font-size:.82rem;color:#444}
+.land .blk.dk{background:#14110D;color:#F4E6C3}
+.land .blk b{color:inherit}
+.land .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.land .row3 div{background:#F1EFEA;border-radius:8px;padding:10px;font-size:.74rem;color:#555;text-align:center}
+.land .cta{display:inline-block;background:#D6A64A;color:#14110D;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:999px;margin-top:8px}
+
+/* ideas */
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.idea{border-radius:22px;padding:24px;background:#fff;border:1px solid rgba(18,18,18,.08);transition:all .3s var(--ease)}
+.idea:hover{transform:translateY(-6px);border-color:var(--violeta)}
+.idea .tp{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.idea h3{font-size:1.15rem;margin:8px 0 8px;line-height:1.15}
+.idea p{font-size:.88rem;color:rgba(18,18,18,.7)}
+.idea .ev{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(18,18,18,.12);font-size:.78rem;color:rgba(18,18,18,.55)}
+
+@media (max-width:980px){
+  .story,.adproof,.keep,.exh{grid-template-columns:1fr}
+  .feeds,.mocks{grid-template-columns:1fr 1fr}
+  .webs,.scen,.ideas,.risk{grid-template-columns:1fr}
+  .eco{grid-template-columns:1fr 1fr}
+  .hero-photo .ph.b{display:none}
+  .facts{grid-template-columns:1fr 1fr 1fr}
+}
+@media (max-width:620px){
+  .feeds,.mocks,.eco,.facts{grid-template-columns:1fr}
+  .mapa{aspect-ratio:4/5}
+  .mapa .dot{font-size:.72rem;padding:5px 9px}
+}
+.mod .price{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(88,13,159,.06);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline}
+.mod .price .v{font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--violeta);letter-spacing:-.01em}
+.mod .price .u{font-size:.78rem;color:rgba(18,18,18,.6)}
+.mod .price .x{flex-basis:100%;font-size:.78rem;color:rgba(18,18,18,.6)}
+.mod.on .price{background:rgba(116,250,227,.28)}
+.selbar .tots{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:8px}
+.selbar .tots div{font-size:.82rem;color:var(--w-65)}
+.selbar .tots b{display:block;font-family:var(--font-display);font-size:1.25rem;color:#fff}
+.selbar .tots .big b{color:var(--aqua)}
+.invtbl{margin-top:26px}
+.invtbl td.n,.invtbl th.n{text-align:right;white-space:nowrap}
+.invtbl tr.tot td{font-weight:700;background:rgba(88,13,159,.06)}
+.invtbl tr.grand td{font-weight:800;background:var(--violeta);color:#fff!important}
+.refs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.ref{border-radius:24px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid var(--line);display:grid;grid-template-columns:.9fr 1.1fr}
+.ref .im{background:#000;min-height:300px}
+.ref .im img{width:100%;height:100%;object-fit:cover;display:block}
+.ref .tx{padding:24px 24px 22px}
+.ref .who{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.ref h3{font-size:1.25rem;margin:8px 0 8px;line-height:1.15}
+.ref p{font-size:.9rem;color:var(--w-65)}
+.ref .apply{margin-top:14px;padding:12px 14px;border-radius:14px;background:rgba(116,250,227,.1);border:1px solid var(--aqua-line);font-size:.88rem;color:var(--w-80)}
+.ref .apply b{color:var(--aqua)}
+.ref .src{margin-top:10px;font-size:.72rem;color:var(--w-45)}
+@media (max-width:980px){.refs{grid-template-columns:1fr}.ref{grid-template-columns:1fr}.ref .im{min-height:260px;aspect-ratio:1/1}}
+.modsep{grid-column:1/-1;display:flex;align-items:center;gap:16px;margin:14px 0 4px}
+.modsep span{font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--tinta);white-space:nowrap}
+.modsep i{flex:1;height:2px;background:linear-gradient(90deg,var(--violeta),rgba(88,13,159,0))}
+.modsep em{font-style:normal;font-size:.8rem;color:rgba(18,18,18,.55);white-space:nowrap}
+.mod .type.once{background:var(--violeta);color:#fff}
+.invtbl tr.sec td{background:var(--violeta-900);color:var(--aqua)!important;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+.mod.fixed{cursor:default;border-color:var(--violeta)}
+.mod.fixed:hover{transform:none}
+.mod.fixed .chk{width:auto;padding:0 10px;background:var(--violeta);border-color:var(--violeta);color:var(--aqua);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mod .type.opt{background:#fff;color:var(--violeta);border:1px solid var(--violeta)}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Estudio de mercado y propuesta · De Siato Alfajores · Confidencial</div>
+  <img class="logo-pic" src="data:image/png;base64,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" alt="Popcorn">
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 00 HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="ghost">alfajor</div>
+  <div class="rombos" style="right:-40px;top:90px"></div>
+  <svg class="curva" style="right:-160px;bottom:-140px;width:420px;opacity:.85" viewBox="0 0 520 260" fill="none"><path d="M10 250C90 120 210 60 330 120S470 200 510 40" stroke="#fff" stroke-opacity=".9" stroke-width="22" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow r">Estudio de mercado + propuesta · etapa 1: canal B2B</div>
+        <h1 class="h-xl r d1">De alfajor que se vende a marca que <span class="hl">se pide.</span></h1>
+        <p class="hero-sub r d2">Miramos el mercado, a la competencia, las redes, las webs y la pauta. Esta primera etapa pone el foco en el canal: que distribuidores y kiosqueros quieran tener De Siato. Al consumo masivo llegamos después, sobre una red comercial que funcione.</p>
+        <div class="hero-tags r d3">
+          <span class="tag">B2B primero</span><span class="tag">Mercado</span><span class="tag">Competencia</span><span class="tag">Redes y webs</span><span class="tag">Pauta a comercios</span><span class="tag">Dirección visual</span><span class="tag">Plan de 90 días</span>
+        </div>
+      </div>
+      <div class="hero-photo r d3">
+        <div class="ph sq"><img src="img/ds-caja-mano.jpg" alt="Alfajor De Siato negro cortado, con la caja de fondo"></div>
+        <div class="ph sq b"><img src="img/ds-blanco-corte.jpg" alt="Alfajor De Siato blanco cortado"></div>
+      </div>
+    </div>
+    <div class="meta r d4">
+      <div><div class="k">Preparada para</div><div class="v">Damián Drago · De Siato</div></div>
+      <div><div class="k">Preparada por</div><div class="v">Popcorn</div></div>
+      <div><div class="k">Fecha</div><div class="v">30/11/2026</div></div>
+      <div><div class="k">Válida hasta</div><div class="v">10/12/2026</div></div>
+      <div><div class="k">Contacto</div><div class="v">Demián · Popcorn</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Fotos: Instagram de @alfajores_de_siato</span><span class="num">00 — Inicio</span></div>
+</section>
+
+<!-- 01 HISTORIA -->
+<section id="historia" class="m-profundo" data-label="La historia">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow r">Lo que encontramos</div>
+        <h2 class="h-lg r d1">La marca ya tiene una historia. <span class="hl">Todavía no la cuenta.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">Un medio barrial de Quilmes publicó lo que la web de De Siato no dice: una familia de tradición forjadora, que fabricaba herramientas, empezó con una receta casera durante el aislamiento y hoy tiene fábrica propia en Ezpeleta. El yunque del logo no es decoración: es el origen.</p>
+        <div class="facts r d3">
+          <div class="fact"><div class="v">5.000</div><div class="l">alfajores por día de capacidad declarada</div></div>
+          <div class="fact"><div class="v">70 g</div><div class="l">por unidad, negro y blanco, con envoltorio para kiosco</div></div>
+          <div class="fact"><div class="v">Quilmes</div><div class="l">fábrica en Ezpeleta, zona sur del Conurbano</div></div>
+        </div>
+        <p class="src-note r d4">Fuente: publicación de "Con los pies en el barrio · Quilmes" (CPB) compartida en el Instagram de De Siato, 25/09/2026. Peso tomado del envoltorio. A validar con el cliente.</p>
+      </div>
+      <div class="story r d2">
+        <div class="ph tall"><img src="img/ds-prensa-cpb.jpg" alt="Nota de CPB sobre la familia De Siato"></div>
+        <div class="ph tall" style="margin-top:40px"><img src="img/ds-pack-negro.jpg" alt="Envoltorio De Siato Negro"></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>El origen como activo de marca</span><span class="num">01 — La historia</span></div>
+</section>
+
+<!-- 02 MERCADO -->
+<section id="mercado" class="m-negro" data-label="Mercado">
+  <svg class="curva" style="right:-60px;bottom:-40px;width:460px" viewBox="0 0 460 220" fill="none"><path d="M10 200C120 200 160 60 280 80S420 160 450 20" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r">Estudio de mercado · 2025-2026</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La categoría crece. El kiosco se achica. <span class="it">El mostrador se disputa.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">El alfajor crece aunque el consumo masivo cae. Pero hay menos kioscos, más cadenas y más marcas peleando el mismo espacio.</p>
+    <div class="datos r d3">
+      <div class="dato"><div class="v">10–12 M</div><div class="t">alfajores por día</div><p>Rango entre fuentes: cerca de 4.380 millones por año y la mitad se consume en el AMBA. Las cifras varían según la fuente.</p></div>
+      <div class="dato"><div class="v">96.000</div><div class="t">kioscos activos</div><p>Eran 112.000 un año antes, según UKRA con datos de ARCA. Las cadenas como Open 25 y 365 avanzan sobre el kiosco de barrio.</p></div>
+      <div class="dato"><div class="v">36</div><div class="t">lanzamientos en 2026</div><p>Y unas 30 marcas nuevas. El segmento "extra indulgente" ya ronda el 9% de la categoría en kilos, según Arcor.</p></div>
+      <div class="dato"><div class="v">18–34</div><div class="t">la franja que más consume</div><p>Consume alfajores unas 7 veces por mes y concentra el 35% del volumen, según Mondelez. Crece el consumo después de la cena.</p></div>
+      <div class="dato"><div class="v">$400–$3.800</div><div class="t">precio en kiosco por unidad</div><p>Va del económico (Guaymallén) al premium artesanal. GIGA sugiere $1.800 y Rasta ronda los $1.000.</p></div>
+      <div class="dato"><div class="v">Top 10</div><div class="t">ranking 2026 de kiosqueros</div><p>Guaymallén, Fantoche, Rasta, Jorgito, Milka, Capitán del Espacio, Águila, Terrabusi, Tatín y Jorgelín, según una encuesta de Infokioscos a unos 900 kiosqueros.</p></div>
+    </div>
+    <p class="src r d4">Fuentes: <a href="https://mercado.com.ar/tendencias/el-alfajor-argentino-consumo-mercado-y-tendencias-segun-datos-de-claudio-messina" target="_blank" rel="noopener">Revista Mercado</a> · <a href="https://eleconomista.com.ar/economia/cierre-masivo-kioscos-ya-bajaron-16000-persianas-avanzan-cadenas-n85298" target="_blank" rel="noopener">El Economista (UKRA)</a> · <a href="https://www.mendozapost.com/economia/el-inesperado-boom-de-los-alfajores-en-plena-caida-del-consumo/" target="_blank" rel="noopener">Mendoza Post</a> · <a href="https://www.cronista.com/columnistas/el-nuevo-mapa-de-consumo-del-chocolate-en-la-argentina/" target="_blank" rel="noopener">El Cronista (Mondelez)</a> · <a href="https://www.iprofesional.com/recreo/454068-cambio-el-lider-este-es-el-ranking-de-los-alfajores-mas-vendidos-en-2026" target="_blank" rel="noopener">iProfesional (ranking)</a> · <a href="https://calcularsueldo.com.ar/?p=14664" target="_blank" rel="noopener">CalcularSueldo (precios)</a></p>
+  </div>
+  <div class="sfoot"><span>Contexto de mercado</span><span class="num">02 — Mercado</span></div>
+</section>
+
+<!-- 03 CANAL -->
+<section id="canal" class="m-violeta" data-label="Cómo decide el canal">
+  <div class="rombos" style="left:-60px;bottom:40px"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Cómo decide el canal</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">El distribuidor no compra reconocimiento. <span class="hl">Compra rotación.</span></h2>
+    <p class="lead r d2" style="margin-top:20px">Las marcas nuevas que entraron rápido siguieron el mismo camino: primero una cadena que prueba la rotación, después distribuidores con números en la mano.</p>
+    <div class="grid g4 r d3" style="margin-top:42px">
+      <div class="card"><span class="num-tag">01</span><h3>Rotación demostrada</h3><p>El distribuidor rechaza las pymes de un solo producto que rotan poco. Hay que llegar con datos de venta.</p></div>
+      <div class="card"><span class="num-tag">02</span><h3>Margen claro</h3><p>En consumo masivo el kiosquero trabaja con un margen bruto de 10 a 15%. Cada peso de margen cuenta.</p></div>
+      <div class="card"><span class="num-tag">03</span><h3>Lugar en el exhibidor</h3><p>Las zonas calientes del mostrador las pagan las grandes. Un exhibidor propio de mostrador compra visibilidad.</p></div>
+      <div class="card"><span class="num-tag">04</span><h3>La cadena como prueba</h3><p>GIGA entró por 365, y Galán y Rasta por Open 25. La cadena es la vidriera que convence al resto.</p></div>
+    </div>
+    <p class="src r d4">Fuentes: <a href="https://www.sitioandino.com.ar/economia/crisis-silenciosa-cerraron-16000-kioscos-un-ano-argentina-n5700740" target="_blank" rel="noopener">Sitio Andino</a> · <a href="https://www.forbesargentina.com/negocios/estrategias-canal-batalla-ganar-gondola-kiosco-e-commerce-n100593/amp" target="_blank" rel="noopener">Forbes Argentina</a> · <a href="https://mercado.com.ar/negocios/giga-lidero-las-ventas-de-alfajores-en-kioscos-365-en-su-primer-mes" target="_blank" rel="noopener">Revista Mercado</a> · <a href="https://www.iprofesional.com/economia/466408-el-alfajor-rasta-llega-a-estados-unidos-y-busca-expandirse-con-un-nuevo-formato" target="_blank" rel="noopener">iProfesional (Rasta)</a></p>
+  </div>
+  <div class="sfoot"><span>Lógica del canal tradicional</span><span class="num">03 — Canal</span></div>
+</section>
+
+<!-- 04 COMPETENCIA -->
+<section id="competencia" class="m-papel" data-label="Competencia">
+  <div class="ghost">mapa</div>
+  <div class="wrap">
+    <div class="eyebrow r">Inteligencia competitiva</div>
+    <h2 class="h-lg r d1" style="max-width:24ch">Todos dicen "extra dulce de leche". <span class="it">Pocos tienen una historia propia.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">Ordenamos a la competencia en dos ejes: precio y de dónde sale su legitimidad. Hay un lugar libre que De Siato puede ocupar con lo que ya tiene.</p>
+    <div class="mapa r d3">
+      <div class="zone" style="left:56%;top:56%;width:28%;height:44%"></div>
+      <div class="ax x"></div><div class="ax y"></div>
+      <span class="lab" style="left:6%;top:calc(50% + 10px)">Popular</span>
+      <span class="lab" style="right:6%;top:calc(50% + 10px)">Premium de kiosco</span>
+      <span class="lab" style="left:calc(50% + 12px);top:8%">Legitimidad prestada · streamer, celebridad, moda</span>
+      <span class="lab" style="left:calc(50% + 12px);bottom:8%">Legitimidad propia · receta, premio, territorio</span>
+      <span class="dot" style="left:18%;top:24%">Pescado Raúl</span>
+      <span class="dot" style="left:31%;top:36%">Rasta</span>
+      <span class="dot" style="left:58%;top:22%">GIGA</span>
+      <span class="dot" style="left:80%;top:32%">24 Siete</span>
+      <span class="dot" style="left:22%;top:76%">Capitán del Espacio</span>
+      <span class="dot" style="left:47%;top:63%">Galán</span>
+      <span class="dot" style="left:38%;top:86%">Barrigón</span>
+      <span class="dot" style="left:86%;top:82%">Cachafaz</span>
+      <span class="dot ds" style="left:70%;top:68%">De Siato · propuesta</span>
+    </div>
+    <p class="src-note r">Mapa de criterio Popcorn, armado con precios y comunicación públicos (2025-2026). La posición de De Siato es la que proponemos, no la actual.</p>
+    <div class="tbl-wrap r d2">
+      <table class="t">
+        <thead><tr><th>Marca</th><th>Promesa</th><th>Producto · precio</th><th>Cómo entró al canal</th><th>Cómo comunica</th></tr></thead>
+        <tbody>
+          <tr><td><b>Galán</b></td><td>"Un alfajor distinto. 80 g de actitud"</td><td>80 g · $1.300–2.000</td><td>Open 25, distribuidores provinciales, logística tercerizada. 700 puntos de venta en un mes.</td><td>Premios (Oro Mundial 2026), prensa de negocios, contenido en kioscos, pauta a comerciantes</td></tr>
+          <tr><td><b>GIGA</b></td><td>"El alfajor más grande del mundo"</td><td>72 g · $1.800 sugerido</td><td>Exclusividad en 365, después distribuidoras y tienda online</td><td>Spreen como socio, 7 creadores, récord Guinness, eventos masivos</td></tr>
+          <tr><td><b>24 Siete</b></td><td>"Cuando te pinte, estoy"</td><td>70 g · s/d</td><td>s/d</td><td>Fútbol amateur, radio, sorteos, Noche de los Alfajores</td></tr>
+          <tr><td><b>Rasta</b></td><td>"Abrir en caso de bajón"</td><td>Simple · ~$1.000</td><td>Open 25 y 365, después canales no habituales (barberías, hamburgueserías)</td><td>Actitud bajonera. 1.° en el ranking 2025 y 3.° en 2026</td></tr>
+          <tr><td><b>Capitán del Espacio</b></td><td>Culto del sur del Conurbano</td><td>~$1.100</td><td>Distribución selectiva</td><td>Casi sin campañas. Fanáticos, mito y menciones espontáneas</td></tr>
+          <tr><td><b>Cachafaz</b></td><td>Premium y regalo</td><td>Caja x6 ~$16.000 en lista</td><td>Locales propios, kioscos, supermercados, Mercado Libre</td><td>Mito de marca e innovación de producto</td></tr>
+          <tr class="me"><td><b>De Siato</b></td><td>"Extra dulce de leche, receta familiar"</td><td>70 g · caja x12 $14.000 online</td><td>Boca a boca a kioscos</td><td>Reviewers y creadoras UGC. Sin posteos propios desde el 14/08</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src r" style="color:rgba(18,18,18,.5)">Fuentes: <a style="color:var(--violeta)" href="https://www.ambito.com/negocios/de-argentina-al-mundo-creo-un-alfajor-llego-700-puntos-venta-apenas-un-mes-y-se-prepara-desembarcar-estados-unidos-y-espana-n6288209" target="_blank" rel="noopener">Ámbito</a> · <a style="color:var(--violeta)" href="https://mercado.com.ar/protagonistas/galan-alfajores-obtuvo-el-oro-a-mejor-alfajor-industrial-en-el-campeonato-mundial-del-alfajor-2026" target="_blank" rel="noopener">Mercado</a> · <a style="color:var(--violeta)" href="https://www.iprofesional.com/negocios/458986-cual-es-el-secreto-del-alfajor-que-se-agoto-en-48-horas-en-los-kioscos-de-argentina.amp" target="_blank" rel="noopener">iProfesional (GIGA)</a> · <a style="color:var(--violeta)" href="https://www.cronista.com/apertura/empresas/capitan-del-espacio-el-misterioso-alfajor-del-sur-del-conurbano-que-produce-poco-y-seduce-hasta-al-kun" target="_blank" rel="noopener">Cronista (Capitán)</a> · relevamiento propio de Instagram y webs (27/11/2026). s/d: sin dato público.</p>
+  </div>
+  <div class="sfoot"><span>Mapa competitivo</span><span class="num">04 — Competencia</span></div>
+</section>
+
+<!-- 05 REDES Y VISUAL -->
+<section id="redes" class="m-negro" data-label="Redes y visual">
+  <div class="wrap">
+    <div class="eyebrow r">Benchmark de redes y de imagen · relevado el 27/11/2026</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Ellos muestran gente, kioscos y cultura. <span class="hl">De Siato muestra producto.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">El producto de De Siato se ve muy bien: es el mejor corte de la categoría. Pero su feed no tiene personas, lugares ni conversación, y la cuenta lleva más de tres meses sin posteos propios.</p>
+    <div class="feeds r d3">
+      <div class="feed me">
+        <div class="ph"><img src="img/ig-desiato-perfil.jpg" alt="Instagram de De Siato"></div>
+        <h3>De Siato · 5.363</h3>
+        <div class="k"><span>negro y dorado</span><span>producto</span><span>estudio</span></div>
+        <p>Sobria y premium, con el yunque y el dorado. Sin rostros propios ni barrio. Último posteo propio: 14/08.</p>
+      </div>
+      <div class="feed">
+        <div class="ph"><img src="img/feed-galan.jpg" alt="Instagram de Galán"></div>
+        <h3>Galán · 16,4 mil</h3>
+        <div class="k"><span>humor</span><span>kiosco</span><span>calle</span></div>
+        <p>Publica casi a diario. Hace acciones en la calle, cuenta historias de kiosqueros y colabora con distribuidoras. El canal es el protagonista.</p>
+      </div>
+      <div class="feed">
+        <div class="ph"><img src="img/feed-24siete.jpg" alt="Instagram de 24 Siete"></div>
+        <h3>24 Siete · 5.391</h3>
+        <div class="k"><span>verde y negro</span><span>fútbol</span><span>radio</span></div>
+        <p>Se mete en cultura: fútbol amateur, radio y sorteos. Muestra muchas caras, aunque la identidad gráfica es genérica.</p>
+      </div>
+      <div class="feed">
+        <div class="ph"><img src="img/feed-giga.jpg" alt="Instagram de GIGA"></div>
+        <h3>GIGA · 121 mil</h3>
+        <div class="k"><span>streaming</span><span>memes</span><span>eventos</span></div>
+        <p>Es una marca de entretenimiento: streamers, Guinness y memes. Tiene el alcance prestado de Spreen.</p>
+      </div>
+    </div>
+    <div class="tbl-wrap r d4">
+      <table class="t">
+        <thead><tr><th>Cuenta</th><th>Seguidores</th><th>Ritmo</th><th>Creadores</th><th>Destacadas</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr class="me"><td>@alfajores_de_siato</td><td>5.363</td><td>Sin posteos propios desde el 14/08</td><td>La Alfateca, Alfajores en Pareja, creadoras UGC, medio barrial</td><td>Fans, Tienda, Distribución, Contacto, KIDs</td><td>Buen producto, sin relato ni ritmo</td></tr>
+          <tr><td>@galanalfajores</td><td>16,4 mil</td><td>Casi diario</td><td>Maxikioscos, Distribuidora OKS</td><td>Nos encontrás, Eventos, Campeones 2026, Opiniones</td><td>El canal como contenido</td></tr>
+          <tr><td>@24sietealfajores</td><td>5.391</td><td>Varias veces por semana</td><td>La Gambeta, Radio con Vos</td><td>Comunidad, Prensa, Lanzamiento, Mc &amp; 24Siete</td><td>Cultura popular</td></tr>
+          <tr><td>@gigaxspreen</td><td>121 mil</td><td>Varias veces por semana</td><td>Spreen, Luzu TV, Brunenger y otros</td><td>Vende GIGA!</td><td>Entretenimiento</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="sfoot"><span>Capturas de los perfiles públicos de Instagram</span><span class="num">05 — Redes y visual</span></div>
+</section>
+
+<!-- 06 WEBS Y ECOSISTEMA -->
+<section id="webs" class="m-violeta" data-label="Webs y ecosistema">
+  <div class="wrap">
+    <div class="eyebrow r">Benchmark de webs y ecosistema digital</div>
+    <h2 class="h-lg r d1" style="max-width:24ch">Un distribuidor busca la marca en Google. <span class="hl">¿Qué encuentra?</span></h2>
+    <div class="webs r d2">
+      <div class="web"><div class="bar"><i></i><i></i><i></i><span>desiatoalfajores.mitiendanube.com</span></div><img src="img/web-desiato.jpg" alt="Tienda De Siato"><div class="d"><h4>De Siato · tienda Tiendanube</h4><p>Solo vende al consumidor final. No cuenta la historia ni dice dónde comprar, y no tiene sección para distribuidores. Tiene errores de precio y cuotas en $0.</p></div></div>
+      <div class="web"><div class="bar"><i></i><i></i><i></i><span>gigaxspreen.com</span></div><img src="img/web-giga.jpg" alt="Web de GIGA"><div class="d"><h4>GIGA · tienda propia</h4><p>Combina tienda, "Distribuí GIGA", creadores, comunidad GIGA Crew y prensa. Le falta un buscador de puntos de venta.</p></div></div>
+      <div class="web"><div class="bar"><i></i><i></i><i></i><span>galan.com.ar</span></div><img src="img/web-galan.jpg" alt="Web de Galán"><div class="d"><h4>Galán · web de marca</h4><p>Tiene "Dónde comprar" con buscador y un formulario para distribuidores con CUIT. No vende online.</p></div></div>
+    </div>
+    <h3 class="h-md r" style="margin-top:56px">El ecosistema que proponemos para De Siato</h3>
+    <div class="eco r d2">
+      <div class="n"><div class="t">01 · Web</div><h4>Marca + tienda</h4><p>La historia de la familia, el producto, "Dónde comprar" y la tienda en un solo lugar.</p><div class="now">Hoy: solo la tienda</div><div class="to">Propuesta: web de marca sobre Tiendanube</div></div>
+      <div class="n"><div class="t">02 · Canal</div><h4>"Vendé De Siato"</h4><p>Landing para comerciantes y distribuidores: margen, mínimos, formulario y WhatsApp.</p><div class="now">Hoy: una destacada de Instagram</div><div class="to">Propuesta: landing con formulario</div></div>
+      <div class="n"><div class="t">03 · Redes</div><h4>Instagram + TikTok</h4><p>Un ritmo de 3 o 4 piezas por semana, con personas, barrio y el corte como firma.</p><div class="now">Hoy: 3 meses sin posteos propios</div><div class="to">Propuesta: calendario fijo</div></div>
+      <div class="n"><div class="t">04 · Pauta</div><h4>Meta + Google</h4><p>Primero, conversaciones con comercios y distribuidores. El alcance, solo donde ya hay producto.</p><div class="now">Hoy: sin pauta activa</div><div class="to">Propuesta: pauta B2B en 3 escenarios</div></div>
+      <div class="n"><div class="t">05 · Prensa</div><h4>La historia en medios</h4><p>"De forjar herramientas a forjar alfajores" en medios de negocios y del barrio.</p><div class="now">Hoy: un medio barrial</div><div class="to">Propuesta: para una etapa siguiente</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Capturas de las webs del 27/11/2026</span><span class="num">06 — Webs y ecosistema</span></div>
+</section>
+
+<!-- 07 PAUTA -->
+<section id="pauta" class="m-papel" data-label="Pauta">
+  <div class="wrap">
+    <div class="eyebrow r">¿Hace falta pauta? Sí, pero concentrada</div>
+    <h2 class="h-lg r d1" style="max-width:24ch">La competencia ya pauta para <span class="hl">los dos públicos.</span></h2>
+    <div class="adproof r d2">
+      <div class="ph"><img src="img/ad-galan.jpg" alt="Anuncio activo de Galán en la Biblioteca de anuncios de Meta"><div class="cap">Galán · anuncio activo desde el 17/11/2026, dirigido a comercios</div></div>
+      <div>
+        <div class="tbl-wrap" style="margin-top:0">
+          <table class="t" style="min-width:0">
+            <thead><tr><th>Marca</th><th>Pauta activa en Meta (AR)</th><th>A quién le habla</th></tr></thead>
+            <tbody>
+              <tr><td><b>Galán</b></td><td>1 anuncio, desde el 17/11</td><td>Comercios: "¿Querés tener a GALÁN en tu negocio?" → WhatsApp</td></tr>
+              <tr><td><b>GIGA</b></td><td>~4 anuncios, desde el 3 y el 5/11</td><td>Consumidor: "Caja GIGA x12 · Comprá la caja" → tienda</td></tr>
+              <tr><td><b>24 Siete</b></td><td>No encontramos</td><td>—</td></tr>
+              <tr class="me"><td><b>De Siato</b></td><td>Sin pauta</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="lead" style="margin-top:18px;font-size:1rem">En esta etapa la pauta trabaja para el canal. <b>La mayor parte va a Meta para generar conversaciones con kiosqueros, maxikioscos y distribuidoras</b>, con un público construido a partir de los clientes B2B que De Siato ya tiene. <b>Google toma la intención que existe</b>: "alfajores por mayor", "distribuidora de golosinas", "proveedor de alfajores". Solo una parte chica va a alcance al consumidor, y únicamente alrededor de los kioscos que ya venden, para que el producto rote.</p>
+        <p class="src-note">Fuente: Biblioteca de anuncios de Meta, Argentina, anuncios activos, consultada el 27/11/2026.</p>
+      </div>
+    </div>
+
+    <h3 class="h-md r" style="margin-top:50px">Estimación de inversión mensual en medios · tres escenarios con foco B2B</h3>
+    <p class="small r" style="margin-top:6px">Son rangos para planificar, no promesas. Valores en pesos más IVA. La pauta se factura aparte de los honorarios de Popcorn, y la gestión suma un 10% sobre la inversión en medios de cada mes.</p>
+    <div class="scen r d2">
+      <div class="sc">
+        <div class="nm">Mínimo viable</div>
+        <div class="inv">ARS 1.200.000</div><div class="usd">≈ USD 800 / mes</div>
+        <div class="split"><i style="width:67%;background:var(--violeta)"></i><i style="width:33%;background:var(--aqua)"></i></div>
+        <div class="lg"><span>Meta 67% · $800.000</span><span>Google 33% · $400.000</span></div>
+        <ul>
+          <li><b>Conversaciones con comercios</b> por WhatsApp ($700.000): 78 a 233</li>
+          <li><b>Google Search mayorista</b> ($400.000): 333 a 1.333 clics → 10 a 67 contactos</li>
+          <li><b>Alcance alrededor de kioscos activos</b> ($100.000): 7.000 a 17.000 personas</li>
+        </ul>
+      </div>
+      <div class="sc rec">
+        <div class="nm">Recomendado</div>
+        <div class="inv">ARS 2.500.000</div><div class="usd">≈ USD 1.650 / mes</div>
+        <div class="split"><i style="width:72%;background:var(--violeta)"></i><i style="width:28%;background:var(--aqua)"></i></div>
+        <div class="lg"><span>Meta 72% · $1.800.000</span><span>Google 28% · $700.000</span></div>
+        <ul>
+          <li><b>Conversaciones con comercios y distribuidoras</b> ($1.400.000): 155 a 465</li>
+          <li><b>Google Search mayorista</b> ($700.000): 583 a 2.333 clics → 17 a 117 contactos</li>
+          <li><b>Alcance alrededor de kioscos activos</b> ($400.000): 27.000 a 67.000 personas</li>
+        </ul>
+      </div>
+      <div class="sc">
+        <div class="nm">Crecimiento</div>
+        <div class="inv">ARS 5.000.000</div><div class="usd">≈ USD 3.300 / mes</div>
+        <div class="split"><i style="width:80%;background:var(--violeta)"></i><i style="width:20%;background:var(--aqua)"></i></div>
+        <div class="lg"><span>Meta 80% · $4.000.000</span><span>Google 20% · $1.000.000</span></div>
+        <ul>
+          <li><b>Conversaciones con comercios y distribuidoras</b> ($2.600.000): 289 a 867</li>
+          <li><b>Remarketing a visitantes de la landing B2B</b> ($500.000): 833 a 3.333 visitas</li>
+          <li><b>Alcance alrededor de kioscos activos</b> ($900.000): 60.000 a 150.000 personas</li>
+          <li><b>Google Search mayorista</b> ($1.000.000): 833 a 3.333 clics → 25 a 167 contactos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tbl-wrap r" style="margin-top:28px">
+      <table class="t">
+        <thead><tr><th>Supuesto usado</th><th>Valor</th><th>De dónde sale</th></tr></thead>
+        <tbody>
+          <tr><td>Costo por mil impresiones en Meta (Argentina)</td><td>ARS 2.000–5.000</td><td><span class="prec f">Fuente</span> Oldfox 2026: $2.000–6.000. Web360 2026: $1.500–5.000. Pointweb, cuentas reales, ago-2026: promedio $2.872.</td></tr>
+          <tr><td>Frecuencia media en alcance</td><td>3 impactos por persona</td><td><span class="prec c">Criterio</span> Popcorn para recordación en campañas de marca</td></tr>
+          <tr><td>Costo por conversación de WhatsApp con comercios</td><td>ARS 3.000–9.000</td><td><span class="prec f">Fuente</span> Mejor Digital 2026: USD 1–6. <span class="prec c">Criterio</span> Usamos la parte alta porque el público B2B es más chico.</td></tr>
+          <tr><td>Costo por clic en Google Search</td><td>ARS 300–1.200</td><td><span class="prec f">Fuente</span> Finmi 2026, campañas reales: $118–1.190. G2Rocket 2026: $675–1.425.</td></tr>
+          <tr><td>De clic a contacto en Google</td><td>3–5%</td><td><span class="prec c">Criterio</span> Para una landing nueva. Adbenchly modela 3,17% para Argentina.</td></tr>
+          <tr><td>Costo por clic en remarketing a la landing</td><td>ARS 150–600</td><td><span class="prec f">Fuente</span> Pointweb, ago-2026: promedio $129. <span class="prec c">Criterio</span> Le sumamos margen por fin de año.</td></tr>
+
+          <tr><td>Tipo de cambio de referencia</td><td>~ARS 1.500 por USD</td><td><span class="prec c">Criterio</span> Solo para mostrar el equivalente en dólares</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h-md r" style="margin-top:40px">Qué puede mover estos números</h3>
+    <div class="risk r d2">
+      <div><b>Estacionalidad</b>Diciembre es el mes más caro de Meta. Conviene arrancar la pauta de marca en febrero o marzo, con el contenido listo, y en diciembre solo pautar regalos.</div>
+      <div><b>Ley de etiquetado frontal</b>Los productos con sellos no pueden tener publicidad dirigida a chicos ni adolescentes. Segmentamos a mayores de 18 y cuidamos los códigos de las piezas.</div>
+      <div><b>Landing y respuesta</b>Si la tienda sigue con errores o nadie contesta el WhatsApp en el día, el costo por contacto se duplica.</div>
+      <div><b>Creatividad</b>Sin video nuevo, la frecuencia cansa en 2 o 3 semanas y el costo por mil sube.</div>
+      <div><b>Zona</b>Pautar en zonas donde no hay producto genera demanda que se frustra. La pauta tiene que seguir a la distribución.</div>
+      <div><b>Cuenta nueva</b>Sin historial ni píxel, el primer mes es de aprendizaje. Los números se ajustan con datos propios desde el segundo.</div>
+    </div>
+    <div class="need r" style="background:var(--violeta-900);color:#fff;margin-top:22px">
+      <h3 style="color:var(--aqua)">Lo que le tenemos que pedir a De Siato para ajustar la estimación</h3>
+      <div class="g">
+        <div style="background:rgba(255,255,255,.06);color:var(--w-80)"><b style="color:#fff">Costos y margen</b>Costo por unidad, precio a distribuidor y a kiosco, y margen de cada uno. Con esto armamos la propuesta comercial B2B.</div>
+        <div style="background:rgba(255,255,255,.06);color:var(--w-80)"><b style="color:#fff">Clientes B2B activos</b>La lista de kioscos, distribuidoras y comercios que ya compran. Sirve para entrevistar, para armar casos y como semilla del público en Meta.</div>
+        <div style="background:rgba(255,255,255,.06);color:var(--w-80)"><b style="color:#fff">Capacidad</b>Producción real (hasta 5.000 por día) y cuántos contactos por día puede atender el equipo comercial.</div>
+        <div style="background:rgba(255,255,255,.06);color:var(--w-80)"><b style="color:#fff">Cuentas y datos</b>Accesos a Meta Business, píxel y el presupuesto con el que se siente cómodo.</div>
+      </div>
+    </div>
+    <p class="src r" style="color:rgba(18,18,18,.5)">Fuentes: <a style="color:var(--violeta)" href="https://www.oldfox.io/es/blog/mejor-agencia-meta-ads-argentina" target="_blank" rel="noopener">Oldfox</a> · <a style="color:var(--violeta)" href="https://web360.com/blog/marketing-digital/cuanto-cuesta-publicidad-instagram-argentina-2026/" target="_blank" rel="noopener">Web360</a> · <a style="color:var(--violeta)" href="https://pointweb.com.ar/guias/cuanto-cuesta-la-publicidad-en-instagram/" target="_blank" rel="noopener">Pointweb</a> · <a style="color:var(--violeta)" href="https://mejordigital.com.ar/publicidad-en-instagram-y-facebook/" target="_blank" rel="noopener">Mejor Digital</a> · <a style="color:var(--violeta)" href="https://finmi.com.ar/blog/cuanto-cuesta-google-ads-argentina" target="_blank" rel="noopener">Finmi</a> · <a style="color:var(--violeta)" href="https://g2rocket.com/mejor-publicidad-online-ecommerce-2026/" target="_blank" rel="noopener">G2Rocket</a> · <a style="color:var(--violeta)" href="https://adbenchly.com/country/argentina/" target="_blank" rel="noopener">Adbenchly</a> · <a style="color:var(--violeta)" href="https://www.argentina.gob.ar/normativa/nacional/ley-27642-356607/texto" target="_blank" rel="noopener">Ley 27.642</a></p>
+  </div>
+  <div class="sfoot"><span>Estimación de pauta · rangos, no promesas</span><span class="num">07 — Pauta</span></div>
+</section>
+
+<!-- 08 TERRITORIOS -->
+<section id="territorios" class="m-violeta" data-label="Territorios">
+  <div class="ghost">forja</div>
+  <div class="wrap">
+    <div class="eyebrow r">Hacia dónde puede ir la marca</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres territorios. Uno ya tiene <span class="hl">evidencia a favor.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">Los validamos en el arranque con el equipo de De Siato y con lo que ya saben de sus clientes B2B. Hoy, lo que encontramos empuja al primero.</p>
+    <div class="grid g3 r d3" style="margin-top:40px">
+      <div class="card" style="background:var(--aqua);color:var(--violeta-900);border:none">
+        <span class="num-tag" style="color:var(--violeta-900)">A · El que proponemos testear primero</span>
+        <h3 style="font-size:1.6rem">Forjado en Quilmes</h3>
+        <p style="color:rgba(42,4,84,.85)">Una familia de herreros que aplicó el oficio a un alfajor. Paciencia, temperatura y mano. El yunque del logo y la fábrica en Ezpeleta lo hacen verdadero. Ninguna marca de la categoría tiene un origen así.</p>
+        <p style="color:rgba(42,4,84,.7);margin-top:10px;font-size:.84rem">Riesgo: depende de que la historia sea real y de que la familia quiera contarla.</p>
+      </div>
+      <div class="card">
+        <span class="num-tag">B · Premium de kiosco</span>
+        <h3 style="font-size:1.6rem">Calidad de confitería, en el mostrador</h3>
+        <p>Compite con el corte: la foto del relleno es la mejor de la categoría. Referencia: Cachafaz, a un precio de kiosco.</p>
+        <p style="margin-top:10px;font-size:.84rem;color:var(--w-45)">Riesgo: "premium" y "extra dulce de leche" ya los dicen muchos.</p>
+      </div>
+      <div class="card">
+        <span class="num-tag">C · Culto barrial</span>
+        <h3 style="font-size:1.6rem">El del sur que hay que conseguir</h3>
+        <p>Zonas fuertes, kiosqueros como embajadores y escasez que juega a favor. Referencias: Capitán del Espacio y Barrigón.</p>
+        <p style="margin-top:10px;font-size:.84rem;color:var(--w-45)">Riesgo: limita la escala si no se combina con A o B.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Hipótesis a validar en la plataforma de marca</span><span class="num">08 — Territorios</span></div>
+</section>
+
+<!-- 09 DIRECCION VISUAL -->
+<section id="visual" class="m-negro" data-label="Dirección visual">
+  <div class="wrap">
+    <div class="eyebrow r">Dirección visual · referencias</div>
+    <h2 class="h-lg r d1" style="max-width:24ch">No tocamos el logo. Le construimos <span class="hl">un sistema alrededor.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">El logo con el yunque y el negro con dorado ya transmiten premium y oficio. Lo que falta es todo lo demás: personas, barrio, ritmo y un recurso gráfico que se reconozca sin ver el nombre.</p>
+    <div class="keep r d3">
+      <div class="col k1">
+        <h3>Lo que se mantiene</h3>
+        <ul><li>Logo y yunque, sin cambios</li><li>Negro y dorado como colores de marca</li><li>El corte del alfajor como foto insignia</li><li>Envoltorio dorado para el negro y plateado para el blanco</li></ul>
+        <div class="swatches"><div class="sw"><i style="background:#0E0C0A"></i><span>Negro forja</span></div><div class="sw"><i style="background:#D6A64A"></i><span>Dorado</span></div><div class="sw"><i style="background:#F4E6C3"></i><span>Crema</span></div><div class="sw"><i style="background:#C77A2E"></i><span>Dulce de leche</span></div><div class="sw"><i style="background:linear-gradient(135deg,#FF8A1F,#FFC15A)"></i><span>Chispa (nuevo)</span></div></div>
+      </div>
+      <div class="col k2">
+        <h3>Lo que evolucionamos</h3>
+        <ul><li><b>Personas y barrio:</b> la familia, la fábrica y los kiosqueros que ya lo venden</li><li><b>Recurso "chispa":</b> un brillo naranja de fragua como acento de energía (no reemplaza al dorado)</li><li><b>Tipografía de titulares</b> con más peso para redes y el punto de venta</li><li><b>Frente del envase:</b> jerarquía más clara entre el nombre de marca, la variedad y el gramaje (sin tocar el logo)</li></ul>
+      </div>
+    </div>
+    <div class="refs r d3">
+      <div class="ref"><div class="im"><img src="img/ref-giga-persona.jpg" alt="Foto de GIGA: persona con el alfajor sobre fondo naranja"></div><div class="tx">
+        <div class="who">Referencia 1 · GIGA</div>
+        <h3>Producto en mano, persona real y el color de marca de fondo</h3>
+        <p>Una foto simple que se reconoce sin leer el logo: el envoltorio en primer plano, una reacción genuina y un fondo que es la marca.</p>
+        <div class="apply"><b>Cómo lo llevamos a De Siato:</b> retratos de la familia y de kiosqueros que ya lo venden, sobre negro forja con el dorado, con el alfajor cortado en mano. Sale de la media jornada mensual de grabación.</div>
+        <div class="src">Fuente: gigaxspreen.com, sección prensa (consultado el 30/11/2026).</div>
+      </div></div>
+      <div class="ref"><div class="im"><img src="img/ref-galan-oks.jpg" alt="Pieza de Galán con Distribuidora OKS"></div><div class="tx">
+        <div class="who">Referencia 2 · Galán × Distribuidora OKS</div>
+        <h3>Una pieza que la distribuidora publica como propia</h3>
+        <p>El producto, las dos variedades y el logo y la web de la distribuidora. La marca le da el material listo y la distribuidora lo difunde a sus comercios.</p>
+        <div class="apply"><b>Cómo lo llevamos a De Siato:</b> un kit de piezas editables para cada distribuidora (lanzamiento, "ya llegó a tu zona" y promoción de reposición), con su logo y su WhatsApp. Sale del pack de diseño de M3.</div>
+        <div class="src">Fuente: Instagram @galanalfajores, publicación del 24/11/2026.</div>
+      </div></div>
+    </div>
+    <p class="src-note r">Referencias de otras marcas usadas como ejemplo de dirección. Las piezas finales de De Siato se diseñan dentro de M3 y del restyling opcional (M5), sin modificar el logo.</p>
+  </div>
+  <div class="sfoot"><span>Dirección visual</span><span class="num">09 — Visual</span></div>
+</section>
+
+<!-- 10 IDEAS -->
+<section id="ideas" class="m-papel" data-label="Ideas B2B">
+  <div class="wrap">
+    <div class="eyebrow r">Ideas para entrar al canal</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Primero un buen B2B. <span class="it">El consumidor llega después.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">De Siato ya invirtió en creadores de contenido. En esta etapa no repetimos esa inversión: reutilizamos ese material y ponemos el esfuerzo en el canal, donde hoy está el cuello de botella.</p>
+    <div class="ideas r d2">
+      <div class="idea"><div class="tp">Base</div><h3>Los clientes B2B actuales como punto de partida</h3><p>Entrevistas, testimonios y datos de reposición de los kioscos y distribuidoras que ya compran. Son la mejor prueba para el próximo.</p><div class="ev">Precedente: Galán usa a sus kiosqueros y a su distribuidora como contenido y como prueba.</div></div>
+      <div class="idea"><div class="tp">Propuesta comercial</div><h3>Una oferta B2B con números</h3><p>Margen por unidad frente a Rasta, Fantoche y Galán, mínimos de compra, exhibidor de regalo y condiciones de reposición.</p><div class="ev">Precedente: el distribuidor rechaza a las pymes que no muestran rotación ni margen.</div></div>
+      <div class="idea"><div class="tp">Canal</div><h3>Una cadena como vidriera</h3><p>Una prueba en una cadena (Open 25, 365 o una cadena regional del sur) con exhibidor propio.</p><div class="ev">Precedente: GIGA, Galán y Rasta entraron por cadenas.</div></div>
+      <div class="idea"><div class="tp">Canal</div><h3>Acciones con distribuidoras</h3><p>Piezas cobrandeadas, promociones de lanzamiento por zona e incentivos por reposición para los vendedores de la distribuidora.</p><div class="ev">Precedente: Galán publica con Distribuidora OKS.</div></div>
+      <div class="idea"><div class="tp">Canal</div><h3>El kiosquero como protagonista</h3><p>Contenido grabado en los mostradores que ya lo venden, pensado para convencer al próximo kiosquero.</p><div class="ev">Precedente: Galán publica casi a diario desde kioscos.</div></div>
+      <div class="idea"><div class="tp">Credibilidad</div><h3>Campeonato Mundial del Alfajor 2027</h3><p>Una medalla es un argumento de venta para el distribuidor, y además prensa.</p><div class="ev">Precedente: Galán ganó a los tres meses de lanzar y hoy lo usa en una pauta para comercios.</div></div>
+      <div class="idea"><div class="tp">Prensa</div><h3>"De forjar herramientas a forjar alfajores"</h3><p>Prensa de negocios con la historia y números verificables. El distribuidor también lee Forbes e iProfesional.</p><div class="ev">Precedente: Galán y Rasta salieron contando la historia de los fundadores.</div></div>
+      <div class="idea"><div class="tp">B2B corporativo</div><h3>Caja De Siato para empresas</h3><p>La caja de 12 como regalo empresarial: un canal B2B con ticket más alto y sin intermediarios.</p><div class="ev">Precedente: GIGA pauta su caja de 12. En el benchmark no vimos a ninguna marca trabajar el regalo corporativo.</div></div>
+      <div class="idea"><div class="tp">Canales no habituales</div><h3>Más allá del kiosco</h3><p>Cafeterías, bares, barberías y almacenes gourmet de la zona sur, con condiciones pensadas para ellos.</p><div class="ev">Precedente: Rasta creció en barberías, hamburgueserías y vinotecas.</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Activación en el canal</span><span class="num">10 — Ideas</span></div>
+</section>
+
+<!-- 11 JAMAICA -->
+<section id="jamaica" class="m-negro" data-label="Jamaica Bajón Cero">
+  <div class="wrap">
+    <div class="eyebrow r">El lanzamiento que viene · alcance a definir</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Jamaica Bajón Cero merece <span class="hl">su propia reunión.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">Proponemos una reunión específica para revisar el producto, el nombre y la imagen, y para tantear alianzas con públicos adultos afines, por ejemplo una expo cannabis, Marimba o pop-ups. Con eso definimos el alcance del proyecto y recién después lo cotizamos.</p>
+    <div class="grid g3 r d3" style="margin-top:36px">
+      <div class="card"><span class="num-tag">Revisar</span><h3>Producto, nombre e imagen</h3><p>Qué es "Cero", el gramaje frente al segmento (de 72 a 100 g) y cómo se lee el nombre al lado de Rasta y Marley.</p></div>
+      <div class="card"><span class="num-tag">Tantear</span><h3>Alianzas específicas</h3><p>Eventos, marcas y pop-ups con público adulto, donde el código bajonero tiene sentido y no hay chicos de por medio.</p></div>
+      <div class="card"><span class="num-tag">Definir</span><h3>Alcance y luego inversión</h3><p>Con las decisiones de la reunión armamos el alcance del lanzamiento y lo cotizamos aparte.</p></div>
+    </div>
+    <div class="alerta r d4"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div><h4>Para llevar a esa reunión</h4><p>La Ley 27.642 prohíbe personajes animados en envases con sellos y la publicidad dirigida a chicos y adolescentes. Además, las plataformas restringen los anuncios con referencias al cannabis, así que una alianza en ese código se trabaja más en eventos y canales propios que en pauta. Conviene revisar todo con un asesor legal antes de imprimir.</p></div></div>
+    <p class="src r">Fuentes: <a href="https://www.argentina.gob.ar/normativa/nacional/ley-27642-356607/texto" target="_blank" rel="noopener">Ley 27.642, art. 9 y 10</a> · <a href="https://economiasustentable.com/?p=107331" target="_blank" rel="noopener">Rasta, "Abrir en caso de bajón"</a>. Esto no es asesoramiento legal.</p>
+  </div>
+  <div class="sfoot"><span>Próximo producto</span><span class="num">11 — Jamaica</span></div>
+</section>
+
+<!-- 12 METODO -->
+<section id="metodo" class="m-violeta" data-label="Cómo trabajamos">
+  <div class="rombos" style="right:-40px;top:120px"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Cómo trabajamos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Noventa días para pasar de la intuición a <span class="hl">un caso para mostrar.</span></h2>
+    <div class="pipe r d2">
+      <div class="node"><div class="dotn">1</div><h3>Descubrir</h3><p>La verdad del producto, el canal y el consumidor.</p><span class="when">Semanas 1 a 3</span></div>
+      <div class="node"><div class="dotn">2</div><h3>Definir</h3><p>Territorio, relato, sistema visual y tono.</p><span class="when">Semanas 3 a 4</span></div>
+      <div class="node"><div class="dotn">3</div><h3>Equipar</h3><p>Kit para el canal, web, landing y material audiovisual.</p><span class="when">Semanas 4 a 7</span></div>
+      <div class="node"><div class="dotn">4</div><h3>Activar</h3><p>Kit en la calle, pauta a comercios y prensa de negocios.</p><span class="when">Semanas 6 a 12</span></div>
+      <div class="node"><div class="dotn">5</div><h3>Probar</h3><p>Piloto en kioscos y caso para distribuidores.</p><span class="when">Semanas 7 a 13</span></div>
+    </div>
+    <div class="tl r d3">
+      <div class="tli"><div class="w">Semana 1</div><h3>Arranque y línea de base</h3><p>Costos y márgenes, lista de clientes B2B activos, ventas por zona y accesos.</p></div>
+      <div class="tli"><div class="w">Semana 4</div><h3>Restyling aprobado</h3><p>Territorio elegido, tono y sistema visual alrededor del logo.</p></div>
+      <div class="tli"><div class="w">Semana 7</div><h3>Kit, landing y contenido en la calle</h3><p>Arranca la salida al canal y la pauta para comercios.</p></div>
+      <div class="tli" style="padding-bottom:0"><div class="w">Día 90</div><h3>Caso De Siato y decisión de etapa 2</h3><p>Rotación, reposición, nuevos comercios y distribuidores, y recomendación para pasar al consumo masivo.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Metodología y cronograma</span><span class="num">12 — Cómo trabajamos</span></div>
+</section>
+
+<!-- 13 MODULOS -->
+<section id="propuesta" class="m-papel" data-label="La propuesta">
+  <div class="wrap">
+    <div class="eyebrow r">La propuesta · modular</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Una base mensual y <span class="it">opcionales</span> a elección.</h2>
+    <p class="lead r d2" style="margin-top:18px">La base de la etapa son tres servicios mensuales (redes, pauta y consultoría para el canal) y su puesta en marcha. Lo demás es opcional y se paga una sola vez: tildá lo que quieras sumar y el total se calcula abajo.</p>
+    <div class="mods r d3" id="mods">
+<div class="modsep"><span>Mensual</span><i></i><em>Por mes adelantado · incluido</em></div>
+<div class="mod on fixed" data-mod="M1 · Gestión de redes para el canal (Instagram y Facebook)" data-once="0" data-month="1800000" data-bi="0"><div class="chk">Incluido</div><div class="top"><span class="code">M1</span><span class="type mes">Mensual · mínimo 3 meses</span></div><h3>Gestión de redes para el canal</h3><p>Instagram y Facebook con ritmo propio y contenido que convence a comercios.</p><ul><li>Instagram y Facebook</li><li>Calendario de 3 piezas por semana: kioscos, fábrica y producto</li><li>Diseño y edición de piezas, incluido el material de la producción audiovisual</li><li>Gestión de comunidad y consultas comerciales</li><li>Reporte mensual</li></ul><div class="price"><span class="v">$1.800.000</span><span class="u">por mes</span><span class="x">+ IVA, por mes adelantado.</span></div><div class="out"><b>Etapa 2:</b> estrategia de consumo masivo.</div></div>
+<div class="mod on fixed" data-mod="M2 · Gestión de pauta B2B en Meta y Google" data-once="0" data-month="907774" data-bi="0"><div class="chk">Incluido</div><div class="top"><span class="code">M2</span><span class="type mes">Mensual · durante la activación</span></div><h3>Gestión de pauta B2B en Meta y Google</h3><p>Uno de los tres escenarios de la sección Pauta.</p><ul><li>Campaña para comercios y distribuidoras con WhatsApp</li><li>Público construido a partir de los clientes B2B activos</li><li>Search mayorista</li><li>Optimización semanal y reporte</li></ul><div class="price"><span class="v">$907.774</span><span class="u">por mes</span><span class="v">+ 10%</span><span class="u">de la inversión mensual en medios</span><span class="x">+ IVA, por mes adelantado. Sin descuento por pago anticipado. La inversión en medios se factura aparte.</span></div><div class="out"><b>Ejemplo:</b> con el escenario recomendado ($2.500.000 en medios), el variable es $250.000.</div></div>
+<div class="mod on fixed" data-mod="M3 · Consultoría digital y comercial B2B" data-once="0" data-month="778800" data-bi="0"><div class="chk">Incluido</div><div class="top"><span class="code">M3</span><span class="type mes">Mensual</span></div><h3>Consultoría digital y comercial B2B</h3><p>Acompañamiento estratégico para decidir y diseño a demanda para vender al canal.</p><ul><li><b>8 horas mensuales de consultoría estratégica</b> con un especialista para la toma de decisiones: oferta B2B, márgenes, precios sugeridos, mínimos y condiciones</li><li><b>Pack de 6 horas de diseño por mes</b> para necesidades comerciales concretas: fichas técnicas, hoja comercial, presentación para distribuidores o diseño de exhibidores</li><li>Piezas editables para que cada distribuidora las publique, dentro del pack de diseño</li></ul><div class="price"><span class="v">$778.800</span><span class="u">por mes</span><span class="x">+ IVA, por mes adelantado.</span></div><div class="out"><b>Cómo se usa:</b> cada mes definimos juntos en qué se invierten las horas.</div></div>
+<div class="modsep"><span>Por única vez</span><i></i><em>Se pagan una sola vez</em></div>
+<div class="mod on fixed" data-mod="M4 · Puesta en marcha de redes y pauta" data-once="1357838" data-month="0" data-bi="0"><div class="chk">Incluido</div><div class="top"><span class="code">M4</span><span class="type once">Única vez · incluido</span></div><h3>Puesta en marcha de redes y pauta</h3><p>El arranque que necesitan M1 y M2 antes del primer mes de gestión.</p><ul><li>Perfiles de Instagram y Facebook ordenados con el nuevo sistema visual</li><li>Plantillas de piezas para redes</li><li>Configuración de cuentas, públicos y medición en Meta y Google</li><li>Creatividades iniciales de pauta para comercios</li></ul><div class="price"><span class="v">$1.357.838</span><span class="u">única vez</span><span class="x">+ IVA. Por única vez. Pago 100% anticipado: 3% de descuento.</span></div><div class="out"><b>Incluye:</b> puesta en marcha de redes ($587.023) y de pauta ($770.815).</div></div>
+<div class="modsep"><span>Opcionales</span><i></i><em>Tildá los que quieras sumar · por única vez</em></div>
+<div class="mod" data-mod="M5 · Restyling de marca básico" data-once="890000" data-month="0" data-bi="0" role="checkbox" aria-checked="false" tabindex="0"><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></div><div class="top"><span class="code">M5</span><span class="type opt">Opcional · única vez</span></div><h3>Restyling de marca básico</h3><p>Ordenamos y actualizamos la identidad alrededor del logo, sin retocarlo.</p><ul><li>Sistema visual: paleta, tipografías de apoyo y recursos gráficos</li><li>Tono y frase de marca</li><li>Guía básica de uso para redes y punto de venta</li></ul><div class="price"><span class="v">$890.000</span><span class="u">única vez</span><span class="x">+ IVA. Por única vez. Pago 100% anticipado: 3% de descuento.</span></div><div class="out"><b>Entregable:</b> guía de marca básica. Sin retoque de logo.</div></div>
+<div class="mod" data-mod="M6 · Producción audiovisual (media jornada)" data-once="1100000" data-month="0" data-bi="0" role="checkbox" aria-checked="false" tabindex="0"><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></div><div class="top"><span class="code">M6</span><span class="type opt">Opcional · única vez</span></div><h3>Producción audiovisual</h3><p>Una media jornada para tener material propio de archivo.</p><ul><li>Media jornada de grabación, en la calle o en la fábrica</li><li>Fotos de producto en la misma jornada</li><li>La edición se hace dentro de la gestión de redes (M1)</li></ul><div class="price"><span class="v">$1.100.000</span><span class="u">única vez</span><span class="x">+ IVA. Por única vez. Pago 100% anticipado: 3% de descuento.</span></div><div class="out"><b>Entregable:</b> material grabado y fotos de producto seleccionados.</div></div>
+<div class="mod" data-mod="M7 · Sitio nuevo en Tiendanube con restyling y landing Vendé De Siato" data-once="1930000" data-month="0" data-bi="0" role="checkbox" aria-checked="false" tabindex="0"><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></div><div class="top"><span class="code">M7</span><span class="type opt">Opcional · única vez</span></div><h3>Sitio nuevo en Tiendanube con restyling</h3><p>La tienda actual pasa a ser el sitio de la marca, con el nuevo sistema visual.</p><ul><li>Restyling de la tienda Tiendanube</li><li>Páginas de historia, producto y "Dónde comprar"</li><li>Landing "Vendé De Siato" con formulario y WhatsApp</li><li>Corrección de errores de la tienda, píxel de Meta y medición</li></ul><div class="price"><span class="v">$1.930.000</span><span class="u">única vez</span><span class="x">+ IVA. Por única vez. Pago 100% anticipado: 3% de descuento. No incluye soporte mensual.</span></div><div class="out"><b>Entregable:</b> sitio publicado en Tiendanube y medición configurada.</div></div>
+<div class="mod" data-mod="M8 · Piloto en kioscos y caso para distribuidores" data-once="0" data-month="0" data-bi="0" role="checkbox" aria-checked="false" tabindex="0"><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></div><div class="top"><span class="code">M8</span><span class="type sep">Opcional · a cotizar</span></div><h3>Piloto en kioscos y caso para distribuidores</h3><p>El posicionamiento convertido en números propios.</p><ul><li>30 a 50 kioscos o una cadena regional</li><li>Medición semanal de rotación y reposición</li><li>Caso De Siato para presentar</li></ul><div class="out"><b>Inversión:</b> a cotizar más adelante.</div></div>
+<div class="mod" data-mod="M9 · Jamaica Bajón Cero: reunión de revisión y definición de alcance" data-once="0" data-month="0" data-bi="0" role="checkbox" aria-checked="false" tabindex="0"><div class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg></div><div class="top"><span class="code">M9</span><span class="type sep">Alcance a definir · sin cotización</span></div><h3>Estrategia de lanzamiento Jamaica Bajón Cero</h3><p>Primero una reunión para revisar el producto, el nombre, la imagen y las alianzas posibles. El alcance y la inversión se definen después.</p><ul><li>Revisión del producto, el nombre y la imagen</li><li>Exploración de alianzas con público adulto</li><li>Definición de alcance para cotizar aparte</li></ul><div class="out"><b>Inversión:</b> a cotizar luego de la reunión.</div></div>
+    </div>
+    <div class="selbar r"><div class="s">Elegí los opcionales que quieras sumar y escribinos: te confirmamos la propuesta final.</div><a class="btn" id="ctaInv" href="#">Quiero avanzar con esto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="tbl-wrap invtbl r">
+      <table class="t" style="min-width:520px">
+        <thead><tr><th>Concepto</th><th class="n">Valor + IVA</th></tr></thead>
+        <tbody>
+<tr class="sec"><td colspan="2">Mensual · por mes adelantado</td></tr>
+<tr><td>M1 · Gestión de redes (Instagram y Facebook)</td><td class="n">$1.800.000</td></tr>
+<tr><td>M2 · Gestión de pauta B2B</td><td class="n">$907.774</td></tr>
+<tr><td>M3 · Consultoría digital y comercial B2B</td><td class="n">$778.800</td></tr>
+<tr><td>Variable de gestión de pauta</td><td class="n">10% de la inversión en medios</td></tr>
+<tr class="tot"><td>Total mensual</td><td class="n">$3.486.574 + 10% de medios</td></tr>
+<tr class="sec"><td colspan="2">Por única vez · incluido</td></tr>
+<tr><td>M4 · Puesta en marcha de redes y pauta</td><td class="n">$1.357.838</td></tr>
+<tr class="sec"><td colspan="2">Opcionales · por única vez</td></tr>
+<tr><td>M5 · Restyling de marca básico</td><td class="n">$890.000</td></tr>
+<tr><td>M6 · Producción audiovisual (media jornada)</td><td class="n">$1.100.000</td></tr>
+<tr><td>M7 · Sitio nuevo en Tiendanube con restyling</td><td class="n">$1.930.000</td></tr>
+<tr><td>M8 · Piloto en kioscos</td><td class="n">A cotizar</td></tr>
+<tr><td>M9 · Jamaica Bajón Cero</td><td class="n">A cotizar</td></tr>
+<tr class="tot"><td>Total opcionales cotizados</td><td class="n">$3.920.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src-note r">Valores en pesos + IVA, sin el 10% variable sobre la inversión en medios. Los servicios mensuales se pagan por mes adelantado. Los trabajos por única vez tienen 3% de descuento con pago 100% anticipado. La inversión en medios se factura aparte. Dólar MEP de referencia: $1.657,2 (30/11/2026).</p>
+    <div class="cond r">
+      <div><b>Formas de pago</b>Mensuales: por mes adelantado. Única vez: anticipo del 50% y saldo a 30 días, o 100% anticipado con 3% de descuento.</div>
+      <div><b>Módulos mensuales</b>Se ajustan por IPC. Valores + IVA. La inversión en medios se factura aparte y la gestión suma un 10% sobre ella.</div>
+      <div><b>Validez</b>Válida hasta el 10/12/2026. Contacto: demianlinet@somospopcorn.com</div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Valores + IVA · mensuales por mes adelantado</span><span class="num">13 — La propuesta</span></div>
+</section>
+
+<!-- 14 KPIs + ALCANCE -->
+<section id="kpis" class="m-profundo" data-label="Cómo medimos">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo medimos si funcionó</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">El nombre, el mostrador y <span class="hl">la venta al canal.</span></h2>
+    <p class="lead r d2" style="margin-top:16px">Fijamos las metas con la línea de base de la semana 1. No prometemos números sin conocer el punto de partida.</p>
+    <div class="kpi-cols r d3">
+      <div class="kcol"><div class="h">Reconocimiento <span>Consumidor</span></div><div class="kpi"><b>Alcance en zonas con producto</b><small>Personas únicas y frecuencia</small></div><div class="kpi"><b>Búsquedas y menciones de marca</b><small>Búsquedas de "De Siato" y etiquetas en redes</small></div><div class="kpi"><b>Ritmo y comunidad</b><small>Posteos por semana y seguidores de las zonas</small></div></div>
+      <div class="kcol"><div class="h">Mostrador <span>Kiosco</span></div><div class="kpi"><b>Rotación</b><small>Unidades por kiosco por semana</small></div><div class="kpi"><b>Reposición</b><small>% de kioscos que vuelven a pedir</small></div><div class="kpi"><b>Visibilidad</b><small>% de kioscos con exhibidor a la vista</small></div></div>
+      <div class="kcol"><div class="h">Canal <span>Distribución</span></div><div class="kpi"><b>Conversaciones con comercios</b><small>WhatsApp, landing y redes</small></div><div class="kpi"><b>Reuniones con distribuidores</b><small>Presentaciones hechas con el kit</small></div><div class="kpi"><b>Nuevas altas</b><small>Distribuidores y puntos de venta</small></div></div>
+    </div>
+    <div class="scope r d4">
+      <div class="scol yes"><h3>Incluye</h3><ul><li>Estrategia, creatividad, diseño y producción de los módulos elegidos</li><li>Gestión de redes y de pauta si se eligen M1 y M2</li><li>Una reunión de seguimiento cada quince días</li></ul></div>
+      <div class="scol no"><h3>No incluye</h3><ul><li>Inversión en medios y honorarios de creadores</li><li>Impresión de exhibidores y material de punto de venta</li><li>Muestras de producto, logística y venta a kioscos</li><li>Rediseño de logo o envase y asesoramiento legal</li><li>Soporte mensual y hosting del sitio, y kit de prensa</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Indicadores y alcance</span><span class="num">14 — Cómo medimos</span></div>
+</section>
+
+<!-- 15 CIERRE -->
+<section id="cierre" class="m-negro" data-label="Próximos pasos">
+  <svg class="curva" style="left:-60px;bottom:-50px;width:520px" viewBox="0 0 520 220" fill="none"><path d="M10 40C120 30 160 190 290 170S460 60 510 200" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Primero un canal que <span class="hl">la pida.</span> Después, <span class="it">el país.</span></h2>
+    <div class="steps r d2">
+      <div class="step"><div class="n">1</div><h3>Costos y márgenes</h3><p>Costo por unidad y precios al canal para armar la propuesta B2B.</p></div>
+      <div class="step"><div class="n">2</div><h3>Clientes B2B activos</h3><p>La lista de kioscos, distribuidoras y comercios que ya compran.</p></div>
+      <div class="step"><div class="n">3</div><h3>Reunión por Jamaica</h3><p>Revisar el producto, el nombre y la imagen, y tantear alianzas específicas.</p></div>
+      <div class="step"><div class="n">4</div><h3>Elección y arranque</h3><p>Elegís los módulos y el escenario de pauta, y arrancamos.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="r d3"><a class="btn" id="ctaGo" href="#">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="close-sign r d4"><img src="data:image/png;base64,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" alt="Popcorn"><span class="t">De Siato × Popcorn · Válida hasta el 10/12/2026 · demianlinet@somospopcorn.com</span></div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing y comunicación</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));}}),{threshold:.45});
+sections.forEach(s=>act.observe(s));
+
+/* Selección de módulos → totales + mailto a Demián */
+const TO='demianlinet@somospopcorn.com',CC='florencia@somospopcorn.com';
+const mods=[...document.querySelectorAll('.mod')];
+const ctaInv=document.getElementById('ctaInv'),ctaGo=document.getElementById('ctaGo');
+const ars=n=>n?'$'+Math.round(n).toLocaleString('es-AR'):'—';
+function build(){
+  const on=mods.filter(m=>m.classList.contains('on'));
+  let o=0,mo=0,bi=0;on.forEach(m=>{o+=+m.dataset.once||0;mo+=+m.dataset.month||0;bi+=+m.dataset.bi||0;});
+  const all=o+mo*3;
+  
+  const names=on.map(m=>m.dataset.mod);
+  let body='Hola Demián, vimos la propuesta para De Siato y queremos avanzar con:';
+  if(names.length){body+='\n'+names.map(x=>'• '+x).join('\n');}
+  body+='\n\nResumen (+ IVA):\n• Mensual (por mes adelantado): '+ars(mo)+(on.some(m=>m.dataset.mod.startsWith('M2'))?' + 10% de la inversión en medios':'')+'\n• Por única vez: '+ars(o)+'\n\nDamián Drago · De Siato';
+  const href=s=>'mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body);
+  ctaInv.href=href('De Siato · Avanzamos con la propuesta ('+names.length+' módulos)');
+  ctaGo.href=href('De Siato · Quiero avanzar con la propuesta');
+}
+mods.forEach(m=>{ if(m.classList.contains('fixed'))return;
+  const t=()=>{m.classList.toggle('on');m.setAttribute('aria-checked',m.classList.contains('on'));build();};
+  m.addEventListener('click',t);
+  m.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+});
+build();
+</script>
+
+</body>
+</html>
