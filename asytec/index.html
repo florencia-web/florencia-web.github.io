@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ASYTEC Sistemas · Popcorn</title>
+<meta name="description" content="Análisis preliminar de ASYTEC Sistemas y cómo podemos acompañarlos desde Popcorn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--vg1:#470082;--vg2:#55008F;--violeta-claro:#A262E5;--v900:#2A0454;--v950:#1A032F;
+  --aqua:#74FAE3;--papel:#F2F4EF;--tinta:#121212;--linea:#DBDDD8;
+  --w80:rgba(255,255,255,.80);--w65:rgba(255,255,255,.65);--w45:rgba(255,255,255,.45);--line:rgba(255,255,255,.14);
+  --fd:'Public Sans',system-ui,sans-serif;--ft:'Space Grotesk',system-ui,sans-serif;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--papel);color:var(--tinta);font-family:var(--ft);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+h1,h2,h3,h4{font-family:var(--fd);font-weight:800}
+img{max-width:100%;display:block}
+a{color:inherit}
+section{position:relative;padding:110px 40px;overflow:hidden}
+.wrap{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+.paper{background:var(--papel);color:var(--tinta)}
+.vio{background:linear-gradient(160deg,var(--vg1),var(--violeta) 55%,var(--vg2));color:#fff}
+.deep{background:var(--v950);color:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}
+.paper .eyebrow{color:var(--violeta)}
+.t-xl{font-size:clamp(2.2rem,5vw,4.4rem);line-height:.98;letter-spacing:-.035em}
+.t-lg{font-size:clamp(1.8rem,3.6vw,3.1rem);line-height:1.02;letter-spacing:-.025em}
+.reg{font-weight:400}
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);color:var(--tinta);padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+.it{font-weight:700;color:var(--aqua)}
+.paper .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.3vw,1.17rem);line-height:1.65;color:var(--w80);max-width:660px;margin-top:22px}
+.paper .lead{color:rgba(18,18,18,.72)}
+.src{font-size:.76rem;color:var(--w65);margin-top:26px;line-height:1.5}
+.paper .src{color:rgba(18,18,18,.6)}
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* topbar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(26,3,47,.85);backdrop-filter:blur(14px);transform:translateY(-100%);transition:transform .4s var(--ease)}
+.topbar.on{transform:none}
+.topbar img{height:22px;width:auto}
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;background:var(--aqua);color:var(--tinta);padding:9px 16px;border-radius:999px}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+
+/* hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:150px 40px 110px;background:linear-gradient(135deg,var(--v950),var(--vg1) 45%,var(--violeta));color:#fff}
+.badge{position:absolute;top:0;left:40px;z-index:5;background:#fff;border-radius:0 0 24px 24px;padding:20px 18px 14px}
+.badge img{height:56px;width:auto}
+.hero-kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--aqua);margin-bottom:26px}
+.hero-t{font-size:clamp(2.7rem,6.6vw,6.2rem);line-height:.95;letter-spacing:-.045em;max-width:1000px}
+.hero-t .reg{display:block}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:40px;font-size:12.5px;color:var(--w65)}
+.hero-meta b{color:#fff;font-weight:500}
+.ghost{position:absolute;right:-.04em;bottom:-.16em;font-family:var(--fd);font-weight:800;font-size:24vw;line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);pointer-events:none;letter-spacing:-.05em;white-space:nowrap}
+.rings{position:absolute;right:-180px;top:-180px;width:620px;height:620px;border-radius:50%;border:1px solid rgba(116,250,227,.18);box-shadow:0 0 0 70px rgba(255,255,255,.02),0 0 0 140px rgba(255,255,255,.015)}
+
+/* punto de partida */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:60px;border-top:2px solid var(--tinta)}
+.num{padding:26px 22px 0 0}
+.num b{display:block;font-family:var(--fd);font-weight:800;font-size:clamp(2.4rem,4.6vw,4rem);line-height:.9;letter-spacing:-.04em;color:var(--violeta)}
+.num span{display:block;font-size:.92rem;color:rgba(18,18,18,.66);margin-top:10px;max-width:220px}
+.base-txt{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:60px;align-items:start}
+.base-txt p{font-size:1.02rem;color:rgba(18,18,18,.75)}
+.base-txt p b{color:var(--tinta)}
+
+/* hallazgos */
+.head2{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.head2>*{min-width:0}
+.shot{border-radius:22px;overflow:hidden;box-shadow:0 40px 90px rgba(10,0,30,.5);position:relative;aspect-ratio:16/11}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.shot .lb{position:absolute;left:12px;top:12px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:5px 10px;border-radius:999px}
+.finds{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:70px}
+.fd{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:24px;padding:28px;transition:transform .35s var(--ease),border-color .35s}
+.fd:hover{transform:translateY(-5px);border-color:var(--aqua)}
+.fd .n{font-family:var(--fd);font-weight:800;font-size:.95rem;color:var(--aqua);letter-spacing:.06em}
+.fd h3{font-size:1.4rem;line-height:1.15;margin:10px 0 10px}
+.fd p{font-size:.95rem;color:var(--w80)}
+.fd .ev{display:inline-block;margin-top:14px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--violeta-claro)}
+.note{margin-top:30px;border-left:3px solid var(--aqua);padding-left:18px;max-width:900px;color:var(--w80);font-size:.95rem}
+.note b{color:var(--aqua)}
+
+/* categoría */
+.tbl{margin-top:54px;border-top:2px solid var(--tinta)}
+.row{display:grid;grid-template-columns:200px 1fr 1fr;gap:28px;padding:20px 0;border-bottom:1px solid var(--linea);align-items:start}
+.row.h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:rgba(18,18,18,.55);padding:14px 0}
+.row .co{font-family:var(--fd);font-weight:800;font-size:1.15rem}
+.row .co small{display:block;font-family:var(--ft);font-weight:500;font-size:.78rem;color:rgba(18,18,18,.55);margin-top:2px}
+.row p{font-size:.94rem;color:rgba(18,18,18,.75)}
+.row.me{background:#fff;border-radius:18px;border-bottom:0;margin-top:10px;padding:20px 22px}
+.row.me .co{color:var(--violeta)}
+.gap{margin-top:60px;background:var(--v950);color:#fff;border-radius:30px;padding:46px 50px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.gap .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--tinta);padding:7px 14px;border-radius:999px;white-space:nowrap}
+.gap h3{font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.15;letter-spacing:-.02em}
+.gap p{color:var(--w80);margin-top:12px;font-size:.98rem}
+
+/* acompañamiento */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:64px;counter-reset:s}
+.st{background:#fff;color:var(--tinta);border-radius:26px;padding:32px 28px;position:relative}
+.st .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.st h3{font-size:1.7rem;line-height:1.05;margin:10px 0 6px;letter-spacing:-.02em}
+.st .q{font-size:.92rem;color:rgba(18,18,18,.6);margin-bottom:18px}
+.st ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.st li{position:relative;padding-left:22px;font-size:.93rem;color:rgba(18,18,18,.8)}
+.st li::before{content:'';position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--aqua);box-shadow:0 0 0 2px var(--violeta) inset}
+.st .ar{position:absolute;right:-17px;top:50%;width:34px;height:34px;border-radius:50%;background:var(--aqua);color:var(--violeta);display:flex;align-items:center;justify-content:center;font-weight:800;z-index:3;transform:translateY(-50%)}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.ob{border:1px solid var(--line);border-radius:22px;padding:24px 26px;font-size:.95rem;color:var(--w80)}
+.ob b{display:block;font-family:var(--fd);font-size:1.1rem;color:#fff;margin-bottom:6px}
+.ob.no b{color:var(--aqua)}
+
+/* popcorn */
+.xp{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}
+.xp>*{min-width:0}
+.xp-img{border-radius:28px;overflow:hidden;aspect-ratio:4/3.4}
+.xp-img img{width:100%;height:100%;object-fit:cover}
+.svcs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.svcs span{font-size:.82rem;font-weight:700;background:rgba(88,13,159,.08);color:var(--violeta);border-radius:999px;padding:6px 13px}
+.logos{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px;align-items:center}
+.lg{background:#fff;border-radius:14px;height:64px;padding:10px 20px;display:flex;align-items:center}
+.lg img{max-height:38px;max-width:128px;width:auto}
+
+/* cierre */
+#cierre{padding:130px 40px 90px;background:linear-gradient(120deg,var(--v950),var(--vg1) 55%,var(--violeta));color:#fff}
+.agenda{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:50px}
+.ag{border-top:2px solid var(--aqua);padding-top:16px}
+.ag b{font-family:var(--fd);font-size:1.08rem;display:block;margin-bottom:6px}
+.ag p{font-size:.92rem;color:var(--w80)}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:50px}
+.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;font-size:.98rem;padding:14px 16px 14px 24px;border-radius:999px;transition:transform .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.a{background:var(--aqua);color:var(--tinta)}
+.btn.o{border:1.5px solid rgba(255,255,255,.45);color:#fff;padding:14px 24px}
+.btn .c{width:30px;height:30px;border-radius:50%;background:var(--violeta);color:#fff;display:flex;align-items:center;justify-content:center}
+footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:90px;padding-top:26px;border-top:1px solid var(--line);font-size:.8rem;color:var(--w65)}
+footer img{height:24px;width:auto}
+
+@media (max-width:900px){
+  section{padding:80px 16px}
+  #hero{padding:130px 16px 80px}#cierre{padding:100px 16px 70px}
+  .badge{left:16px;padding:16px 14px 12px}.badge img{height:44px}
+  .topbar{padding:12px 16px}
+  .nums{grid-template-columns:1fr 1fr;gap:10px 0}
+  .base-txt,.head2,.finds,.steps,.order,.xp,.agenda{grid-template-columns:1fr}
+  .base-txt{gap:18px}
+  .row{grid-template-columns:1fr;gap:6px}
+  .row.h{display:none}
+  .gap{grid-template-columns:1fr;padding:32px 24px;gap:18px}
+  .gap .tag{justify-self:start}
+  .st .ar{display:none}
+  .ghost{font-size:34vw}
+  .rings{width:380px;height:380px;right:-160px;top:-120px}
+}
+@media (prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<div class="progress" id="pg"></div>
+<div class="topbar" id="tb"><img src="img/logo-popcorn-blanco.png" alt="Popcorn"><a class="pill" href="#cierre">Conversemos</a></div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="rings"></div>
+  <div class="ghost">ASYTEC</div>
+  <div class="wrap">
+    <div class="hero-kick r">ASYTEC Sistemas · Análisis preliminar</div>
+    <h1 class="hero-t r d1"><span class="reg">Más de 30 años de experiencia.</span> Que el mercado <span class="hl" style="white-space:nowrap">los vea.</span></h1>
+    <p class="lead r d2">Miramos cómo se presenta ASYTEC hoy, cómo comunica su categoría y dónde vemos oportunidades concretas para generar más conversaciones comerciales. Es un primer análisis, hecho desde afuera, para conversarlo con ustedes.</p>
+    <div class="hero-meta r d3"><span>Preparado por <b>Popcorn</b></span><span>Fecha <b>Diciembre 2026</b></span><span>Lectura <b>5 minutos</b></span></div>
+  </div>
+</section>
+
+<!-- PUNTO DE PARTIDA -->
+<section class="paper" id="base">
+  <div class="wrap">
+    <div class="eyebrow r">Punto de partida</div>
+    <h2 class="t-xl r d1" style="max-width:900px"><span class="reg">Una base que pocas consultoras tienen.</span> <span class="hl">Falta contarla.</span></h2>
+    <div class="nums r d2">
+      <div class="num"><b>1993</b><span>Más de tres décadas en consultoría y tecnología</span></div>
+      <div class="num"><b>200+</b><span>Clientes, con marcas como Toyota, Walmart, Petrobras y Telecom</span></div>
+      <div class="num"><b>9.408</b><span>Seguidores en LinkedIn</span></div>
+      <div class="num"><b>6</b><span>Líneas de servicio, de ERP a seguridad y talento IT</span></div>
+    </div>
+    <div class="base-txt r d3">
+      <p><b>ASYTEC tiene lo que más cuesta construir:</b> trayectoria, clientes de primer nivel y conocimiento de varias plataformas de ERP (JD Edwards, SAP, Oracle, IFS) sumado a seguridad de la información, administración de plataformas y selección de talento.</p>
+      <p><b>Y tiene un activo comercial propio:</b> el Diagnóstico IA, una evaluación gratuita que entrega un informe. Es una herramienta que pocas consultoras del rubro ofrecen y que puede abrir conversaciones con empresas nuevas.</p>
+    </div>
+    <p class="src">Fuente: asytec.com, brochure institucional y página de LinkedIn de la empresa. Relevado el 01/12/2026.</p>
+  </div>
+</section>
+
+<!-- LO QUE VIMOS -->
+<section class="vio" id="hallazgos">
+  <div class="wrap">
+    <div class="head2">
+      <div>
+        <div class="eyebrow r">Lo que vimos</div>
+        <h2 class="t-xl r d1"><span class="reg">La experiencia está.</span> <span class="hl">La comunicación</span> todavía no la vende.</h2>
+        <p class="lead r d2">Hoy la marca dice poco de lo que la hace distinta. Para un gerente de sistemas o de finanzas que compara proveedores, eso la deja en la misma línea que el resto.</p>
+      </div>
+      <div class="shot r d2"><img src="img/asytec-home.jpg" alt="Página de inicio de asytec.com"><span class="lb">asytec.com · hoy</span></div>
+    </div>
+    <div class="finds">
+      <div class="fd r d1"><div class="n">01</div><h3>Seis servicios con el mismo peso</h3><p>La home presenta ERP, desarrollo, plataformas, seguridad, gestión de TI y talento con el mismo protagonismo. El mensaje principal, "Impulsamos el futuro de tu empresa con tecnología innovadora", lo podría firmar cualquier consultora.</p><span class="ev">Sitio web</span></div>
+      <div class="fd r d2"><div class="n">02</div><h3>Logos de primer nivel, ningún caso contado</h3><p>Muestran 14 marcas en la web y 20 en el brochure, pero ninguna historia de problema, solución y resultado. En un proyecto de ERP, el caso es la prueba que inclina la decisión.</p><span class="ev">Sitio web y brochure</span></div>
+      <div class="fd r d3"><div class="n">03</div><h3>Ausentes cuando alguien busca</h3><p>En búsquedas como "consultora JD Edwards Argentina" aparecen otras consultoras, con casos y perfiles en directorios del rubro. ASYTEC no apareció en los resultados que relevamos, y el sitio no tiene páginas por plataforma ni contenido propio.</p><span class="ev">Búsqueda web</span></div>
+      <div class="fd r d4"><div class="n">04</div><h3>Una comunidad grande, hablando de otra cosa</h3><p>Más de 9.400 seguidores en LinkedIn, más que varias consultoras especializadas. Pero de las últimas diez publicaciones, siete son de cultura interna o búsquedas laborales, y una sola invita a hacer negocio.</p><span class="ev">LinkedIn</span></div>
+    </div>
+    <p class="note r"><b>Y algunos detalles que suman o restan confianza:</b> el sitio usa fotos de banco de imágenes en lugar de equipo y proyectos reales, el Diagnóstico IA aparece recién a mitad de la página, y el brochure tiene erratas y una cifra de clientes distinta a la de la web (100 contra 200).</p>
+  </div>
+</section>
+
+<!-- CATEGORÍA -->
+<section class="paper" id="categoria">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo se comunica la categoría</div>
+    <h2 class="t-xl r d1" style="max-width:980px"><span class="reg">Todos hablan de la plataforma.</span> <span class="hl">Casi nadie</span> del negocio del cliente.</h2>
+    <p class="lead r d2">Relevamos cuatro consultoras que compiten por los mismos proyectos. Muestran versiones, sellos de partner, premios y eventos. Ninguna publica resultados con números: plazos, ahorros, cierres contables más rápidos.</p>
+    <div class="tbl r d2">
+      <div class="row h"><span>Consultora</span><span>Cómo se posiciona</span><span>Qué muestra</span></div>
+      <div class="row"><div class="co">TGV<small>Argentina, México, EE. UU. y España</small></div><p>Socio de confianza en software a medida, SAP y JD Edwards, con escala.</p><p>Casos de migración y un LinkedIn grande, usado sobre todo para búsquedas laborales.</p></div>
+      <div class="row"><div class="co">Quantum Consulting<small>CABA</small></div><p>Especialista solo en JD Edwards.</p><p>Productos propios sobre JDE, casos de migración y presencia constante en LinkedIn.</p></div>
+      <div class="row"><div class="co">ITCROSS<small>Proyectos multipaís</small></div><p>Oracle Cloud ERP y JD Edwards para proyectos regionales.</p><p>Solución fiscal argentina validada por Oracle. Sus voceros tienen más alcance que la marca.</p></div>
+      <div class="row"><div class="co">Seidor<small>Grupo global</small></div><p>Partner SAP de escala global.</p><p>Premios de SAP y casos de marcas conocidas, sin métricas.</p></div>
+      <div class="row me"><div class="co">ASYTEC<small>Hoy</small></div><p>Consultora de tecnología "integral", sin un foco que la distinga.</p><p>Logos sin casos, sin contenido propio y un LinkedIn volcado a la cultura interna.</p></div>
+    </div>
+    <div class="gap r">
+      <span class="tag">El espacio libre</span>
+      <div>
+        <h3>Un socio que entiende el ERP de la empresa sin depender de un solo fabricante, y que además cubre seguridad, plataformas y equipo.</h3>
+        <p>Los competidores se definen por una marca de software o por su escala. ASYTEC es la única de las relevadas que combina varias plataformas de ERP con seguridad (SOX, PCI), infraestructura y talento IT. Esa combinación, bien contada, es un posicionamiento propio.</p>
+      </div>
+    </div>
+    <p class="src">Fuentes: sitios web y páginas de LinkedIn de cada empresa, casos publicados en oracle.com y notas de prensa. Relevado el 01/12/2026.</p>
+  </div>
+</section>
+
+<!-- CÓMO ACOMPAÑAMOS -->
+<section class="vio" id="acompanamiento">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo podemos acompañarlos</div>
+    <h2 class="t-xl r d1" style="max-width:980px"><span class="reg">Tres pasos, en este orden:</span> <span class="hl">ordenar, demostrar</span> y generar demanda.</h2>
+    <div class="steps">
+      <div class="st r d1"><div class="k">Paso 1</div><h3>Ordenar</h3><p class="q">Qué decimos, a quién y con qué argumentos.</p><ul><li>Posicionamiento y mensaje: el servicio ancla y cómo se suman los demás.</li><li>Públicos definidos: gerencias de sistemas, finanzas y dirección.</li><li>Sitio web con una página por servicio y plataforma, y un recorrido aparte para candidatos.</li></ul><span class="ar">→</span></div>
+      <div class="st r d2"><div class="k">Paso 2</div><h3>Demostrar</h3><p class="q">Convertir la trayectoria en pruebas.</p><ul><li>Tres o cuatro casos con problema, solución y resultado, por industria.</li><li>Contenido de especialista: migraciones, localización argentina, seguridad.</li><li>Voceros con nombre propio en LinkedIn: fundadores y líderes técnicos.</li></ul><span class="ar">→</span></div>
+      <div class="st r d3"><div class="k">Paso 3</div><h3>Generar demanda</h3><p class="q">Que lleguen empresas nuevas y se puedan medir.</p><ul><li>El Diagnóstico IA (y una versión para ERP) como puerta de entrada, con página propia.</li><li>Seguimiento automático por mail para quien completa el diagnóstico.</li><li>Pauta en LinkedIn por cargo e industria, y medición de cada oportunidad hasta el equipo comercial.</li></ul></div>
+    </div>
+    <div class="order">
+      <div class="ob r d1"><b>Por qué en este orden</b>Invertir en difusión antes de ordenar el mensaje es pagar para decir lo mismo que la competencia. Primero se define qué hace distinta a ASYTEC; después se amplifica.</div>
+      <div class="ob no r d2"><b>Lo que no recomendamos</b>Sumar volumen de publicaciones en Instagram. El comprador de ASYTEC decide en LinkedIn y en Google: el esfuerzo rinde mucho más ahí.</div>
+    </div>
+  </div>
+</section>
+
+<!-- POPCORN -->
+<section class="paper" id="popcorn">
+  <div class="wrap">
+    <div class="xp">
+      <div class="xp-img r"><img src="img/rodaje-camara.jpg" alt="Rodaje de Popcorn"></div>
+      <div>
+        <div class="eyebrow r">Quiénes somos</div>
+        <h2 class="t-lg r d1"><span class="reg">Somos una agencia de marketing y comunicación</span> <span class="hl">con mirada de negocio.</span></h2>
+        <p class="lead r d2">Trabajamos con empresas que venden algo complejo a otras empresas e instituciones. Empezamos por entender el negocio y el proceso comercial, y recién después proponemos acciones. Integramos en un mismo equipo:</p>
+        <div class="svcs r d3"><span>Estrategia</span><span>Posicionamiento</span><span>Sitios web</span><span>Contenido</span><span>Producción audiovisual</span><span>Pauta digital</span><span>Automatización</span><span>IA aplicada</span></div>
+      </div>
+    </div>
+    <div class="logos r">
+      <div class="lg"><img src="img/logos/esab.png" alt="ESAB"></div>
+      <div class="lg"><img src="img/logos/transpack.png" alt="Transpack"></div>
+      <div class="lg"><img src="img/logos/polimetal.png" alt="Polimetal"></div>
+      <div class="lg"><img src="img/logos/mitmaq.png" alt="Mitmaq"></div>
+      <div class="lg"><img src="img/logos/evel.png" alt="Evel"></div>
+      <div class="lg"><img src="img/logos/austral.png" alt="Hospital Universitario Austral"></div>
+      <div class="lg"><img src="img/logos/fleni.png" alt="Fleni"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre">
+  <div class="rings" style="left:-200px;right:auto;top:auto;bottom:-260px"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Próximo paso</div>
+    <h2 class="t-xl r d1" style="max-width:900px"><span class="reg">¿Lo conversamos</span> <span class="hl">en una reunión?</span></h2>
+    <p class="lead r d2">Cuarenta y cinco minutos, sin compromiso. Repasamos este análisis con ustedes y lo ajustamos con lo que solo se ve desde adentro.</p>
+    <div class="agenda">
+      <div class="ag r d1"><b>Sus objetivos</b><p>Qué servicio quieren hacer crecer, a qué empresas apuntan y cómo llegan hoy los clientes nuevos.</p></div>
+      <div class="ag r d2"><b>El análisis, en detalle</b><p>Lo que vimos en su marca, su sitio, sus redes y su competencia.</p></div>
+      <div class="ag r d3"><b>Cómo lo abordaríamos</b><p>Por dónde empezar, qué priorizar y cómo mediríamos si funciona.</p></div>
+    </div>
+    <div class="ctas r">
+      <a class="btn a" href="mailto:florencia@somospopcorn.com?subject=Reuni%C3%B3n%20ASYTEC%20%C2%B7%20Popcorn">Coordinar la reunión <span class="c">→</span></a>
+      <a class="btn o" href="https://wa.me/5491171340911" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+    </div>
+    <footer><img src="img/logo-popcorn-blanco.png" alt="Popcorn"><span>somospopcorn.com · Análisis preliminar elaborado con información pública, diciembre 2026.</span></footer>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const tb=document.getElementById('tb'),pg=document.getElementById('pg');
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;pg.style.width=(h>0?y/h*100:0)+'%';tb.classList.toggle('on',y>innerHeight*.7)},{passive:true});
+</script>
+</body>
+</html>
