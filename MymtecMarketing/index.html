@@ -1055,11 +1055,10 @@ section{position:relative;padding:120px 40px;overflow:hidden}
       <div class="sumtot">
         <div class="row"><span class="k">Pago único</span><span class="v sm" id="sumOne">$0</span></div>
         <div class="row"><span class="k">Por mes, mes completo</span><span class="v" id="sumMonth">$0</span></div>
-        <p class="usd" id="sumUsd"></p>
         <a class="cta" id="mailto" href="#">Quiero avanzar <span class="ar">→</span></a>
       </div>
     </div>
-    <p class="fine">Valores en pesos argentinos + IVA, a valores de noviembre de 2026. Lo mensual se cobra desde que arranca cada servicio (el primer mes, proporcional a los días de servicio) y se abona 100% por adelantado, del 1 al 10 de cada mes, al valor completo: el descuento por pago anticipado no aplica a lo recurrente. Los honorarios mensuales se actualizan por IPC (INDEC) cada 3 meses. Referencia informativa a $1.500 por dólar; se factura en pesos. No incluye impresión, producción de stands, hosting, pauta ni los videos demo (propuesta audiovisual aparte). Validez: 10 días, hasta el 10/12/2026.</p>
+    <p class="fine">Valores en pesos argentinos + IVA, a valores de noviembre de 2026. Lo mensual se cobra desde que arranca cada servicio (el primer mes, proporcional a los días de servicio) y se abona 100% por adelantado, del 1 al 10 de cada mes, al valor completo: el descuento por pago anticipado no aplica a lo recurrente. Los honorarios mensuales se actualizan por IPC (INDEC) cada 3 meses. Se factura en pesos. No incluye impresión, producción de stands, hosting, pauta ni los videos demo (propuesta audiovisual aparte). Validez: 10 días, hasta el 10/12/2026.</p>
   </div>
 </section>
 
@@ -1209,8 +1208,6 @@ section{position:relative;padding:120px 40px;overflow:hidden}
     var mb=document.getElementById('minibar');mb.querySelector('[data-mb=one]').textContent=fmt(tOne);mb.querySelector('[data-mb=mon]').textContent=fmt(tMon);mb._has=(one.length||mon.length)>0;mbUpd();
     document.getElementById('sumOne').innerHTML=tOne?fmt(tOne)+' <small>+ IVA</small>':'$0';
     document.getElementById('sumMonth').innerHTML=fmt(tMon)+' <small>+ IVA</small>';
-    var usd=[];if(tOne)usd.push('≈ USD '+Math.round(tFull/1500).toLocaleString('es-AR')+' de pago único');if(tMon)usd.push('≈ USD '+Math.round(tMon/1500).toLocaleString('es-AR')+' por mes');
-    document.getElementById('sumUsd').textContent=usd.length?('Referencia: '+usd.join(' y ')+', a $1.500 por dólar sobre el valor completo.'):'';
     var body='Hola Florencia y Demián,\n\nQueremos avanzar con la propuesta de marketing de Popcorn para Mymtec:\n\n';
     if(one.length){body+='PAGO ÚNICO ('+(ant?'100% anticipado':'50% al inicio + 50% al finalizar')+')\n';one.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});body+='Total: '+fmt(tOne)+' + IVA\n\n'}
     if(mon.length){body+='POR MES (mes completo; el primer mes de cada servicio se prorratea según su arranque)\n';mon.forEach(function(i){body+='• '+i.t+': '+fmt(i.v)+' + IVA\n'});body+='Total: '+fmt(tMon)+' + IVA por mes\n\n'}
