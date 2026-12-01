@@ -416,6 +416,11 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .plan ul.inc li.no{color:rgba(18,18,18,.48)}
 .plan ul.inc li.no svg{color:rgba(18,18,18,.35)}
 .pauta-mod{border-color:rgba(0,180,160,.45)!important}
+.inv3{margin:4px 0 14px;padding:14px 14px 12px;border-radius:14px;background:rgba(116,250,227,.18);font-size:.82rem}
+.inv3>b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);margin-bottom:8px}
+.inv3 div{display:grid;gap:2px;padding:7px 0;border-top:1px solid rgba(18,18,18,.08)}
+.inv3 div span{font-weight:700;color:var(--tinta)}.inv3 div em{font-style:normal;color:rgba(18,18,18,.72)}
+.inv3 p{margin-top:8px;font-size:.78rem;color:rgba(18,18,18,.6)}
 .plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
 .plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
 .plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
@@ -1119,9 +1124,14 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="mod" data-mod="Kit de marca Argentina" data-freq="uni" data-price="1549000" data-price2="1597000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · pago único</span><h4>Kit de marca Argentina</h4>
         <ul><li>Biblioteca de marca ordenada: el logo en todas sus versiones y formatos, con sus usos, lista para imprenta, merchandising y proveedores.</li><li>Plantillas de PowerPoint y Word.</li><li>Firma de mail y fondos para Teams.</li><li>Guía de uso de una página para proveedores, sobre el manual global.</li></ul>
         <div class="mp">$1.549.000<small>100% anticipado · o $1.597.000 en 50/50 · + IVA</small></div></div>
-      <div class="mod pauta-mod" data-mod="Pauta de marca empleadora (más 15% sobre la inversión en medios)" data-freq="mes" data-price="924000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · mensual · opcional</span><h4>Pauta de marca empleadora</h4>
+      <div class="mod pauta-mod" data-mod="Pauta de marca empleadora (fee fijo; medios y 15% aparte)" data-freq="mes" data-price="924000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · mensual · opcional</span><h4>Pauta de marca empleadora</h4>
         <ul><li>Campañas siempre activas en Meta y LinkedIn para que técnicos y profesionales de la cuenca conozcan a Calfrac como lugar para trabajar.</li><li>Se pautan las mejores piezas del plan: no suma producción.</li><li>Segmentación por zona y perfil, optimización semanal y reporte mensual.</li><li>Si no la eligen ahora, se suma cuando quieran (ver sección 13).</li></ul>
-        <div class="mp">$924.000<small>por mes + IVA · más 15% sobre la inversión en medios</small></div></div>
+        <div class="inv3"><b>La inversión tiene tres partes</b>
+          <div><span>Gestión de Popcorn</span><em>$924.000 por mes + IVA</em></div>
+          <div><span>Fee variable</span><em>15% sobre la inversión en medios ejecutada, a mes cerrado</em></div>
+          <div><span>Inversión en plataformas</span><em>La paga Calfrac directo a Meta y LinkedIn. Recomendamos al menos $924.000 por mes</em></div>
+          <p>Ejemplo: con $1.000.000 de inversión en plataformas, el fee variable es de $150.000 + IVA.</p></div>
+        <div class="mp">$924.000<small>por mes + IVA · más 15% sobre la inversión en plataformas, que va aparte</small></div></div>
     </div>
 
     <div class="subt r">5. Ideas para más adelante<small>No forman parte de esta propuesta. Las dejamos planteadas para cotizarlas cuando decidan avanzar con cada una.</small></div>
@@ -1155,7 +1165,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </div>
       <a class="btn" id="mailBtn" href="#" aria-disabled="true">Quiero avanzar con esta propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
-    <p class="fine r">Todos los valores son en pesos, + IVA, a valores de noviembre de 2026, y se actualizan por IPC cada tres meses. Los servicios mensuales y los viajes de producción se abonan por adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. Los pasajes y el alojamiento de los viajes a Neuquén se facturan al costo, con presupuesto previo. La inversión en medios la paga Calfrac directamente a cada plataforma. Propuesta válida hasta el 18/12/2026.</p>
+    <p class="fine r">Todos los valores son en pesos, + IVA, a valores de noviembre de 2026, y se actualizan por IPC cada tres meses. Los servicios mensuales y los viajes de producción se abonan por adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. Los pasajes y el alojamiento de los viajes a Neuquén se facturan al costo, con presupuesto previo. La inversión en medios la paga Calfrac directamente a cada plataforma, y la gestión de pauta suma un fee variable del 15% sobre la inversión ejecutada, que se factura a mes cerrado. Propuesta válida hasta el 18/12/2026.</p>
   </div>
   <div class="sfoot"><span>Planes, producción y módulos</span><span class="num">12 — Inversión</span></div>
 </section>
@@ -1388,6 +1398,7 @@ function refresh(){
   if(mes.length)lines.push('Cada mes:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA','');
   if(bim.length)lines.push('Cada dos meses:',...bim.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(bim))+' + IVA, más pasajes y alojamiento al costo','');
   if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
+  if(mods.some(m=>m.classList.contains('sel')&&m.dataset.mod.startsWith('Pauta')))lines.push('Pauta de marca empleadora: aparte del fee fijo, la inversión en plataformas la paga Calfrac a Meta y LinkedIn (recomendado: al menos $924.000 por mes) y se suma un fee variable del 15% sobre la inversión ejecutada, a mes cerrado.','');
   const subject='Calfrac × Popcorn · '+(P?P.dataset.plan:'Propuesta de redes y contenido');
   const body='Hola Demián,\n\nVimos la propuesta de redes y contenido y queremos avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos.';
   const href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
