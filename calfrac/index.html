@@ -416,7 +416,27 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .plan ul.inc li.no{color:rgba(18,18,18,.48)}
 .plan ul.inc li.no svg{color:rgba(18,18,18,.35)}
 .pauta-mod{border-color:rgba(0,180,160,.45)!important}
-.inv3{margin:4px 0 14px;padding:14px 14px 12px;border-radius:14px;background:rgba(116,250,227,.18);font-size:.82rem}
+.mods>.mod.pauta-mod{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.35fr;gap:30px;padding:28px 60px 28px 28px}
+.pm-info ul{margin-top:10px}
+.pm-inv{background:rgba(116,250,227,.16);border-radius:18px;padding:20px 22px}
+.pm-t{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:6px}
+.pm-row{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid rgba(18,18,18,.09)}
+.pm-n{width:26px;height:26px;border-radius:50%;background:var(--violeta);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem}
+.pm-row h5{font-size:1.02rem;margin-bottom:2px;color:var(--tinta)}
+.pm-row p{font-size:.86rem;color:rgba(18,18,18,.68)}
+.pm-row strong{font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta);text-align:right;white-space:nowrap}
+.pm-row strong small{display:block;font-family:var(--font-text);font-size:.74rem;font-weight:500;color:rgba(18,18,18,.55)}
+.mod ul.pm-split{margin:10px 0 0;gap:8px}
+.mod ul.pm-split li{font-size:.84rem}
+.pm-split b{display:block;color:var(--tinta)}
+.pm-tot{display:grid;grid-template-columns:1fr auto;align-items:baseline;padding-top:14px}
+.pm-tot span{font-weight:700;color:var(--tinta)}
+.pm-tot strong{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--violeta)}
+.pm-tot small{grid-column:1/-1;font-size:.8rem;color:rgba(18,18,18,.6);margin-top:2px}
+.pm-src{margin-top:10px;font-size:.74rem;color:rgba(18,18,18,.5)}
+@media (max-width:980px){.mods>.mod.pauta-mod{grid-template-columns:1fr;gap:18px}}
+@media (max-width:600px){.mods>.mod.pauta-mod{padding:22px 18px}.pm-inv{padding:16px 14px}.pm-row{grid-template-columns:26px 1fr}.pm-row strong{grid-column:2;text-align:left}}
+.inv3-old{margin:4px 0 14px;padding:14px 14px 12px;border-radius:14px;background:rgba(116,250,227,.18);font-size:.82rem}
 .inv3>b{display:block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);margin-bottom:8px}
 .inv3 div{display:grid;gap:2px;padding:7px 0;border-top:1px solid rgba(18,18,18,.08)}
 .inv3 div span{font-weight:700;color:var(--tinta)}.inv3 div em{font-style:normal;color:rgba(18,18,18,.72)}
@@ -1124,14 +1144,16 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="mod" data-mod="Kit de marca Argentina" data-freq="uni" data-price="1549000" data-price2="1597000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · pago único</span><h4>Kit de marca Argentina</h4>
         <ul><li>Biblioteca de marca ordenada: el logo en todas sus versiones y formatos, con sus usos, lista para imprenta, merchandising y proveedores.</li><li>Plantillas de PowerPoint y Word.</li><li>Firma de mail y fondos para Teams.</li><li>Guía de uso de una página para proveedores, sobre el manual global.</li></ul>
         <div class="mp">$1.549.000<small>100% anticipado · o $1.597.000 en 50/50 · + IVA</small></div></div>
-      <div class="mod pauta-mod" data-mod="Pauta de marca empleadora (fee fijo; medios y 15% aparte)" data-freq="mes" data-price="924000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · mensual · opcional</span><h4>Pauta de marca empleadora</h4>
-        <ul><li>Campañas siempre activas en Meta y LinkedIn para que técnicos y profesionales de la cuenca conozcan a Calfrac como lugar para trabajar.</li><li>Se pautan las mejores piezas del plan: no suma producción.</li><li>Segmentación por zona y perfil, optimización semanal y reporte mensual.</li><li>Si no la eligen ahora, se suma cuando quieran (ver sección 13).</li></ul>
-        <div class="inv3"><b>La inversión tiene tres partes</b>
-          <div><span>Gestión de Popcorn</span><em>$924.000 por mes + IVA</em></div>
-          <div><span>Fee variable</span><em>15% sobre la inversión en medios ejecutada, a mes cerrado</em></div>
-          <div><span>Inversión en plataformas</span><em>La paga Calfrac directo a Meta y LinkedIn. Recomendamos al menos $924.000 por mes</em></div>
-          <p>Ejemplo: con $1.000.000 de inversión en plataformas, el fee variable es de $150.000 + IVA.</p></div>
-        <div class="mp">$924.000<small>por mes + IVA · más 15% sobre la inversión en plataformas, que va aparte</small></div></div>
+      <div class="mod pauta-mod" data-mod="Pauta de marca empleadora (gestión; plataformas y 15% aparte)" data-freq="mes" data-price="924000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span>
+        <div class="pm-info"><span class="tag">Pauta · mensual · opcional</span><h4>Pauta de marca empleadora</h4>
+          <ul><li>Campañas siempre activas en Meta y LinkedIn para que técnicos y profesionales de la cuenca conozcan a Calfrac como lugar para trabajar.</li><li>Con las mejores piezas del plan: no suma producción.</li><li>Segmentación por zona y perfil, optimización semanal y reporte mensual.</li><li>Si no la eligen ahora, se suma cuando quieran.</li></ul></div>
+        <div class="pm-inv"><b class="pm-t">Cuánto se invierte por mes</b>
+          <div class="pm-row"><span class="pm-n">1</span><div><h5>Gestión de Popcorn</h5><p>Fijo. Es el valor que suma este módulo.</p></div><strong>$924.000<small>+ IVA</small></strong></div>
+          <div class="pm-row"><span class="pm-n">2</span><div><h5>Inversión en plataformas</h5><p>Recomendada. La paga Calfrac directamente a cada plataforma.</p>
+            <ul class="pm-split"><li><b>LinkedIn · $450.000</b> Profesionales e ingenieros. Es el mínimo de LinkedIn para una campaña activa todo el mes: USD 10 por día.</li><li><b>Meta · $450.000</b> Técnicos y oficios de la cuenca, en Instagram y Facebook. El mismo monto, para sostener las dos audiencias a la vez.</li></ul></div><strong>$900.000<small>+ impuestos</small></strong></div>
+          <div class="pm-row"><span class="pm-n">3</span><div><h5>Fee variable</h5><p>15% de lo invertido en plataformas, facturado a mes cerrado. Con $900.000, son $135.000.</p></div><strong>$135.000<small>+ IVA</small></strong></div>
+          <div class="pm-tot"><span>Total del mes</span><strong>$1.959.000</strong><small>$1.059.000 a Popcorn + IVA · $900.000 a las plataformas + impuestos</small></div>
+          <p class="pm-src">Dólar de referencia: $1.500. El mínimo de LinkedIn puede subir si la audiencia lo exige; lo confirmamos en Campaign Manager antes de arrancar.</p></div></div>
     </div>
 
     <div class="subt r">5. Ideas para más adelante<small>No forman parte de esta propuesta. Las dejamos planteadas para cotizarlas cuando decidan avanzar con cada una.</small></div>
@@ -1183,11 +1205,11 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Meta y LinkedIn</h4><p>Meta para oficios técnicos de la región; LinkedIn para perfiles profesionales.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Medida en postulaciones</h4><p>Con un link medido al portal, para saber cuántas postulaciones trajo cada campaña.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Con el material del plan</h4><p>Se pautan las piezas que mejor funcionan en orgánico: no hace falta producir aparte.</p></div>
-        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Inversión proporcionada</h4><p>Recomendamos invertir en medios al menos lo mismo que cuesta la gestión de la campaña.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Inversión con un piso claro</h4><p>LinkedIn pide un mínimo de USD 10 por día por campaña. Por debajo de eso, no se puede pautar.</p></div>
       </div>
       <div class="loop r d3">
         <div class="stp"><b>A</b><div><h4>Campañas por búsqueda</h4><p>Recursos Humanos define perfil, zona y plazo; la campaña sale en 5 días hábiles y dura 30 días, con reporte de postulaciones y costo por postulación. Se cotiza por búsqueda, cuando haga falta.</p></div></div>
-        <div class="stp"><b>B</b><div><h4>Pauta de marca empleadora</h4><p>Campañas siempre activas para que la cuenca conozca a Calfrac como lugar para trabajar antes de que haya una búsqueda abierta. Es un módulo opcional de la inversión, de $924.000 por mes + IVA: si no lo eligen ahora, se suma cuando quieran.</p></div></div>
+        <div class="stp"><b>B</b><div><h4>Pauta de marca empleadora</h4><p>Campañas siempre activas para que la cuenca conozca a Calfrac como lugar para trabajar antes de que haya una búsqueda abierta. Es un módulo opcional: $924.000 de gestión, $900.000 recomendados en plataformas y el 15% variable, unos $1.959.000 por mes en total. Si no lo eligen ahora, se suma cuando quieran.</p></div></div>
         <p class="fine" style="color:var(--w-65)">En los dos casos, la gestión suma un 15% sobre la inversión en medios ejecutada, que se factura a mes cerrado. La inversión la paga Calfrac a cada plataforma, + impuestos y percepciones; buena parte se recupera como crédito fiscal o pago a cuenta, según el caso.</p>
       </div>
     </div>
@@ -1398,7 +1420,7 @@ function refresh(){
   if(mes.length)lines.push('Cada mes:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA','');
   if(bim.length)lines.push('Cada dos meses:',...bim.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(bim))+' + IVA, más pasajes y alojamiento al costo','');
   if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
-  if(mods.some(m=>m.classList.contains('sel')&&m.dataset.mod.startsWith('Pauta')))lines.push('Pauta de marca empleadora: aparte del fee fijo, la inversión en plataformas la paga Calfrac a Meta y LinkedIn (recomendado: al menos $924.000 por mes) y se suma un fee variable del 15% sobre la inversión ejecutada, a mes cerrado.','');
+  if(mods.some(m=>m.classList.contains('sel')&&m.dataset.mod.startsWith('Pauta')))lines.push('Pauta de marca empleadora: aparte del fee fijo, la inversión en plataformas la paga Calfrac a Meta y LinkedIn (recomendado: $900.000 por mes, $450.000 en cada una) y se suma un fee variable del 15% sobre la inversión ejecutada, a mes cerrado ($135.000 con esa inversión).','');
   const subject='Calfrac × Popcorn · '+(P?P.dataset.plan:'Propuesta de redes y contenido');
   const body='Hola Demián,\n\nVimos la propuesta de redes y contenido y queremos avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos.';
   const href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
