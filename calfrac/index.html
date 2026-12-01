@@ -410,6 +410,12 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 
 /* planes */
 .plans2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.plans2.tres{grid-template-columns:repeat(3,1fr);gap:18px}
+.plan .rec{background:var(--aqua);color:var(--tinta);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;padding:6px 13px;border-radius:99px}
+.plan.dest{border-color:rgba(88,13,159,.35)}
+.plan ul.inc li.no{color:rgba(18,18,18,.48)}
+.plan ul.inc li.no svg{color:rgba(18,18,18,.35)}
+.pauta-mod{border-color:rgba(0,180,160,.45)!important}
 .plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
 .plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
 .plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
@@ -419,7 +425,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .both .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
 .both h4{font-size:1.1rem}.both p{font-size:.92rem;color:var(--w-80)}
 .mods{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
-.mods>.mod{grid-column:span 3}
+.mods>.mod{grid-column:span 2}
 .ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;margin-bottom:34px}
 .idea{display:flex;flex-direction:column;background:transparent;border-radius:20px;padding:22px 20px;border:2px dashed rgba(88,13,159,.28)}
 .idea .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
@@ -541,9 +547,9 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 .hero-photo .frame.wide{aspect-ratio:4/4.3}
 @media (max-width:980px){
   .understood,.nets,.roles,.kpis,.mods{grid-template-columns:1fr 1fr}
+  .plans2.tres{grid-template-columns:1fr;max-width:640px}
   .mods>.mod{grid-column:auto}
   .ideas{grid-template-columns:1fr 1fr}
-  .ideas>.idea:last-child{grid-column:1/-1}
   .ejes{grid-template-columns:1fr 1fr}
   .e-grid,.meth-grid,.audit,.dash,.why,.plans2,.dual{grid-template-columns:1fr}
   .stages{grid-template-columns:1fr 1fr}
@@ -552,7 +558,6 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 @media (max-width:600px){
   .understood,.nets,.roles,.kpis,.mods,.ejes,.stages,.checks,.stats{grid-template-columns:1fr}
   .ideas{grid-template-columns:1fr}
-  .ideas>.idea:last-child{grid-column:auto}
   .reading,.clima,.both{grid-template-columns:1fr}
   .eje{min-height:340px}
   .collage .cap{left:-4px}.collage .cap2{right:-4px}
@@ -914,7 +919,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
       <div class="node"><span class="when">48 h para aprobar</span><h4>Aprobación</h4><p>En un calendario compartido de Excel o PowerPoint en Microsoft 365. Cada línea valida lo técnico.</p></div>
       <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
-      <div class="node"><span class="when">Todos los días</span><h4>Publicación y control</h4><p>Publicamos y verificamos cada publicación el mismo día, también en feriados. La comunidad se responde en el día hábil.</p></div>
+      <div class="node"><span class="when">Todos los días</span><h4>Publicación y control</h4><p>Publicamos y verificamos cada publicación el mismo día, también en feriados. En el Plan Integral, la comunidad se responde en el día hábil.</p></div>
     </div>
     <div class="meth-grid">
       <div class="promise r d3">
@@ -922,7 +927,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Solo herramientas que habilita IT.</b> El calendario y las aprobaciones viven en Microsoft 365, sin plataformas con inteligencia artificial.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Proponemos sin que nos pidan:</b> qué publicar, qué formato repetir, qué hace la competencia y qué conviene dejar de hacer.</span></div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>El analista de Neuquén, como aliado.</b> Le damos una guía de tomas y editamos su material. Cuando haga falta más, viajamos.</span></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Una comunidad que recibe respuesta.</b> Comentarios y mensajes con respuesta en el día hábil, y las consultas laborales derivadas a Recursos Humanos con un texto acordado.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Una comunidad que recibe respuesta.</b> En el Plan Integral, comentarios y mensajes con respuesta en el día hábil, y las consultas laborales derivadas a Recursos Humanos con un texto acordado.</span></div>
       </div>
       <div class="method-photos r d4">
         <img src="img/bolsaflex-laminacion.jpg" alt="Rodaje de Popcorn en una planta industrial: operario en la línea de laminación">
@@ -999,11 +1004,26 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
   <div class="wrap">
     <div class="eyebrow r">Armá tu propuesta</div>
     <h2 class="h-lg r d1" style="max-width:22ch">Elijan un plan <span class="it">y sumen lo que necesiten.</span></h2>
-    <p class="lead r d2">La base es uno de los dos planes de gestión de redes. Sobre esa base se agregan la producción y los módulos que quieran evaluar. El resumen del final se actualiza con cada elección, y cualquier servicio se puede sumar o quitar más adelante.</p>
+    <p class="lead r d2">La base es uno de los tres planes de gestión de redes. Sobre esa base se agregan la producción y los módulos que quieran evaluar. El resumen del final se actualiza con cada elección, y cualquier servicio se puede sumar o quitar más adelante.</p>
 
-    <div class="subt r">1. Gestión de redes<small>Fee mensual. Elijan uno: incluye estrategia, planificación, edición, diseño, publicación, comunidad y reportes en Instagram y LinkedIn.</small></div>
-    <div class="plans2 r d3" id="plans">
-      <div class="plan" data-plan="Plan Esencial" data-price="1898000" role="radio" aria-checked="false" tabindex="0">
+    <div class="subt r">1. Gestión de redes<small>Fee mensual. Elijan uno: los tres incluyen estrategia, planificación, edición, diseño, publicación y reportes en Instagram y LinkedIn. La respuesta a comentarios y mensajes está en el Plan Integral.</small></div>
+    <div class="plans2 tres r d3" id="plans">
+      <div class="plan" data-plan="Plan Base" data-price="1898000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span>
+        <span class="name">Plan Base</span>
+        <h3>Estar presentes</h3>
+        <p class="desc">Que las cuentas no se apaguen: publicaciones con el material que ya llega de Neuquén.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>8 publicaciones por mes en Instagram</b> (2 por semana): 2 reels y 6 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 8 en LinkedIn</b>, adaptadas a su público.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias en Instagram</b> una vez por semana (unas 4 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Edición del material del analista de Neuquén y del archivo.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación mensual y reporte mensual.</span></li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg><span>No incluye respuesta a comentarios ni mensajes.</span></li>
+        </ul>
+        <div class="price">$1.898.000<small>por mes + IVA</small></div>
+      </div>
+      <div class="plan" data-plan="Plan Esencial" data-price="2619000" role="radio" aria-checked="false" tabindex="0">
         <span class="rb"></span>
         <span class="name">Plan Esencial</span>
         <h3>Ordenar y sostener</h3>
@@ -1013,61 +1033,65 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 12 en LinkedIn</b>, reescritas para su público, con el dato técnico y las etiquetas que correspondan.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias en Instagram</b> dos veces por semana (unas 8 por mes).</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Guía de tomas mensual y <b>edición del material del analista de Neuquén</b> y del archivo. Los reels salen de ese material: si un mes no alcanza, se reemplazan por carruseles o se suma una jornada.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Comunidad: respuesta a comentarios y mensajes en el día hábil, y derivación de consultas laborales.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación y reunión mensual, calendario en Microsoft 365 y reporte mensual con lectura.</span></li>
+          <li class="no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg><span>No incluye respuesta a comentarios ni mensajes.</span></li>
         </ul>
-        <div class="price">$1.898.000<small>por mes + IVA</small></div>
+        <div class="price">$2.619.000<small>por mes + IVA</small></div>
       </div>
-      <div class="plan" data-plan="Plan Integral" data-price="2619000" role="radio" aria-checked="false" tabindex="0">
+      <div class="plan dest" data-plan="Plan Integral" data-price="3537000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rec">Recomendado</span>
         <span class="rb"></span>
         <span class="name">Plan Integral</span>
         <h3>Posicionar</h3>
-        <p class="desc">Más frecuencia, formatos fijos de personas y tecnología, y una lectura de la competencia todos los meses.</p>
+        <p class="desc">La cuenta a pleno: más video, formatos propios, comunidad atendida y lectura de la competencia.</p>
         <ul class="inc">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>16 publicaciones por mes en Instagram</b> (4 por semana): 7 reels y 9 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>16 publicaciones por mes en Instagram</b> (4 por semana): 8 reels y 8 carruseles o placas.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Las mismas 16 en LinkedIn</b>, reescritas para su público.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias en Instagram</b> tres veces por semana (unas 12 por mes).</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Dos formatos fijos que se reconocen en el feed:</b> uno de personas, como "Un día con…", y uno de tecnología, con un equipo o un proceso explicado en 30 segundos. Vuelven todos los meses con el mismo nombre y su propio diseño, para que la audiencia los identifique y espere la próxima entrega.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Comunidad atendida:</b> respuesta a comentarios y mensajes en el día hábil, y derivación de las consultas laborales a Recursos Humanos.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Benchmark mensual</b> de competidores y referentes del sector, con recomendaciones.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Todo lo del Plan Esencial, con <b>planificación y reunión cada dos semanas</b> e informe trimestral para la gerencia.</span></li>
         </ul>
-        <div class="price">$2.619.000<small>por mes + IVA</small></div>
+        <div class="price">$3.537.000<small>por mes + IVA</small></div>
       </div>
     </div>
 
     <div class="nets-table r d2">
       <table>
-        <thead><tr><th>Contenidos por mes</th><th>Plan Esencial</th><th>Plan Integral</th></tr></thead>
+        <thead><tr><th>Contenidos por mes</th><th>Base</th><th>Esencial</th><th>Integral</th></tr></thead>
         <tbody>
-          <tr><td>Instagram · feed</td><td>12 (4 reels + 8 carruseles o placas)</td><td>16 (7 reels + 9 carruseles o placas)</td></tr>
-          <tr><td>LinkedIn · feed</td><td>12, reescritas para LinkedIn</td><td>16, reescritas para LinkedIn</td></tr>
-          <tr><td>Historias de Instagram</td><td>2 por semana · unas 8</td><td>3 por semana · unas 12</td></tr>
-          <tr><td>Formatos fijos de personas y tecnología</td><td>—</td><td>2</td></tr>
-          <tr><td>Reuniones de planificación</td><td>1 por mes</td><td>Cada dos semanas</td></tr>
-          <tr><td>Reportes</td><td>Mensual</td><td>Mensual, benchmark e informe trimestral</td></tr>
+          <tr><td>Instagram · feed</td><td>8 (2 reels + 6 carruseles o placas)</td><td>12 (4 reels + 8 carruseles o placas)</td><td>16 (8 reels + 8 carruseles o placas)</td></tr>
+          <tr><td>LinkedIn · feed</td><td>8, adaptadas</td><td>12, reescritas para LinkedIn</td><td>16, reescritas para LinkedIn</td></tr>
+          <tr><td>Historias de Instagram</td><td>1 por semana · unas 4</td><td>2 por semana · unas 8</td><td>3 por semana · unas 12</td></tr>
+          <tr><td>Formatos fijos de personas y tecnología</td><td>—</td><td>—</td><td>2</td></tr>
+          <tr><td>Respuesta a comentarios y mensajes</td><td>—</td><td>—</td><td>En el día hábil</td></tr>
+          <tr><td>Benchmark de competencia</td><td>—</td><td>—</td><td>Mensual</td></tr>
+          <tr><td>Reuniones de planificación</td><td>1 por mes</td><td>1 por mes</td><td>Cada dos semanas</td></tr>
+          <tr><td>Reportes</td><td>Mensual</td><td>Mensual, con lectura</td><td>Mensual e informe trimestral</td></tr>
         </tbody>
       </table>
     </div>
 
-    <div class="subt r">2. Producción<small>Sumen las jornadas que quieran. El material que generan se aprovecha dentro del plan elegido: hoy, el contenido depende de lo que llega de Neuquén.</small></div>
+    <div class="subt r">2. Producción<small>Sumen las jornadas que quieran. La edición se hace dentro del plan de gestión, que convierte el material en las publicaciones de los meses siguientes: hoy, el contenido depende de lo que llega de Neuquén.</small></div>
     <div class="prods r d2">
-      <div class="prod" data-key="p1" data-max="4" data-freq="mes" data-name="Media jornada en Buenos Aires" data-unit="jornada" data-price="2457000">
+      <div class="prod" data-key="p1" data-max="4" data-freq="mes" data-name="Media jornada en Buenos Aires" data-unit="jornada" data-price="1696000">
         <span class="tag">Media jornada (hasta 4 horas) · por mes</span><h4>Media jornada en Buenos Aires</h4>
-        <ul><li>En la oficina de Buenos Aires o en un evento: entrevistas, testimonios, vocería y equipo.</li><li>Guion previo trabajado con Comunicación.</li><li>Camarógrafo profesional con cámara, luces y micrófonos, coordinador audiovisual, asistente de rodaje y content creator para el material de historias.</li><li>Entrega: hasta 4 videos editados, material para historias y 15 fotos.</li></ul>
-        <div class="unit">$2.457.000 <small>cada jornada + IVA</small></div>
+        <ul><li>En la oficina de Buenos Aires o en un evento: entrevistas, testimonios, vocería y equipo.</li><li>Guion previo trabajado con Comunicación.</li><li>Camarógrafo profesional con cámara, luces y micrófonos, coordinador audiovisual, asistente de rodaje y content creator para el material de historias.</li></ul>
+        <div class="unit">$1.696.000 <small>cada jornada + IVA</small></div>
         <div class="qty"><span>Jornadas por mes</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar una jornada">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar una jornada">+</button></div></div>
         <div class="sub">Subtotal por mes <b class="st">$0</b></div>
       </div>
-      <div class="prod" data-key="p2" data-max="1" data-freq="bim" data-name="Viaje de producción a Neuquén" data-unit="viaje" data-price="4562000">
-        <span class="tag">Jornada completa · cada dos meses</span><h4>Viaje de producción a Neuquén</h4>
-        <ul><li>Preproducción con dirección creativa y con el área de seguridad: permisos, inducción y plan de tomas por línea de negocio.</li><li>Una jornada en la base o en una locación autorizada, con coordinador audiovisual, camarógrafo profesional, asistente de rodaje, content creator y drone si la locación lo permite.</li><li>Entrega: hasta 6 videos editados, 30 fotos y un banco de tomas catalogado para los meses siguientes.</li><li>Seguros, viáticos y traslados en Neuquén incluidos. Pasajes y alojamiento se facturan al costo, con presupuesto previo.</li></ul>
-        <div class="unit">$4.562.000 <small>cada viaje + IVA</small></div>
+      <div class="prod" data-key="p2" data-max="1" data-freq="bim" data-name="Viaje de producción a Neuquén" data-unit="viaje" data-price="3216000">
+        <span class="tag">Jornada y media · cada dos meses</span><h4>Viaje de producción a Neuquén</h4>
+        <ul><li>Preproducción con el área de seguridad: permisos, inducción y plan de tomas por línea de negocio.</li><li>Jornada y media: se viaja el día anterior y se graba una jornada completa en la base o en una locación autorizada, con camarógrafo profesional, content creator, producción de Popcorn y drone si la locación lo permite.</li><li>Seguros, viáticos y traslados en Neuquén incluidos. Pasajes y alojamiento se facturan al costo, con presupuesto previo.</li></ul>
+        <div class="unit">$3.216.000 <small>cada viaje + IVA</small></div>
         <div class="qty"><span>Viajes cada dos meses</span><div class="stepper"><button type="button" data-d="-1" aria-label="Quitar el viaje">−</button><span class="q">0</span><button type="button" data-d="1" aria-label="Sumar el viaje">+</button></div></div>
         <div class="sub">Subtotal cada dos meses <b class="st">$0</b></div>
       </div>
     </div>
 
-    <div class="subt r">3. Arranque<small>Pago único, el mes 0. Se suma con cualquiera de los dos planes: es la base sobre la que se planifica, se produce y se mide todo lo demás.</small></div>
+    <div class="subt r">3. Arranque<small>Pago único, el mes 0. Se suma con cualquiera de los tres planes: es la base sobre la que se planifica, se produce y se mide todo lo demás.</small></div>
     <div class="arranque r d2">
       <div>
         <h4>Puesta a punto de la cuenta</h4>
@@ -1087,14 +1111,17 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       </div>
     </div>
 
-    <div class="subt r">4. Módulos opcionales<small>Se suman a cualquiera de los dos planes. Tocá los que quieran evaluar.</small></div>
+    <div class="subt r">4. Módulos opcionales<small>Se suman a cualquiera de los tres planes. Tocá los que quieran evaluar.</small></div>
     <div class="mods r d2" id="mods">
-      <div class="mod" data-mod="Bolsa mensual de diseño" data-freq="mes" data-price="513000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · mensual</span><h4>Bolsa mensual de diseño</h4>
-        <ul><li>Para lo que hoy se resuelve en Canva: presentaciones, flyers, piezas para eventos, merchandising y señalética.</li><li>Equivale a unas 6 piezas simples o 2 complejas por mes, como un brochure de 8 páginas.</li><li>Pedidos por mail; piezas simples en 72 horas.</li><li>No es acumulable de un mes a otro.</li></ul>
-        <div class="mp">$513.000<small>por mes + IVA</small></div></div>
-      <div class="mod" data-mod="Kit de marca Argentina" data-freq="uni" data-price="1016000" data-price2="1048000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · pago único</span><h4>Kit de marca Argentina</h4>
+      <div class="mod" data-mod="Pack de horas de diseño" data-freq="mes" data-price="910000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · mensual</span><h4>Pack de horas de diseño</h4>
+        <ul><li>Para lo que hoy se resuelve en Canva: presentaciones, flyers, piezas para eventos, merchandising y señalética.</li><li>Unas 12 horas de diseño por mes, con la coordinación incluida.</li><li>Pedidos por mail; piezas simples en 72 horas.</li><li>No es acumulable de un mes a otro.</li></ul>
+        <div class="mp">$910.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-mod="Kit de marca Argentina" data-freq="uni" data-price="1549000" data-price2="1597000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Diseño · pago único</span><h4>Kit de marca Argentina</h4>
         <ul><li>Biblioteca de marca ordenada: el logo en todas sus versiones y formatos, con sus usos, lista para imprenta, merchandising y proveedores.</li><li>Plantillas de PowerPoint y Word.</li><li>Firma de mail y fondos para Teams.</li><li>Guía de uso de una página para proveedores, sobre el manual global.</li></ul>
-        <div class="mp">$1.016.000<small>100% anticipado · o $1.048.000 en 50/50 · + IVA</small></div></div>
+        <div class="mp">$1.549.000<small>100% anticipado · o $1.597.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod pauta-mod" data-mod="Pauta de marca empleadora (más 15% sobre la inversión en medios)" data-freq="mes" data-price="924000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">Pauta · mensual · opcional</span><h4>Pauta de marca empleadora</h4>
+        <ul><li>Campañas siempre activas en Meta y LinkedIn para que técnicos y profesionales de la cuenca conozcan a Calfrac como lugar para trabajar.</li><li>Se pautan las mejores piezas del plan: no suma producción.</li><li>Segmentación por zona y perfil, optimización semanal y reporte mensual.</li><li>Si no la eligen ahora, se suma cuando quieran (ver sección 13).</li></ul>
+        <div class="mp">$924.000<small>por mes + IVA · más 15% sobre la inversión en medios</small></div></div>
     </div>
 
     <div class="subt r">5. Ideas para más adelante<small>No forman parte de esta propuesta. Las dejamos planteadas para cotizarlas cuando decidan avanzar con cada una.</small></div>
@@ -1108,6 +1135,15 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
       <div class="idea"><span class="tag">Pauta</span><h4>Campañas de búsqueda laboral</h4>
         <ul><li>Para una búsqueda difícil: campaña en Meta y LinkedIn, segmentada por zona y perfil.</li><li>Piezas de la campaña y link medido al portal de búsquedas.</li><li>30 días de gestión y reporte de postulaciones (ver sección 13).</li></ul>
         <div class="ip">Se cotiza por búsqueda, cuando haga falta</div></div>
+      <div class="idea"><span class="tag">Video</span><h4>Video institucional</h4>
+        <ul><li>Quiénes son, qué hacen y cómo trabajan en Vaca Muerta, en una sola pieza.</li><li>Para el sitio, las presentaciones a operadoras y los eventos.</li><li>Versión larga y cortes para Instagram y LinkedIn.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Video</span><h4>Videos de casos de éxito</h4>
+        <ul><li>Una operación, un récord o una solución técnica contada con datos y con sus protagonistas.</li><li>Pensados para presentaciones comerciales y licitaciones.</li><li>Con la aprobación de la operadora involucrada.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Video</span><h4>Videos de marca empleadora</h4>
+        <ul><li>Técnicos, ingenieros y choferes cuentan cómo se entra, cómo se crece y cómo se trabaja con seguridad.</li><li>Para búsquedas, inducción y LinkedIn.</li><li>Se pueden sumar a la pauta de marca empleadora.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
     </div>
 
     <div class="resumen r d3" id="resumen">
@@ -1128,26 +1164,25 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
 <section id="pauta" class="m-negro" data-label="Pauta">
   <div class="wrap">
     <div class="eyebrow r">Pauta · nuestra recomendación</div>
-    <h2 class="h-lg r d1" style="max-width:22ch">Para la marca, hoy no. <span class="hl">Para buscar talento,</span> <span class="it">sí.</span></h2>
-    <p class="lead r d2">No tiene sentido pautar por pautar. Con cinco o seis operadoras que contratan por licitación, pagar alcance para llegar a ellas es invertir en lo que LinkedIn orgánico, la vocería y los account managers ya hacen mejor. Donde la pauta sí rinde es en las búsquedas difíciles: llegar a técnicos de la cuenca que todavía no siguen a Calfrac.</p>
+    <h2 class="h-lg r d1" style="max-width:22ch">Pauta para que <span class="hl">el talento</span> <span class="it">encuentre a Calfrac.</span></h2>
+    <p class="lead r d2">Con cinco o seis operadoras que contratan por licitación, pagar alcance para llegar a ellas no rinde: eso lo hacen mejor LinkedIn orgánico y los account managers. Donde la pauta sí rinde es en el talento, con técnicos y profesionales de la cuenca que todavía no siguen a Calfrac. Hay dos formas de usarla, y se pueden combinar.</p>
     <div class="audit">
       <div class="checks r d2">
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Por zona</h4><p>Neuquén, Añelo, Plottier, Cipolletti y las localidades donde Calfrac necesita gente.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Por perfil</h4><p>Oficios técnicos, mecánicos, choferes, ingenieros y estudiantes avanzados.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Meta y LinkedIn</h4><p>Meta para oficios técnicos de la región; LinkedIn para perfiles profesionales.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Medida en postulaciones</h4><p>Con un link medido al portal, para saber cuántas postulaciones trajo cada campaña.</p></div>
-        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Solo cuando hace falta</h4><p>Se activa por búsqueda, no como un gasto fijo mensual.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Con el material del plan</h4><p>Se pautan las piezas que mejor funcionan en orgánico: no hace falta producir aparte.</p></div>
         <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Inversión proporcionada</h4><p>Recomendamos invertir en medios al menos lo mismo que cuesta la gestión de la campaña.</p></div>
       </div>
       <div class="loop r d3">
-        <div class="stp"><b>01</b><div><h4>Recursos Humanos define la búsqueda</h4><p>Perfil, zona, plazo y cuántas personas hacen falta.</p></div></div>
-        <div class="stp"><b>02</b><div><h4>Campaña en marcha en 5 días hábiles</h4><p>Piezas, segmentación y link medido, con aprobación de Comunicación.</p></div></div>
-        <div class="stp"><b>03</b><div><h4>30 días de gestión y reporte</h4><p>Postulaciones, costo por postulación y aprendizajes para la próxima búsqueda.</p></div></div>
-        <p class="fine" style="color:var(--w-65)">Se cotiza por búsqueda cuando haga falta. La gestión se cobra por campaña, más un 15% sobre la inversión en medios ejecutada, que se factura a mes cerrado. La inversión la paga Calfrac a la plataforma, + impuestos y percepciones; buena parte se recupera como crédito fiscal o pago a cuenta, según el caso.</p>
+        <div class="stp"><b>A</b><div><h4>Campañas por búsqueda</h4><p>Recursos Humanos define perfil, zona y plazo; la campaña sale en 5 días hábiles y dura 30 días, con reporte de postulaciones y costo por postulación. Se cotiza por búsqueda, cuando haga falta.</p></div></div>
+        <div class="stp"><b>B</b><div><h4>Pauta de marca empleadora</h4><p>Campañas siempre activas para que la cuenca conozca a Calfrac como lugar para trabajar antes de que haya una búsqueda abierta. Es un módulo opcional de la inversión, de $924.000 por mes + IVA: si no lo eligen ahora, se suma cuando quieran.</p></div></div>
+        <p class="fine" style="color:var(--w-65)">En los dos casos, la gestión suma un 15% sobre la inversión en medios ejecutada, que se factura a mes cerrado. La inversión la paga Calfrac a cada plataforma, + impuestos y percepciones; buena parte se recupera como crédito fiscal o pago a cuenta, según el caso.</p>
       </div>
     </div>
   </div>
-  <div class="sfoot"><span>Idea para más adelante · campañas de búsqueda</span><span class="num">13 — Pauta</span></div>
+  <div class="sfoot"><span>Dos caminos · búsquedas y marca empleadora</span><span class="num">13 — Pauta</span></div>
 </section>
 
 <!-- MEDICIÓN -->
@@ -1200,7 +1235,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
         <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Incluye</h3>
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Estrategia, línea editorial y planificación de Instagram y LinkedIn.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Edición, diseño, textos, publicación y respuesta a la comunidad, según el plan.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Edición, diseño, textos, publicación y reportes; la respuesta a la comunidad, en el Plan Integral.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Guía de tomas para el analista de Neuquén y edición de su material.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Producción propia, según las jornadas y viajes que se sumen.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Reporte mensual con lectura y recomendaciones.</li>
@@ -1215,7 +1250,7 @@ section{position:relative;min-height:100vh;display:flex;flex-direction:column;ju
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La inversión en medios.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>El diseño y la construcción del stand de AOG: si lo necesitan, se cotiza aparte.</li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Videos de capacitación técnica: si los necesitan, los cotizamos por proyecto.</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Lo que figura como módulo opcional, salvo que se sume, y las ideas para más adelante: podcast, AOG Expo 2027 y campañas de búsqueda.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Lo que figura como módulo opcional, salvo que se sume, y las ideas para más adelante: podcast, AOG Expo 2027, campañas de búsqueda y videos institucionales, de casos de éxito y de marca empleadora.</li>
         </ul>
       </div>
     </div>
