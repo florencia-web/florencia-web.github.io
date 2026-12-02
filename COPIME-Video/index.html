@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COPIME · Actualización del video institucional · Popcorn</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta canónica Popcorn — brand.json (tokens del sitio) + piezas 2026 */
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-claro:#A262E5;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(1200px 700px at 78% -8%,rgba(162,98,229,.45),transparent 60%),
+             radial-gradient(1000px 800px at -10% 110%,rgba(0,253,226,.08),transparent 55%),
+             linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display)}
+em,i{font-style:normal}
+img{display:block;max-width:100%}
+
+/* Topbar */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.brand-tag{margin-left:120px;font-family:var(--font-text);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.topbar .logo img{height:28px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.dots{position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots.on-light a{background:rgba(88,13,159,.3)}
+.dots.on-light a.active{background:var(--violeta);box-shadow:none}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:all .25s var(--ease)}
+.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* Secciones */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:26px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.h-lg{font-weight:800;font-size:clamp(2.1rem,4.8vw,3.8rem);line-height:1.02;letter-spacing:-.02em}
+.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);color:var(--w-80);max-width:720px;line-height:1.65}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .18em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,20vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.09);white-space:nowrap;pointer-events:none;z-index:1}
+.rombos{position:absolute;right:0;bottom:0;width:340px;height:340px;opacity:.12;pointer-events:none;z-index:1;
+  background-image:linear-gradient(45deg,#fff 1px,transparent 1px),linear-gradient(-45deg,#fff 1px,transparent 1px);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%)}
+.curve{position:absolute;pointer-events:none;z-index:1}
+
+/* Reveal */
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.09s}.d2{transition-delay:.18s}.d3{transition-delay:.27s}.d4{transition-delay:.36s}.d5{transition-delay:.45s}.d6{transition-delay:.54s}
+
+/* HERO */
+.bg-photo{position:absolute;inset:0;z-index:0}
+.bg-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.75) brightness(.7) blur(1.5px);transform:scale(1.03)}
+.bg-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(42,4,84,.97) 30%,rgba(71,0,130,.78) 62%,rgba(85,0,143,.55))}
+.badge{position:absolute;top:0;left:38px;z-index:4;background:#fff;border-radius:0 0 26px 26px;padding:30px 20px 18px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.badge img{width:74px;height:auto}
+.hero-title{font-weight:800;font-size:clamp(2.7rem,7.2vw,6rem);line-height:.98;letter-spacing:-.03em;max-width:14ch}
+.hero-sub{margin-top:28px;font-size:clamp(1.05rem,1.6vw,1.35rem);color:var(--w-80);max-width:620px;line-height:1.6}
+.pills{margin-top:34px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pill{display:inline-block;border-radius:999px;padding:.45em 1.05em;font-weight:700;font-size:clamp(.9rem,1.25vw,1.05rem)}
+.pill.p1{background:var(--violeta-900);color:#fff;margin-left:0}
+.pill.p2{background:var(--aqua);color:var(--violeta);margin-left:38px}
+.pill.p3{background:var(--violeta-claro);color:#fff;margin-left:14px}
+.pill.p4{background:#fff;color:var(--violeta);border:2px solid var(--violeta);margin-left:56px}
+.meta{margin-top:52px;display:grid;grid-template-columns:repeat(4,auto);gap:14px 44px;justify-content:start;border-top:1px solid var(--line);padding-top:24px}
+.meta div span{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px}
+.meta div b{font-family:var(--font-display);font-weight:700;font-size:1rem}
+
+/* MODO E · violeta con foto insertada */
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.photo-in{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 30px 70px rgba(10,0,30,.45)}
+.photo-in img{width:100%;height:100%;object-fit:cover}
+.photo-in .cap{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;flex-wrap:wrap}
+.cap span{border-radius:999px;padding:7px 14px;font-size:12px;font-weight:700;letter-spacing:.04em}
+.cap .c1{background:var(--violeta-900);color:var(--aqua)}
+.cap .c2{background:var(--aqua);color:var(--violeta)}
+.underline{position:relative;white-space:nowrap}
+.underline svg{position:absolute;left:-2%;bottom:-.22em;width:104%;height:.4em;overflow:visible}
+.stats{display:flex;flex-wrap:wrap;gap:14px 50px;border-top:1px solid var(--line-soft);padding-top:30px;margin-top:40px}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,4vw,3.2rem);color:var(--aqua-bright);line-height:1}
+.stat .l{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);margin-top:8px}
+
+/* MODO C · papel */
+.light{background:var(--papel);color:var(--tinta)}
+.light .eyebrow{color:var(--violeta)}
+.light .eyebrow::before{background:var(--violeta);box-shadow:none}
+.light .lead{color:#3a3a40}
+.light .sfoot{color:rgba(18,18,18,.45)}
+.light .sfoot .num{color:var(--violeta)}
+.light .hl{background:var(--aqua)}
+.light .it{color:var(--violeta)}
+.blocks{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:46px}
+.block{background:#fff;border-radius:24px;overflow:hidden;border:1px solid rgba(88,13,159,.1);transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
+.block:hover{transform:translateY(-6px);border-color:var(--aqua-deep);box-shadow:0 22px 50px rgba(88,13,159,.12)}
+.block-head{display:grid;grid-template-columns:130px 1fr;min-height:120px}
+.block-head .ph{position:relative}
+.block-head .ph img{width:100%;height:100%;object-fit:cover}
+.block-head .ph::after{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(88,13,159,.15),rgba(42,4,84,.45))}
+.block-head .tt{padding:20px 24px;display:flex;flex-direction:column;justify-content:center;background:var(--violeta);color:#fff}
+.block-head .tt .n{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700;margin-bottom:6px}
+.block-head .tt h3{font-size:1.3rem;font-weight:800;line-height:1.1}
+.block ul{list-style:none;padding:8px 24px 20px}
+.block li{display:grid;grid-template-columns:56px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid rgba(18,18,18,.07);font-size:.95rem;line-height:1.45;color:#2b2b30}
+.block li:last-child{border-bottom:none}
+.tc{font-family:var(--font-text);font-weight:700;font-size:.8rem;color:var(--violeta);background:rgba(116,250,227,.45);border-radius:999px;padding:3px 0;text-align:center;height:fit-content}
+.block li b{color:var(--tinta)}
+.note-light{margin-top:26px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px dashed var(--violeta-claro);border-radius:18px;padding:18px 22px;color:#3a3a40;font-size:.96rem;max-width:880px}
+.note-light svg{flex:none;width:22px;height:22px;color:var(--violeta);margin-top:1px}
+
+/* Cronograma (modo D) */
+.dark{background:var(--negro)}
+.dark::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(88,13,159,.35),transparent 60%);z-index:0}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;position:relative}
+.timeline::before{content:'';position:absolute;top:21px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--aqua),var(--violeta-claro))}
+.step{position:relative;padding-right:26px}
+.step .dotm{width:44px;height:44px;border-radius:50%;background:var(--negro);border:2px solid var(--aqua);display:flex;align-items:center;justify-content:center;color:var(--aqua);position:relative;z-index:2}
+.step .dotm svg{width:20px;height:20px}
+.step .mes{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.6rem;line-height:1}
+.step .mes small{display:block;font-family:var(--font-text);font-weight:500;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-top:8px}
+.step p{margin-top:14px;color:var(--w-65);font-size:.95rem;line-height:1.55}
+.step.goal .dotm{background:var(--aqua);color:var(--tinta)}
+
+/* Necesitamos (modo B foto) */
+.photo-sec .bg-photo img{filter:saturate(.7) brightness(.65)}
+.photo-sec .bg-photo::after{background:linear-gradient(180deg,rgba(42,4,84,.78),rgba(71,0,130,.92))}
+.needs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.need{background:rgba(26,3,47,.55);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:20px;padding:24px;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.need:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.need .ico{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(0,253,226,.12);border:1px solid var(--aqua-line);color:var(--aqua);margin-bottom:16px}
+.need .ico svg{width:21px;height:21px}
+.need h3{font-size:1.05rem;font-weight:700;margin-bottom:6px}
+.need p{color:var(--w-65);font-size:.92rem;line-height:1.5}
+.need .when{display:inline-block;margin-top:12px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta);background:var(--aqua);border-radius:999px;padding:4px 10px}
+
+/* Inversión (modo C) */
+.inv{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:stretch}
+.inv-card{background:var(--violeta);color:#fff;border-radius:28px;padding:40px;position:relative;overflow:hidden}
+.inv-card .ghost{font-size:9rem;top:auto;bottom:-.25em;left:auto;right:-.05em;-webkit-text-stroke:1.5px rgba(255,255,255,.1)}
+.inv-card .lbl{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.inv-card h3{font-size:1.35rem;font-weight:800;margin:10px 0 4px}
+.inv-card .desc{color:var(--w-65);font-size:.95rem}
+.amount{font-family:var(--font-display);font-weight:800;font-size:clamp(2.8rem,5.4vw,4.2rem);line-height:1;margin-top:28px;position:relative;z-index:2}
+.amount small{font-size:1.1rem;color:var(--aqua);font-weight:700;margin-left:6px}
+.inv-card ul{list-style:none;margin-top:28px;border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column;gap:10px;position:relative;z-index:2}
+.inv-card li{display:flex;gap:10px;font-size:.95rem;color:var(--w-80)}
+.inv-card li svg{width:18px;height:18px;flex:none;color:var(--aqua);margin-top:2px}
+.opts{display:flex;flex-direction:column;gap:14px}
+.opt{display:flex;gap:16px;align-items:flex-start;background:#fff;border:2px solid rgba(88,13,159,.12);border-radius:22px;padding:22px 24px;cursor:pointer;transition:all .3s var(--ease);text-align:left;font:inherit;color:inherit;width:100%}
+.opt:hover{transform:translateY(-4px);border-color:var(--violeta-claro)}
+.opt[aria-checked="true"]{border-color:var(--violeta);box-shadow:0 16px 40px rgba(88,13,159,.14)}
+.opt .radio{flex:none;width:24px;height:24px;border-radius:50%;border:2px solid var(--violeta-claro);margin-top:3px;position:relative}
+.opt[aria-checked="true"] .radio{border-color:var(--violeta)}
+.opt[aria-checked="true"] .radio::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--violeta)}
+.opt h4{font-size:1.08rem;font-weight:800;color:var(--tinta);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.opt p{color:#4a4a52;font-size:.93rem;margin-top:4px;line-height:1.5}
+.tagq{font-family:var(--font-text);font-size:10px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--violeta);border-radius:999px;padding:3px 9px}
+.opt .price{font-family:var(--font-display);font-weight:800;color:var(--violeta);font-size:1.2rem;margin-top:8px}
+.summary{margin-top:6px;background:var(--tinta);color:#fff;border-radius:22px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.summary .s-l{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45)}
+.summary .s-v{font-family:var(--font-display);font-weight:800;font-size:1.25rem;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:.98rem;color:var(--tinta);background:var(--aqua);text-decoration:none;transition:transform .25s ease,box-shadow .25s ease;box-shadow:0 10px 28px rgba(0,253,226,.28)}
+.btn:hover{transform:translateY(-3px)}
+.btn svg{width:18px;height:18px}
+.arrow-pill{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:999px;background:var(--tinta);color:var(--aqua)}
+
+/* Condiciones */
+.conds{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.panel{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:30px}
+.panel.good{border-color:var(--aqua-line);background:linear-gradient(165deg,rgba(0,253,226,.07),rgba(255,255,255,.03))}
+.panel h3{font-size:1.12rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.panel h3 .ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:rgba(0,253,226,.14);border:1px solid var(--aqua-line);color:var(--aqua)}
+.panel.warn h3 .ic{background:rgba(162,98,229,.2);border-color:rgba(162,98,229,.5);color:var(--violeta-claro)}
+.panel ul{list-style:none;display:flex;flex-direction:column;gap:14px}
+.panel li{display:flex;gap:12px;color:var(--w-80);font-size:.96rem;line-height:1.5}
+.panel li svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--aqua)}
+.panel.warn li svg{color:var(--violeta-claro)}
+.panel li b{color:#fff}
+
+/* Cierre */
+#cierre{text-align:center;align-items:center}
+#cierre .wrap{display:flex;flex-direction:column;align-items:center}
+.close-title{font-weight:800;font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.02;letter-spacing:-.02em;max-width:17ch}
+.close-sign{margin-top:54px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.close-sign img{height:44px;width:auto}
+.close-sign span{color:var(--w-65);font-size:.95rem}
+.close-sign a{color:var(--aqua);text-decoration:none}
+
+@media(max-width:900px){
+  .dots{display:none}
+  section{padding:110px 22px 90px}
+  .sfoot{left:22px;right:22px}
+  .topbar{padding:16px 22px}.topbar.scrolled{padding:12px 22px}
+  .topbar .brand-tag{display:none}
+  .badge{display:none}
+  .badge{left:22px;padding:22px 14px 12px}.badge img{width:54px}
+  .split,.blocks,.inv,.conds{grid-template-columns:1fr}
+  .needs{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr;gap:34px 0}
+  .timeline::before{display:none}
+  .meta{grid-template-columns:1fr 1fr}
+  .pill.p2,.pill.p3,.pill.p4{margin-left:0}
+}
+@media(max-width:560px){
+  .needs,.timeline{grid-template-columns:1fr}
+  .block-head{grid-template-columns:96px 1fr}
+  .block li{grid-template-columns:50px 1fr}
+  .inv-card{padding:30px}
+  .amount{font-size:2.3rem;white-space:nowrap}
+  .amount small{font-size:.9rem}
+  .sfoot span:first-child{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta · COPIME · Video institucional 2027</div>
+  <div class="logo"><img src="img/logo-popcorn-blanco.png" alt="Popcorn"></div>
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 1 · HERO -->
+<section id="hero" data-label="Inicio">
+  <div class="bg-photo"><img src="img/salon-presidentes.jpg" alt="Salón de los Presidentes del COPIME"></div>
+  <div class="rombos"></div>
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Propuesta comercial · COPIME × Popcorn</div>
+    <h1 class="hero-title r d1">Un video institucional <span class="hl">al día</span> con el COPIME de <span class="it">hoy.</span></h1>
+    <p class="hero-sub r d2">Actualizamos la pieza institucional para que vuelva a reflejar a sus autoridades, su marco legal y sus comisiones actuales, sin rehacer lo que sigue funcionando.</p>
+    <div class="pills r d3">
+      <span class="pill p1">Nuevas tomas en la sede</span>
+      <span class="pill p2">Locución actualizada</span>
+      <span class="pill p3">Graffs y comisiones</span>
+      <span class="pill p4">Imágenes de eventos</span>
+    </div>
+    <div class="meta r d4">
+      <div><span>Preparada para</span><b>COPIME</b></div>
+      <div><span>Fecha</span><b>2 de diciembre de 2026</b></div>
+      <div><span>Precio fijo hasta</span><b>20 de diciembre de 2026</b></div>
+      <div><span>Entrega</span><b>Marzo 2027</b></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Consejo Profesional de Ingeniería Mecánica y Electricista</span><span class="num">01 — Inicio</span></div>
+</section>
+
+<!-- 2 · PUNTO DE PARTIDA -->
+<section id="partida" data-label="Punto de partida">
+  <div class="ghost">2027</div>
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow r">Punto de partida</div>
+      <h2 class="h-lg r d1">La institución cambió. El video tiene que <span class="underline">contarlo<svg viewBox="0 0 200 20" preserveAspectRatio="none"><path d="M3 14 C 50 4, 120 4, 197 12" fill="none" stroke="#74FAE3" stroke-width="5" stroke-linecap="round"/></svg></span>.</h2>
+      <p class="lead r d2" style="margin-top:24px">Desde la última versión hay nuevas autoridades y consejeros, una ley que consolida el rol del COPIME en la Ciudad de Buenos Aires y una estructura de comisiones distinta. Hoy la pieza muestra nombres, fotos y áreas que ya no corresponden.</p>
+      <p class="lead r d3" style="margin-top:16px">La propuesta resuelve los ajustes que el equipo de COPIME relevó en su documento de diciembre: filmamos lo que hay que volver a filmar, rehacemos locución y graffs donde corresponde y reemplazamos las imágenes de archivo.</p>
+      <div class="stats r d4">
+        <div class="stat"><div class="v">22</div><div class="l">Ajustes relevados</div></div>
+        <div class="stat"><div class="v">5</div><div class="l">Tomas nuevas en sede</div></div>
+        <div class="stat"><div class="v">Ley 6908</div><div class="l">Se suma al relato</div></div>
+      </div>
+    </div>
+    <div class="photo-in r d2">
+      <img src="img/consejo-directivo.jpg" alt="Reunión del Consejo Directivo del COPIME">
+      <div class="cap"><span class="c1">Consejo Directivo</span><span class="c2">Toma a renovar</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Base: documento «Actualización Video Institucional COPIME — Diciembre 2026»</span><span class="num">02 — Punto de partida</span></div>
+</section>
+
+<!-- 3 · ALCANCE -->
+<section id="alcance" class="light" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Los 22 ajustes, ordenados en <span class="hl">cuatro frentes</span> de trabajo.</h2>
+    <p class="lead r d2" style="margin-top:20px">Cada ajuste está referenciado al minuto del video actual, tal como lo envió COPIME. Así ambos equipos revisamos sobre el mismo mapa.</p>
+
+    <div class="blocks">
+      <div class="block r d2">
+        <div class="block-head">
+          <div class="ph"><img src="img/cartel-consejeros.jpg" alt="Cartel de consejeros en el ingreso"></div>
+          <div class="tt"><span class="n">Frente 01</span><h3>Rodaje en la sede</h3></div>
+        </div>
+        <ul>
+          <li><span class="tc">00:07</span><span>Nuevas tomas del <b>Salón de los Presidentes</b> con las fotos actualizadas (Ing. Iuliano e Ing. Fausti).</span></li>
+          <li><span class="tc">00:10</span><span>Nuevas tomas del <b>Salón de las Plaquetas</b> de ex Presidentes, 1.er piso.</span></li>
+          <li><span class="tc">01:39</span><span>Nuevas tomas del <b>cartel de ingreso</b> con la nueva nómina de Consejeros.</span></li>
+          <li><span class="tc">01:46</span><span>Nuevas tomas de la <b>reunión del Consejo Directivo</b>.</span></li>
+          <li><span class="tc">02:01</span><span>Nueva <b>toma de autoridades</b> con su animación.</span></li>
+        </ul>
+      </div>
+
+      <div class="block r d3">
+        <div class="block-head">
+          <div class="ph"><img src="img/fachada-copime.jpg" alt="Fachada del COPIME"></div>
+          <div class="tt"><span class="n">Frente 02</span><h3>Relato y locución</h3></div>
+        </div>
+        <ul>
+          <li><span class="tc">01:35</span><span>Incorporar en imagen y locución la <b>Ley N.° 6908/2025</b> y el rol del COPIME en el control del ejercicio profesional en CABA.</span></li>
+          <li><span class="tc">03:50</span><span>Eliminar toda mención al <b>Departamento de Capacitación (y Publicaciones)</b>, en imagen y audio.</span></li>
+          <li><span class="tc">04:52</span><span>Sumar en audio y graff el <b>Congreso de Electromovilidad</b>, con imagen alusiva.</span></li>
+          <li><span class="tc">06:05</span><span>Eliminar la mención a los <b>Premios Ubaldo Tentori y Teseo Roscardi</b>.</span></li>
+        </ul>
+      </div>
+
+      <div class="block r d3">
+        <div class="block-head">
+          <div class="ph"><img src="img/comision-incendios.jpg" alt="Placa de la Comisión de Ingeniería contra Incendios"></div>
+          <div class="tt"><span class="n">Frente 03</span><h3>Comisiones y graffs</h3></div>
+        </div>
+        <ul>
+          <li><span class="tc">03:10</span><span>Se suprime <b>Asuntos Institucionales</b>: sale el graff, puede quedar la fachada.</span></li>
+          <li><span class="tc">03:12</span><span><b>Asuntos Periciales y Judiciales</b>: nueva foto y nombre (Ing. Juan Pedro Sotuyo Blanco).</span></li>
+          <li><span class="tc">03:15</span><span><b>Cultura</b>: nueva foto y nombre (Ing. Ana Lía Duco).</span></li>
+          <li><span class="tc">03:24</span><span><b>Ingeniería contra Incendios y Explosiones</b>: nueva foto y nombre (Ing. Claudio Ejden).</span></li>
+          <li><span class="tc">03:35</span><span>Se suprime <b>Innovación Tecnológica</b>: sale la imagen y se reajustan tiempos de locución e imagen.</span></li>
+          <li><span class="tc">03:37</span><span>Cambio de nombre: <b>Comisión de Inteligencia y Desarrollo</b>.</span></li>
+        </ul>
+      </div>
+
+      <div class="block r d4">
+        <div class="block-head">
+          <div class="ph"><img src="img/premios-copime.jpg" alt="Entrega de Premios COPIME"></div>
+          <div class="tt"><span class="n">Frente 04</span><h3>Imágenes y archivo</h3></div>
+        </div>
+        <ul>
+          <li><span class="tc">02:48</span><span>Reemplazar fotos de eventos por <b>imágenes actuales</b> (ídem 02:54).</span></li>
+          <li><span class="tc">03:52</span><span>Reemplazar las imágenes del Ing. Florio por las <b>tomas de capacitación</b> ya realizadas y no utilizadas.</span></li>
+          <li><span class="tc">05:30</span><span>En el atril del auditorio, <b>Ing. Suchmon</b> en lugar del Ing. Iuliano.</span></li>
+          <li><span class="tc">05:40</span><span>Actualizar imágenes de los eventos de <b>25 y 50 años</b> de trayectoria.</span></li>
+          <li><span class="tc">05:53</span><span>Actualizar imágenes de la <b>Ceremonia de Juramento</b> a las Disposiciones Éticas.</span></li>
+          <li><span class="tc">06:10</span><span>Actualizar imágenes de los <b>Premios COPIME</b>.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note-light r d4">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>
+      <span>El alcance cubre exactamente los ajustes del documento de diciembre 2026. Cualquier cambio nuevo que surja durante el proceso se evalúa y, si corresponde, se cotiza aparte antes de ejecutarlo.</span>
+    </div>
+  </div>
+  <div class="sfoot"><span>Referencias de minuto sobre la versión vigente del video</span><span class="num">03 — Alcance</span></div>
+</section>
+
+<!-- 4 · CRONOGRAMA -->
+<section id="cronograma" class="dark" data-label="Cronograma">
+  <svg class="curve" style="left:-80px;bottom:-60px;width:520px;height:260px" viewBox="0 0 520 260"><path d="M0 230 C 160 120, 320 260, 520 60" fill="none" stroke="#580D9F" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r">Cronograma</div>
+    <h2 class="h-lg r d1" style="max-width:18ch">Rodamos en enero, entregamos en <span class="it">marzo.</span></h2>
+    <p class="lead r d2" style="margin-top:20px">Un plan corto y sin sobresaltos. Lo único que depende de una fecha es el rodaje: por eso lo coordinamos con tiempo, junto con la reunión del Consejo Directivo y la disponibilidad de las autoridades.</p>
+    <div class="timeline">
+      <div class="step r d2">
+        <div class="dotm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div class="mes">Diciembre<small>Confirmación</small></div>
+        <p>Aprobación de la propuesta y pago (o anticipo) hasta el 20/12 para mantener el precio fijo. COPIME nos envía fotos y material de archivo.</p>
+      </div>
+      <div class="step r d3">
+        <div class="dotm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <div class="mes">Enero<small>Rodaje en la sede</small></div>
+        <p>Tomas del Salón de los Presidentes, plaquetas, cartel de consejeros, Consejo Directivo y autoridades.</p>
+      </div>
+      <div class="step r d4">
+        <div class="dotm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <div class="mes">Febrero<small>Posproducción</small></div>
+        <p>Edición, nueva locución, graffs de comisiones, animación de autoridades y reemplazo de imágenes. Revisión con el equipo de COPIME.</p>
+      </div>
+      <div class="step goal r d5">
+        <div class="dotm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></div>
+        <div class="mes">Marzo<small>Entrega final</small></div>
+        <p>Video institucional actualizado, listo para usar en sede, eventos y canales del COPIME.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Plazos estimados · se validan en el plan de trabajo del arranque</span><span class="num">04 — Cronograma</span></div>
+</section>
+
+<!-- 5 · QUÉ NECESITAMOS -->
+<section id="necesitamos" class="photo-sec" data-label="Qué necesitamos">
+  <div class="bg-photo"><img src="img/auditorio.jpg" alt="Auditorio del COPIME"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Qué necesitamos de COPIME</div>
+    <h2 class="h-lg r d1" style="max-width:18ch">Para llegar a marzo, esto tiene que estar <span class="hl">en enero.</span></h2>
+    <div class="needs">
+      <div class="need r d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+        <h3>Fecha de rodaje coordinada</h3>
+        <p>Acceso a la sede y coincidencia con una reunión del Consejo Directivo y con las autoridades para su toma.</p>
+        <span class="when">Antes del rodaje</span>
+      </div>
+      <div class="need r d3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V7l9-4 9 4v14"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Sede actualizada</h3>
+        <p>Fotos de los Ing. Iuliano y Fausti colocadas en el Salón de los Presidentes, nombres en las plaquetas y nueva nómina en el cartel de ingreso.</p>
+        <span class="when">Antes del rodaje</span>
+      </div>
+      <div class="need r d4">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+        <h3>Fotos de presidentes de comisión</h3>
+        <p>Ing. Sotuyo Blanco, Ing. Ejden e Ing. Suchmon (ya disponibles) y la foto de la Ing. Ana Lía Duco, que queda por solicitar.</p>
+        <span class="when">Diciembre</span>
+      </div>
+      <div class="need r d4">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+        <h3>Imágenes de archivo</h3>
+        <p>Eventos actuales, 25 y 50 años, Ceremonia de Juramento, Premios COPIME y una imagen del Congreso de Electromovilidad.</p>
+        <span class="when">Diciembre</span>
+      </div>
+      <div class="need r d5">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
+        <h3>Texto validado para locución</h3>
+        <p>Redacción aprobada sobre la Ley 6908/2025 y el Congreso de Electromovilidad, para grabar la locución sin idas y vueltas.</p>
+        <span class="when">Enero</span>
+      </div>
+      <div class="need r d6">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Un interlocutor para revisar</h3>
+        <p>Una persona del COPIME que centralice las observaciones de cada revisión, para respetar los tiempos de entrega.</p>
+        <span class="when">Todo el proyecto</span>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Material y definiciones a cargo de COPIME</span><span class="num">05 — Qué necesitamos</span></div>
+</section>
+
+<!-- 6 · INVERSIÓN -->
+<section id="inversion" class="light" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Inversión</div>
+    <h2 class="h-lg r d1" style="max-width:18ch">Un valor cerrado y <span class="hl">tres formas</span> de pago.</h2>
+    <div class="inv">
+      <div class="inv-card r d2">
+        <div class="ghost">COPIME</div>
+        <span class="lbl">Actualización video institucional</span>
+        <h3>Proyecto completo</h3>
+        <p class="desc">Los cuatro frentes de trabajo, del rodaje a la entrega final.</p>
+        <div class="amount">$ 2.900.000<small>+ IVA</small></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rodaje de las nuevas tomas en la sede del COPIME</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Nueva locución y reajuste de tiempos</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Graffs de comisiones y animación de autoridades</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Edición y reemplazo de imágenes de archivo</li>
+        </ul>
+      </div>
+      <div class="opts r d3" role="radiogroup" aria-label="Forma de pago">
+        <button class="opt" type="button" role="radio" aria-checked="true" data-key="contado" data-short="100% adelantado · 3% off" data-label="100% adelantado con 3% de descuento · $ 2.813.000 + IVA">
+          <span class="radio"></span>
+          <span>
+            <h4>100% adelantado <span class="tagq">3% off</span></h4>
+            <p>Un solo pago al confirmar, con 3% de descuento sobre el valor total.</p>
+            <div class="price">$ 2.813.000 + IVA <small style="font-family:var(--font-text);font-size:.8rem;color:#5a5a62;font-weight:500">· ahorrás $ 87.000</small></div>
+          </span>
+        </button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-key="cuotas" data-short="50% + 50% a 30 días" data-label="50% al confirmar ($ 1.450.000 + IVA) y 50% a los 30 días del anticipo ($ 1.450.000 + IVA)">
+          <span class="radio"></span>
+          <span>
+            <h4>50% al confirmar + 50% a 30 días</h4>
+            <p>Anticipo del 50% al confirmar y el saldo a los 30 días del pago del anticipo, sin actualización.</p>
+            <div class="price">$ 1.450.000 + $ 1.450.000 + IVA</div>
+          </span>
+        </button>
+        <button class="opt" type="button" role="radio" aria-checked="false" data-key="entrega" data-short="50% + saldo contra entrega (IPC)" data-label="50% al confirmar ($ 1.450.000 + IVA) y saldo contra entrega, actualizado por IPC INDEC">
+          <span class="radio"></span>
+          <span>
+            <h4>50% al confirmar + saldo contra entrega</h4>
+            <p>Anticipo del 50% al confirmar. El saldo se paga a la entrega y se actualiza por IPC INDEC desde la fecha de esta propuesta hasta su acreditación.</p>
+            <div class="price">$ 1.450.000 + saldo con IPC + IVA</div>
+          </span>
+        </button>
+        <div class="summary">
+          <div><div class="s-l">Tu selección</div><div class="s-v" id="selv">100% adelantado · 3% off</div></div>
+          <a class="btn" id="mailbtn" href="#">Confirmar por mail <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <p style="font-size:.85rem;color:#5a5a62;padding:0 6px">Valores en pesos argentinos, sin IVA. El valor queda fijo si el pago o el anticipo se acredita hasta el 20/12/2026; si se acredita después, se actualiza por IPC INDEC desde la fecha de esta propuesta hasta su acreditación.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Valores sin IVA · ARS</span><span class="num">06 — Inversión</span></div>
+</section>
+
+<!-- 7 · CONDICIONES -->
+<section id="condiciones" data-label="Condiciones">
+  <div class="rombos" style="left:0;right:auto;transform:scaleX(-1)"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Condiciones</div>
+    <h2 class="h-lg r d1" style="max-width:18ch">Lo que incluye y lo que <span class="it">no.</span></h2>
+    <div class="conds">
+      <div class="panel good r d2">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Los <b>22 ajustes</b> del documento de COPIME de diciembre 2026.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Rodaje en la sede</b> del COPIME para las nuevas tomas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Locución</b> de los tramos nuevos y modificados.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Graffs, animación y edición</b> de la versión final del video.</span></li>
+        </ul>
+      </div>
+      <div class="panel warn r d3">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 8v5M12 17h.01"/></svg></span>Tené en cuenta</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>No incluye la entrega de <b>archivos originales, material crudo</b> ni procesos creativos intermedios.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Si por coordinación u otros requerimientos se necesitan <b>jornadas de rodaje adicionales</b>, se cotizan aparte.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Los <b>plazos son estimados</b> y se validan en el plan de trabajo, con hitos definidos en la reunión de arranque.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg><span>Si el pago o el anticipo se acredita <b>después del 20/12/2026</b>, o si el saldo se paga <b>contra entrega</b>, el monto se actualiza por IPC INDEC hasta su acreditación. Valores sin impuestos.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Condiciones comerciales</span><span class="num">07 — Condiciones</span></div>
+</section>
+
+<!-- 8 · CIERRE -->
+<section id="cierre" class="dark" data-label="Cierre">
+  <svg class="curve" style="right:-90px;top:-40px;width:520px;height:260px" viewBox="0 0 520 260"><path d="M0 40 C 180 200, 330 0, 520 210" fill="none" stroke="#580D9F" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Siguiente paso</div>
+    <h2 class="close-title r d1">Confirmamos en diciembre y el video llega <span class="hl">a tiempo</span> para <span class="it">marzo.</span></h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center">Con la confirmación agendamos el rodaje de enero y empezamos a ordenar el material de archivo.</p>
+    <div class="r d3"><a class="btn" id="mailbtn2" href="#" style="margin-top:36px;padding:18px 40px;font-size:1.05rem">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></a></div>
+    <div class="close-sign r d4">
+      <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+      <span>Demián Linetzky · Executive Director · <a href="mailto:demianlinet@somospopcorn.com">demianlinet@somospopcorn.com</a></span>
+      <span><a href="https://www.somospopcorn.com" target="_blank" rel="noopener">somospopcorn.com</a> · Av. Triunvirato 2766, CABA</span>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">08 — Cierre</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const sections=[...document.querySelectorAll('section')];
+const dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));dots.classList.toggle('on-light',e.target.classList.contains('light'));}}),{threshold:.5});
+sections.forEach(s=>act.observe(s));
+
+/* Inversión: selección + mailto al responsable */
+const TO='demianlinet@somospopcorn.com', CC='florencia@somospopcorn.com';
+const opts=[...document.querySelectorAll('.opt')];
+const selv=document.getElementById('selv');
+let current=opts[0];
+function buildMail(){
+  const subject='COPIME · Confirmamos la actualización del video institucional';
+  const body='Hola Demián,\n\nVimos la propuesta de actualización del video institucional y queremos avanzar.\n\n'
+    +'Alcance: 22 ajustes del documento de diciembre 2026 (rodaje en sede, locución, graffs y archivo).\n'
+    +'Inversión: $ '+(2900000).toLocaleString('es-AR')+' + IVA.\n'
+    +'Forma de pago elegida: '+current.dataset.label+'.\n\n'
+    +'Quedamos a la espera para coordinar la fecha de rodaje de enero.\n\nSaludos.';
+  return 'mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+}
+function refresh(){
+  selv.textContent=current.dataset.short;
+  const m=buildMail();
+  document.getElementById('mailbtn').href=m;
+  document.getElementById('mailbtn2').href=m;
+}
+opts.forEach(o=>o.addEventListener('click',()=>{opts.forEach(x=>x.setAttribute('aria-checked','false'));o.setAttribute('aria-checked','true');current=o;refresh();}));
+refresh();
+</script>
+</body>
+</html>
