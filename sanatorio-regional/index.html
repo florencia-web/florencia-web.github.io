@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanatorio Regional · Plan de comunicación — Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;--ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans',Inter,system-ui,sans-serif;
+  --font-text:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800}
+em,i{font-style:normal}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 var(--line-soft)}
+.brand-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px;font-weight:500}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.topbar .logo{height:26px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots.on-light a{background:rgba(18,18,18,.25)}
+.dots.on-light a.active{background:var(--violeta);box-shadow:none}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dots a:hover span{opacity:1}
+
+/* secciones y modos */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.m-violeta{background:radial-gradient(1100px 700px at 80% -10%,rgba(162,98,229,.45),transparent 60%),linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-negro{background:radial-gradient(900px 600px at 15% 0%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.m-profundo{background:linear-gradient(170deg,var(--violeta-900),var(--violeta-950))}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.m-papel .sfoot{color:rgba(18,18,18,.45)} .m-papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.m-papel .eyebrow{color:var(--violeta)} .m-papel .eyebrow::before{box-shadow:none}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.h-lg{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.15;font-weight:700}
+.light{font-weight:400}
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);color:var(--tinta);padding:0 .14em;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+#hero h1.h-xl{line-height:1.02!important}
+#hero h1 .hl{background:linear-gradient(transparent 16%,var(--aqua) 16%,var(--aqua) 92%,transparent 92%)}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--w-80);max-width:62ch;margin-top:22px}
+.m-papel .lead{color:rgba(18,18,18,.75)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* recursos gráficos */
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;z-index:1;letter-spacing:-.03em}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;right:0;bottom:0;width:340px;height:260px;opacity:.16;pointer-events:none;z-index:1;
+  background-image:linear-gradient(45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(-45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%)}
+.curva{position:absolute;pointer-events:none;z-index:1}
+.badge{position:absolute;top:0;left:38px;background:#fff;border-radius:0 0 22px 22px;padding:26px 20px 18px;z-index:5}
+.badge img{height:22px}
+.pill{display:inline-block;border-radius:999px;padding:.38em 1em;font-size:13px;font-weight:500;letter-spacing:.04em}
+.pill.aq{background:var(--aqua);color:var(--violeta-900)}
+.pill.vp{background:var(--violeta-900);color:var(--aqua)}
+.pill.vc{background:var(--violeta-claro);color:#fff}
+.pill.wb{background:#fff;color:var(--violeta);border:1.5px solid var(--violeta)}
+.pill.ln{border:1px solid var(--line);color:var(--w-80)}
+
+/* hero */
+#hero{padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.hero-sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--w-80);max-width:50ch;margin-top:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:3/3.4;box-shadow:0 30px 80px rgba(26,3,47,.55);border:1px solid var(--line)}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero-photo .cap{position:absolute;left:-26px;bottom:34px}
+.hero-photo .cap2{position:absolute;right:-14px;top:30px}
+.meta{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:70px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.meta div{background:rgba(42,4,84,.55);padding:16px 18px}
+.meta small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:5px}
+.meta b{font-weight:500;font-size:14px}
+
+/* diagnóstico */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:46px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos figure{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photos img{width:100%;height:300px;object-fit:cover}
+.photos figcaption{position:absolute;left:12px;bottom:12px}
+.finds{display:grid;gap:14px}
+.find{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px 22px;transition:all .35s var(--ease)}
+.find:hover{transform:translateY(-4px);border-color:var(--aqua-line)}
+.find .n{font-family:var(--font-display);font-weight:800;font-size:2.1rem;line-height:1;color:var(--aqua-bright);min-width:62px}
+.find h4{font-size:1.02rem;margin-bottom:4px}
+.find p{font-size:.92rem;color:var(--w-65)}
+.circle{position:relative;display:inline-block}
+.circle svg{position:absolute;left:-10%;top:-28%;width:120%;height:160%;pointer-events:none}
+
+/* tesis */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:30px 28px;transition:all .35s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:rgba(116,250,227,.12);color:var(--aqua);display:grid;place-items:center;margin-bottom:20px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--w-65);font-size:.95rem}
+.from-to{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.arrow-pill{width:52px;height:34px;border-radius:999px;border:1.5px solid var(--aqua);display:grid;place-items:center;color:var(--aqua)}
+
+/* grilla */
+.grilla-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:40px}
+.timeline{margin-top:10px}
+.bar{display:flex;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(88,13,159,.15)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.seg-a{background:var(--violeta);color:#fff}
+.seg-b{background:var(--violeta-claro);color:#fff}
+.seg-c{background:var(--aqua);color:var(--violeta-900)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:rgba(18,18,18,.5);margin-top:8px;letter-spacing:.08em}
+.legend{display:grid;gap:14px;margin-top:30px}
+.lg{display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:18px 20px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.lg:hover{transform:translateY(-4px);border-color:var(--violeta-claro)}
+.lg i{width:16px;height:16px;border-radius:5px;margin-top:4px}
+.lg h4{font-size:1.02rem;margin-bottom:3px}
+.lg p{font-size:.9rem;color:rgba(18,18,18,.68)}
+.lg .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);font-weight:700;display:block;margin-bottom:4px}
+/* TV mockup */
+.tv{background:#111;border-radius:18px;padding:12px 12px 26px;box-shadow:0 40px 80px rgba(18,18,18,.28);position:relative}
+.tv::after{content:'';position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:linear-gradient(#222,#111);border-radius:0 0 10px 10px}
+.screen{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#FBF7F2;color:#2B2B2B;font-family:var(--font-text)}
+.slide{position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .8s var(--ease)}
+.slide.on{opacity:1}
+.slide .kick{font-size:clamp(9px,1vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#8A6E5A;font-weight:700;margin-bottom:.8em}
+.slide .q{font-family:var(--font-display);font-weight:800;font-size:clamp(15px,2.2vw,28px);line-height:1.1;max-width:18ch}
+.slide .opts{display:flex;gap:10px;margin-top:1.1em}
+.slide .opts span{border:2px solid #2B2B2B;border-radius:999px;padding:.35em 1.1em;font-size:clamp(10px,1.1vw,14px);font-weight:700}
+.slide .opts span.ok{background:#2B2B2B;color:#FBF7F2}
+.slide .ans{font-size:clamp(10px,1.05vw,13px);margin-top:1em;max-width:42ch;color:#555}
+.slide .brand{position:absolute;right:5%;bottom:7%;font-size:clamp(8px,.9vw,11px);letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#8A6E5A}
+.slide .timer{position:absolute;left:0;bottom:0;height:5px;background:#C9A88E;width:0}
+.slide.on .timer{animation:t 4.2s linear forwards}
+@keyframes t{to{width:100%}}
+.slide.s2{background:#EFE6DC}
+.slide.s3{background:#2E2A27;color:#FBF7F2}.slide.s3 .kick,.slide.s3 .brand{color:#D9BFA9}
+.mock-note{font-size:12px;color:rgba(18,18,18,.55);margin-top:44px;text-align:center}
+
+/* estacionalidad */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.season{border-radius:24px;padding:28px 24px;position:relative;overflow:hidden;border:1px solid var(--line-soft);background:var(--card);transition:all .35s var(--ease)}
+.season:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.season .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.season h3{font-size:1.5rem;margin:6px 0 2px}
+.season .focus{display:inline-block;margin:10px 0 16px}
+.season ul{list-style:none;display:grid;gap:9px}
+.season li{font-size:.9rem;color:var(--w-80);padding-left:16px;position:relative}
+.season li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.season .triv{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.season .triv b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+.season svg.sic{position:absolute;right:18px;top:20px;width:30px;height:30px;color:var(--aqua);opacity:.8}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.plan{background:#fff;color:var(--tinta);border-radius:26px;padding:32px 28px;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(88,13,159,.07)}
+.plan:hover{transform:translateY(-6px)}
+.plan.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.2)}
+.plan .rb{position:absolute;right:24px;top:28px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.plan.sel .rb{border-color:var(--violeta);background:var(--violeta)}
+.plan.sel .rb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.plan .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.plan h3{font-size:1.6rem;margin:6px 0 4px}
+.plan .desc{font-size:.9rem;color:rgba(18,18,18,.62);min-height:3em}
+.plan .price{font-family:var(--font-display);font-weight:800;font-size:2.3rem;margin-top:22px;letter-spacing:-.02em}
+.plan .price small{display:block;margin-top:6px;font-size:.9rem;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.85rem;font-weight:500;color:rgba(18,18,18,.55);letter-spacing:0}
+.plan dl{margin-top:20px;display:grid;gap:0;border-top:1px solid rgba(18,18,18,.08)}
+.plan dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.plan dt{color:rgba(18,18,18,.62)} .plan dd{font-weight:700;text-align:right}
+.plan .rec{position:absolute;top:-13px;left:26px}
+.startup{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px}
+.startup .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.startup h4{font-size:1.15rem}
+.startup p{font-size:.9rem;color:var(--w-80)}
+.startup .amt{font-family:var(--font-display);font-weight:800;font-size:1.9rem;text-align:right;white-space:nowrap}
+.startup .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:var(--aqua)}
+.summary{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px 28px;border:1px solid rgba(18,18,18,.07)}
+.summary .sel-txt{font-size:.95rem;color:rgba(18,18,18,.7)} .summary .sel-txt b{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--aqua);color:var(--violeta-900);font-weight:700;font-size:15px;padding:16px 26px;border-radius:999px;text-decoration:none;transition:all .3s var(--ease);border:0;cursor:pointer;font-family:var(--font-text)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(116,250,227,.35)}
+.btn svg{width:18px;height:18px}
+.btn.v{background:var(--violeta);color:#fff}
+.fine{font-size:12.5px;color:rgba(18,18,18,.55);margin-top:16px;line-height:1.6}
+
+.custom{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--negro);color:#fff;border-radius:26px;padding:40px 44px;position:relative;overflow:hidden}
+.custom::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:22px solid var(--violeta);opacity:.8}
+.custom>*{position:relative;z-index:1}
+.custom-t{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.02em}
+.custom-s{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.15;margin-top:12px;color:var(--w-80)}
+.hiv{color:var(--violeta)}
+.compare{margin-top:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;background:#fff;border-radius:26px;padding:34px 36px;border:1px solid rgba(18,18,18,.07)}
+.cmp-t{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+.cmp-head p{font-size:.95rem;color:rgba(18,18,18,.68);margin-top:10px}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cmp-col{border-radius:20px;padding:22px 18px;background:var(--papel);text-align:center}
+.cmp-col small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.55);font-weight:700}
+.cmp-col b{display:block;font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1.05;margin-top:6px;color:rgba(18,18,18,.45)}
+.cmp-col span{font-size:.85rem;color:rgba(18,18,18,.6)}
+.cmp-col em{display:block;font-size:.78rem;color:rgba(18,18,18,.5);margin-top:10px}
+.cmp-col.best{background:var(--violeta);color:#fff}
+.cmp-col.best small,.cmp-col.best span,.cmp-col.best em{color:var(--w-80)}
+.cmp-col.best b{color:var(--aqua)}
+@media (max-width:980px){.compare{grid-template-columns:1fr}}
+@media (max-width:600px){.cmp-grid{grid-template-columns:1fr}.compare{padding:26px 22px}}
+.license{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:22px 30px;border:1.5px dashed rgba(88,13,159,.35)}
+.license .ic{width:50px;height:50px;border-radius:14px;background:rgba(88,13,159,.1);color:var(--violeta);display:grid;place-items:center}
+.license h4{font-size:1.08rem}.license p{font-size:.9rem;color:rgba(18,18,18,.65)}
+.license .amt{font-family:var(--font-display);font-weight:800;font-size:1.7rem;text-align:right;white-space:nowrap;color:var(--violeta)}
+.license .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+@media (max-width:600px){.license{grid-template-columns:1fr}.license .amt{text-align:left}}
+.clients{margin-top:70px}
+.cli-t{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.05;letter-spacing:-.02em}
+.cli-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.cli{min-height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;padding:14px;text-align:center;transition:all .35s var(--ease)}
+.cli:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cli span{font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+@media (max-width:980px){.cli-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cli-grid{grid-template-columns:repeat(2,1fr)}}
+/* alcance */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.panel{border-radius:24px;padding:32px 30px;border:1px solid var(--line-soft)}
+.panel.good{background:rgba(116,250,227,.06);border-color:var(--aqua-line)}
+.panel.warn{background:var(--card)}
+.panel h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel h3 svg{width:22px;height:22px}
+.panel.good h3{color:var(--aqua)}
+.panel ul{list-style:none;display:grid;gap:12px}
+.panel li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.panel li svg{width:18px;height:18px;margin-top:3px}
+.panel.good li svg{color:var(--aqua)} .panel.warn li svg{color:var(--w-45)}
+.rights{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:24px 30px}
+.rights .ic{width:50px;height:50px;border-radius:14px;background:var(--violeta);color:var(--aqua);display:grid;place-items:center}
+.rights h4{font-size:1.05rem} .rights p{font-size:.92rem;color:rgba(18,18,18,.7)}
+
+/* ejemplos */
+.reel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-top:40px}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,var(--violeta-900),var(--violeta) 60%,var(--violeta-claro));display:grid;place-items:center;text-decoration:none}
+.reel .rings{position:absolute;inset:0}
+.reel .rings i{position:absolute;left:50%;top:50%;border:1px solid rgba(116,250,227,.25);border-radius:50%;transform:translate(-50%,-50%)}
+.reel .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reel:hover .poster{transform:scale(1.04)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,.15) 30%,rgba(42,4,84,.85) 100%);z-index:1}
+.reel .word{z-index:2;position:absolute;left:28px;bottom:22px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1}
+.reel .word small{display:block;font-family:var(--font-text);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
+.play{width:92px;height:92px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;position:relative;z-index:2;transition:transform .35s var(--ease);box-shadow:0 0 0 14px rgba(116,250,227,.15)}
+.reel:hover .play{transform:scale(1.08)}
+.play svg{width:34px;height:34px;margin-left:5px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.step{background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.step .k{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--violeta);line-height:1}
+.step h4{font-size:1.05rem;margin:14px 0 6px}
+.step p{font-size:.9rem;color:rgba(18,18,18,.65)}
+
+/* cierre */
+#cierre{text-align:center}
+.close-title{font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:1;letter-spacing:-.025em}
+.sign{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--w-65);font-size:14px}
+.sign img{height:40px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+.card .ph,.season .ph{margin:-30px -28px 22px;height:190px;overflow:hidden;border-radius:22px 22px 0 0}
+.season .ph{margin:-28px -24px 20px;height:150px;border-radius:24px 24px 0 0}
+.card .ph img,.season .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img,.season:hover .ph img{transform:scale(1.05)}
+.season .sic{z-index:2;background:rgba(18,18,22,.55);border-radius:10px;padding:4px}
+.card{overflow:hidden}.season{overflow:hidden}
+.close-bg{position:absolute;inset:0;z-index:0}
+.close-bg img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.close-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,22,.78),rgba(18,18,22,.92) 70%),linear-gradient(135deg,rgba(71,0,130,.55),transparent 60%)}
+@media (max-width:980px){
+  .hero-grid,.diag-grid,.grilla-wrap,.reel-grid{grid-template-columns:1fr}
+  .pillars,.plans{grid-template-columns:1fr}
+  .seasons,.steps{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr}
+  .dots{display:none}
+  .hero-photo{max-width:420px}
+}
+@media (max-width:600px){
+  section{padding:110px 20px 90px}
+  .topbar{padding:16px 20px}.topbar.scrolled{padding:10px 20px}
+  .brand-tag{display:none}
+  .seasons,.steps,.photos{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .startup{grid-template-columns:1fr;text-align:left}.startup .amt{text-align:left}
+  .rights{grid-template-columns:1fr}
+  .sfoot{left:20px;right:20px;font-size:9px}
+  .badge{left:20px}
+  .hero-photo .cap{left:-6px}.hero-photo .cap2{right:-4px}
+}
+
+/* ===== módulos propios ===== */
+.understood{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.u{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:26px 24px;transition:all .35s var(--ease);position:relative}
+.u:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.u .k{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua-bright);letter-spacing:-.02em}
+.u .k small{font-size:.9rem;color:var(--w-65);font-weight:500;font-family:var(--font-text);letter-spacing:0;margin-left:6px}
+.u h4{font-size:1.08rem;margin:14px 0 6px}
+.u p{font-size:.92rem;color:var(--w-65)}
+.reading{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:24px;padding:26px 32px}
+.reading .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.reading h3{font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.1}
+.reading p{font-size:.95rem;margin-top:6px;color:rgba(42,4,84,.85)}
+.src{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45);margin-top:22px}
+.m-papel .src{color:rgba(18,18,18,.45)}
+
+/* redes: tres columnas con número */
+.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.net{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;transition:all .35s var(--ease)}
+.net:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.net .hd{display:flex;align-items:center;justify-content:space-between}
+.net .hd span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.net .big{font-family:var(--font-display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.02em}
+.net .big small{display:block;font-family:var(--font-text);font-size:.82rem;font-weight:500;color:var(--w-65);letter-spacing:0;margin-top:6px}
+.vs{display:grid;gap:10px}
+.vs .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.88rem;color:var(--w-80)}
+.vs .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:99px;background:var(--aqua)}
+.vs .bar2 i.low{background:var(--violeta-claro)}
+.vs b{font-family:var(--font-display);font-weight:800}
+.net .lect{font-size:.88rem;color:var(--w-65);border-top:1px dashed var(--line);padding-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+
+/* hallazgos con foto insertada (modo E) */
+.e-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:44px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 30px 80px rgba(26,3,47,.5)}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.collage .cap{position:absolute;left:-18px;bottom:-16px}
+.collage .cap2{position:absolute;right:-14px;top:-16px}
+
+/* estrategia por red */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.role{background:#fff;border-radius:26px;padding:30px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease);display:flex;flex-direction:column}
+.role:hover{transform:translateY(-6px);border-color:var(--violeta-claro);box-shadow:0 24px 50px rgba(88,13,159,.12)}
+.role .net-n{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.role h3{font-size:1.5rem;margin:6px 0 16px;line-height:1.05}
+.role dl{display:grid;gap:12px}
+.role dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700}
+.role dd{font-size:.92rem;color:rgba(18,18,18,.8);margin-top:2px}
+.role .ph2{height:150px;border-radius:18px;overflow:hidden;margin:-8px -6px 18px}
+.role .ph2 img{width:100%;height:100%;object-fit:cover}
+.role.later{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+
+/* ejes de contenido */
+.ejes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}
+.eje{border-radius:24px;overflow:hidden;position:relative;min-height:420px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;transition:all .35s var(--ease)}
+.eje:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.eje img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eje::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,0) 25%,rgba(42,4,84,.88) 62%,rgba(26,3,47,.97) 100%)}
+.eje .tx{position:relative;z-index:2;padding:20px 18px}
+.eje .when{display:inline-block;margin-bottom:10px}
+.eje h3{font-size:1.15rem;line-height:1.1;margin-bottom:6px}
+.eje p{font-size:.84rem;color:var(--w-80)}
+.clima{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid var(--aqua-line);background:rgba(116,250,227,.06);border-radius:22px;padding:22px 26px}
+.clima .ic{width:50px;height:50px;border-radius:14px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.clima h4{font-size:1.05rem}.clima p{font-size:.92rem;color:var(--w-80)}
+
+/* metodología */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:46px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:20px 18px;position:relative;transition:all .35s var(--ease)}
+.node:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.node .when{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.node h4{font-size:1rem;margin:8px 0 5px}
+.node p{font-size:.84rem;color:var(--w-65)}
+.arrow{display:grid;place-items:center;width:34px;color:var(--aqua);flex:0 0 34px}
+.arrow svg{width:20px;height:20px}
+.method-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method-photos img{width:100%;border-radius:22px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover}
+.meth-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:start;margin-top:10px}
+.promise{display:grid;gap:12px;margin-top:26px}
+.promise div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.promise svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+/* planes */
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
+.plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
+.plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
+.plan ul.inc li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.9rem;color:rgba(18,18,18,.8)}
+.plan ul.inc svg{width:16px;height:16px;color:var(--violeta);margin-top:3px}
+.both{margin-top:20px;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.both .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.both h4{font-size:1.1rem}.both p{font-size:.92rem;color:var(--w-80)}
+.mods{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+.mods>.mod{grid-column:span 3}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;margin-bottom:34px}
+.idea{display:flex;flex-direction:column;background:transparent;border-radius:20px;padding:22px 20px;border:2px dashed rgba(88,13,159,.28)}
+.idea .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.idea h4{font-size:1.02rem;margin:6px 0;line-height:1.15}
+.idea ul{list-style:none;display:grid;gap:7px;margin:8px 0 16px}
+.idea li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.idea li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.idea .ip{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-size:.82rem;font-weight:700;color:var(--violeta)}
+.mod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);position:relative}
+.mod:hover{transform:translateY(-4px)}
+.mod.sel{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.16)}
+.mod .cb{position:absolute;right:18px;top:20px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.mod.sel .cb{background:var(--violeta);border-color:var(--violeta)}
+.mod.sel .cb::after{content:'';width:9px;height:5px;border-left:2.5px solid var(--aqua);border-bottom:2.5px solid var(--aqua);transform:rotate(-45deg) translate(1px,-1px)}
+.mod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.mod h4{font-size:1.02rem;margin:6px 34px 6px 0;line-height:1.15}
+.mod p{font-size:.86rem;color:rgba(18,18,18,.65)}
+.subt{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-top:44px;letter-spacing:-.01em}
+.subt small{display:block;font-family:var(--font-text);font-weight:500;font-size:.9rem;color:rgba(18,18,18,.6);letter-spacing:0;margin-top:4px}
+
+
+/* casos y trabajos */
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.caso .reel{background-size:cover;background-position:center}
+.caso h3{font-size:1.25rem;margin:18px 0 6px}
+.caso p{font-size:.95rem;color:var(--w-65)}
+.caso-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.caso .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--w-80);background:transparent}
+.work .shots.two img{object-position:center top;height:300px}
+.works{display:grid;gap:22px;margin-top:44px}
+.work{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:26px;padding:24px;transition:all .35s var(--ease)}
+.work:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.work .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.work h3{font-size:1.5rem;margin:6px 0 8px}
+.work p{font-size:.93rem;color:var(--w-80)}
+.work .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.work .shots.two{grid-template-columns:repeat(2,1fr)}
+.work .shots img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.work .vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.work .vids .reel{border-radius:16px}
+.work .vids .play{width:62px;height:62px;box-shadow:0 0 0 9px rgba(116,250,227,.15)}
+.work .vids .word{left:16px;bottom:12px;font-size:1.3rem}
+@media (max-width:600px){.work .vids{grid-template-columns:1fr}}
+.bridge{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:22px;padding:22px 28px}
+.bridge b{font-family:var(--font-display);font-weight:800;font-size:1.15rem}
+.bridge p{font-size:.95rem}
+.rs-start{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;background:var(--aqua);color:var(--violeta-900);border-radius:16px;padding:14px 20px}
+.rs-start[hidden]{display:none}
+.rs-start span{font-size:.92rem;font-weight:500}
+.rs-start b{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+@media (max-width:980px){.casos,.work{grid-template-columns:1fr}.work .shots img{height:200px}}
+@media (max-width:600px){.bridge{grid-template-columns:1fr}.work .shots{grid-template-columns:repeat(2,1fr)}.work .shots img:nth-child(3){display:none}}
+/* pauta */
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:18px 18px;transition:all .35s var(--ease)}
+.chk:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.chk h4{font-size:.98rem;display:flex;gap:10px;align-items:center}
+.chk h4 svg{width:18px;height:18px;color:var(--aqua);flex:0 0 18px}
+.chk p{font-size:.84rem;color:var(--w-65);margin-top:6px}
+.loop{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:26px;padding:30px 28px}
+.loop .stp{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.loop .stp:last-child{border-bottom:0}
+.loop .stp b{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--aqua-bright);line-height:1}
+.loop .stp h4{font-size:1rem}.loop .stp p{font-size:.88rem;color:var(--w-65)}
+
+/* medición */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.kpi{background:#fff;border-radius:24px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.kpi:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.kpi .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.kpi h3{font-size:1.3rem;margin:6px 0 14px}
+.kpi ul{list-style:none;display:grid;gap:9px}
+.kpi li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.kpi li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.dash{margin-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--violeta-900);color:#fff;border-radius:26px;padding:30px 32px}
+.dash h4{font-size:1.25rem}.dash p{font-size:.92rem;color:var(--w-80);margin-top:8px}
+.wf{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wf .top{display:flex;gap:8px;margin-bottom:14px}
+.wf .top span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--w-65)}
+.wf .top span.on{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua);font-weight:700}
+.wf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wf .tiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px}
+.wf .tiles small{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-45)}
+.wf .tiles b{font-family:var(--font-display);font-size:1.2rem;color:var(--aqua)}
+.wf .bars{display:flex;align-items:flex-end;gap:7px;height:90px}
+.wf .bars i{flex:1;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.25));border-radius:6px 6px 2px 2px}
+.wf .note{font-size:10.5px;color:var(--w-45);margin-top:10px;text-align:right}
+
+/* etapas */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line-soft);border-radius:24px;padding:26px 22px;transition:all .35s var(--ease)}
+.stage:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.stage .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.stage h3{font-size:1.45rem;margin:6px 0 10px}
+.stage p{font-size:.9rem;color:var(--w-80)}
+.stage .gate{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.stage .gate b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+
+/* responsabilidades */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.who{background:#fff;color:var(--tinta);border-radius:24px;padding:26px 28px}
+.who h4{font-size:1.1rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.who h4 span{width:10px;height:10px;border-radius:50%;background:var(--violeta)}
+.who ul{list-style:none;display:grid;gap:9px}
+.who li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.who li::before{content:'→';position:absolute;left:0;color:var(--violeta);font-weight:700}
+
+/* por qué popcorn */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:rgba(255,255,255,.05)}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--aqua-bright);line-height:1;display:block}
+.stat span{font-size:.86rem;color:var(--w-80)}
+.reasons{display:grid;gap:12px;margin-top:26px}
+.reasons div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.reasons svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+.hero-photo .frame.wide{aspect-ratio:4/4.3}
+@media (max-width:980px){
+  .understood,.nets,.roles,.kpis,.mods{grid-template-columns:1fr 1fr}
+  .mods>.mod{grid-column:auto}
+  .ideas{grid-template-columns:1fr 1fr}
+  .ideas>.idea:last-child{grid-column:1/-1}
+  .ejes{grid-template-columns:1fr 1fr}
+  .e-grid,.meth-grid,.audit,.dash,.why,.plans2,.dual{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .arrow{display:none}.pipe{gap:12px}
+}
+@media (max-width:600px){
+  .understood,.nets,.roles,.kpis,.mods,.ejes,.stages,.checks,.stats{grid-template-columns:1fr}
+  .ideas{grid-template-columns:1fr}
+  .ideas>.idea:last-child{grid-column:auto}
+  .reading,.clima,.both{grid-template-columns:1fr}
+  .eje{min-height:340px}
+  .collage .cap{left:-4px}.collage .cap2{right:-4px}
+}
+
+.finds .find .n{min-width:108px;font-size:1.75rem}
+@media (max-width:600px){.finds .find{flex-direction:column;gap:8px}.finds .find .n{min-width:0}}
+/* v2 · inversión armable */
+.plan ul.inc li span b{color:var(--tinta)}
+.plan .price{font-size:2rem;margin-top:auto;padding-top:22px}
+.plans2 .plan:not(.sel){box-shadow:0 10px 30px rgba(88,13,159,.05)}
+.nets-table{margin-top:20px;background:#fff;border-radius:22px;border:1px solid rgba(18,18,18,.07);overflow-x:auto}
+.nets-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.nets-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 20px;border-bottom:1px solid rgba(18,18,18,.08)}
+.nets-table td{padding:13px 20px;border-bottom:1px solid rgba(18,18,18,.06);color:rgba(18,18,18,.8)}
+.nets-table td:first-child{font-weight:700;color:var(--tinta)}
+.nets-table tr:last-child td{border-bottom:0}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.prod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);display:flex;flex-direction:column;transition:all .3s var(--ease)}
+.prod.on{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.14)}
+.prod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.prod h4{font-size:1.1rem;margin:6px 0 10px;line-height:1.15}
+.prod ul,.mod ul,.arranque ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.prod li,.mod li,.arranque li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.prod li::before,.mod li::before,.arranque li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.prod .unit{margin-top:auto;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta);padding-top:12px;border-top:1px solid rgba(18,18,18,.08)}
+.prod .unit small{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+.prod .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--papel);border-radius:14px;padding:10px 12px}
+.prod .qty>span{font-size:.86rem;font-weight:700;color:var(--tinta)}
+.prod .vol{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--violeta);background:rgba(88,13,159,.07);border-radius:10px;padding:7px 10px}
+.prod .sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.prod .sub b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:rgba(18,18,18,.35)}
+.prod.on .sub b{color:var(--violeta)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--violeta);background:#fff;color:var(--violeta);font-size:1.15rem;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--violeta);color:#fff}
+.stepper button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--violeta)}
+.stepper .q{min-width:22px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.arranque{margin-top:20px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;background:#fff;border-radius:24px;padding:28px 30px;border:1px solid rgba(18,18,18,.07);align-items:center}
+.arranque h4{font-size:1.15rem;margin-bottom:12px}
+.arranque li b{color:var(--tinta)}
+.pays{display:grid;gap:12px}
+.pay{background:var(--papel);border-radius:18px;padding:16px 18px}
+.pay:first-child{background:var(--violeta);color:#fff}
+.pay small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}
+.pay b{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+.pay span{display:block;font-size:.8rem;opacity:.8}
+.mod{display:flex;flex-direction:column}
+.mod ul{margin-top:8px}
+.mod .mp{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--tinta)}
+.mod .mp small{display:block;font-family:var(--font-text);font-size:.76rem;font-weight:500;color:rgba(18,18,18,.55)}
+.resumen{margin-top:28px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;gap:22px}
+.resumen .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.rs-head p{margin-top:8px;font-size:1rem;color:var(--w-80)}
+.rs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rs-cols[hidden],.rs-col[hidden]{display:none}
+.rs-col{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.rs-col h5{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);font-weight:700;margin-bottom:10px;font-family:var(--font-text)}
+.rs-col ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.rs-col li{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;color:var(--w-80)}
+.rs-col li b{font-weight:700;color:#fff;white-space:nowrap}
+.rs-tot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rs-tot span{font-size:.85rem;color:var(--w-65);width:100%}
+.rs-tot b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--aqua);line-height:1.1}
+.rs-tot small{font-size:.8rem;color:var(--w-65)}
+.resumen .btn{justify-self:end}
+.resumen .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+@media (max-width:980px){.prods,.arranque{grid-template-columns:1fr}.resumen .btn{justify-self:stretch;justify-content:center}}
+@media (max-width:600px){.resumen{padding:22px 18px}}
+
+/* acct */
+.accts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.acct{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:20px;transition:all .35s var(--ease)}
+.acct:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.acct .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.acct b{font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.acct .h{font-size:.88rem;color:var(--aqua-bright)}
+.acct .d{font-size:.84rem;color:var(--w-65)}
+@media (max-width:980px){.accts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.accts{grid-template-columns:1fr}.nets-table table{min-width:0;font-size:.8rem}.nets-table th,.nets-table td{padding:10px 10px}}
+
+.find .n{white-space:nowrap}
+.prod .stepper button:disabled{opacity:.3;cursor:default}
+.hero-photo .cap{max-width:90%}
+
+
+/* ===== Sanatorio Regional ===== */
+.stars{display:grid;gap:10px;margin-top:8px}
+.st-row{display:grid;grid-template-columns:44px 1fr 74px;gap:14px;align-items:center;font-size:.92rem;color:rgba(18,18,18,.75)}
+.st-row b{font-family:var(--font-display);font-weight:800;color:var(--tinta)}
+.st-bar{height:14px;border-radius:99px;background:rgba(18,18,18,.07);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:99px;background:var(--violeta-claro)}
+.st-bar i.bad{background:var(--violeta)}
+.st-row span{text-align:right;font-weight:700}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.rev-card{background:#fff;border-radius:26px;padding:30px 30px;border:1px solid rgba(18,18,18,.07)}
+.rev-score{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.rev-score b{font-family:var(--font-display);font-weight:800;font-size:4.2rem;line-height:1;color:var(--violeta);letter-spacing:-.03em}
+.rev-score span{font-size:.95rem;color:rgba(18,18,18,.6)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.words span{border-radius:999px;padding:6px 13px;font-size:.84rem;background:var(--papel);color:var(--tinta);font-weight:500}
+.words span b{color:var(--violeta);margin-left:4px}
+.rev-photo{border-radius:26px;overflow:hidden;aspect-ratio:16/10;margin-bottom:20px;border:1px solid rgba(18,18,18,.07)}
+.rev-photo img{width:100%;height:100%;object-fit:cover}
+.rev-list{display:grid;gap:12px}
+.rev-list div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:rgba(18,18,18,.78)}
+.rev-list svg{width:20px;height:20px;color:var(--violeta);margin-top:2px}
+.cmp-table{margin-top:40px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;overflow-x:auto}
+.cmp-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+.cmp-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);padding:16px 18px;border-bottom:1px solid var(--line)}
+.cmp-table td{padding:13px 18px;border-bottom:1px solid var(--line-soft);color:var(--w-80)}
+.cmp-table td:first-child{font-weight:700;color:#fff}
+.cmp-table tr.me td{background:rgba(116,250,227,.08);color:var(--aqua)}
+.cmp-table tr.me td:first-child{color:var(--aqua)}
+.cmp-table tr:last-child td{border-bottom:0}
+.gantt{margin-top:40px;background:#fff;border-radius:24px;border:1px solid rgba(18,18,18,.07);padding:22px 24px;overflow-x:auto}
+.gantt table{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:700px}
+.gantt th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700;text-align:center;padding:0 4px 4px}
+.gantt th:first-child{text-align:left}
+.gantt td{padding:0 3px;height:34px}
+.gantt td:first-child{font-size:.9rem;font-weight:700;color:var(--tinta);padding-right:14px;white-space:nowrap}
+.gantt td:first-child small{display:block;font-weight:500;font-size:.76rem;color:rgba(18,18,18,.5)}
+.gantt .b{display:block;height:24px;border-radius:8px}
+.gantt .b0{background:var(--aqua)}
+.gantt .b1{background:var(--violeta)}
+.gantt .b2{background:var(--violeta-claro)}
+.gantt .b3{background:repeating-linear-gradient(45deg,rgba(88,13,159,.18) 0 6px,rgba(88,13,159,.06) 6px 12px)}
+.gantt .lgd{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:.82rem;color:rgba(18,18,18,.6)}
+.gantt .lgd i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.name-c{background:#fff;border-radius:26px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.name-c:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.name-c .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.name-c h3{font-size:1.35rem;margin:8px 0 10px;line-height:1.1}
+.name-c p{font-size:.92rem;color:rgba(18,18,18,.72)}
+.name-c .ex{margin-top:14px;font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--tinta);background:var(--papel);border-radius:12px;padding:10px 12px;word-break:break-word}
+.name-c.no{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+.caminos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.camino{background:#fff;border-radius:24px;padding:26px 24px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);text-align:left;font-family:var(--font-text);color:var(--tinta);position:relative;display:flex;flex-direction:column}
+.camino:hover{transform:translateY(-5px);border-color:var(--violeta-claro)}
+.camino.on{border-color:var(--violeta);box-shadow:0 20px 44px rgba(88,13,159,.18)}
+.camino .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.camino h4{font-family:var(--font-display);font-weight:800;font-size:1.35rem;margin:6px 0 8px;line-height:1.1}
+.camino p{font-size:.88rem;color:rgba(18,18,18,.66)}
+.camino ul{list-style:none;margin:12px 0 0;display:grid;gap:6px}
+.camino li{font-size:.84rem;color:rgba(18,18,18,.75);padding-left:15px;position:relative}
+.camino li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.camino .go{margin-top:auto;padding-top:14px;font-size:.84rem;font-weight:700;color:var(--violeta)}
+.camino .rec{position:absolute;top:-13px;left:22px}
+.clear{background:none;border:0;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.9rem;cursor:pointer;text-decoration:underline;margin-top:14px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.logos div{background:#fff;border-radius:16px;min-height:86px;display:grid;place-items:center;padding:14px}
+.logos img{max-height:42px;max-width:100%;object-fit:contain}
+.logos span{font-family:var(--font-display);font-weight:800;color:var(--violeta);font-size:.95rem;text-align:center}
+.mod .when2{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--aqua-deep)}
+@media (max-width:980px){.rev-grid,.names,.caminos{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.logos{grid-template-columns:repeat(2,1fr)}.rev-score b{font-size:3.2rem}}
+.u-span{grid-column:span 2}
+@media (max-width:600px){.u-span{grid-column:auto}}
+.mod.fijo{cursor:default}
+.mod.fijo:hover{transform:none}
+.ideas{grid-template-columns:repeat(2,1fr)}
+.ideas>.idea:last-child{grid-column:auto}
+@media (max-width:980px){#caminos{grid-template-columns:1fr!important}}
+@media (max-width:600px){.ideas{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta comercial · Sanatorio Regional · Plan de comunicación integral</div>
+  <img class="logo" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="ghost" aria-hidden="true">Regional</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid" style="grid-template-columns:1fr">
+      <div>
+        <div class="eyebrow r">Propuesta comercial · Confidencial</div>
+        <h1 class="h-xl r d1"><span class="light">El nuevo Regional ya existe.</span> <span class="hl">Falta que</span> <span class="it">se sepa.</span></h1>
+        <p class="hero-sub r d2">Un plan por etapas para que pacientes, familias y médicos de la zona norte de Tucumán encuentren al Sanatorio Regional, confíen en él y lo elijan. Primero se ordena lo que hoy juega en contra; después se construye la voz propia; y recién ahí se sale a buscar demanda.</p>
+        <div class="hero-tags r d3">
+          <span class="pill aq">Marca y ficha de Google</span>
+          <span class="pill vc">Sitio web</span>
+          <span class="pill wb">Redes y contenido</span>
+          <span class="pill ln">Métricas para el directorio</span>
+        </div>
+      </div>
+    </div>
+    <div class="meta r d4">
+      <div><small>Preparada para</small><b>Dirección · Sanatorio Regional</b></div>
+      <div><small>Por</small><b>Popcorn</b></div>
+      <div><small>Fecha</small><b>30/11/2026</b></div>
+      <div><small>Válida hasta</small><b>10/12/2026</b></div>
+      <div><small>Contacto</small><b>Florencia Grigolatto</b></div>
+    </div>
+  </div>
+  <svg class="curva" style="right:-120px;bottom:-140px;width:520px" viewBox="0 0 500 400" fill="none" aria-hidden="true"><path d="M20 380 C 120 120, 320 60, 480 30" stroke="#fff" stroke-opacity=".9" stroke-width="22" stroke-linecap="round"/></svg>
+</section>
+
+<!-- LO QUE ENTENDIMOS -->
+<section id="entendimos" class="m-profundo" data-label="Lo que entendimos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que entendimos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La inversión ya se hizo adentro. <span class="hl">Ahora tiene</span> <span class="it">que verse afuera.</span></h2>
+    <div class="understood">
+      <div class="u r d1"><div class="k">1,5<small>años</small></div><h4>Desde la adquisición</h4><p>La nueva conducción se dedicó primero a ordenar lo prestacional y lo financiero. Ahora llega el turno de la comunicación.</p></div>
+      <div class="u r d2"><div class="k">+30<small>años</small></div><h4>De historia, con una imagen a cambiar</h4><p>Un sanatorio que atendía solo PAMI y que hoy trabaja con todas las obras sociales, prepagas y ART. La gente todavía no lo sabe.</p></div>
+      <div class="u r d3"><div class="k">50% → 75%</div><h4>Tasa de uso: el objetivo</h4><p>La meta del directorio es concreta y se mide adentro del sanatorio. La comunicación tiene que aportar a ese número, no a los "me gusta".</p></div>
+      <div class="u r d1"><div class="k">9<small>camas</small></div><h4>Terapia intensiva nueva</h4><p>Inaugurada hace tres meses, con respiradores y aislamiento. Se suman cardiología, hemodinamia, la guardia de 24 horas ampliada y la atención de ART.</p></div>
+      <div class="u r d2 u-span"><div class="k">+300</div><h4>Personas en el equipo</h4><p>Un sanatorio grande que necesita delegar y recibir información clara sobre lo que se hace y lo que se logra.</p></div>
+    </div>
+    <div class="reading r d4">
+      <span class="tag">Nuestra lectura</span>
+      <div><h3>El problema no es de servicios: es que nadie se enteró del cambio. Y mientras el sanatorio no habla, hablan las reseñas.</h3><p>Por eso el orden importa: primero lo que hoy aleja a los pacientes, después lo que los acerca.</p></div>
+    </div>
+    <p class="src r">Fuente: reunión con la dirección del 30/11/2026</p>
+  </div>
+  <div class="sfoot"><span>Contexto del pedido</span><span class="num">01 — Lo que entendimos</span></div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico" class="m-negro" data-label="Diagnóstico">
+  <div class="wrap">
+    <div class="eyebrow r">Diagnóstico · lo que encuentra hoy quien los busca</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cuando alguien busca al Regional, <span class="hl">encuentra</span> <span class="it">otra cosa.</span></h2>
+    <div class="e-grid">
+      <div class="r d2">
+        <div class="hero-photo"><div class="frame" style="aspect-ratio:4/4.2"><img src="img/celular.jpg" alt="Una persona busca en el celular en una calle de noche" loading="lazy"></div>
+        <span class="pill aq cap">"Sanatorio Regional" en Instagram: Santa Fe</span>
+        <span class="pill vp cap2">Sin sitio, sin redes</span></div>
+      </div>
+      <div class="finds r d3">
+        <div class="find"><div class="n">2,7 ★</div><div><h4>En Google, sobre 108 reseñas</h4><p>Es la única vidriera digital que tiene el sanatorio hoy. Casi la mitad de las reseñas (49%) son de una estrella.</p></div></div>
+        <div class="find"><div class="n">0</div><div><h4>Sitio web</h4><p>El dominio muestra la página por defecto del servidor y un certificado de seguridad vencido: el navegador avisa "sitio no seguro". La ficha de Google lleva justo ahí.</p></div></div>
+        <div class="find"><div class="n">3</div><div><h4>"Sanatorios Regionales" ocupan el nombre</h4><p>La cuenta @sanatorioregional de Instagram (4.182 seguidores) y la página de Facebook son de Cañada de Gómez, Santa Fe. La página de LinkedIn y la pauta con ese nombre son de Mendoza.</p></div></div>
+        <div class="find"><div class="n">0</div><div><h4>Redes propias y anuncios</h4><p>Ni cuentas activas ni anuncios en Meta o Google, actuales o históricos. No hay aprendizaje previo: se arranca de cero, y eso también es una ventaja.</p></div></div>
+        <div class="find"><div class="n">3</div><div><h4>Teléfonos distintos en directorios</h4><p>Cada sitio publica un número diferente, y la ficha de Google figura como "Clínica ambulatoria" en lugar de sanatorio con internación y guardia.</p></div></div>
+      </div>
+    </div>
+    <p class="src r">Fuente: relevamiento Popcorn del 30/11/2026 sobre la ficha de Google, el dominio, Meta Ad Library, Google Ads Transparency y perfiles públicos.</p>
+  </div>
+  <div class="sfoot"><span>Presencia digital · noviembre 2026</span><span class="num">02 — Diagnóstico</span></div>
+</section>
+
+<!-- RESEÑAS -->
+<section id="resenas" class="m-papel" data-label="Reseñas">
+  <div class="ghost" aria-hidden="true">Familias</div>
+  <div class="wrap">
+    <div class="eyebrow r">Lo que dicen las reseñas</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Las quejas no vienen de pacientes nuevos. <span class="hl">Vienen de las familias</span> <span class="it">de los internados.</span></h2>
+    <div class="rev-grid">
+      <div class="rev-card r d2">
+        <div class="rev-score"><b>2,7</b><span>promedio sobre 108 reseñas en Google</span></div>
+        <div class="stars">
+          <div class="st-row"><b>5 ★</b><div class="st-bar"><i style="width:64%"></i></div><span>34 · 31%</span></div>
+          <div class="st-row"><b>4 ★</b><div class="st-bar"><i style="width:13%"></i></div><span>7 · 6%</span></div>
+          <div class="st-row"><b>3 ★</b><div class="st-bar"><i style="width:17%"></i></div><span>9 · 8%</span></div>
+          <div class="st-row"><b>2 ★</b><div class="st-bar"><i style="width:9%"></i></div><span>5 · 5%</span></div>
+          <div class="st-row"><b>1 ★</b><div class="st-bar"><i class="bad" style="width:100%"></i></div><span>53 · 49%</span></div>
+        </div>
+        <div class="words"><span>abuelos<b>12</b></span><span>enfermeras<b>8</b></span><span>administración<b>8</b></span><span>teléfono<b>7</b></span><span>papá<b>6</b></span><span>camas<b>5</b></span><span>limpieza<b>5</b></span></div>
+        <p class="fine">Temas que Google detecta en las reseñas, con la cantidad de menciones. Lectura del 30/11/2026.</p>
+      </div>
+      <div class="r d3">
+        <div class="rev-photo"><img src="img/familia.jpg" alt="Una hija sostiene la mano de su padre internado" loading="lazy"></div>
+        <div class="rev-list">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg><span><b>Opiniones polarizadas.</b> Casi no hay término medio: la experiencia depende mucho del sector y del momento. Eso se puede trabajar.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg><span><b>Lo que más se valora es el trato del personal.</b> Las reseñas positivas agradecen al equipo de la unidad coronaria, a médicos y a administración.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg><span><b>Se responde todo, pero con plantilla.</b> Una reseña de una estrella critica justamente esas respuestas. Responder igual a todos ya genera más malestar.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg><span><b>En una crisis, habla solo la otra parte.</b> En septiembre circuló un video de testigos frente al sanatorio sin una versión institucional. Sin canales propios, no hay dónde darla.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Reputación online</span><span class="num">03 — Reseñas</span></div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado" class="m-violeta" data-label="El lugar libre">
+  <div class="wrap">
+    <div class="eyebrow r">Población de influencia</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">No hace falta pelear con los más grandes. <span class="hl">Hay un lugar</span> <span class="it">que nadie ocupa.</span></h2>
+    <p class="lead r d2">El foco está en la población de la zona norte, no en la competencia. Pero el vecino que compara ve esto, y ahí aparece el espacio: el sanatorio de la zona norte, cercano, con todas las coberturas y que informa bien a la familia.</p>
+    <div class="cmp-table r d3">
+      <table>
+        <thead><tr><th>Lo que ve el paciente</th><th>Turnos en línea</th><th>Instagram</th><th>Lo que comunica</th></tr></thead>
+        <tbody>
+          <tr><td>Sanatorio 9 de Julio</td><td>Parcial</td><td>26,3 mil</td><td>El privado más grande del NOA</td></tr>
+          <tr><td>Clínica Mayo</td><td>Completo, con resultados</td><td>9,6 mil</td><td>Calidad acreditada</td></tr>
+          <tr><td>Sanatorio Modelo</td><td>Por WhatsApp</td><td>16 mil</td><td>Trayectoria de más de 80 años</td></tr>
+          <tr><td>Sanatorio del Norte</td><td>Por WhatsApp</td><td>4,8 mil</td><td>"Referentes en el NOA" (está en el centro)</td></tr>
+          <tr class="me"><td>Sanatorio Regional</td><td>No</td><td>Sin cuenta</td><td>Nada visible</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="reading r d4">
+      <span class="tag">Lo que esto significa</span>
+      <div><h3>La zona norte no tiene un sanatorio que hable por ella. El Regional está ahí, con guardia, terapia intensiva y todas las coberturas.</h3><p>Es un posicionamiento concreto y defendible: se demuestra con la dirección, los minutos de viaje y la atención a la familia, no con adjetivos.</p></div>
+    </div>
+    <p class="src r">Fuente: perfiles públicos y sitios web relevados el 30/11/2026. Sin acceso a estadísticas internas de terceros.</p>
+  </div>
+  <div class="sfoot"><span>Espacio de posicionamiento</span><span class="num">04 — El lugar libre</span></div>
+</section>
+
+<!-- LA IDEA -->
+<section id="idea" class="m-profundo" data-label="La idea">
+  <div class="ghost" aria-hidden="true">Zona norte</div>
+  <div class="wrap">
+    <div class="eyebrow r">La idea</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">El nuevo Regional, <span class="hl">contado desde</span> <span class="it">la zona norte.</span></h2>
+    <p class="lead r d2">Un relato simple que el vecino entienda en un segundo y que el sanatorio pueda demostrar todos los días. Tres ideas, una por cada cosa que hoy la gente no sabe.</p>
+    <div class="from-to r d2">
+      <span class="pill ln">El sanatorio de PAMI</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">El de todas las coberturas</span>
+      <span class="pill ln">Silencio</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Voz propia</span>
+      <span class="pill ln">Respuesta de plantilla</span><span class="arrow-pill"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="pill aq">Respuesta con nombre</span>
+    </div>
+    <div class="pillars">
+      <div class="card r d2"><div class="ph"><img src="img/celular.jpg" alt="Una persona busca cómo llegar desde el celular" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-6.5-8-13a8 8 0 0 1 16 0c0 6.5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg></div><h3>Cerca</h3><p>La guardia de 24 horas de la zona norte, con todas las obras sociales, prepagas y ART. Cómo llegar, cuánto se tarda y qué cobertura se atiende, claro y a mano.</p></div>
+      <div class="card r d3"><div class="ph"><img src="img/hemodinamia.jpg" alt="Sala de hemodinamia" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>Nuevo</h3><p>La terapia intensiva, la cardiología, la hemodinamia y la guardia ampliada. Las inversiones de este año y medio, mostradas con sus equipos y su gente.</p></div>
+      <div class="card r d4"><div class="ph"><img src="img/familia.jpg" alt="Una familia acompaña a un paciente internado" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Informa a la familia</h3><p>Horarios, partes médicos, visitas, trámites con la obra social. Contenido útil justo donde hoy nacen las quejas, en la web, las redes y la ficha de Google.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Enfoque</span><span class="num">05 — La idea</span></div>
+</section>
+
+<!-- NOMBRE -->
+<section id="nombre" class="m-papel" data-label="El nombre">
+  <div class="wrap">
+    <div class="eyebrow r">Una decisión antes de empezar</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">¿Cómo se llama el sanatorio <span class="hl">en internet?</span></h2>
+    <p class="lead r d2">"Sanatorio Regional" ya tiene dueños en Santa Fe, Mendoza y Misiones, y "Nuevo Grupo Regional" también existe en Santa Fe. Cambiar el nombre no borra la experiencia; lo que hace falta es que el nombre digital no se confunda. Nuestra recomendación, para cerrar en el arranque:</p>
+    <div class="names">
+      <div class="name-c r d2"><span class="tag">Nombre digital del sanatorio</span><h3>Sanatorio Regional Tucumán</h3><p>Se mantiene el nombre que la gente conoce y se suma la ciudad en todos los canales. Es la forma más rápida de dejar de aparecer mezclado con otros.</p><div class="ex">@sanatorioregionaltucuman</div></div>
+      <div class="name-c r d3"><span class="tag">Paraguas para las tres empresas</span><h3>Grupo Regional</h3><p>Una marca madre para cuando el sanatorio, el centro de diálisis y el de cuidados paliativos compartan comunicación. Se define con el manual, sin apuro.</p><div class="ex">Sanatorio · Diálisis · Cuidados paliativos</div></div>
+      <div class="name-c no r d4"><span class="tag">Lo que no recomendamos</span><h3>Cambiar el nombre ahora</h3><p>Un nombre nuevo, sin haber cambiado la experiencia que cuentan las reseñas, se gasta rápido. Primero se ordena la casa; si después el directorio quiere un nombre nuevo, se lanza sobre una base que funciona.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Arquitectura de marca</span><span class="num">06 — El nombre</span></div>
+</section>
+
+<!-- SIN COSTO -->
+<section id="sincosto" class="m-profundo" data-label="Sin costo">
+  <div class="wrap">
+    <div class="eyebrow r">Antes de invertir</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres decisiones <span class="hl">que no cuestan</span> <span class="it">un peso.</span></h2>
+    <p class="lead r d2">No todo lo que recomendamos lo hacemos nosotros. Estas tres dependen del sanatorio, y sin ellas la mejor comunicación expone más de lo que ayuda.</p>
+    <div class="pillars">
+      <div class="card r d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div><h3>Informar a la familia del internado</h3><p>Un parte médico a hora fija, un teléfono que atiende y horarios de visita claros. Es lo que más se repite en las reseñas. La comunicación no tapa una mala experiencia: la amplifica.</p></div>
+      <div class="card r d3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></svg></div><h3>Dejar hoy las respuestas de plantilla</h3><p>Mientras arrancamos, mejor una respuesta corta y personal, con un canal privado para seguir el caso, que una fórmula igual para todos. La que se usa hoy ya genera reseñas negativas propias.</p></div>
+      <div class="card r d4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></div><h3>Un referente y un validador médico</h3><p>Una persona del sanatorio como contacto diario y un médico que valide lo clínico en 48 horas. Así lo que se aprueba sale a tiempo, sin que el directorio tenga que estar encima.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Recomendaciones sin costo</span><span class="num">07 — Sin costo</span></div>
+</section>
+
+<!-- ETAPAS -->
+<section id="etapas" class="m-violeta" data-label="Etapas">
+  <div class="ghost" aria-hidden="true">Etapas</div>
+  <div class="wrap">
+    <div class="eyebrow r">El camino · plan por etapas</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cada etapa se gana <span class="hl">con un resultado,</span> <span class="it">no con el calendario.</span></h2>
+    <div class="stages">
+      <div class="stage r d1"><span class="when">Etapa 0 · mes 1</span><h3>Rescatar</h3><p>Ficha de Google corregida, datos unificados en directorios, página puente segura, WhatsApp de contacto, nombres reservados en redes y protocolo de reseñas y de crisis.</p><div class="gate"><b>Para avanzar</b>Quien busca al Regional encuentra datos correctos y cada reseña nueva tiene una respuesta con criterio.</div></div>
+      <div class="stage r d2"><span class="when">Etapa 1 · meses 1 a 3</span><h3>Construir</h3><p>Manual de marca, sitio web en WordPress, lanzamiento de redes y guía de rodaje para la productora local.</p><div class="gate"><b>Para avanzar</b>Sitio publicado, medición instalada y la primera producción editada.</div></div>
+      <div class="stage r d3"><span class="when">Etapa 2 · desde el mes 3</span><h3>Sostener</h3><p>Redes con línea editorial, sitio al día y la reunión mensual del estratega con el directorio, con el tablero de resultados.</p><div class="gate"><b>Para avanzar</b>Consultas por WhatsApp, llamadas desde Google y visitas al sitio medidas mes a mes.</div></div>
+      <div class="stage r d4"><span class="when">Etapa 3 · desde el mes 4</span><h3>Crecer</h3><p>Pauta local por servicio y por zona (guardia, cardiología, coberturas), cuando la reputación y el sitio estén listos para recibir a la gente.</p><div class="gate"><b>Para el directorio</b>Costo por consulta y su relación con la tasa de uso.</div></div>
+    </div>
+    <div class="gantt r d3" style="color:var(--tinta)">
+      <table>
+        <thead><tr><th>Cronograma</th><th>Mes 1</th><th>Mes 2</th><th>Mes 3</th><th>Mes 4</th><th>Mes 5</th><th>Mes 6</th></tr></thead>
+        <tbody>
+          <tr><td>Rescate de marca digital<small>E1 · 30 días</small></td><td><span class="b b0"></span></td><td></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Identidad y manual de marca<small>B1</small></td><td><span class="b b1"></span></td><td><span class="b b1"></span></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Sitio web institucional<small>W1 · 8 a 10 semanas</small></td><td><span class="b b1"></span></td><td><span class="b b1"></span></td><td><span class="b b1"></span></td><td></td><td></td><td></td></tr>
+          <tr><td>Lanzamiento de redes<small>S0</small></td><td></td><td><span class="b b1"></span></td><td></td><td></td><td></td><td></td></tr>
+          <tr><td>Gestión de redes<small>R1 o R2 · mensual</small></td><td></td><td></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td></tr>
+          <tr><td>Acompañamiento estratégico<small>A1 · desde el arranque</small></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td><td><span class="b b2"></span></td></tr>
+          <tr><td>Pauta local<small>Se cotiza al arrancar, en el mes 4</small></td><td></td><td></td><td></td><td><span class="b b3"></span></td><td><span class="b b3"></span></td><td><span class="b b3"></span></td></tr>
+        </tbody>
+      </table>
+      <div class="lgd"><span><i style="background:var(--aqua)"></i>Etapa 0</span><span><i style="background:var(--violeta)"></i>Proyectos de pago único</span><span><i style="background:var(--violeta-claro)"></i>Servicios mensuales</span><span><i style="background:repeating-linear-gradient(45deg,rgba(88,13,159,.25) 0 4px,rgba(88,13,159,.08) 4px 8px)"></i>Cuando la etapa anterior esté cumplida</span></div>
+    </div>
+    <p class="src r">El mes 1 empieza con el kickoff. Los servicios mensuales se facturan desde el mes en que arrancan.</p>
+  </div>
+  <div class="sfoot"><span>Hoja de ruta</span><span class="num">08 — Etapas</span></div>
+</section>
+
+<!-- CÓMO TRABAJAMOS -->
+<section id="metodo" class="m-negro" data-label="Cómo trabajamos">
+  <div class="wrap">
+    <div class="eyebrow r">Cómo trabajamos a distancia</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La productora graba en Tucumán. <span class="hl">Nosotros guionamos,</span> <span class="it">editamos y medimos.</span></h2>
+    <div class="pipe r d2">
+      <div class="node"><span class="when">Antes de grabar</span><h4>Guía y guiones</h4><p>Qué se graba, a quién, con qué preguntas. Los médicos leen antes qué buscamos contar.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Producción local</span><h4>Rodaje</h4><p>La productora que elija el sanatorio graba el material en crudo, con las cesiones de imagen firmadas.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">En Popcorn</span><h4>Edición y diseño</h4><p>Videos, piezas y textos sobre la identidad del sanatorio.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">48 horas</span><h4>Validación</h4><p>El referente y el médico validador aprueban en el grupo de trabajo.</p></div>
+      <div class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+      <div class="node"><span class="when">Cada mes</span><h4>Publicación y lectura</h4><p>Publicamos, respondemos y cruzamos los números con los datos del sanatorio.</p></div>
+    </div>
+    <div class="meth-grid">
+      <div class="promise r d3">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Nada se publica sin cesión de imagen.</b> Les damos los modelos de acuerdo para pacientes y empleados, y los testimonios se pautan antes, con pacientes que quieren contar su experiencia.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Un grupo de trabajo con los involucrados,</b> donde se aprueba y se resuelve rápido, y una persona de Popcorn que conoce la cuenta.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>El primer mes es el más demandante.</b> Necesitamos devoluciones francas para calibrar el tono. Desde el tercer mes, con el criterio acordado, el circuito se aliviana.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Proponemos sin que nos pidan.</b> Qué contar, qué dejar de hacer y qué ajustar cuando un objetivo no se cumple, con el número arriba de la mesa.</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Comunicación en salud, con sus reglas.</b> Sin promesas de resultados, sin datos de pacientes expuestos y con la normativa de publicidad sanitaria presente en cada pieza.</span></div>
+      </div>
+      <div class="method-photos r d4">
+        <img src="img/rodaje-camara.jpg" alt="Rodaje de Popcorn: cámara en set" loading="lazy">
+        <img src="img/equipo.jpg" alt="Personal de salud recorre un pasillo del sanatorio" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Metodología Popcorn</span><span class="num">09 — Cómo trabajamos</span></div>
+</section>
+
+<!-- MEDICIÓN -->
+<section id="medicion" class="m-papel" data-label="Medición">
+  <div class="ghost" aria-hidden="true">Datos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Seguimiento y resultados</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Números que se pueden <span class="hl">llevar al directorio,</span> <span class="it">no solo seguidores.</span></h2>
+    <p class="lead r d2">La meta del sanatorio es pasar del 50% al 75% de tasa de uso. Nuestro trabajo cubre el tramo que va de que alguien busque al Regional a que se comunique con él; lo que pasa después lo cruzamos cada mes con los datos que ya tienen.</p>
+    <div class="kpis">
+      <div class="kpi r d1"><span class="tag">Que los encuentren</span><h3>Visibilidad</h3><ul><li>Búsquedas y vistas de la ficha de Google</li><li>Visitas al sitio y de dónde llegan</li><li>Alcance en la zona norte y el Gran Tucumán</li><li>Aparición en búsquedas como "guardia zona norte"</li></ul></div>
+      <div class="kpi r d2"><span class="tag">Que se comuniquen</span><h3>Contacto</h3><ul><li>Llamadas y pedidos de "cómo llegar" desde Google</li><li>Consultas por WhatsApp y formularios del sitio</li><li>Consultas por servicio: guardia, cardiología, coberturas</li><li>Costo por consulta, si hay pauta</li></ul></div>
+      <div class="kpi r d3"><span class="tag">Que confíen</span><h3>Reputación</h3><ul><li>Puntaje en Google y reseñas nuevas por mes</li><li>Reseñas respondidas con el protocolo nuevo</li><li>Menciones en medios y redes</li><li>Ingresos por canal y tasa de uso, con datos del sanatorio</li></ul></div>
+    </div>
+    <div class="dash r d4">
+      <div><h4>Un tablero que cruza nuestros números con los suyos</h4><p>Cada mes, un reporte con lectura, lo que funcionó, lo que no y qué cambiamos. Cada trimestre, un resumen para el directorio contra el punto de partida de hoy: 2,7 estrellas, sin sitio, sin redes y sin consultas digitales medidas. Si un objetivo no se cumple, se dice y se reformula el camino.</p></div>
+      <div class="wf" aria-hidden="true">
+        <div class="top"><span class="on">Mensual</span><span>Trimestral</span><span>Directorio</span></div>
+        <div class="tiles"><div><small>Puntaje Google</small><b>▲</b></div><div><small>Consultas</small><b>▲</b></div><div><small>Tasa de uso</small><b>▲</b></div></div>
+        <div class="bars"><i style="height:30%"></i><i style="height:38%"></i><i style="height:44%"></i><i style="height:52%"></i><i style="height:61%"></i><i style="height:66%"></i><i style="height:74%"></i><i style="height:82%"></i></div>
+        <div class="note">Maqueta ilustrativa del tablero</div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Medición</span><span class="num">10 — Resultados</span></div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" class="m-negro" data-label="Experiencia en salud">
+  <div class="ghost" aria-hidden="true">Salud</div>
+  <div class="wrap">
+    <div class="eyebrow r">Experiencia en salud</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">El 80% de nuestros clientes <span class="hl">son de salud.</span></h2>
+    <p class="lead r d2">Hospitales, laboratorios, centros de diagnóstico y oncología. Sabemos cómo se aprueba un contenido médico, qué no se puede publicar y cómo se le habla a un paciente, a una familia y a un médico derivante.</p>
+    <div class="casos">
+      <div class="caso r">
+        <a class="reel" href="https://www.youtube.com/watch?v=AN4Tn3pOzYM" target="_blank" rel="noopener" aria-label="Ver en YouTube: Hospital Universitario Austral"><img class="poster" src="img/yt-austral.jpg" alt="Caso del Hospital Universitario Austral" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Caso de éxito · testimonio</small>Hospital Austral</span></a>
+        <h3>Hospital Universitario Austral</h3><p>Una institución grande, con muchas áreas y públicos, donde trabajamos cartelería digital y comunicación. El equipo del hospital cuenta cómo es trabajar con Popcorn.</p><div class="caso-tags"><span class="chip">Cartelería digital</span><span class="chip">Comunicación</span></div>
+      </div>
+      <div class="caso r">
+        <a class="reel" href="https://www.youtube.com/watch?v=vXTxvuJJJGE" target="_blank" rel="noopener" aria-label="Ver en YouTube: CETAC Juncal"><img class="poster" src="img/video-cetac.jpg" alt="Producción para CETAC Juncal" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Comunicación integral</small>CETAC Juncal</span></a>
+        <h3>CETAC Juncal · Oncología</h3><p>Llevamos su comunicación integral: estrategia, redes, contenido y producción audiovisual para un centro de tratamiento oncológico, con equipos, profesionales y pacientes contados con el cuidado que el tema pide.</p><div class="caso-tags"><span class="chip">Comunicación 360</span><span class="chip">Producción</span></div>
+      </div>
+      <div class="caso r">
+        <a class="reel" href="https://www.youtube.com/watch?v=Dt1DuVVA3ls" target="_blank" rel="noopener" aria-label="Ver en YouTube: CentraLab"><img class="poster" src="img/video-centralab.jpg" alt="Caso de CentraLab" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Caso de éxito · testimonio</small>CentraLab</span></a>
+        <h3>CentraLab · Laboratorio clínico</h3><p>Llevamos su comunicación integral en más de 20 sedes de la Ciudad de Buenos Aires: estrategia, redes, contenido y producción, con piezas pensadas para cada barrio. La misma lógica de cercanía que proponemos para la zona norte.</p><div class="caso-tags"><span class="chip">Comunicación 360</span><span class="chip">Contenido local</span></div>
+      </div>
+      <div class="caso r">
+        <div class="reel" style="cursor:default"><img class="poster" src="img/fleni-innovacion.jpg" alt="Pieza de comunicación para Fleni" loading="lazy"><span class="word"><small>Cartelería digital</small>Fleni</span></div>
+        <h3>Fleni · Neurología</h3><p>Cartelería digital en todas sus sedes: el contenido de las pantallas de una institución de referencia, pensado para quien espera y para contar qué cambia para el paciente con cada equipo nuevo.</p><div class="caso-tags"><span class="chip">Cartelería digital</span><span class="chip">Todas las sedes</span></div>
+      </div>
+    </div>
+    <div class="subt r" style="color:#fff">Instituciones de salud que confían en Popcorn</div>
+    <div class="logos r d2">
+      <div><img src="img/logos/austral.png" alt="Hospital Universitario Austral" onerror="this.outerHTML='<span>Hospital Austral</span>'"></div>
+      <div><img src="img/logos/fleni.png" alt="Fleni" onerror="this.outerHTML='<span>Fleni</span>'"></div>
+      <div><img src="img/logos/cetac.png" alt="CETAC Juncal" onerror="this.outerHTML='<span>CETAC Juncal</span>'"></div>
+      <div><img src="img/logos/centralab.png" alt="CentraLab" onerror="this.outerHTML='<span>CentraLab</span>'"></div>
+      <div><img src="img/logos/tesla.png" alt="Diagnóstico Tesla" onerror="this.outerHTML='<span>Diagnóstico Tesla</span>'"></div>
+      <div><img src="img/logos/consulmed.png" alt="Consulmed" onerror="this.outerHTML='<span>Consulmed</span>'"></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Clientes que nos eligen</span><span class="num">11 — Experiencia</span></div>
+</section>
+
+<!-- INVERSIÓN -->
+<section id="inversion" class="m-papel" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Armen su plan</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Dos caminos posibles. <span class="it">Y todo se puede combinar.</span></h2>
+    <p class="lead r d2">Dos alternativas como punto de partida, las dos con la marca ordenada y el acompañamiento estratégico desde el arranque. Toquen un camino para ver qué incluye, o armen su propia combinación servicio por servicio. El resumen del final se actualiza con cada elección.</p>
+
+    <div class="caminos r d3" id="caminos" style="grid-template-columns:repeat(2,1fr)">
+      <button type="button" class="camino" data-set="E1,B1,W1,S0,R1,A1,W2">
+        <span class="tag">Camino 1</span><h4>Ordenar la casa</h4><p>Lo imprescindible para dejar de perder pacientes en internet y tener voz propia, con una marca clara desde el primer día.</p>
+        <ul><li>Rescate de marca digital</li><li>Identidad y manual de marca</li><li>Sitio web y su mantenimiento</li><li>Lanzamiento de redes y gestión Esencial</li><li>Acompañamiento estratégico desde el arranque</li></ul>
+        <span class="go">Ver este camino →</span>
+      </button>
+      <button type="button" class="camino" data-set="E1,B1,W1,S0,R2,A1,W2">
+        <span class="pill aq rec">Recomendado</span>
+        <span class="tag">Camino 2</span><h4>Ordenar y posicionar</h4><p>Todo el camino 1, con más contenido para instalar el nuevo Regional entre pacientes, familias y médicos derivantes.</p>
+        <ul><li>Todo el camino 1</li><li>Redes Integral: más reels, historias y dos formatos fijos</li><li>LinkedIn para médicos, derivantes y búsquedas de personal</li><li>La base lista para sumar pauta desde el mes 4</li></ul>
+        <span class="go">Ver este camino →</span>
+      </button>
+    </div>
+
+    <div class="subt r">1. Etapa 0 y base · pagos únicos<small>Cada proyecto se paga una vez. Se muestran los dos valores: 100% anticipado (preferencial) o 50% al inicio y 50% al finalizar o a los 30 días.</small></div>
+    <div class="mods r d2">
+      <div class="mod" data-k="E1" data-mod="Rescate de marca digital" data-freq="uni" data-price="1552000" data-price2="1600000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">E1 · Etapa 0 · 30 días</span><h4>Rescate de marca digital</h4>
+        <ul><li>Ficha de Google corregida: categoría de sanatorio, teléfono único, horarios, servicios, coberturas y fotos reales, y fuera el enlace al sitio caído.</li><li>Datos unificados en los directorios principales (Doctoralia y otros).</li><li>Página puente segura con guardia, teléfonos, coberturas, ubicación y WhatsApp, hasta que esté el sitio.</li><li>WhatsApp Business configurado, con mensajes de bienvenida y respuestas guardadas.</li><li>Nombres reservados en Instagram, Facebook, LinkedIn y YouTube.</li><li>Protocolo de respuesta a reseñas (tono, plazos, derivación) con 12 respuestas modelo, y protocolo básico de crisis: quién habla y qué se dice.</li></ul>
+        <div class="mp">$1.552.000<small>100% anticipado · o $1.600.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod" data-k="B1" data-mod="Identidad y manual de marca" data-freq="uni" data-price="1306000" data-price2="1346000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">B1 · Etapa 1</span><h4>Identidad y manual de marca</h4>
+        <ul><li>Partimos del logo que ya hizo su diseñador: lo ordenamos, no lo reemplazamos.</li><li>Decisión de nombre digital y de marca paraguas para las tres empresas.</li><li>Manual: versiones del logo, paleta, tipografías, fotografía, tono de voz y usos correctos e incorrectos.</li><li>Aplicaciones digitales: avatar y portadas de redes, firma de mail y plantillas base para piezas.</li><li>Dos rondas de ajustes.</li><li><b>Si el directorio decide cambiar el nombre o la marca</b>, este servicio se vuelve a cotizar: un logo y un nombre nuevos son otro alcance.</li></ul>
+        <div class="mp">$1.306.000<small>100% anticipado · o $1.346.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod" data-k="W1" data-mod="Sitio web institucional" data-freq="uni" data-price="3347000" data-price2="3450000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">W1 · Etapa 1 · 8 a 10 semanas</span><h4>Sitio web institucional</h4>
+        <ul><li>Inicio más 6 secciones y contacto: guardia y urgencias, especialidades y servicios, internación e información para la familia, coberturas (obras sociales, prepagas y ART), profesionales y derivantes, y el nuevo Regional.</li><li>Botones de llamada y WhatsApp en todas las páginas, mapa y cómo llegar.</li><li><b>Desarrollado en WordPress</b>, para que el equipo del sanatorio pueda actualizarlo sin depender de nadie.</li><li>Pensado primero para el celular, con política de privacidad.</li><li>Posicionamiento local de base para búsquedas como "guardia zona norte Tucumán".</li><li>Medición instalada desde el día uno (Analytics y Tag Manager).</li><li>Textos a partir del menú prestacional, dos rondas de ajustes y capacitación para actualizarlo.</li><li><b>No incluye el alojamiento (hosting) ni el certificado de seguridad (SSL):</b> los contrata el sanatorio a su nombre; nosotros los recomendamos y configuramos.</li></ul>
+        <div class="mp">$3.347.000<small>100% anticipado · o $3.450.000 en 50/50 · + IVA · sin hosting ni SSL</small></div></div>
+      <div class="mod" data-k="S0" data-mod="Lanzamiento de redes" data-freq="uni" data-price="1280000" data-price2="1320000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">S0 · Etapa 1</span><h4>Lanzamiento de redes</h4>
+        <ul><li>Estrategia por red: Instagram y Facebook para pacientes y familias, LinkedIn para médicos, derivantes y talento.</li><li>Línea editorial con los tres ejes (cerca, nuevo, informa a la familia) y las reglas de publicidad sanitaria.</li><li>Perfiles armados: biografías, destacados, portadas y plantillas de piezas.</li><li>Kit para la productora local: guía de rodaje, banco de tomas a grabar y guiones para profesionales.</li><li>Modelos de cesión de imagen para pacientes y empleados.</li><li>Grilla de lanzamiento de las primeras cuatro semanas.</li></ul>
+        <div class="mp">$1.280.000<small>100% anticipado · o $1.320.000 en 50/50 · + IVA</small></div></div>
+    </div>
+
+    <div class="subt r">2. Servicios mensuales<small>Se abonan por mes, por adelantado. El acompañamiento estratégico va en cualquier combinación desde el arranque; la gestión de redes se elige en una de sus dos versiones.</small></div>
+    <div class="plans2 r d3" id="plans">
+      <div class="plan" data-k="R1" data-plan="Redes Esencial" data-price="1898000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span><span class="name">R1 · Redes Esencial</span><h3>Presencia constante</h3>
+        <p class="desc">Instagram y Facebook, con un ritmo sostenido de información útil y novedades.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>12 publicaciones por mes</b> en Instagram y Facebook: 4 reels y 8 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias</b> dos veces por semana (unas 8 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Edición del material que graba la productora local, con guía de tomas mensual.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Respuesta a comentarios y mensajes en el día hábil, con derivación de consultas médicas y de turnos al canal del sanatorio.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Planificación y reunión mensual, y reporte mensual con lectura.</span></li>
+        </ul>
+        <div class="price">$1.898.000<small>por mes + IVA</small></div>
+      </div>
+      <div class="plan" data-k="R2" data-plan="Redes Integral" data-price="2619000" role="radio" aria-checked="false" tabindex="0">
+        <span class="rb"></span><span class="name">R2 · Redes Integral</span><h3>Posicionar el nuevo Regional</h3>
+        <p class="desc">Suma LinkedIn para médicos y derivantes, más video y formatos fijos que el público reconoce.</p>
+        <ul class="inc">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>16 publicaciones por mes</b> en Instagram y Facebook: 7 reels y 9 carruseles o placas.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>8 publicaciones por mes en LinkedIn</b> para profesionales, derivantes y búsquedas de personal.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Historias</b> tres veces por semana (unas 12 por mes).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Dos formatos fijos:</b> uno con los profesionales del sanatorio y uno de información para la familia, con nombre y diseño propios.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span>Todo lo del plan Esencial, con planificación cada dos semanas.</span></li>
+        </ul>
+        <div class="price">$2.619.000<small>por mes + IVA</small></div>
+      </div>
+    </div>
+    <button type="button" class="clear" id="clearPlan">Sin gestión de redes por ahora</button>
+    <div class="mods r d2" style="margin-top:22px">
+      <div class="mod fijo" data-k="A1" data-lock="1" data-mod="Acompañamiento estratégico" data-freq="mes" data-price="985000" role="checkbox" aria-checked="true" aria-disabled="true" tabindex="0"><span class="cb"></span><span class="tag">A1 · Incluido en todos los caminos · desde el arranque</span><h4>Acompañamiento estratégico</h4>
+        <ul><li>Reunión mensual con el directorio, a cargo del estratega de Popcorn que lleva la cuenta.</li><li>Tablero que cruza nuestras métricas con los datos del sanatorio: consultas, ingresos por canal y tasa de uso.</li><li>Lectura de lo que funcionó y de lo que no, y cambios de rumbo cuando un objetivo no se cumple.</li><li>Plan trimestral de prioridades: qué servicio empujar cada trimestre según la ocupación de cada área, y qué ajustar en web, redes y reputación para lograrlo.</li><li>Informe ejecutivo trimestral para los socios: punto de partida, avances, decisiones tomadas y próximos pasos, en una página.</li><li>Consulta abierta con el estratega para decisiones del día a día: un servicio nuevo, una nota de prensa, una crisis.</li></ul>
+        <div class="mp">$985.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-k="W2" data-mod="Mantenimiento del sitio" data-freq="mes" data-price="480000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">W2 · Desde que el sitio está publicado</span><h4>Mantenimiento del sitio</h4>
+        <ul><li>Actualizaciones de la plataforma y copias de seguridad.</li><li>Control de que el sitio, los formularios, el botón de WhatsApp y la medición funcionen.</li><li>Hasta 6 horas por mes de cambios de contenido: un servicio nuevo, un profesional, una cobertura, una novedad.</li><li>No incluye el alojamiento (hosting) ni el certificado de seguridad (SSL): los contrata el sanatorio a su nombre, y nosotros los recomendamos y configuramos.</li></ul>
+        <div class="mp">$480.000<small>por mes + IVA · sin hosting ni SSL</small></div></div>
+    </div>
+
+    <div class="subt r">3. Pauta local · a partir del mes 4<small>Se suma al camino que elijan cuando el sitio, la ficha de Google y las reseñas estén listos para recibir a la gente.</small></div>
+    <div class="arranque r d2">
+      <div>
+        <h4>Campañas en Meta y en la búsqueda de Google, por servicio y por zona</h4>
+        <ul>
+          <li><b>Qué incluye:</b> plan de medios, configuración de cuentas y conversiones (llamadas, WhatsApp y formularios), públicos de la zona norte y del Gran Tucumán, creatividades revisadas según las políticas de salud, optimización semanal y reporte con costo por consulta.</li>
+          <li><b>Por qué en el mes 4:</b> pautar antes de tener sitio y reputación ordenada es pagar para que más gente vea lo que hoy aleja a los pacientes.</li>
+          <li><b>Cómo se cotiza:</b> al arrancar, con los servicios a empujar y los datos de consultas de los primeros meses. La gestión se cobra como fee mensual más un 15% sobre la inversión en medios, que el sanatorio paga a cada plataforma.</li>
+        </ul>
+      </div>
+      <div class="pays">
+        <div class="pay"><small>Desde el mes 4</small><b>Se cotiza al arrancar</b><span>con los datos de los primeros meses</span></div>
+      </div>
+    </div>
+
+    <div class="subt r">4. Ideas para más adelante<small>No forman parte de esta propuesta. Las dejamos planteadas para cotizarlas cuando el directorio decida avanzar.</small></div>
+    <div class="ideas r d2">
+      <div class="idea"><span class="tag">Pantallas</span><h4>Pantallas en sala de espera e internación</h4>
+        <ul><li>Información para las familias donde esperan: horarios, partes, trámites y servicios.</li><li>Contenido mensual, como hacemos en el Hospital Austral.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Video</span><h4>Video "El nuevo Regional"</h4>
+        <ul><li>Guion y guía de rodaje para la productora local: terapia intensiva, hemodinamia, guardia y el equipo.</li><li>Un institucional de hasta 90 segundos, cortes verticales para redes y la versión para el sitio.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Reputación</span><h4>Seguimiento de reseñas y de la ficha de Google</h4>
+        <ul><li>Respuesta personalizada a cada reseña en 48 horas hábiles y ficha siempre al día.</li><li>Monitoreo de menciones en medios y redes, con alerta temprana si algo escala.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+      <div class="idea"><span class="tag">Talento</span><h4>Marca empleadora para enfermería</h4>
+        <ul><li>Si la dotación de enfermería es parte de lo que cuentan las reseñas, comunicar para atraer y retener.</li><li>Campañas de búsqueda en LinkedIn y Meta.</li></ul>
+        <div class="ip">Se cotiza cuando decidan avanzar</div></div>
+    </div>
+
+    <div class="resumen r d3" id="resumen">
+      <div class="rs-head"><span class="tag">Su plan</span><p id="rsEmpty">Todavía no eligieron nada. Empiecen por un camino o armen su combinación.</p></div>
+      <div class="rs-cols" id="rsCols" hidden>
+        <div class="rs-col"><h5>Pagos únicos</h5><ul id="rsUni"></ul><div class="rs-tot"><span>Total 100% anticipado</span><b id="tUni">$0</b><small id="tUniD">+ IVA</small></div></div>
+        <div class="rs-col"><h5>Cada mes</h5><ul id="rsMes"></ul><div class="rs-tot"><span>Total mensual</span><b id="tMes">$0</b><small id="tMesD">+ IVA</small></div></div>
+      </div>
+      <a class="btn" id="mailBtn" href="#" aria-disabled="true">Quiero avanzar con este plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="fine r">Todos los valores son en pesos, + IVA, a valores de noviembre de 2026, y se actualizan por IPC cada tres meses. Los pagos únicos pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. Los servicios mensuales se abonan por adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos. Cada servicio mensual se factura desde el mes en que arranca, según el cronograma. La pauta local se cotiza al arrancar, a partir del mes 4; la inversión en medios la paga el sanatorio directamente a cada plataforma, + impuestos y percepciones, que en buena parte se recuperan como crédito fiscal. El sitio se desarrolla en WordPress; el alojamiento (hosting) y el certificado de seguridad (SSL) los contrata el sanatorio. El rodaje con la productora local lo contrata el sanatorio. Propuesta válida hasta el 10/12/2026.</p>
+  </div>
+  <div class="sfoot"><span>Caminos, servicios y módulos</span><span class="num">12 — Inversión</span></div>
+</section>
+
+<!-- ALCANCE -->
+<section id="alcance" class="m-profundo" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1">Qué incluye y qué <span class="hl">no incluye.</span></h2>
+    <div class="scope">
+      <div class="panel good r d2">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Los servicios elegidos, con el detalle de cada tarjeta.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Kickoff con la dirección y las gerencias para conocer el sanatorio en profundidad.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Guías de rodaje y guiones para la productora local.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Modelos de cesión de imagen para pacientes y empleados.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Reporte mensual con lectura y recomendaciones.</li>
+        </ul>
+      </div>
+      <div class="panel warn r d3">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>No incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>El rodaje y la fotografía en Tucumán: los contrata el sanatorio con su productora.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La inversión en medios, que se paga a cada plataforma.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La atención de turnos y consultas médicas: las responde el sanatorio por sus canales.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Un portal de turnos o de resultados integrado al sistema del sanatorio.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>El alojamiento del sitio (hosting) y el certificado de seguridad (SSL), que contrata el sanatorio a su nombre.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Un logo nuevo: el manual parte del logo existente.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Piezas impresas y cartelería física, y las ideas para más adelante.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dual">
+      <div class="who r d3"><h4><span></span>El sanatorio aporta</h4><ul><li>Un referente para el día a día y un médico validador</li><li>Aprobación de contenidos en 48 horas</li><li>Accesos a la ficha de Google, el dominio y el hosting</li><li>El menú prestacional y la información de cada servicio, actualizados en una carpeta compartida</li><li>El material en crudo de la productora local, con las cesiones firmadas</li><li>Los datos internos para medir: consultas, ingresos por canal y tasa de uso</li></ul></div>
+      <div class="who r d4"><h4><span style="background:var(--aqua-deep)"></span>Popcorn aporta</h4><ul><li>Un equipo con experiencia en salud: estrategia, diseño, desarrollo web, edición y medición</li><li>Una persona de contacto que conoce la cuenta</li><li>Un grupo de trabajo con respuesta en el día hábil</li><li>Las guías de rodaje y los guiones de cada producción</li><li>Reportes con lectura y propuestas, aunque no nos las pidan</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">13 — Alcance</span></div>
+</section>
+
+<!-- POR QUÉ POPCORN -->
+<section id="popcorn" class="m-violeta" data-label="Por qué Popcorn">
+  <div class="ghost" aria-hidden="true">Socios</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="why">
+      <div>
+        <div class="eyebrow r">Por qué Popcorn</div>
+        <h2 class="h-lg r d1" style="max-width:18ch">No somos ejecutores. <span class="hl">Somos socios</span> <span class="it">del negocio.</span></h2>
+        <div class="reasons r d2">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Salud es lo que más hacemos.</b> Conocemos sus tiempos, sus aprobaciones y sus límites. En salud no se improvisa.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Todo en un mismo equipo:</b> estrategia, web, redes, diseño, edición, pauta y medición. Un solo interlocutor para el directorio.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Nacimos como productora audiovisual.</b> Sabemos guionar y dirigir a distancia para que la productora local grabe lo que sirve.</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg><span><b>Ordenados y con números.</b> Plan de trabajo, plazos, responsables y un reporte que dice qué se cumplió y qué no.</span></div>
+        </div>
+      </div>
+      <div class="r d3">
+        <div class="method-photos" style="grid-template-columns:1fr">
+          <img src="img/popcorn-equipo.jpg" alt="Equipo de Popcorn trabajando en la oficina" style="aspect-ratio:4/4.4">
+        </div>
+        <div class="stats">
+          <div class="stat"><b>15+</b><span>años de trayectoria</span></div>
+          <div class="stat"><b>80%</b><span>de nuestros clientes son de salud</span></div>
+          <div class="stat"><b>360°</b><span>estrategia, contenido, web y medios</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">14 — Por qué Popcorn</span></div>
+</section>
+
+<!-- PRÓXIMOS PASOS -->
+<section id="pasos" class="m-papel" data-label="Próximos pasos">
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1">Cómo <span class="hl">arrancamos.</span></h2>
+    <div class="steps">
+      <div class="step r d1"><div class="k">01</div><h4>Revisan la propuesta</h4><p>El directorio la lee con tiempo y arma su combinación, o elige uno de los dos caminos.</p></div>
+      <div class="step r d2"><div class="k">02</div><h4>Reunión de devolución</h4><p>Unos días después del envío, para responder dudas y ajustar lo que haga falta.</p></div>
+      <div class="step r d3"><div class="k">03</div><h4>Kickoff</h4><p>Con la dirección y las gerencias: historia, servicios, accesos y la carpeta compartida con el menú prestacional.</p></div>
+      <div class="step r d4"><div class="k">04</div><h4>Etapa 0 en marcha</h4><p>En los primeros 30 días, quien busque al Regional en Google ya encuentra datos correctos.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">15 — Próximos pasos</span></div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre" class="m-negro" data-label="Cierre">
+  <div class="close-bg" aria-hidden="true"><img src="img/uti.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Siguiente paso</div>
+    <h2 class="close-title r d1">Ustedes ya cambiaron el sanatorio.<br>Nosotros hacemos que <span class="hl" style="white-space:nowrap">se note.</span></h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center">Empecemos por lo que hoy aleja a los pacientes y construyamos, etapa por etapa, la voz del nuevo Regional en la zona norte.</p>
+    <div class="r d3" style="margin-top:34px"><a class="btn" id="mailBtn2" href="#inversion">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sign r d4">
+      <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+      <div>Florencia Grigolatto · Gerente General &nbsp;·&nbsp; Demián Linetzky · Executive Director</div>
+      <div class="contact"><span class="pill ln">florencia@somospopcorn.com</span><span class="pill ln">demianlinet@somospopcorn.com</span><span class="pill ln">somospopcorn.com</span></div>
+      <div style="font-size:12px;color:var(--w-45)">Propuesta válida hasta el 10/12/2026 · Valores + IVA</div>
+    </div>
+  </div>
+  <svg class="curva" style="left:-80px;bottom:-60px;width:460px" viewBox="0 0 500 300" fill="none" aria-hidden="true"><path d="M10 280 C 140 80, 300 40, 490 60" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));dots.classList.toggle('on-light',e.target.classList.contains('m-papel'));}}),{threshold:.5});
+sections.forEach(s=>act.observe(s));
+
+/* plan armable: caminos + pagos únicos + redes + mensuales + resumen + mailto */
+const TO='florencia@somospopcorn.com',CC='demianlinet@somospopcorn.com';
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const plans=[...document.querySelectorAll('.plan')],mods=[...document.querySelectorAll('.mod')],caminos=[...document.querySelectorAll('.camino')];
+const setSel=(el,on)=>{el.classList.toggle('sel',on);el.setAttribute('aria-checked',on);};
+function li(t,v){return '<li><span>'+esc(t)+'</span><b>'+fmt(v)+'</b></li>';}
+function refresh(){
+  const uni=[],mes=[];let uni2=0,pauta=false;
+  mods.filter(m=>m.classList.contains('sel')).forEach(m=>{
+    const v=+m.dataset.price;
+    if(m.dataset.freq==='mes'){mes.push([m.dataset.mod,v]);if(m.dataset.k==='P1')pauta=true;}
+    else{uni.push([m.dataset.mod,v]);uni2+=+m.dataset.price2;}
+  });
+  const P=plans.find(p=>p.classList.contains('sel'));
+  if(P)mes.unshift([P.dataset.plan,+P.dataset.price]);
+  const sum=a=>a.reduce((s,x)=>s+x[1],0);
+  const any=uni.length||mes.length;
+  document.getElementById('rsEmpty').hidden=!!any;
+  document.getElementById('rsCols').hidden=!any;
+  document.getElementById('rsUni').innerHTML=uni.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin pagos únicos</span></li>';
+  document.getElementById('rsMes').innerHTML=mes.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin servicios mensuales</span></li>';
+  document.getElementById('tUni').textContent=fmt(sum(uni));
+  document.getElementById('tUniD').textContent='+ IVA · o '+fmt(uni2)+' en 50/50';
+  document.getElementById('tMes').textContent=fmt(sum(mes));
+  document.getElementById('tMesD').textContent=pauta?'+ IVA · más la pauta desde el mes 4, que se cotiza al arrancar':'+ IVA · cada servicio desde el mes en que arranca';
+  const camSel=caminos.find(c=>c.classList.contains('on'));
+  const btn=document.getElementById('mailBtn');btn.setAttribute('aria-disabled',any?'false':'true');
+  const lines=[];
+  if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
+  if(mes.length)lines.push('Servicios mensuales:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA'+(pauta?' + 15% sobre la inversión en medios':''),'');
+  const subject='Sanatorio Regional × Popcorn · '+(camSel?camSel.querySelector('h4').textContent:'Plan de comunicación');
+  const body='Hola Florencia,\n\nVimos la propuesta y queremos avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos.';
+  const href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  btn.href=any?href:'#';document.getElementById('mailBtn2').href=any?href:'#inversion';
+}
+function clearCam(){caminos.forEach(c=>c.classList.remove('on'));}
+plans.forEach(p=>{const pick=()=>{const on=!p.classList.contains('sel');plans.forEach(q=>setSel(q,false));setSel(p,on);clearCam();refresh();};
+  p.addEventListener('click',pick);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+document.getElementById('clearPlan').addEventListener('click',()=>{plans.forEach(q=>setSel(q,false));clearCam();refresh();});
+mods.forEach(m=>{const tg=()=>{if(m.dataset.lock)return;setSel(m,!m.classList.contains('sel'));clearCam();refresh();};
+  m.addEventListener('click',tg);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+caminos.forEach(c=>c.addEventListener('click',()=>{
+  const ks=c.dataset.set.split(',');
+  mods.forEach(m=>setSel(m,!!m.dataset.lock||ks.includes(m.dataset.k)));
+  plans.forEach(p=>setSel(p,ks.includes(p.dataset.k)));
+  caminos.forEach(x=>x.classList.toggle('on',x===c));
+  refresh();
+}));
+mods.filter(m=>m.dataset.lock).forEach(m=>setSel(m,true));
+refresh();
+</script>
+</body>
+</html>
