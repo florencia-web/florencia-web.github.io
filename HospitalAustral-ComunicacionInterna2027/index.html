@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hospital Universitario Austral · Comunicación Interna en pantallas — Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-claro:#A262E5;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-text);background:var(--violeta-950);color:var(--white);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+em,i{font-style:normal}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.06;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ---------- topbar / progreso / dots ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;transition:background .3s var(--ease),padding .3s var(--ease)}
+.topbar.solid{background:rgba(26,3,47,.82);backdrop-filter:blur(14px);padding:12px 40px;border-bottom:1px solid var(--line-soft)}
+.topbar img{height:26px;width:auto}
+.topbar .tb-right{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-65)}
+.topbar .tb-right b{color:var(--aqua);font-weight:500}
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--aqua);z-index:60;width:0}
+.dots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.dots a{position:relative;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--w-45);display:block;transition:all .3s var(--ease)}
+.dots a.on{background:var(--aqua);border-color:var(--aqua);transform:scale(1.25)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:11px;letter-spacing:.12em;text-transform:uppercase;background:var(--violeta-900);padding:4px 10px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+.dots a:hover span{opacity:1}
+
+/* ---------- secciones / modos ---------- */
+section{position:relative;min-height:100vh;padding:120px 40px 90px;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.wrap{max-width:var(--maxw);margin:0 auto;width:100%;position:relative;z-index:2}
+.m-violeta{background:linear-gradient(150deg,var(--violeta-grad-1) 0%,var(--violeta-grad-2) 55%,var(--violeta) 100%)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-negro{background:radial-gradient(ellipse at 20% 0%,rgba(88,13,159,.25),transparent 55%),var(--negro)}
+.m-profundo{background:linear-gradient(180deg,var(--violeta-900),var(--violeta-950))}
+.sfoot{position:absolute;bottom:26px;left:40px;right:40px;display:flex;justify-content:space-between;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);z-index:2}
+.m-papel .sfoot{color:rgba(18,18,18,.45)}
+
+/* tipografía */
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.m-papel .eyebrow{color:var(--violeta)}
+h1,h2,h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+h1{font-size:clamp(40px,5vw,76px);line-height:.98}
+h2{font-size:clamp(34px,4.4vw,62px);line-height:1.02;max-width:900px}
+h3{font-size:22px;line-height:1.15;font-weight:700}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .14em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--w-80);max-width:680px;margin-top:26px}
+.m-papel .lead{color:rgba(18,18,18,.72)}
+.ghost{position:absolute;top:-.18em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(120px,19vw,300px);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.1);white-space:nowrap;pointer-events:none;z-index:1}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.08)}
+.rombos{position:absolute;right:-40px;top:30%;width:340px;height:340px;opacity:.12;z-index:1;
+  background-image:repeating-linear-gradient(45deg,#fff 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,#fff 0 1px,transparent 1px 34px)}
+.curva{position:absolute;z-index:1;pointer-events:none}
+
+/* reveal */
+.r{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* ---------- HERO ---------- */
+#hero{padding-top:150px}
+.badge{position:absolute;top:0;left:50%;transform:translateX(-50%);background:#fff;border-radius:0 0 46px 46px;padding:34px 30px 22px;z-index:3}
+.badge img{width:78px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.pill-cta{display:inline-flex;align-items:center;gap:12px;margin-top:36px;padding:14px 16px 14px 24px;border:1.5px solid var(--aqua);border-radius:999px;text-decoration:none;font-weight:500;color:var(--white);transition:all .3s var(--ease)}
+.pill-cta .ar{width:34px;height:34px;border-radius:50%;background:var(--aqua);color:var(--tinta);display:grid;place-items:center}
+.pill-cta:hover{background:var(--aqua);color:var(--tinta)}
+.pill-cta:hover .ar{background:var(--tinta);color:var(--aqua)}
+.screen{position:relative;border-radius:22px;padding:12px;background:linear-gradient(160deg,#2b2b33,#101014);box-shadow:0 40px 90px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.screen video,.screen img{border-radius:12px;width:100%;aspect-ratio:16/9;object-fit:cover}
+.screen .live{position:absolute;top:24px;right:24px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:var(--violeta-900);color:var(--aqua);padding:6px 12px;border-radius:999px;display:flex;gap:8px;align-items:center}
+.screen .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--aqua-bright);animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.2}}
+.float-caps{position:absolute;display:flex;flex-direction:column;gap:10px;left:-34px;bottom:-26px;z-index:3}
+.cap{display:inline-block;border-radius:999px;padding:.5em 1.1em;font-weight:700;font-size:14px;width:max-content}
+.cap.a{background:var(--aqua);color:var(--violeta-900)}
+.cap.v{background:var(--violeta-900);color:var(--aqua)}
+.cap.w{background:#fff;color:var(--violeta)}
+.cap.l{background:var(--violeta-claro);color:#fff}
+
+/* meta band */
+.meta{background:var(--negro);border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);padding:30px 40px}
+.meta .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;align-items:center}
+.meta small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:6px}
+.meta div{font-size:15px}
+.meta img{height:34px;width:auto}
+
+/* ---------- escuchamos ---------- */
+.listen{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:54px}
+.lcard{background:#fff;border-radius:26px;padding:30px 28px;border:1px solid rgba(88,13,159,.08);transition:transform .35s var(--ease),border-color .35s,box-shadow .35s}
+.lcard:hover{transform:translateY(-6px);border-color:var(--aqua-deep);box-shadow:0 18px 40px rgba(88,13,159,.12)}
+.lcard .ic{width:50px;height:50px;border-radius:16px;background:var(--violeta);color:var(--aqua);display:grid;place-items:center;margin-bottom:22px}
+.lcard .n{font-size:12px;letter-spacing:.18em;color:var(--violeta-claro);font-weight:700;margin-bottom:8px}
+.lcard p{color:rgba(18,18,18,.7);margin-top:10px;font-size:15.5px}
+.lcard.hlcard{background:var(--violeta);color:#fff}
+.lcard.hlcard p{color:var(--w-80)}
+.lcard.hlcard .ic{background:var(--aqua);color:var(--violeta-900)}
+.lcard.hlcard .n{color:var(--aqua)}
+
+/* ---------- tesis ---------- */
+.versus{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:stretch;margin-top:56px}
+.vs-col{border-radius:28px;padding:34px;border:1px solid var(--line)}
+.vs-col.hoy{background:rgba(255,255,255,.03)}
+.vs-col.nuevo{background:linear-gradient(160deg,rgba(88,13,159,.55),rgba(42,4,84,.6));border-color:var(--aqua-line)}
+.vs-col small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-45)}
+.vs-col.nuevo small{color:var(--aqua)}
+.vs-col ul{list-style:none;margin-top:22px;display:grid;gap:16px}
+.vs-col li{display:flex;gap:14px;align-items:flex-start;font-size:16.5px;color:var(--w-80)}
+.vs-col li svg{flex:none;margin-top:3px}
+.vs-arrow{display:grid;place-items:center}
+.vs-arrow span{width:64px;height:64px;border-radius:50%;border:1.5px solid var(--aqua);display:grid;place-items:center;color:var(--aqua)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.stat{border-top:1px solid var(--line);padding-top:18px}
+.stat b{display:block;font-family:var(--font-display);font-size:clamp(34px,3.6vw,52px);line-height:1;color:var(--aqua-bright);font-weight:800}
+.stat span{font-size:14px;color:var(--w-65)}
+
+/* ---------- cómo funciona ---------- */
+.pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;position:relative}
+.node{position:relative;padding:0 22px 0 0}
+.node .dot{width:58px;height:58px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:20px;position:relative;z-index:2}
+.node::after{content:"";position:absolute;top:29px;left:58px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--aqua) 0 8px,transparent 8px 16px);opacity:.6}
+.node:last-child::after{display:none}
+.node h3{margin-top:22px;font-size:20px}
+.node p{color:var(--w-65);font-size:15px;margin-top:8px;max-width:240px}
+.plazos{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plazo{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .35s var(--ease),border-color .35s}
+.plazo:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.plazo small{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65)}
+.plazo .when{font-family:var(--font-display);font-weight:800;font-size:24px;margin:10px 0 14px;line-height:1.1}
+.plazo .arrow{display:flex;align-items:center;gap:10px;color:var(--aqua);font-weight:700;font-size:16px}
+.plazo .arrow::before{content:"→";width:30px;height:30px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;font-size:15px}
+.subida{margin-top:22px;display:flex;gap:18px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:999px;padding:16px 28px;font-weight:500;font-size:16px}
+.subida b{font-family:var(--font-display);font-size:26px}
+
+/* ---------- editables ---------- */
+.ed-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:50px}
+.ed-card{border-radius:26px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:transform .35s var(--ease),border-color .35s}
+.ed-card:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.ed-card img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.ed-card .cap-row{padding:20px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.ed-card .cap-row b{font-family:var(--font-display);font-size:18px}
+.ed-card .cap-row span{font-size:13px;color:var(--w-65)}
+.tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;padding:6px 12px;border-radius:999px;background:var(--violeta-900);color:var(--aqua);white-space:nowrap}
+.ed-points{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.ed-point{padding:22px 0 0;border-top:2px solid var(--aqua)}
+.ed-point h3{font-size:19px}
+.ed-point p{color:var(--w-65);font-size:15px;margin-top:8px}
+
+/* ---------- entretenimiento ---------- */
+.rot{margin-top:52px;display:grid;gap:16px}
+.rot-row{display:grid;grid-template-columns:200px repeat(4,1fr);gap:12px;align-items:center;background:#fff;border-radius:22px;padding:16px 18px;border:1px solid rgba(88,13,159,.08)}
+.rot-row .lbl b{display:block;font-family:var(--font-display);font-size:18px;color:var(--violeta)}
+.rot-row .lbl span{font-size:13px;color:rgba(18,18,18,.6)}
+.wk{border-radius:16px;padding:14px 12px;text-align:center;font-weight:700;font-size:15px}
+.wk small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;opacity:.75;margin-bottom:4px}
+.g-A{background:var(--violeta);color:#fff}
+.g-B{background:var(--aqua);color:var(--violeta-900)}
+.g-C{background:var(--violeta-claro);color:#fff}
+.g-D{background:var(--violeta-900);color:var(--aqua)}
+.g-0{background:rgba(88,13,159,.07);color:var(--violeta)}
+.rot-head{display:grid;grid-template-columns:200px repeat(4,1fr);gap:12px;padding:0 18px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(18,18,18,.5)}
+.rot-head span{text-align:center}
+.note{margin-top:28px;display:flex;gap:16px;align-items:center;color:rgba(18,18,18,.72);font-size:16px}
+.note .cap{flex:none}
+
+/* ---------- trabajo para austral ---------- */
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:50px}
+.gal .big{grid-row:span 2}
+.gal figure{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:transform .35s var(--ease),border-color .35s;background:#000}
+.gal figure:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.gal img,.gal video{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.gal .big video{aspect-ratio:auto;height:100%}
+.gal figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;background:rgba(26,3,47,.85);padding:6px 12px;border-radius:999px;color:var(--w-80)}
+
+/* ---------- planes ---------- */
+#planes{background:var(--papel);color:var(--tinta)}
+.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:26px;align-items:stretch}
+.plan{position:relative;background:#fff;border:2px solid transparent;border-radius:26px;padding:26px 20px 22px;cursor:pointer;transition:transform .35s var(--ease),border-color .3s,box-shadow .35s;display:flex;flex-direction:column;outline:none}
+.plan:hover{transform:translateY(-6px);box-shadow:0 20px 44px rgba(88,13,159,.14)}
+.plan:focus-visible{border-color:var(--violeta-claro)}
+.plan.sel{border-color:var(--violeta);box-shadow:0 20px 50px rgba(88,13,159,.22)}
+.plan.base{background:transparent;border:2px dashed rgba(18,18,18,.18)}
+.plan.base.sel{border-style:solid;border-color:var(--tinta)}
+.plan.reco{background:var(--violeta);color:#fff}
+.plan.reco.sel{border-color:var(--aqua)}
+.plan .flag-hoy{background:var(--tinta)!important;color:#fff!important}
+.plans-labels{display:grid;grid-template-columns:1fr 4fr;gap:14px;margin-top:50px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.plans-labels span{border-bottom:2px solid var(--tinta);padding-bottom:8px;color:var(--tinta)}
+.plans-labels span+span{border-color:var(--violeta);color:var(--violeta)}
+.plan .flag{position:absolute;top:-13px;left:20px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;background:var(--aqua);color:var(--violeta-900);padding:5px 12px;border-radius:999px;font-weight:700}
+.plan .pname{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:1.05}
+.plan .psub{font-size:13px;color:rgba(18,18,18,.55);margin-top:4px;min-height:36px}
+.plan.reco .psub{color:var(--w-65)}
+.plan .price{font-family:var(--font-display);font-weight:800;font-size:28px;margin-top:16px;letter-spacing:-.02em}
+.plan .per{font-size:12px;color:rgba(18,18,18,.55)}
+.plan.reco .per{color:var(--w-65)}
+.plan ul{list-style:none;margin-top:18px;display:grid;gap:10px;font-size:14px;flex:1}
+.plan li{display:flex;gap:9px;align-items:flex-start;line-height:1.35}
+.plan li::before{content:"";flex:none;width:16px;height:16px;margin-top:1px;border-radius:50%;background:var(--violeta) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.3l2.5 2.4L12 5.4' fill='none' stroke='%2374FAE3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px no-repeat}
+.plan.reco li::before{background-color:var(--aqua);background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.3l2.5 2.4L12 5.4' fill='none' stroke='%232A0454' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>")}
+.plan li.off{opacity:.4}
+.plan li.off::before{background:transparent;border:1.5px solid currentColor}
+.plan .pick{margin-top:18px;text-align:center;font-size:13px;font-weight:700;border-radius:999px;padding:10px;border:1.5px solid currentColor;opacity:.75}
+.plan.sel .pick{background:var(--violeta);color:#fff;border-color:var(--violeta);opacity:1}
+.plan.reco.sel .pick{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua)}
+.plan.base.sel .pick{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.summary{margin-top:28px;background:var(--violeta-900);color:#fff;border-radius:999px;padding:14px 14px 14px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.summary .s-txt{font-size:15px;color:var(--w-80)}
+.summary .s-txt b{color:var(--aqua);font-family:var(--font-display);font-size:20px;margin:0 6px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--aqua);color:var(--violeta-900);text-decoration:none;font-weight:700;border-radius:999px;padding:14px 24px;transition:transform .25s var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.legal{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:rgba(18,18,18,.6)}
+.legal span::before{content:"· ";color:var(--violeta)}
+.tbl-wrap{overflow-x:auto;margin-top:46px;border-radius:22px;background:#fff;border:1px solid rgba(88,13,159,.08)}
+table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:860px}
+th,td{padding:15px 16px;text-align:center;border-bottom:1px solid rgba(18,18,18,.07)}
+th:first-child,td:first-child{text-align:left;color:rgba(18,18,18,.7)}
+thead th{font-family:var(--font-display);font-size:16px;color:var(--violeta);background:rgba(88,13,159,.04)}
+thead th.reco-col{background:var(--violeta);color:#fff}
+td.reco-col{background:rgba(88,13,159,.05);font-weight:700}
+tbody tr:last-child td{border-bottom:none;font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--tinta)}
+.yes{color:var(--aqua-deep);font-weight:700}
+.no{color:rgba(18,18,18,.3)}
+
+/* ---------- alcance ---------- */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:50px}
+.panel{border-radius:28px;padding:34px}
+.panel.good{background:linear-gradient(160deg,rgba(88,13,159,.55),rgba(42,4,84,.7));border:1px solid var(--aqua-line)}
+.panel.warn{background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.panel h3{display:flex;gap:12px;align-items:center}
+.panel ul{list-style:none;margin-top:22px;display:grid;gap:14px}
+.panel li{display:flex;gap:12px;color:var(--w-80);font-size:15.5px}
+.panel li svg{flex:none;margin-top:3px}
+
+/* ---------- transición ---------- */
+.tl{margin-top:54px;display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.tl::before{content:"";position:absolute;top:21px;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--violeta-claro),var(--aqua))}
+.tl-step{padding-right:30px;position:relative}
+.tl-step .pt{width:44px;height:44px;border-radius:50%;background:var(--negro);border:2px solid var(--aqua);display:grid;place-items:center;color:var(--aqua);position:relative;z-index:2}
+.tl-step.last .pt{background:var(--aqua);color:var(--violeta-900)}
+.tl-step small{display:block;margin-top:22px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua)}
+.tl-step h3{margin-top:8px;font-size:26px}
+.tl-step ul{list-style:none;margin-top:16px;display:grid;gap:10px}
+.tl-step li{color:var(--w-65);font-size:15px;padding-left:16px;position:relative}
+.tl-step li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--violeta-claro)}
+.quote{margin-top:56px;border-left:3px solid var(--aqua);padding:6px 0 6px 26px;font-family:var(--font-display);font-size:clamp(20px,2vw,26px);font-weight:700;line-height:1.3;max-width:860px}
+
+/* ---------- próximos pasos / cierre ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.step{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px;transition:transform .35s var(--ease),border-color .35s}
+.step:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.step b{font-family:var(--font-display);font-size:42px;color:var(--aqua);line-height:1}
+.step h3{margin-top:14px;font-size:19px}
+.step p{color:var(--w-65);font-size:14.5px;margin-top:8px}
+.closing{margin-top:70px;display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:36px}
+.closing .who b{font-family:var(--font-display);font-size:22px;display:block}
+.closing .who span{color:var(--w-65);font-size:14px}
+footer{background:var(--negro);padding:34px 40px;border-top:1px solid var(--line-soft)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px;color:var(--w-45)}
+footer img{height:24px;width:auto}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  .plans-labels{display:none}
+  .plans{grid-template-columns:repeat(3,1fr)}
+  .hero-grid{grid-template-columns:1fr}
+  .float-caps{left:12px}
+}
+@media (max-width:860px){
+  section{padding:100px 22px 80px;min-height:auto}
+  .topbar,.topbar.solid{padding:12px 20px}
+  .topbar .tb-right{display:none}
+  .dots{display:none}
+  .meta{padding:26px 22px}
+  .meta .wrap{grid-template-columns:1fr 1fr}
+  .listen,.ed-points,.plazos,.steps{grid-template-columns:1fr}
+  .versus{grid-template-columns:1fr}
+  .vs-arrow{transform:rotate(90deg)}
+  .stats{grid-template-columns:1fr 1fr}
+  .pipe{grid-template-columns:1fr 1fr;row-gap:34px}
+  .node::after{display:none}
+  .ed-grid{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr 1fr}
+  .gal .big{grid-column:span 2;grid-row:auto}
+  .rot-head{display:none}
+  .rot-row{grid-template-columns:repeat(4,1fr)}
+  .rot-row .lbl{grid-column:span 4}
+  .plans{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr}
+  .tl{grid-template-columns:1fr;row-gap:36px}
+  .tl::before{display:none}
+  .summary{border-radius:26px;padding:20px}
+  .sfoot{left:22px;right:22px}
+  .badge{padding:26px 22px 16px}
+  .badge img{width:60px}
+  .float-caps{position:static;margin-top:18px;flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:520px){.plans{grid-template-columns:1fr}.meta .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<header class="topbar" id="topbar">
+  <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+  <div class="tb-right">Propuesta · <b>Comunicación Interna HUA</b></div>
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- 01 HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="badge"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="ghost" aria-hidden="true">pantallas</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <svg class="curva" style="right:-60px;bottom:-40px;width:520px" viewBox="0 0 520 300" fill="none" aria-hidden="true"><path d="M20 290 C 120 120, 330 80, 520 140" stroke="#fff" stroke-width="34" stroke-linecap="round" opacity=".9"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow r">Propuesta comercial · Comunicación Interna</div>
+      <h1 class="r d1">Que lo urgente también llegue <span class="hl">en movimiento</span> a las pantallas, <span class="it">y a tiempo.</span></h1>
+      <p class="lead r d2">Un nuevo esquema de cartelería digital para Comunicación Interna del Hospital Universitario Austral: entregas en un día hábil, subidas a medida que se aprueba cada pieza y animación de las piezas que ya diseña su equipo.</p>
+      <a href="#planes" class="pill-cta r d3">Ver los planes <span class="ar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+    <div class="r d2" style="position:relative">
+      <div class="screen">
+        <video src="img/loop-conocer.mp4" poster="img/poster-conocer.jpg" autoplay muted loop playsinline></video>
+        <span class="live">En pantalla</span>
+      </div>
+      <div class="float-caps" aria-hidden="true">
+        <span class="cap a">1 día hábil</span>
+        <span class="cap v">Subida en 4 h</span>
+        <span class="cap w">Sus editables, animados</span>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn × Hospital Universitario Austral</span><span>01</span></div>
+</section>
+
+<!-- META -->
+<div class="meta">
+  <div class="wrap">
+    <div><small>Preparada para</small><img src="img/austral-logo-blanco.png" alt="Hospital Universitario Austral"></div>
+    <div><small>Área</small>Comunicación Interna</div>
+    <div><small>Fecha</small>10 de diciembre de 2026</div>
+    <div><small>Válida hasta</small>20 de diciembre de 2026</div>
+    <div><small>Contacto</small>Demián Linetzky · Popcorn</div>
+  </div>
+</div>
+
+<!-- 02 LO QUE ESCUCHAMOS -->
+<section id="escuchamos" class="m-papel" data-label="Lo que escuchamos">
+  <div class="ghost" aria-hidden="true">balance</div>
+  <div class="wrap">
+    <div class="eyebrow r">Balance de los primeros tres meses</div>
+    <h2 class="r d1">Lo que nos dijeron, <span class="hl">tal cual</span> lo escuchamos.</h2>
+    <p class="lead r d2">Nos sentamos a revisar cómo viene funcionando el servicio. Esto es lo que surgió, y es la base de todo lo que proponemos.</p>
+    <div class="listen">
+      <div class="lcard r d1">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg></div>
+        <div class="n">01 · TIEMPOS</div>
+        <h3>Las comunicaciones surgen de un día para el otro</h3>
+        <p>Planificar con un mes de anticipación no acompaña el ritmo de Comunicación Interna. Lo urgente termina saliendo como placa estática.</p>
+      </div>
+      <div class="lcard r d2">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 14V8M9 11l3-3 3 3M8 21h8"/></svg></div>
+        <div class="n">02 · SUBIDAS</div>
+        <h3>Una subida por mes no alcanza</h3>
+        <p>Cada pieza tiene que estar en pantalla apenas se aprueba, sin esperar a completar las del mes.</p>
+      </div>
+      <div class="lcard r d3">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+        <div class="n">03 · ESTRUCTURAS</div>
+        <h3>Las estructuras se sienten siempre iguales</h3>
+        <p>Aunque cambie la información, el colaborador percibe que está viendo lo mismo. Y hay comunicaciones que no tienen por qué entrar en una estructura.</p>
+      </div>
+      <div class="lcard r d4">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20l8-8-4-4-8 8v4h4zM14 6l4 4"/><path d="M3 21h4"/></svg></div>
+        <div class="n">04 · IDENTIDAD</div>
+        <h3>Su equipo ya diseña cada comunicación</h3>
+        <p>Muchas piezas tienen identidad propia. Pueden compartirnos los editables para que las llevemos a pantalla y las animemos.</p>
+      </div>
+      <div class="lcard r d5">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16v-4M10 16V8M14 16v-6M18 16V5"/></svg></div>
+        <div class="n">05 · VOLUMEN</div>
+        <h3>Hay meses tranquilos y meses intensos</h3>
+        <p>La cantidad de comunicaciones cambia mucho de un mes a otro. Cuatro piezas a veces sobran y a veces no alcanzan.</p>
+      </div>
+      <div class="lcard hlcard r d6">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-9.3-9A5 5 0 0 1 12 6a5 5 0 0 1 9.3 6c-2.3 4.6-9.3 9-9.3 9z"/></svg></div>
+        <div class="n">LO QUE SE MANTIENE</div>
+        <h3>El entretenimiento es un diferencial</h3>
+        <p>Los contenidos de entretenimiento funcionan y los valoran. Por eso no los tocamos: los ampliamos.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Lo que escuchamos</span><span>02</span></div>
+</section>
+
+<!-- 03 TESIS -->
+<section id="enfoque" class="m-negro" data-label="El enfoque">
+  <div class="wrap">
+    <div class="eyebrow r">El enfoque</div>
+    <h2 class="r d1">De un plan mensual a un servicio que <span class="hl">acompaña</span> su ritmo.</h2>
+    <p class="lead r d2">El valor que buscan no es más cantidad de piezas: es capacidad de resolución, flexibilidad y el aporte audiovisual sobre sus propias comunicaciones. Rediseñamos el servicio alrededor de eso.</p>
+    <div class="versus">
+      <div class="vs-col hoy r d1">
+        <small>Cómo funciona hoy</small>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Planificación de un mes para el otro</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Una sola subida a pantallas por mes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Contenidos sobre estructuras fijas</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>8 contenidos de entretenimiento por mes</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Lo urgente sale como placa estática</li>
+        </ul>
+      </div>
+      <div class="vs-arrow r d2"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="vs-col nuevo r d3">
+        <small>Cómo proponemos que funcione</small>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Versión para revisar en un día hábil</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>En pantalla dentro de las 4 h de aprobada</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Sus editables de Illustrator, animados</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Estructuras abiertas, que cambian de pieza a pieza</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Entretenimiento que rota todas las semanas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat r d1"><b>1</b><span>día hábil para tener la versión</span></div>
+      <div class="stat r d2"><b>4 h</b><span>de aprobada, la pieza está en pantalla</span></div>
+      <div class="stat r d3"><b>4 a 12</b><span>comunicaciones institucionales por mes</span></div>
+      <div class="stat r d4"><b>hasta 32</b><span>contenidos de entretenimiento por mes</span></div>
+    </div>
+  </div>
+  <svg class="curva" style="right:-90px;bottom:-90px;width:420px;opacity:.7" viewBox="0 0 460 220" fill="none" aria-hidden="true"><path d="M10 210 C 110 60, 300 40, 460 120" stroke="#580D9F" stroke-width="30" stroke-linecap="round"/></svg>
+  <div class="sfoot"><span>El enfoque</span><span>03</span></div>
+</section>
+
+<!-- 04 CÓMO FUNCIONA -->
+<section id="funciona" class="m-violeta" data-label="Cómo funciona">
+  <div class="ghost" aria-hidden="true">agilidad</div>
+  <div class="wrap">
+    <div class="eyebrow r">Cómo funciona</div>
+    <h2 class="r d1">Del pedido a la pantalla <span class="hl">en un día hábil.</span></h2>
+    <div class="pipe">
+      <div class="node r d1"><div class="dot">1</div><h3>Nos envían el pedido</h3><p>Por Kaibox, con los textos aprobados, las imágenes o el editable de Illustrator que armó su equipo.</p></div>
+      <div class="node r d2"><div class="dot">2</div><h3>Adaptamos y animamos</h3><p>Llevamos la pieza al formato de pantalla y le damos movimiento, respetando su identidad.</p></div>
+      <div class="node r d3"><div class="dot">3</div><h3>Revisan y aprueban</h3><p>Reciben la versión en el plazo acordado. Incluye una ronda de cambios.</p></div>
+      <div class="node r d4"><div class="dot">4</div><h3>Está en pantalla</h3><p>La subimos dentro de las 4 horas de aprobada, sin esperar al resto del mes.</p></div>
+    </div>
+    <div class="plazos">
+      <div class="plazo r d1"><small>Pedido de lunes a jueves</small><div class="when">Hasta las 12 h</div><div class="arrow">Versión el día hábil siguiente</div></div>
+      <div class="plazo r d2"><small>Pedido de lunes a jueves</small><div class="when">Después de las 12 h</div><div class="arrow">Día hábil siguiente, última hora</div></div>
+      <div class="plazo r d3"><small>Pedido del viernes</small><div class="when">Cualquier horario</div><div class="arrow">Lunes, después del mediodía</div></div>
+    </div>
+    <div class="subida r d4"><b>4 h</b> Una vez aprobada, la pieza se sube a pantallas dentro de las 4 horas, en el horario de 9 a 18 h.</div>
+  </div>
+  <div class="sfoot"><span>Cómo funciona · Planes Flexible</span><span>04</span></div>
+</section>
+
+<!-- 05 EDITABLES Y ESTRUCTURAS -->
+<section id="editables" class="m-profundo" data-label="Editables y estructuras">
+  <div class="wrap">
+    <div class="eyebrow r">Editables y estructuras abiertas</div>
+    <h2 class="r d1">Su diseño, ahora <span class="hl">en movimiento.</span> <span class="it">Y cada pieza, distinta.</span></h2>
+    <p class="lead r d2">Las estructuras siguen ordenando la comunicación, pero dejan de ser un molde fijo: cambia la disposición de textos, imágenes y recursos, y cambia la animación. Así el colaborador percibe que hay algo nuevo cada vez.</p>
+    <div class="ed-grid">
+      <div class="ed-card r d1"><img src="img/variante-a.jpg" alt="Efeméride Día de lucha contra el cáncer de próstata, variante con fondo claro y reloj"><div class="cap-row"><div><b>Misma comunicación · Variante A</b><br><span>Fondo claro, dato protagonista en círculo</span></div><span class="tag">Estructura abierta</span></div></div>
+      <div class="ed-card r d2"><img src="img/variante-b.jpg" alt="Efeméride Día de lucha contra el cáncer de próstata, variante con fondo azul y calendario"><div class="cap-row"><div><b>Misma comunicación · Variante B</b><br><span>Fondo institucional, calendario como recurso</span></div><span class="tag">Estructura abierta</span></div></div>
+    </div>
+    <div class="ed-points">
+      <div class="ed-point r d1"><h3>Respetamos su identidad</h3><p>Si la pieza ya tiene diseño propio, la animamos sobre ese diseño. El colaborador ve en pantalla lo mismo que recibe por otros canales.</p></div>
+      <div class="ed-point r d2"><h3>No todo entra en una estructura</h3><p>Las comunicaciones que necesitan un formato propio lo tienen. La estructura es una herramienta, no una obligación.</p></div>
+      <div class="ed-point r d3"><h3>Animación pensada para pantalla</h3><p>Ajustamos jerarquías y tiempos de lectura para que la pieza funcione a distancia y en movimiento.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Desde el plan Flexible 4</span><span>05</span></div>
+</section>
+
+<!-- 06 ENTRETENIMIENTO -->
+<section id="entretenimiento" class="m-papel" data-label="Entretenimiento">
+  <div class="ghost" aria-hidden="true">rotación</div>
+  <div class="wrap">
+    <div class="eyebrow r">Entretenimiento</div>
+    <h2 class="r d1">Lo que más valoran, ahora <span class="hl">cambia cada semana.</span></h2>
+    <p class="lead r d2">Armamos grupos de 8 contenidos de entretenimiento que se alternan semana a semana. Las pantallas se renuevan siempre, y en el mes se ven hasta 32 contenidos distintos.</p>
+    <div class="rot">
+      <div class="rot-head r"><span></span><span>Semana 1</span><span>Semana 2</span><span>Semana 3</span><span>Semana 4</span></div>
+      <div class="rot-row r d1"><div class="lbl"><b>8 por mes</b><span>Plan Base y Flexible 4</span></div><div class="wk g-A"><small>Grupo</small>A</div><div class="wk g-0"><small>Grupo</small>A</div><div class="wk g-0"><small>Grupo</small>A</div><div class="wk g-0"><small>Grupo</small>A</div></div>
+      <div class="rot-row r d2"><div class="lbl"><b>16 por mes</b><span>Flexible 6 y Flexible 8</span></div><div class="wk g-A"><small>Grupo</small>A</div><div class="wk g-B"><small>Grupo</small>B</div><div class="wk g-A"><small>Grupo</small>A</div><div class="wk g-B"><small>Grupo</small>B</div></div>
+      <div class="rot-row r d3"><div class="lbl"><b>32 por mes</b><span>Flexible 12</span></div><div class="wk g-A"><small>Grupo</small>A</div><div class="wk g-B"><small>Grupo</small>B</div><div class="wk g-C"><small>Grupo</small>C</div><div class="wk g-D"><small>Grupo</small>D</div></div>
+    </div>
+    <div class="note r d4"><span class="cap v">Cada grupo = 8 contenidos</span> Seleccionamos y programamos el entretenimiento como venimos haciendo, con la misma línea que ya funciona.</div>
+  </div>
+  <div class="sfoot"><span>Entretenimiento en rotación</span><span>06</span></div>
+</section>
+
+<!-- 07 LO QUE YA HACEMOS -->
+<section id="trabajo" class="m-negro" data-label="Lo que ya hacemos">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que ya hacemos para Austral</div>
+    <h2 class="r d1">El mismo nivel de animación, <span class="hl">al ritmo</span> de Comunicación Interna.</h2>
+    <p class="lead r d2">Estas son piezas que hoy producimos para las pantallas del hospital. Es el estándar que llevamos a cada comunicación interna, con los nuevos tiempos.</p>
+    <div class="gal">
+      <figure class="big r d1"><video src="img/loop-tratamiento.mp4" poster="img/poster-tratamiento.jpg" autoplay muted loop playsinline></video><figcaption>Durante tu tratamiento · animación</figcaption></figure>
+      <figure class="r d2"><img src="img/c_16.jpg" alt="Pieza Conocer para entender sobre el Síndrome Urémico Hemolítico"><figcaption>Conocer para entender</figcaption></figure>
+      <figure class="r d3"><img src="img/c_54.jpg" alt="Placa sobre prevención con foto de lavado de verduras"><figcaption>Foto + estructura</figcaption></figure>
+      <figure class="r d4"><img src="img/d_60.jpg" alt="Pieza con paciente usando el celular y texto informativo"><figcaption>Durante tu tratamiento</figcaption></figure>
+      <figure class="r d5"><img src="img/totem.jpg" alt="Pantalla de tótem con selector de síntomas"><figcaption>Tótem interactivo</figcaption></figure>
+    </div>
+  </div>
+  <div class="sfoot"><span>Trabajo para Hospital Universitario Austral</span><span>07</span></div>
+</section>
+
+<!-- 08 PLANES -->
+<section id="planes" class="m-papel" data-label="Planes">
+  <div class="ghost" aria-hidden="true">planes</div>
+  <div class="wrap">
+    <div class="eyebrow r">Planes e inversión</div>
+    <h2 class="r d1">Elijan el plan que <span class="hl">acompaña</span> su volumen.</h2>
+    <p class="lead r d2">Todos los planes Flexible incluyen entregas en un día hábil, subidas dentro de las 4 horas, animación de sus editables y estructuras abiertas. Lo que cambia es la cantidad de comunicaciones y de entretenimiento.</p>
+
+    <div class="plans-labels r"><span>Hoy</span><span>Planes nuevos · desde febrero</span></div>
+    <div class="plans" id="plans">
+      <div class="plan base r d1" role="radio" aria-checked="false" tabindex="0" data-name="Base (como hoy)" data-amount="849076">
+        <span class="flag flag-hoy">Lo que tienen hoy</span>
+        <div class="pname">Base</div><div class="psub">Su plan actual, sin cambios</div>
+        <div class="price">$849.076</div><div class="per">por mes + IVA</div>
+        <ul><li>4 institucionales por mes</li><li>8 de entretenimiento por mes</li><li>Planificación mensual</li><li>1 subida por mes</li><li class="off">Editables y estructuras abiertas</li></ul>
+        <div class="pick">Seleccionar</div>
+      </div>
+      <div class="plan r d2" role="radio" aria-checked="false" tabindex="0" data-name="Flexible 4" data-amount="1220000">
+        <div class="pname">Flexible 4</div><div class="psub">Mismo volumen, otro servicio</div>
+        <div class="price">$1.220.000</div><div class="per">por mes + IVA</div>
+        <ul><li>4 institucionales por mes</li><li>8 de entretenimiento por mes</li><li>Versión en 1 día hábil</li><li>Subida dentro de las 4 h</li><li>Editables y estructuras abiertas</li></ul>
+        <div class="pick">Seleccionar</div>
+      </div>
+      <div class="plan reco r d3" role="radio" aria-checked="false" tabindex="0" data-name="Flexible 6" data-amount="1610000">
+        <span class="flag">Recomendado</span>
+        <div class="pname">Flexible 6</div><div class="psub">Margen para los meses intensos</div>
+        <div class="price">$1.610.000</div><div class="per">por mes + IVA</div>
+        <ul><li>6 institucionales por mes</li><li>16 de entretenimiento, rotación semanal</li><li>Versión en 1 día hábil</li><li>Subida dentro de las 4 h</li><li>Editables y estructuras abiertas</li></ul>
+        <div class="pick">Seleccionar</div>
+      </div>
+      <div class="plan r d4" role="radio" aria-checked="false" tabindex="0" data-name="Flexible 8" data-amount="1910000">
+        <div class="pname">Flexible 8</div><div class="psub">Doble de comunicaciones</div>
+        <div class="price">$1.910.000</div><div class="per">por mes + IVA</div>
+        <ul><li>8 institucionales por mes</li><li>16 de entretenimiento, rotación semanal</li><li>Versión en 1 día hábil</li><li>Subida dentro de las 4 h</li><li>Editables y estructuras abiertas</li></ul>
+        <div class="pick">Seleccionar</div>
+      </div>
+      <div class="plan r d5" role="radio" aria-checked="false" tabindex="0" data-name="Flexible 12" data-amount="2750000">
+        <div class="pname">Flexible 12</div><div class="psub">Pantallas renovadas cada semana</div>
+        <div class="price">$2.750.000</div><div class="per">por mes + IVA</div>
+        <ul><li>12 institucionales por mes</li><li>32 de entretenimiento, uno nuevo cada semana</li><li>Versión en 1 día hábil</li><li>Subida dentro de las 4 h</li><li>Editables y estructuras abiertas</li></ul>
+        <div class="pick">Seleccionar</div>
+      </div>
+    </div>
+
+    <div class="summary r">
+      <div class="s-txt" id="sumTxt">Plan seleccionado:<b id="sumName">Flexible 6</b>· <span id="sumAmt">$1.610.000</span> por mes + IVA</div>
+      <a class="btn" id="mailBtn" href="#">Quiero avanzar con este plan <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="legal"><span>Valores mensuales, sin IVA</span><span>Orden de compra trimestral</span><span>Inicio previsto: febrero de 2027</span><span>Valores vigentes para el trimestre febrero–abril 2027; se actualizan con cada nueva orden de compra</span><span>Propuesta válida hasta el 20/12/2026</span></div>
+
+  </div>
+  <div class="sfoot"><span>Planes e inversión</span><span>08</span></div>
+</section>
+
+<!-- 09 ALCANCE -->
+<section id="alcance" class="m-profundo" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance y condiciones</div>
+    <h2 class="r d1">Reglas claras para que <span class="hl">la velocidad</span> se sostenga.</h2>
+    <div class="scope">
+      <div class="panel good r d1">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>Incluye</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Adaptación al formato de pantalla y animación de cada comunicación institucional.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Animación de piezas a partir de los editables de Illustrator de su equipo (planes Flexible).</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Una ronda de cambios por pieza, con los mismos plazos de entrega.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Subida y baja de contenidos en las pantallas.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74FAE3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Selección y programación del entretenimiento en rotación semanal.</li>
+        </ul>
+      </div>
+      <div class="panel warn r d2">
+        <h3><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5v.5"/></svg>Importante</h3>
+        <ul>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg><span><b style="color:#fff">Gestión por Kaibox.</b> Para trabajar de manera más eficiente, proponemos que los pedidos se gestionen en nuestra plataforma Kaibox, donde está el equipo de edición. Así podemos resolverlos más rápido.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg><span><b style="color:#fff">Textos aprobados antes de producir.</b> Para disminuir correcciones y evitar retrabajos, necesitamos recibir los textos ya aprobados.</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>El plazo corre desde que recibimos el material completo y los archivos editables.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Dentro del plazo de un día hábil, trabajamos hasta 2 piezas por día. Si llegan más, se entregan de forma escalonada.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>Los plazos se cuentan en días hábiles; los feriados no cuentan.</li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.2" stroke-linecap="round"><path d="M6 12h12"/></svg>En el caso de que un video sea más complejo, se analizará el alcance pedido.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Alcance</span><span>09</span></div>
+</section>
+
+<!-- 10 TRANSICIÓN -->
+<section id="transicion" class="m-negro" data-label="Transición a febrero">
+  <div class="wrap">
+    <div class="eyebrow r">Transición</div>
+    <h2 class="r d1">Lo imaginamos con una transición para <span class="hl">arrancar en febrero.</span></h2>
+    <p class="lead r d2">Un cambio de esquema así necesita unas semanas de puesta a punto. Usamos enero para preparar el nuevo flujo sin cortar el servicio actual, y en febrero arranca el plan elegido.</p>
+    <div class="tl">
+      <div class="tl-step r d1"><div class="pt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><small>Diciembre</small><h3>Definimos el plan</h3><ul><li>Eligen el plan que mejor acompaña su volumen.</li><li>Gestionamos la nueva orden de compra.</li></ul></div>
+      <div class="tl-step r d2"><div class="pt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v3M12 18v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></div><small>Enero</small><h3>Puesta a punto</h3><ul><li>Seguimos con el esquema actual mientras preparamos el nuevo.</li><li>Damos de alta al equipo en Kaibox para el envío de pedidos y editables.</li><li>Probamos el flujo con sus primeras piezas de diseño.</li><li>Armamos las variantes de estructuras y los grupos de entretenimiento.</li></ul></div>
+      <div class="tl-step last r d3"><div class="pt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><small>Febrero</small><h3>Arranca el nuevo plan</h3><ul><li>Entregas en un día hábil y subidas dentro de las 4 horas.</li><li>Entretenimiento en rotación semanal.</li><li>Revisamos juntos el primer mes para ajustar lo que haga falta.</li></ul></div>
+    </div>
+    <p class="quote r d4">No se trata de producir más piezas, sino de que cada comunicación llegue a tiempo, con su identidad y con el movimiento que hace que el colaborador se detenga a mirarla.</p>
+  </div>
+  <div class="sfoot"><span>Transición a febrero</span><span>10</span></div>
+</section>
+
+<!-- 11 PRÓXIMOS PASOS / CIERRE -->
+<section id="cierre" class="m-violeta" data-label="Próximos pasos">
+  <div class="ghost" aria-hidden="true">febrero</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="r d1">Cuatro pasos y <span class="hl">arrancamos.</span></h2>
+    <div class="steps">
+      <div class="step r d1"><b>01</b><h3>Eligen el plan</h3><p>Seleccionan el plan en esta propuesta y nos lo confirman con un clic.</p></div>
+      <div class="step r d2"><b>02</b><h3>Orden de compra</h3><p>Gestionan la orden de compra para el trimestre de febrero a abril.</p></div>
+      <div class="step r d3"><b>03</b><h3>Puesta a punto</h3><p>Durante enero dejamos listo el nuevo flujo de pedidos, editables y subidas.</p></div>
+      <div class="step r d4"><b>04</b><h3>Febrero en pantalla</h3><p>Arranca el nuevo esquema y revisamos juntos el primer mes.</p></div>
+    </div>
+    <div class="closing r">
+      <div class="who"><b>Demián Linetzky</b><span>Executive Director · Popcorn<br>demianlinet@somospopcorn.com</span></div>
+      <a class="btn" id="mailBtn2" href="#">Confirmar el plan elegido <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn × Hospital Universitario Austral</span><span>11</span></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+    <span>Propuesta confidencial para Comunicación Interna · Hospital Universitario Austral · Válida hasta el 20/12/2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // progreso + topbar
+  var prog=document.getElementById('progress'),tb=document.getElementById('topbar');
+  function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;prog.style.width=p+'%';tb.classList.toggle('solid',h.scrollTop>40)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // dots
+  var secs=[].slice.call(document.querySelectorAll('section[data-label]')),dots=document.getElementById('dots');
+  secs.forEach(function(s){var a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+s.dataset.label+'</span>';dots.appendChild(a)});
+  var links=[].slice.call(dots.children);
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=secs.indexOf(e.target);links.forEach(function(l,j){l.classList.toggle('on',i===j)})}})},{threshold:.45});
+  secs.forEach(function(s){so.observe(s)});
+
+  // reveal
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll('.r').forEach(function(el){ro.observe(el)});
+
+  // planes + mailto
+  var plans=[].slice.call(document.querySelectorAll('.plan'));
+  var TO='demianlinet@somospopcorn.com',CC='florencia@somospopcorn.com';
+  function fmt(n){return '$'+Number(n).toLocaleString('es-AR')}
+  function select(p){
+    plans.forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-checked','false');x.querySelector('.pick').textContent='Seleccionar'});
+    p.classList.add('sel');p.setAttribute('aria-checked','true');p.querySelector('.pick').textContent='Seleccionado';
+    var name=p.dataset.name,amt=fmt(p.dataset.amount);
+    document.getElementById('sumName').textContent=name;
+    document.getElementById('sumAmt').textContent=amt;
+    var items=[].slice.call(p.querySelectorAll('li:not(.off)')).map(function(li){return '- '+li.textContent}).join('\n');
+    var subject='Austral Comunicación Interna · Plan '+name;
+    var body='Hola Demián,\n\nQueremos avanzar con el plan '+name+' para la cartelería digital de Comunicación Interna.\n\n'+items+'\n\nFee mensual: '+amt+' + IVA\nInicio previsto: febrero de 2027, con transición durante enero.\n\nQuedamos atentas a los próximos pasos.\n\nSaludos';
+    var href='mailto:'+TO+'?cc='+CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    document.getElementById('mailBtn').href=href;document.getElementById('mailBtn2').href=href;
+  }
+  plans.forEach(function(p){
+    p.addEventListener('click',function(){select(p)});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();select(p)}});
+  });
+  select(document.querySelector('.plan.reco'));
+})();
+</script>
+</body>
+</html>
