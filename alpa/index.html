@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpa Home &amp; Deco · Propuesta Popcorn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --violeta:#580D9F;--violeta-grad-1:#470082;--violeta-grad-2:#55008F;--violeta-claro:#A262E5;
+  --violeta-900:#2A0454;--violeta-950:#1A032F;
+  --aqua:#74FAE3;--aqua-bright:#00FDE2;--aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;--tinta:#121212;--gris-tinta:#1F2124;--negro:#121216;--white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);--w-65:rgba(255,255,255,.65);--w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);--line:rgba(255,255,255,.14);--line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;--ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans',Inter,system-ui,sans-serif;
+  --font-text:'Space Grotesk','DM Sans',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800}
+em,i{font-style:normal}
+img{display:block;max-width:100%}
+a{color:inherit}
+
+/* topbar / progreso / dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:all .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 var(--line-soft)}
+.brand-tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px;font-weight:500}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.topbar .logo{height:26px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100;box-shadow:0 0 14px var(--aqua)}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:13px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);box-shadow:0 0 12px var(--aqua);transform:scale(1.35)}
+.dots.on-light a{background:rgba(18,18,18,.25)}
+.dots.on-light a.active{background:var(--violeta);box-shadow:none}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:rgba(26,3,47,.92);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dots a:hover span{opacity:1}
+
+/* secciones y modos */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.m-violeta{background:radial-gradient(1100px 700px at 80% -10%,rgba(162,98,229,.45),transparent 60%),linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-negro{background:radial-gradient(900px 600px at 15% 0%,rgba(88,13,159,.35),transparent 60%),var(--negro)}
+.m-profundo{background:linear-gradient(170deg,var(--violeta-900),var(--violeta-950))}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.m-papel .sfoot{color:rgba(18,18,18,.45)} .m-papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}
+.m-papel .eyebrow{color:var(--violeta)} .m-papel .eyebrow::before{box-shadow:none}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.6rem);line-height:.98;letter-spacing:-.025em}
+.h-lg{font-size:clamp(2rem,4.4vw,3.6rem);line-height:1.02;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.15;font-weight:700}
+.light{font-weight:400}
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);color:var(--tinta);padding:0 .14em;border-radius:0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+#hero h1.h-xl{line-height:1.02!important}
+#hero h1 .hl{background:linear-gradient(transparent 16%,var(--aqua) 16%,var(--aqua) 92%,transparent 92%)}
+.it{font-style:italic;color:var(--aqua);font-weight:700}
+.m-papel .it{color:var(--violeta)}
+.lead{font-size:clamp(1.02rem,1.35vw,1.2rem);color:var(--w-80);max-width:62ch;margin-top:22px}
+.m-papel .lead{color:rgba(18,18,18,.75)}
+
+/* reveal */
+.r{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+/* recursos gráficos */
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;z-index:1;letter-spacing:-.03em}
+.m-papel .ghost{-webkit-text-stroke:1.5px rgba(88,13,159,.09)}
+.rombos{position:absolute;right:0;bottom:0;width:340px;height:260px;opacity:.16;pointer-events:none;z-index:1;
+  background-image:linear-gradient(45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(-45deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%);background-size:34px 34px;
+  -webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%)}
+.curva{position:absolute;pointer-events:none;z-index:1}
+.badge{position:absolute;top:0;left:38px;background:#fff;border-radius:0 0 22px 22px;padding:26px 20px 18px;z-index:5}
+.badge img{height:22px}
+.pill{display:inline-block;border-radius:999px;padding:.38em 1em;font-size:13px;font-weight:500;letter-spacing:.04em}
+.pill.aq{background:var(--aqua);color:var(--violeta-900)}
+.pill.vp{background:var(--violeta-900);color:var(--aqua)}
+.pill.vc{background:var(--violeta-claro);color:#fff}
+.pill.wb{background:#fff;color:var(--violeta);border:1.5px solid var(--violeta)}
+.pill.ln{border:1px solid var(--line);color:var(--w-80)}
+
+/* hero */
+#hero{padding-top:150px}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:center}
+.hero-sub{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--w-80);max-width:50ch;margin-top:28px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero-photo{position:relative}
+.hero-photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:3/3.4;box-shadow:0 30px 80px rgba(26,3,47,.55);border:1px solid var(--line)}
+.hero-photo .frame img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.hero-photo .cap{position:absolute;left:-26px;bottom:34px}
+.hero-photo .cap2{position:absolute;right:-14px;top:30px}
+.meta{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;margin-top:70px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--line)}
+.meta div{background:rgba(42,4,84,.55);padding:16px 18px}
+.meta small{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45);margin-bottom:5px}
+.meta b{font-weight:500;font-size:14px}
+
+/* diagnóstico */
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;margin-top:46px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.photos figure{border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--line)}
+.photos img{width:100%;height:300px;object-fit:cover}
+.photos figcaption{position:absolute;left:12px;bottom:12px}
+.finds{display:grid;gap:14px}
+.find{display:flex;gap:18px;align-items:flex-start;background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:20px 22px;transition:all .35s var(--ease)}
+.find:hover{transform:translateY(-4px);border-color:var(--aqua-line)}
+.find .n{font-family:var(--font-display);font-weight:800;font-size:2.1rem;line-height:1;color:var(--aqua-bright);min-width:62px}
+.find h4{font-size:1.02rem;margin-bottom:4px}
+.find p{font-size:.92rem;color:var(--w-65)}
+.circle{position:relative;display:inline-block}
+.circle svg{position:absolute;left:-10%;top:-28%;width:120%;height:160%;pointer-events:none}
+
+/* tesis */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:56px}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:30px 28px;transition:all .35s var(--ease)}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.card .ic{width:46px;height:46px;border-radius:14px;background:rgba(116,250,227,.12);color:var(--aqua);display:grid;place-items:center;margin-bottom:20px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:1.2rem;margin-bottom:8px}
+.card p{color:var(--w-65);font-size:.95rem}
+.from-to{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:34px}
+.arrow-pill{width:52px;height:34px;border-radius:999px;border:1.5px solid var(--aqua);display:grid;place-items:center;color:var(--aqua)}
+
+/* grilla */
+.grilla-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;margin-top:40px}
+.timeline{margin-top:10px}
+.bar{display:flex;height:64px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(88,13,159,.15)}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.seg-a{background:var(--violeta);color:#fff}
+.seg-b{background:var(--violeta-claro);color:#fff}
+.seg-c{background:var(--aqua);color:var(--violeta-900)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:rgba(18,18,18,.5);margin-top:8px;letter-spacing:.08em}
+.legend{display:grid;gap:14px;margin-top:30px}
+.lg{display:grid;grid-template-columns:16px 1fr;gap:14px;align-items:start;background:#fff;border-radius:18px;padding:18px 20px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.lg:hover{transform:translateY(-4px);border-color:var(--violeta-claro)}
+.lg i{width:16px;height:16px;border-radius:5px;margin-top:4px}
+.lg h4{font-size:1.02rem;margin-bottom:3px}
+.lg p{font-size:.9rem;color:rgba(18,18,18,.68)}
+.lg .tag{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);font-weight:700;display:block;margin-bottom:4px}
+/* TV mockup */
+.tv{background:#111;border-radius:18px;padding:12px 12px 26px;box-shadow:0 40px 80px rgba(18,18,18,.28);position:relative}
+.tv::after{content:'';position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:linear-gradient(#222,#111);border-radius:0 0 10px 10px}
+.screen{aspect-ratio:16/9;border-radius:6px;overflow:hidden;position:relative;background:#FBF7F2;color:#2B2B2B;font-family:var(--font-text)}
+.slide{position:absolute;inset:0;padding:6% 7%;display:flex;flex-direction:column;justify-content:center;opacity:0;transition:opacity .8s var(--ease)}
+.slide.on{opacity:1}
+.slide .kick{font-size:clamp(9px,1vw,12px);letter-spacing:.2em;text-transform:uppercase;color:#8A6E5A;font-weight:700;margin-bottom:.8em}
+.slide .q{font-family:var(--font-display);font-weight:800;font-size:clamp(15px,2.2vw,28px);line-height:1.1;max-width:18ch}
+.slide .opts{display:flex;gap:10px;margin-top:1.1em}
+.slide .opts span{border:2px solid #2B2B2B;border-radius:999px;padding:.35em 1.1em;font-size:clamp(10px,1.1vw,14px);font-weight:700}
+.slide .opts span.ok{background:#2B2B2B;color:#FBF7F2}
+.slide .ans{font-size:clamp(10px,1.05vw,13px);margin-top:1em;max-width:42ch;color:#555}
+.slide .brand{position:absolute;right:5%;bottom:7%;font-size:clamp(8px,.9vw,11px);letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:#8A6E5A}
+.slide .timer{position:absolute;left:0;bottom:0;height:5px;background:#C9A88E;width:0}
+.slide.on .timer{animation:t 4.2s linear forwards}
+@keyframes t{to{width:100%}}
+.slide.s2{background:#EFE6DC}
+.slide.s3{background:#2E2A27;color:#FBF7F2}.slide.s3 .kick,.slide.s3 .brand{color:#D9BFA9}
+.mock-note{font-size:12px;color:rgba(18,18,18,.55);margin-top:44px;text-align:center}
+
+/* estacionalidad */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.season{border-radius:24px;padding:28px 24px;position:relative;overflow:hidden;border:1px solid var(--line-soft);background:var(--card);transition:all .35s var(--ease)}
+.season:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.season .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.season h3{font-size:1.5rem;margin:6px 0 2px}
+.season .focus{display:inline-block;margin:10px 0 16px}
+.season ul{list-style:none;display:grid;gap:9px}
+.season li{font-size:.9rem;color:var(--w-80);padding-left:16px;position:relative}
+.season li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--aqua)}
+.season .triv{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.season .triv b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+.season svg.sic{position:absolute;right:18px;top:20px;width:30px;height:30px;color:var(--aqua);opacity:.8}
+
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:46px}
+.plan{background:#fff;color:var(--tinta);border-radius:26px;padding:32px 28px;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(88,13,159,.07)}
+.plan:hover{transform:translateY(-6px)}
+.plan.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.2)}
+.plan .rb{position:absolute;right:24px;top:28px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.plan.sel .rb{border-color:var(--violeta);background:var(--violeta)}
+.plan.sel .rb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.plan .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.plan h3{font-size:1.6rem;margin:6px 0 4px}
+.plan .desc{font-size:.9rem;color:rgba(18,18,18,.62);min-height:3em}
+.plan .price{font-family:var(--font-display);font-weight:800;font-size:2.3rem;margin-top:22px;letter-spacing:-.02em}
+.plan .price small{display:block;margin-top:6px;font-size:.9rem;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.85rem;font-weight:500;color:rgba(18,18,18,.55);letter-spacing:0}
+.plan dl{margin-top:20px;display:grid;gap:0;border-top:1px solid rgba(18,18,18,.08)}
+.plan dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(18,18,18,.08);font-size:.9rem}
+.plan dt{color:rgba(18,18,18,.62)} .plan dd{font-weight:700;text-align:right}
+.plan .rec{position:absolute;top:-13px;left:26px}
+.startup{margin-top:22px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px}
+.startup .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.startup h4{font-size:1.15rem}
+.startup p{font-size:.9rem;color:var(--w-80)}
+.startup .amt{font-family:var(--font-display);font-weight:800;font-size:1.9rem;text-align:right;white-space:nowrap}
+.startup .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:var(--aqua)}
+.summary{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:#fff;border-radius:22px;padding:22px 28px;border:1px solid rgba(18,18,18,.07)}
+.summary .sel-txt{font-size:.95rem;color:rgba(18,18,18,.7)} .summary .sel-txt b{color:var(--tinta)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--aqua);color:var(--violeta-900);font-weight:700;font-size:15px;padding:16px 26px;border-radius:999px;text-decoration:none;transition:all .3s var(--ease);border:0;cursor:pointer;font-family:var(--font-text)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(116,250,227,.35)}
+.btn svg{width:18px;height:18px}
+.btn.v{background:var(--violeta);color:#fff}
+.fine{font-size:12.5px;color:rgba(18,18,18,.55);margin-top:16px;line-height:1.6}
+
+.custom{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;background:var(--negro);color:#fff;border-radius:26px;padding:40px 44px;position:relative;overflow:hidden}
+.custom::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:22px solid var(--violeta);opacity:.8}
+.custom>*{position:relative;z-index:1}
+.custom-t{font-size:clamp(1.9rem,3.8vw,3rem);line-height:1;letter-spacing:-.02em}
+.custom-s{font-family:var(--font-display);font-weight:700;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.15;margin-top:12px;color:var(--w-80)}
+.hiv{color:var(--violeta)}
+.compare{margin-top:22px;display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;background:#fff;border-radius:26px;padding:34px 36px;border:1px solid rgba(18,18,18,.07)}
+.cmp-t{font-size:clamp(1.6rem,3vw,2.4rem);line-height:1.02;letter-spacing:-.02em}
+.cmp-head p{font-size:.95rem;color:rgba(18,18,18,.68);margin-top:10px}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.cmp-col{border-radius:20px;padding:22px 18px;background:var(--papel);text-align:center}
+.cmp-col small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.55);font-weight:700}
+.cmp-col b{display:block;font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1.05;margin-top:6px;color:rgba(18,18,18,.45)}
+.cmp-col span{font-size:.85rem;color:rgba(18,18,18,.6)}
+.cmp-col em{display:block;font-size:.78rem;color:rgba(18,18,18,.5);margin-top:10px}
+.cmp-col.best{background:var(--violeta);color:#fff}
+.cmp-col.best small,.cmp-col.best span,.cmp-col.best em{color:var(--w-80)}
+.cmp-col.best b{color:var(--aqua)}
+@media (max-width:980px){.compare{grid-template-columns:1fr}}
+@media (max-width:600px){.cmp-grid{grid-template-columns:1fr}.compare{padding:26px 22px}}
+.license{margin-top:14px;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:22px 30px;border:1.5px dashed rgba(88,13,159,.35)}
+.license .ic{width:50px;height:50px;border-radius:14px;background:rgba(88,13,159,.1);color:var(--violeta);display:grid;place-items:center}
+.license h4{font-size:1.08rem}.license p{font-size:.9rem;color:rgba(18,18,18,.65)}
+.license .amt{font-family:var(--font-display);font-weight:800;font-size:1.7rem;text-align:right;white-space:nowrap;color:var(--violeta)}
+.license .amt small{display:block;font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+@media (max-width:600px){.license{grid-template-columns:1fr}.license .amt{text-align:left}}
+.clients{margin-top:70px}
+.cli-t{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.05;letter-spacing:-.02em}
+.cli-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.cli{min-height:92px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.06);display:grid;place-items:center;padding:14px;text-align:center;transition:all .35s var(--ease)}
+.cli:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.cli span{font-family:var(--font-display);font-weight:800;font-size:1.05rem;line-height:1.1;letter-spacing:-.01em}
+@media (max-width:980px){.cli-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.cli-grid{grid-template-columns:repeat(2,1fr)}}
+/* alcance */
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.panel{border-radius:24px;padding:32px 30px;border:1px solid var(--line-soft)}
+.panel.good{background:rgba(116,250,227,.06);border-color:var(--aqua-line)}
+.panel.warn{background:var(--card)}
+.panel h3{font-size:1.2rem;display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.panel h3 svg{width:22px;height:22px}
+.panel.good h3{color:var(--aqua)}
+.panel ul{list-style:none;display:grid;gap:12px}
+.panel li{display:grid;grid-template-columns:20px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.panel li svg{width:18px;height:18px;margin-top:3px}
+.panel.good li svg{color:var(--aqua)} .panel.warn li svg{color:var(--w-45)}
+.rights{margin-top:20px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:#fff;color:var(--tinta);border-radius:24px;padding:24px 30px}
+.rights .ic{width:50px;height:50px;border-radius:14px;background:var(--violeta);color:var(--aqua);display:grid;place-items:center}
+.rights h4{font-size:1.05rem} .rights p{font-size:.92rem;color:rgba(18,18,18,.7)}
+
+/* ejemplos */
+.reel-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center;margin-top:40px}
+.reel{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:16/9;cursor:pointer;border:1px solid var(--line);background:linear-gradient(135deg,var(--violeta-900),var(--violeta) 60%,var(--violeta-claro));display:grid;place-items:center;text-decoration:none}
+.reel .rings{position:absolute;inset:0}
+.reel .rings i{position:absolute;left:50%;top:50%;border:1px solid rgba(116,250,227,.25);border-radius:50%;transform:translate(-50%,-50%)}
+.reel .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.reel:hover .poster{transform:scale(1.04)}
+.reel::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,.15) 30%,rgba(42,4,84,.85) 100%);z-index:1}
+.reel .word{z-index:2;position:absolute;left:28px;bottom:22px;font-family:var(--font-display);font-weight:800;font-size:clamp(1.4rem,3vw,2.4rem);line-height:1}
+.reel .word small{display:block;font-family:var(--font-text);font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:8px}
+.play{width:92px;height:92px;border-radius:50%;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center;position:relative;z-index:2;transition:transform .35s var(--ease);box-shadow:0 0 0 14px rgba(116,250,227,.15)}
+.reel:hover .play{transform:scale(1.08)}
+.play svg{width:34px;height:34px;margin-left:5px}
+
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.step{background:#fff;border-radius:22px;padding:28px 24px;border:1px solid rgba(18,18,18,.06);transition:all .35s var(--ease)}
+.step:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.step .k{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--violeta);line-height:1}
+.step h4{font-size:1.05rem;margin:14px 0 6px}
+.step p{font-size:.9rem;color:rgba(18,18,18,.65)}
+
+/* cierre */
+#cierre{text-align:center}
+.close-title{font-size:clamp(2.4rem,5.6vw,4.8rem);line-height:1;letter-spacing:-.025em}
+.sign{margin-top:60px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--w-65);font-size:14px}
+.sign img{height:40px}
+.contact{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+.card .ph,.season .ph{margin:-30px -28px 22px;height:190px;overflow:hidden;border-radius:22px 22px 0 0}
+.season .ph{margin:-28px -24px 20px;height:150px;border-radius:24px 24px 0 0}
+.card .ph img,.season .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.card:hover .ph img,.season:hover .ph img{transform:scale(1.05)}
+.season .sic{z-index:2;background:rgba(18,18,22,.55);border-radius:10px;padding:4px}
+.card{overflow:hidden}.season{overflow:hidden}
+.close-bg{position:absolute;inset:0;z-index:0}
+.close-bg img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.close-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,18,22,.78),rgba(18,18,22,.92) 70%),linear-gradient(135deg,rgba(71,0,130,.55),transparent 60%)}
+@media (max-width:980px){
+  .hero-grid,.diag-grid,.grilla-wrap,.reel-grid{grid-template-columns:1fr}
+  .pillars,.plans{grid-template-columns:1fr}
+  .seasons,.steps{grid-template-columns:1fr 1fr}
+  .meta{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr}
+  .dots{display:none}
+  .hero-photo{max-width:420px}
+}
+@media (max-width:600px){
+  section{padding:110px 20px 90px}
+  .topbar{padding:16px 20px}.topbar.scrolled{padding:10px 20px}
+  .brand-tag{display:none}
+  .seasons,.steps,.photos{grid-template-columns:1fr}
+  .meta{grid-template-columns:1fr}
+  .startup{grid-template-columns:1fr;text-align:left}.startup .amt{text-align:left}
+  .rights{grid-template-columns:1fr}
+  .sfoot{left:20px;right:20px;font-size:9px}
+  .badge{left:20px}
+  .hero-photo .cap{left:-6px}.hero-photo .cap2{right:-4px}
+}
+
+/* ===== módulos propios ===== */
+.understood{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.u{background:var(--card);border:1px solid var(--line-soft);border-radius:22px;padding:26px 24px;transition:all .35s var(--ease);position:relative}
+.u:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.u .k{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;color:var(--aqua-bright);letter-spacing:-.02em}
+.u .k small{font-size:.9rem;color:var(--w-65);font-weight:500;font-family:var(--font-text);letter-spacing:0;margin-left:6px}
+.u h4{font-size:1.08rem;margin:14px 0 6px}
+.u p{font-size:.92rem;color:var(--w-65)}
+.reading{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:24px;padding:26px 32px}
+.reading .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+.reading h3{font-size:clamp(1.3rem,2.3vw,1.8rem);line-height:1.1}
+.reading p{font-size:.95rem;margin-top:6px;color:rgba(42,4,84,.85)}
+.src{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-45);margin-top:22px}
+.m-papel .src{color:rgba(18,18,18,.45)}
+
+/* redes: tres columnas con número */
+.nets{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.net{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;transition:all .35s var(--ease)}
+.net:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.net .hd{display:flex;align-items:center;justify-content:space-between}
+.net .hd span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.net .big{font-family:var(--font-display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.02em}
+.net .big small{display:block;font-family:var(--font-text);font-size:.82rem;font-weight:500;color:var(--w-65);letter-spacing:0;margin-top:6px}
+.vs{display:grid;gap:10px}
+.vs .row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:.88rem;color:var(--w-80)}
+.vs .bar2{grid-column:1/-1;height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.vs .bar2 i{display:block;height:100%;border-radius:99px;background:var(--aqua)}
+.vs .bar2 i.low{background:var(--violeta-claro)}
+.vs b{font-family:var(--font-display);font-weight:800}
+.net .lect{font-size:.88rem;color:var(--w-65);border-top:1px dashed var(--line);padding-top:12px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumbs img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+
+/* hallazgos con foto insertada (modo E) */
+.e-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center;margin-top:44px}
+.collage{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;background:#fff;border-radius:28px;padding:12px;box-shadow:0 30px 80px rgba(26,3,47,.5)}
+.collage img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px}
+.collage .cap{position:absolute;left:-18px;bottom:-16px}
+.collage .cap2{position:absolute;right:-14px;top:-16px}
+
+/* estrategia por red */
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.role{background:#fff;border-radius:26px;padding:30px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease);display:flex;flex-direction:column}
+.role:hover{transform:translateY(-6px);border-color:var(--violeta-claro);box-shadow:0 24px 50px rgba(88,13,159,.12)}
+.role .net-n{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.role h3{font-size:1.5rem;margin:6px 0 16px;line-height:1.05}
+.role dl{display:grid;gap:12px}
+.role dt{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700}
+.role dd{font-size:.92rem;color:rgba(18,18,18,.8);margin-top:2px}
+.role .ph2{height:150px;border-radius:18px;overflow:hidden;margin:-8px -6px 18px}
+.role .ph2 img{width:100%;height:100%;object-fit:cover}
+.role.later{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+
+/* ejes de contenido */
+.ejes{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:46px}
+.eje{border-radius:24px;overflow:hidden;position:relative;min-height:420px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:flex-end;transition:all .35s var(--ease)}
+.eje:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.eje img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eje::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,4,84,0) 25%,rgba(42,4,84,.88) 62%,rgba(26,3,47,.97) 100%)}
+.eje .tx{position:relative;z-index:2;padding:20px 18px}
+.eje .when{display:inline-block;margin-bottom:10px}
+.eje h3{font-size:1.15rem;line-height:1.1;margin-bottom:6px}
+.eje p{font-size:.84rem;color:var(--w-80)}
+.clima{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;border:1px solid var(--aqua-line);background:rgba(116,250,227,.06);border-radius:22px;padding:22px 26px}
+.clima .ic{width:50px;height:50px;border-radius:14px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.clima h4{font-size:1.05rem}.clima p{font-size:.92rem;color:var(--w-80)}
+
+/* metodología */
+.pipe{display:flex;align-items:stretch;gap:0;margin-top:46px;flex-wrap:wrap}
+.node{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:20px 18px;position:relative;transition:all .35s var(--ease)}
+.node:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.node .when{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.node h4{font-size:1rem;margin:8px 0 5px}
+.node p{font-size:.84rem;color:var(--w-65)}
+.arrow{display:grid;place-items:center;width:34px;color:var(--aqua);flex:0 0 34px}
+.arrow svg{width:20px;height:20px}
+.method-photos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.method-photos img{width:100%;border-radius:22px;border:1px solid var(--line);aspect-ratio:3/4;object-fit:cover}
+.meth-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:46px;align-items:start;margin-top:10px}
+.promise{display:grid;gap:12px;margin-top:26px}
+.promise div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.promise svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+/* planes */
+.plans2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.plan .ask{margin-top:22px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--violeta)}
+.plan .ask small{display:block;font-family:var(--font-text);font-weight:500;font-size:.82rem;color:rgba(18,18,18,.55);margin-top:4px}
+.plan ul.inc{list-style:none;display:grid;gap:10px;margin-top:18px}
+.plan ul.inc li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:.9rem;color:rgba(18,18,18,.8)}
+.plan ul.inc svg{width:16px;height:16px;color:var(--violeta);margin-top:3px}
+.both{margin-top:20px;background:var(--violeta);color:#fff;border-radius:24px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}
+.both .ic{width:54px;height:54px;border-radius:16px;background:var(--aqua);color:var(--violeta-900);display:grid;place-items:center}
+.both h4{font-size:1.1rem}.both p{font-size:.92rem;color:var(--w-80)}
+.mods{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:20px}
+.mods>.mod{grid-column:span 3}
+.ideas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px;margin-bottom:34px}
+.idea{display:flex;flex-direction:column;background:transparent;border-radius:20px;padding:22px 20px;border:2px dashed rgba(88,13,159,.28)}
+.idea .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.idea h4{font-size:1.02rem;margin:6px 0;line-height:1.15}
+.idea ul{list-style:none;display:grid;gap:7px;margin:8px 0 16px}
+.idea li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.idea li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.idea .ip{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-size:.82rem;font-weight:700;color:var(--violeta)}
+.mod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);position:relative}
+.mod:hover{transform:translateY(-4px)}
+.mod.sel{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.16)}
+.mod .cb{position:absolute;right:18px;top:20px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.mod.sel .cb{background:var(--violeta);border-color:var(--violeta)}
+.mod.sel .cb::after{content:'';width:9px;height:5px;border-left:2.5px solid var(--aqua);border-bottom:2.5px solid var(--aqua);transform:rotate(-45deg) translate(1px,-1px)}
+.mod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.mod h4{font-size:1.02rem;margin:6px 34px 6px 0;line-height:1.15}
+.mod p{font-size:.86rem;color:rgba(18,18,18,.65)}
+.subt{font-family:var(--font-display);font-weight:800;font-size:1.4rem;margin-top:44px;letter-spacing:-.01em}
+.subt small{display:block;font-family:var(--font-text);font-weight:500;font-size:.9rem;color:rgba(18,18,18,.6);letter-spacing:0;margin-top:4px}
+
+
+/* casos y trabajos */
+.casos{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.caso .reel{background-size:cover;background-position:center}
+.caso h3{font-size:1.25rem;margin:18px 0 6px}
+.caso p{font-size:.95rem;color:var(--w-65)}
+.caso-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.caso .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--w-80);background:transparent}
+.work .shots.two img{object-position:center top;height:300px}
+.works{display:grid;gap:22px;margin-top:44px}
+.work{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:26px;padding:24px;transition:all .35s var(--ease)}
+.work:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.work .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.work h3{font-size:1.5rem;margin:6px 0 8px}
+.work p{font-size:.93rem;color:var(--w-80)}
+.work .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.work .shots.two{grid-template-columns:repeat(2,1fr)}
+.work .shots img{width:100%;height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line)}
+.work .vids{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.work .vids .reel{border-radius:16px}
+.work .vids .play{width:62px;height:62px;box-shadow:0 0 0 9px rgba(116,250,227,.15)}
+.work .vids .word{left:16px;bottom:12px;font-size:1.3rem}
+@media (max-width:600px){.work .vids{grid-template-columns:1fr}}
+.bridge{margin-top:24px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;background:var(--aqua);color:var(--violeta-900);border-radius:22px;padding:22px 28px}
+.bridge b{font-family:var(--font-display);font-weight:800;font-size:1.15rem}
+.bridge p{font-size:.95rem}
+.rs-start{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;background:var(--aqua);color:var(--violeta-900);border-radius:16px;padding:14px 20px}
+.rs-start[hidden]{display:none}
+.rs-start span{font-size:.92rem;font-weight:500}
+.rs-start b{font-family:var(--font-display);font-weight:800;font-size:1.5rem}
+@media (max-width:980px){.casos,.work{grid-template-columns:1fr}.work .shots img{height:200px}}
+@media (max-width:600px){.bridge{grid-template-columns:1fr}.work .shots{grid-template-columns:repeat(2,1fr)}.work .shots img:nth-child(3){display:none}}
+/* pauta */
+.audit{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{background:var(--card);border:1px solid var(--line-soft);border-radius:18px;padding:18px 18px;transition:all .35s var(--ease)}
+.chk:hover{border-color:var(--aqua);transform:translateY(-4px)}
+.chk h4{font-size:.98rem;display:flex;gap:10px;align-items:center}
+.chk h4 svg{width:18px;height:18px;color:var(--aqua);flex:0 0 18px}
+.chk p{font-size:.84rem;color:var(--w-65);margin-top:6px}
+.loop{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:26px;padding:30px 28px}
+.loop .stp{display:grid;grid-template-columns:44px 1fr;gap:16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.loop .stp:last-child{border-bottom:0}
+.loop .stp b{font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:var(--aqua-bright);line-height:1}
+.loop .stp h4{font-size:1rem}.loop .stp p{font-size:.88rem;color:var(--w-65)}
+
+/* medición */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.kpi{background:#fff;border-radius:24px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.kpi:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.kpi .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.kpi h3{font-size:1.3rem;margin:6px 0 14px}
+.kpi ul{list-style:none;display:grid;gap:9px}
+.kpi li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.kpi li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.dash{margin-top:22px;display:grid;grid-template-columns:1fr 1.2fr;gap:30px;align-items:center;background:var(--violeta-900);color:#fff;border-radius:26px;padding:30px 32px}
+.dash h4{font-size:1.25rem}.dash p{font-size:.92rem;color:var(--w-80);margin-top:8px}
+.wf{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px}
+.wf .top{display:flex;gap:8px;margin-bottom:14px}
+.wf .top span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--w-65)}
+.wf .top span.on{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua);font-weight:700}
+.wf .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.wf .tiles div{background:rgba(255,255,255,.07);border-radius:12px;padding:10px}
+.wf .tiles small{display:block;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--w-45)}
+.wf .tiles b{font-family:var(--font-display);font-size:1.2rem;color:var(--aqua)}
+.wf .bars{display:flex;align-items:flex-end;gap:7px;height:90px}
+.wf .bars i{flex:1;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.25));border-radius:6px 6px 2px 2px}
+.wf .note{font-size:10.5px;color:var(--w-45);margin-top:10px;text-align:right}
+
+/* etapas */
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px;position:relative}
+.stage{background:var(--card);border:1px solid var(--line-soft);border-radius:24px;padding:26px 22px;transition:all .35s var(--ease)}
+.stage:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.stage .when{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.stage h3{font-size:1.45rem;margin:6px 0 10px}
+.stage p{font-size:.9rem;color:var(--w-80)}
+.stage .gate{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.85rem;color:var(--aqua)}
+.stage .gate b{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45);margin-bottom:4px;font-weight:500}
+
+/* responsabilidades */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.who{background:#fff;color:var(--tinta);border-radius:24px;padding:26px 28px}
+.who h4{font-size:1.1rem;margin-bottom:14px;display:flex;gap:10px;align-items:center}
+.who h4 span{width:10px;height:10px;border-radius:50%;background:var(--violeta)}
+.who ul{list-style:none;display:grid;gap:9px}
+.who li{font-size:.9rem;color:rgba(18,18,18,.78);padding-left:16px;position:relative}
+.who li::before{content:'→';position:absolute;left:0;color:var(--violeta);font-weight:700}
+
+/* por qué popcorn */
+.why{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;margin-top:40px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.stat{border:1px solid var(--line);border-radius:20px;padding:20px 18px;background:rgba(255,255,255,.05)}
+.stat b{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--aqua-bright);line-height:1;display:block}
+.stat span{font-size:.86rem;color:var(--w-80)}
+.reasons{display:grid;gap:12px;margin-top:26px}
+.reasons div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:var(--w-80)}
+.reasons svg{width:20px;height:20px;color:var(--aqua);margin-top:2px}
+
+.hero-photo .frame.wide{aspect-ratio:4/4.3}
+@media (max-width:980px){
+  .understood,.nets,.roles,.kpis,.mods{grid-template-columns:1fr 1fr}
+  .mods>.mod{grid-column:auto}
+  .ideas{grid-template-columns:1fr 1fr}
+  .ideas>.idea:last-child{grid-column:1/-1}
+  .ejes{grid-template-columns:1fr 1fr}
+  .e-grid,.meth-grid,.audit,.dash,.why,.plans2,.dual{grid-template-columns:1fr}
+  .stages{grid-template-columns:1fr 1fr}
+  .arrow{display:none}.pipe{gap:12px}
+}
+@media (max-width:600px){
+  .understood,.nets,.roles,.kpis,.mods,.ejes,.stages,.checks,.stats{grid-template-columns:1fr}
+  .ideas{grid-template-columns:1fr}
+  .ideas>.idea:last-child{grid-column:auto}
+  .reading,.clima,.both{grid-template-columns:1fr}
+  .eje{min-height:340px}
+  .collage .cap{left:-4px}.collage .cap2{right:-4px}
+}
+
+.finds .find .n{min-width:108px;font-size:1.75rem}
+@media (max-width:600px){.finds .find{flex-direction:column;gap:8px}.finds .find .n{min-width:0}}
+/* v2 · inversión armable */
+.plan ul.inc li span b{color:var(--tinta)}
+.plan .price{font-size:2rem;margin-top:auto;padding-top:22px}
+.plans2 .plan:not(.sel){box-shadow:0 10px 30px rgba(88,13,159,.05)}
+.nets-table{margin-top:20px;background:#fff;border-radius:22px;border:1px solid rgba(18,18,18,.07);overflow-x:auto}
+.nets-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px}
+.nets-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--violeta);padding:16px 20px;border-bottom:1px solid rgba(18,18,18,.08)}
+.nets-table td{padding:13px 20px;border-bottom:1px solid rgba(18,18,18,.06);color:rgba(18,18,18,.8)}
+.nets-table td:first-child{font-weight:700;color:var(--tinta)}
+.nets-table tr:last-child td{border-bottom:0}
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}
+.prod{background:#fff;border-radius:20px;padding:22px 20px;border:2px solid rgba(18,18,18,.06);display:flex;flex-direction:column;transition:all .3s var(--ease)}
+.prod.on{border-color:var(--violeta);box-shadow:0 16px 36px rgba(88,13,159,.14)}
+.prod .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.prod h4{font-size:1.1rem;margin:6px 0 10px;line-height:1.15}
+.prod ul,.mod ul,.arranque ul{list-style:none;display:grid;gap:7px;margin-bottom:16px}
+.prod li,.mod li,.arranque li{font-size:.86rem;color:rgba(18,18,18,.72);padding-left:15px;position:relative}
+.prod li::before,.mod li::before,.arranque li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.prod .unit{margin-top:auto;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta);padding-top:12px;border-top:1px solid rgba(18,18,18,.08)}
+.prod .unit small{font-family:var(--font-text);font-size:.8rem;font-weight:500;color:rgba(18,18,18,.55)}
+.prod .qty{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;background:var(--papel);border-radius:14px;padding:10px 12px}
+.prod .qty>span{font-size:.86rem;font-weight:700;color:var(--tinta)}
+.prod .vol{margin-top:8px;font-size:.8rem;font-weight:700;color:var(--violeta);background:rgba(88,13,159,.07);border-radius:10px;padding:7px 10px}
+.prod .sub{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:.84rem;color:rgba(18,18,18,.6)}
+.prod .sub b{font-family:var(--font-display);font-weight:800;font-size:1.05rem;color:rgba(18,18,18,.35)}
+.prod.on .sub b{color:var(--violeta)}
+.stepper{display:flex;align-items:center;gap:10px}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--violeta);background:#fff;color:var(--violeta);font-size:1.15rem;font-weight:700;cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--violeta);color:#fff}
+.stepper button:disabled{opacity:.3;cursor:default;background:#fff;color:var(--violeta)}
+.stepper .q{min-width:22px;text-align:center;font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.arranque{margin-top:20px;display:grid;grid-template-columns:1.4fr .6fr;gap:30px;background:#fff;border-radius:24px;padding:28px 30px;border:1px solid rgba(18,18,18,.07);align-items:center}
+.arranque h4{font-size:1.15rem;margin-bottom:12px}
+.arranque li b{color:var(--tinta)}
+.pays{display:grid;gap:12px}
+.pay{background:var(--papel);border-radius:18px;padding:16px 18px}
+.pay:first-child{background:var(--violeta);color:#fff}
+.pay small{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.8}
+.pay b{font-family:var(--font-display);font-weight:800;font-size:1.6rem}
+.pay span{display:block;font-size:.8rem;opacity:.8}
+.mod{display:flex;flex-direction:column}
+.mod ul{margin-top:8px}
+.mod .mp{margin-top:auto;padding-top:12px;border-top:1px solid rgba(18,18,18,.08);font-family:var(--font-display);font-weight:800;font-size:1.15rem;color:var(--tinta)}
+.mod .mp small{display:block;font-family:var(--font-text);font-size:.76rem;font-weight:500;color:rgba(18,18,18,.55)}
+.resumen{margin-top:28px;background:var(--violeta-900);color:#fff;border-radius:26px;padding:28px 30px;display:grid;gap:22px}
+.resumen .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.rs-head p{margin-top:8px;font-size:1rem;color:var(--w-80)}
+.rs-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.rs-cols[hidden],.rs-col[hidden]{display:none}
+.rs-col{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column}
+.rs-col h5{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--w-65);font-weight:700;margin-bottom:10px;font-family:var(--font-text)}
+.rs-col ul{list-style:none;display:grid;gap:8px;margin-bottom:14px}
+.rs-col li{display:flex;justify-content:space-between;gap:14px;font-size:.88rem;color:var(--w-80)}
+.rs-col li b{font-weight:700;color:#fff;white-space:nowrap}
+.rs-tot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.rs-tot span{font-size:.85rem;color:var(--w-65);width:100%}
+.rs-tot b{font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--aqua);line-height:1.1}
+.rs-tot small{font-size:.8rem;color:var(--w-65)}
+.resumen .btn{justify-self:end}
+.resumen .btn[aria-disabled="true"]{opacity:.35;pointer-events:none}
+@media (max-width:980px){.prods,.arranque{grid-template-columns:1fr}.resumen .btn{justify-self:stretch;justify-content:center}}
+@media (max-width:600px){.resumen{padding:22px 18px}}
+
+/* acct */
+.accts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.acct{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:20px;transition:all .35s var(--ease)}
+.acct:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.acct .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.acct b{font-family:var(--font-display);font-weight:800;font-size:1.3rem}
+.acct .h{font-size:.88rem;color:var(--aqua-bright)}
+.acct .d{font-size:.84rem;color:var(--w-65)}
+@media (max-width:980px){.accts{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.accts{grid-template-columns:1fr}.nets-table table{min-width:0;font-size:.8rem}.nets-table th,.nets-table td{padding:10px 10px}}
+
+.find .n{white-space:nowrap}
+.prod .stepper button:disabled{opacity:.3;cursor:default}
+.hero-photo .cap{max-width:90%}
+
+
+/* ===== módulos de referencia ===== */
+.stars{display:grid;gap:10px;margin-top:8px}
+.st-row{display:grid;grid-template-columns:44px 1fr 74px;gap:14px;align-items:center;font-size:.92rem;color:rgba(18,18,18,.75)}
+.st-row b{font-family:var(--font-display);font-weight:800;color:var(--tinta)}
+.st-bar{height:14px;border-radius:99px;background:rgba(18,18,18,.07);overflow:hidden}
+.st-bar i{display:block;height:100%;border-radius:99px;background:var(--violeta-claro)}
+.st-bar i.bad{background:var(--violeta)}
+.st-row span{text-align:right;font-weight:700}
+.rev-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:start;margin-top:44px}
+.rev-card{background:#fff;border-radius:26px;padding:30px 30px;border:1px solid rgba(18,18,18,.07)}
+.rev-score{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
+.rev-score b{font-family:var(--font-display);font-weight:800;font-size:4.2rem;line-height:1;color:var(--violeta);letter-spacing:-.03em}
+.rev-score span{font-size:.95rem;color:rgba(18,18,18,.6)}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.words span{border-radius:999px;padding:6px 13px;font-size:.84rem;background:var(--papel);color:var(--tinta);font-weight:500}
+.words span b{color:var(--violeta);margin-left:4px}
+.rev-photo{border-radius:26px;overflow:hidden;aspect-ratio:16/10;margin-bottom:20px;border:1px solid rgba(18,18,18,.07)}
+.rev-photo img{width:100%;height:100%;object-fit:cover}
+.rev-list{display:grid;gap:12px}
+.rev-list div{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:.95rem;color:rgba(18,18,18,.78)}
+.rev-list svg{width:20px;height:20px;color:var(--violeta);margin-top:2px}
+.cmp-table{margin-top:40px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;overflow-x:auto}
+.cmp-table table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:640px}
+.cmp-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);padding:16px 18px;border-bottom:1px solid var(--line)}
+.cmp-table td{padding:13px 18px;border-bottom:1px solid var(--line-soft);color:var(--w-80)}
+.cmp-table td:first-child{font-weight:700;color:#fff}
+.cmp-table tr.me td{background:rgba(116,250,227,.08);color:var(--aqua)}
+.cmp-table tr.me td:first-child{color:var(--aqua)}
+.cmp-table tr:last-child td{border-bottom:0}
+.gantt{margin-top:40px;background:#fff;border-radius:24px;border:1px solid rgba(18,18,18,.07);padding:22px 24px;overflow-x:auto}
+.gantt table{width:100%;border-collapse:separate;border-spacing:0 8px;min-width:700px}
+.gantt th{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:rgba(18,18,18,.5);font-weight:700;text-align:center;padding:0 4px 4px}
+.gantt th:first-child{text-align:left}
+.gantt td{padding:0 3px;height:34px}
+.gantt td:first-child{font-size:.9rem;font-weight:700;color:var(--tinta);padding-right:14px;white-space:nowrap}
+.gantt td:first-child small{display:block;font-weight:500;font-size:.76rem;color:rgba(18,18,18,.5)}
+.gantt .b{display:block;height:24px;border-radius:8px}
+.gantt .b0{background:var(--aqua)}
+.gantt .b1{background:var(--violeta)}
+.gantt .b2{background:var(--violeta-claro)}
+.gantt .b3{background:repeating-linear-gradient(45deg,rgba(88,13,159,.18) 0 6px,rgba(88,13,159,.06) 6px 12px)}
+.gantt .lgd{display:flex;flex-wrap:wrap;gap:18px;margin-top:12px;font-size:.82rem;color:rgba(18,18,18,.6)}
+.gantt .lgd i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px}
+.names{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.name-c{background:#fff;border-radius:26px;padding:28px 26px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.name-c:hover{transform:translateY(-6px);border-color:var(--violeta-claro)}
+.name-c .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.name-c h3{font-size:1.35rem;margin:8px 0 10px;line-height:1.1}
+.name-c p{font-size:.92rem;color:rgba(18,18,18,.72)}
+.name-c .ex{margin-top:14px;font-family:var(--font-display);font-weight:800;font-size:1rem;color:var(--tinta);background:var(--papel);border-radius:12px;padding:10px 12px;word-break:break-word}
+.name-c.no{background:transparent;border:1.5px dashed rgba(88,13,159,.35)}
+.caminos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.camino{background:#fff;border-radius:24px;padding:26px 24px;border:2px solid rgba(18,18,18,.06);cursor:pointer;transition:all .3s var(--ease);text-align:left;font-family:var(--font-text);color:var(--tinta);position:relative;display:flex;flex-direction:column}
+.camino:hover{transform:translateY(-5px);border-color:var(--violeta-claro)}
+.camino.on{border-color:var(--violeta);box-shadow:0 20px 44px rgba(88,13,159,.18)}
+.camino .tag{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.camino h4{font-family:var(--font-display);font-weight:800;font-size:1.35rem;margin:6px 0 8px;line-height:1.1}
+.camino p{font-size:.88rem;color:rgba(18,18,18,.66)}
+.camino ul{list-style:none;margin:12px 0 0;display:grid;gap:6px}
+.camino li{font-size:.84rem;color:rgba(18,18,18,.75);padding-left:15px;position:relative}
+.camino li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--violeta)}
+.camino .go{margin-top:auto;padding-top:14px;font-size:.84rem;font-weight:700;color:var(--violeta)}
+.camino .rec{position:absolute;top:-13px;left:22px}
+.clear{background:none;border:0;color:var(--violeta);font-weight:700;font-family:var(--font-text);font-size:.9rem;cursor:pointer;text-decoration:underline;margin-top:14px}
+.logos{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:26px}
+.logos div{background:#fff;border-radius:16px;min-height:86px;display:grid;place-items:center;padding:14px}
+.logos img{max-height:42px;max-width:100%;object-fit:contain}
+.logos span{font-family:var(--font-display);font-weight:800;color:var(--violeta);font-size:.95rem;text-align:center}
+.mod .when2{display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:var(--aqua-deep)}
+@media (max-width:980px){.rev-grid,.names,.caminos{grid-template-columns:1fr}.logos{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:600px){.logos{grid-template-columns:repeat(2,1fr)}.rev-score b{font-size:3.2rem}}
+.u-span{grid-column:span 2}
+@media (max-width:600px){.u-span{grid-column:auto}}
+.mod.fijo{cursor:default}
+.mod.fijo:hover{transform:none}
+.ideas{grid-template-columns:repeat(2,1fr)}
+.ideas>.idea:last-child{grid-column:auto}
+@media (max-width:980px){#caminos{grid-template-columns:1fr!important}}
+@media (max-width:600px){.ideas{grid-template-columns:1fr}}
+.hero-photo .frame,.rev-photo,.card .ph,.ilus-box{position:relative}
+.ilus{position:absolute;right:12px;bottom:12px;z-index:3;font-family:var(--font-text);font-size:10px;font-weight:500;letter-spacing:.06em;line-height:1;padding:5px 9px;border-radius:999px;background:rgba(18,18,22,.62);color:#fff;pointer-events:none;backdrop-filter:blur(4px)}
+.ilus-close{right:38px;bottom:64px}
+
+/* ===== Pronto Eléctrica ===== */
+.hero-photo .frame.land{aspect-ratio:4/3.3}
+.hero-photo .frame.land img{object-position:center 60%}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.phone{margin:0;background:#0b0b0d;border-radius:30px;padding:9px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative}
+.phone img{width:100%;aspect-ratio:390/720;object-fit:cover;object-position:top;border-radius:22px}
+.phone figcaption{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap}
+.diag2{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center;margin-top:46px}
+.needs{margin-top:44px;display:grid;gap:12px}
+.need{display:grid;grid-template-columns:1fr 44px 1.15fr;gap:0;align-items:stretch;background:#fff;border-radius:22px;border:1px solid rgba(18,18,18,.07);overflow:hidden;transition:all .35s var(--ease)}
+.need:hover{transform:translateY(-4px);border-color:var(--violeta-claro);box-shadow:0 18px 40px rgba(88,13,159,.10)}
+.need .said{padding:20px 22px;background:var(--papel);font-size:.95rem;color:rgba(18,18,18,.78)}
+.need .said b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(18,18,18,.5);margin-bottom:6px;font-weight:700}
+.need .go{display:grid;place-items:center;color:var(--violeta)}
+.need .go svg{width:22px;height:22px}
+.need .ans{padding:20px 22px;font-size:.95rem;color:var(--tinta)}
+.need .ans b{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:6px;font-weight:700}
+.need .ans strong{font-weight:700}
+@media (max-width:760px){.need{grid-template-columns:1fr}.need .go{display:none}.phones{grid-template-columns:1fr 1fr}.phones .phone:nth-child(3){display:none}.diag2{grid-template-columns:1fr}}
+.ejes.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:980px){.ejes.four{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.ejes.four{grid-template-columns:1fr}}
+.esc-table{margin-top:30px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:22px;overflow-x:auto}
+.esc-table table{width:100%;border-collapse:collapse;font-size:.93rem;min-width:620px}
+.esc-table th{text-align:left;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);padding:16px 18px;border-bottom:1px solid var(--line)}
+.esc-table td{padding:14px 18px;border-bottom:1px solid var(--line-soft);color:var(--w-80)}
+.esc-table td:first-child{font-weight:700;color:#fff}
+.esc-table tr:last-child td{border-bottom:0}
+.esc-table td b{font-family:var(--font-display);color:var(--aqua);font-size:1.05rem}
+.pp{background:#fff;color:var(--tinta);border-radius:24px;padding:26px 24px;border:2px solid transparent;cursor:pointer;transition:all .35s var(--ease);position:relative;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(88,13,159,.06)}
+.pp:hover{transform:translateY(-6px)}
+.pp.sel{border-color:var(--violeta);box-shadow:0 24px 50px rgba(88,13,159,.18)}
+.pp .rb{position:absolute;right:22px;top:24px;width:24px;height:24px;border-radius:50%;border:2px solid rgba(18,18,18,.2);display:grid;place-items:center}
+.pp.sel .rb{border-color:var(--violeta);background:var(--violeta)}
+.pp.sel .rb::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.pp .name{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--violeta);font-weight:700}
+.pp h3{font-size:1.35rem;margin:6px 34px 6px 0;line-height:1.1}
+.pp p{font-size:.88rem;color:rgba(18,18,18,.65)}
+.pp .medios{margin-top:16px;background:var(--papel);border-radius:14px;padding:12px 14px;font-size:.86rem;color:rgba(18,18,18,.7)}
+.pp .medios b{display:block;font-family:var(--font-display);font-weight:800;font-size:1.35rem;color:var(--tinta)}
+.pp .fee{margin-top:auto;padding-top:16px}
+.pp .fee .ln{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:rgba(18,18,18,.65);padding:5px 0;border-bottom:1px dashed rgba(18,18,18,.1)}
+.pp .fee .ln b{color:var(--tinta)}
+.pp .fee .tt{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.pp .fee .tt span{font-size:.82rem;color:rgba(18,18,18,.55)}
+.pp .fee .tt b{font-family:var(--font-display);font-weight:800;font-size:1.7rem;color:var(--violeta)}
+.pp .rec{position:absolute;top:-13px;left:22px}
+.pps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:20px}
+@media (max-width:980px){.pps{grid-template-columns:1fr}}
+.camino .tot{margin-top:14px;padding-top:14px;border-top:1px solid rgba(18,18,18,.08);display:grid;gap:6px}
+.camino .tot div{display:flex;justify-content:space-between;gap:10px;font-size:.84rem;color:rgba(18,18,18,.62)}
+.camino .tot div b{color:var(--tinta);font-family:var(--font-display);font-weight:800}
+.camino .tot div.big b{font-size:1.45rem;color:var(--violeta)}
+.mod.auto{cursor:default}
+.mod.auto:hover{transform:none}
+.mod .note{font-size:.78rem;color:var(--aqua-deep);font-weight:700;margin-top:4px}
+.loop-photo{border-radius:26px;overflow:hidden;border:1px solid var(--line);margin-bottom:18px;aspect-ratio:16/9}
+.loop-photo img{width:100%;height:100%;object-fit:cover}
+.rs-col.medios-col{background:rgba(116,250,227,.08);border-color:var(--aqua-line)}
+
+.mods.tres{grid-template-columns:repeat(3,1fr)}.mods.tres>.mod{grid-column:auto}
+@media (max-width:980px){.mods.tres{grid-template-columns:1fr}}
+@media (min-width:981px){.hero-grid{grid-template-columns:1.1fr .9fr}.diag2{grid-template-columns:1fr 1fr}}
+.pps.dos{grid-template-columns:repeat(2,1fr)}
+@media (max-width:980px){.pps.dos{grid-template-columns:1fr}}
+
+
+/* ===== Alpa Home & Deco ===== */
+.hero-photo .frame.land img{object-position:center 55%}
+.funnel{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:40px;border-radius:26px;overflow:hidden;border:1px solid var(--line)}
+.funnel .fs{padding:26px 24px;background:rgba(255,255,255,.04);position:relative}
+.funnel .fs+.fs{border-left:1px solid var(--line)}
+.funnel .fs .lv{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.funnel .fs h4{font-family:var(--font-display);font-size:1.5rem;margin:8px 0 6px;color:#fff;line-height:1.05}
+.funnel .fs p{font-size:.92rem;color:var(--w-80)}
+.funnel .fs .st{display:inline-block;margin-top:14px;font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.funnel .fs .st.ok{background:var(--aqua);color:var(--tinta)}
+.funnel .fs .st.mid{background:rgba(255,255,255,.12);color:#fff}
+.funnel .fs.hot{background:rgba(116,250,227,.08)}
+@media (max-width:860px){.funnel{grid-template-columns:1fr}.funnel .fs+.fs{border-left:0;border-top:1px solid var(--line)}}
+.esc-table td.bad b{color:#ff8a8d}
+.esc-table td.mid b{color:#F5A524}
+.esc-table td.good b{color:var(--aqua)}
+.nocobra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:40px}
+.nocobra .nc{background:#fff;border-radius:24px;padding:26px 26px 22px;border:1px solid rgba(18,18,18,.07);transition:all .35s var(--ease)}
+.nocobra .nc:hover{transform:translateY(-6px);border-color:var(--aqua)}
+.nocobra .nc .tag{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.nocobra .nc.stop .tag{color:#c2363a}
+.nocobra .nc h3{font-size:1.3rem;margin:8px 0 10px;line-height:1.12}
+.nocobra .nc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.nocobra .nc li{font-size:.94rem;color:rgba(18,18,18,.75);padding-left:22px;position:relative}
+.nocobra .nc li::before{content:'';position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--aqua)}
+.nocobra .nc.stop li::before{background:#E5484D}
+.nocobra .nc li b{color:var(--tinta)}
+@media (max-width:860px){.nocobra{grid-template-columns:1fr}}
+.shot-ig{border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.45);background:#fff}
+.shot-ig img{width:100%;display:block}
+#mercado .u{background:#fff;border-color:rgba(18,18,18,.08)}
+#mercado .u h4{color:var(--tinta)}
+#mercado .u p{color:rgba(18,18,18,.68)}
+
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta comercial · Alpa Home &amp; Deco · Transición a un modelo sin local</div>
+  <img class="logo" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots"></nav>
+
+<!-- HERO -->
+<section id="hero" class="m-violeta" data-label="Inicio">
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow r">Propuesta comercial · Confidencial</div>
+        <h1 class="h-xl r d1">Menos local. <span class="hl">El showroom</span> <span class="it">va a cada casa.</span></h1>
+        <p class="hero-sub r d2">Un plan para que Alpa Home &amp; Deco deje el local sin perder a los clientes que hoy lo encuentran en Google: primero armamos y medimos lo que lo reemplaza, y recién después se baja la persiana.</p>
+        <div class="hero-tags r d3"><span class="pill aq">Roller y cortinas de tela</span><span class="pill vp">Google, Instagram y WhatsApp</span><span class="pill ln">Transición en 90 días</span></div>
+      </div>
+      <div class="hero-photo r d2">
+        <div class="frame land"><img src="img/alpa-roller.jpg" alt="Cortinas roller instaladas en un comedor, publicadas por Alpa Home &amp; Deco"></div>
+        <span class="pill aq cap">San Isidro · zona norte</span>
+        <span class="pill vp cap2">4 años · 5 estrellas en Google</span>
+      </div>
+    </div>
+    <div class="meta r d4">
+      <div><small>Preparada para</small><b>Pablo Casale · Alpa Home &amp; Deco</b></div>
+      <div><small>Por</small><b>Popcorn</b></div>
+      <div><small>Fecha</small><b>10/12/2026</b></div>
+      <div><small>Válida hasta</small><b>20/12/2026</b></div>
+      <div><small>Contacto</small><b>florencia@somospopcorn.com</b></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Alpa Home &amp; Deco × Popcorn</span><span class="num">01 — Inicio</span></div>
+</section>
+
+<!-- LO QUE ENTENDIMOS -->
+<section id="entendimos" class="m-profundo" data-label="Lo que entendimos">
+  <div class="ghost" aria-hidden="true">Alpa</div>
+  <div class="wrap">
+    <div class="eyebrow r">Lo que entendimos</div>
+    <h2 class="h-lg r d1" style="max-width:21ch">Vendés en la casa del cliente. <span class="hl">El local</span> <span class="it">ya no es donde se decide.</span></h2>
+    <p class="lead r d2">Lo armamos con lo que nos contaste por mail, Pablo. Es el punto de partida de todo lo que sigue.</p>
+    <div class="understood">
+      <div class="u r d1"><div class="k">4<small>años</small></div><h4>Con local en el centro de San Isidro</h4><p>A metros del Mástil, sobre Acassuso. Hoy es el costo que más pesa.</p></div>
+      <div class="u r d2"><div class="k">5★</div><h4>En Google</h4><p>Es lo que hace que te llamen: la gente busca, te encuentra con buenas calificaciones y te contacta.</p></div>
+      <div class="u r d3"><div class="k">Tel<small>y WhatsApp</small></div><h4>Por donde llega la mayoría</h4><p>Instagram lo miran, pero escriben poco por ahí.</p></div>
+      <div class="u r d4"><div class="k">1<small>visita</small></div><h4>Donde se cierra la venta</h4><p>Vas a la casa con muestras y asesorás. El servicio es lo que termina de convencer.</p></div>
+      <div class="u r d5"><div class="k">2<small>líneas</small></div><h4>Lo que querés vender</h4><p>Roller y cortinas de tela. Los pisos flotantes salen del catálogo.</p></div>
+      <div class="u r d5"><div class="k">0<small>local</small></div><h4>Lo que buscás</h4><p>Cerrar el local, mantener el mismo servicio a domicilio y tener a alguien que maneje las redes y acompañe el cambio.</p></div>
+    </div>
+    <div class="reading r d3">
+      <span class="tag">Nuestra lectura</span>
+      <div><h3>La decisión tiene sentido. El riesgo no está en cerrar el local: está en cerrarlo antes de que funcione lo que lo reemplaza.</h3><p>Tu venta no pasa por el mostrador, pasa por Google y por la visita. Instagram todavía no trae clientes. Si el local cierra sin preparar Google, se puede cortar justo el canal que hoy te hace sonar el teléfono.</p></div>
+    </div>
+    <p class="src r">Fuente: mail de Pablo Casale del 10/12/2026. Las 5 estrellas son el dato que nos diste; todavía no pudimos ver cuántas reseñas tiene la ficha.</p>
+  </div>
+  <div class="sfoot"><span>Punto de partida</span><span class="num">02 — Lo que entendimos</span></div>
+</section>
+
+<!-- DIAGNÓSTICO -->
+<section id="diagnostico" class="m-negro" data-label="Diagnóstico">
+  <div class="wrap">
+    <div class="eyebrow r">Diagnóstico · de dónde salen hoy tus ventas</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Google trae al cliente. <span class="hl">WhatsApp</span> <span class="it">lo recibe. La visita cierra.</span></h2>
+    <div class="funnel r d2">
+      <div class="fs hot"><span class="lv">1 · Te encuentran</span><h4>Google</h4><p>La ficha con tus calificaciones es, según nos contaste, de donde viene la mayoría de los clientes. Hoy es tu único activo que capta demanda.</p><span class="st ok">Funciona · hay que cuidarlo</span></div>
+      <div class="fs"><span class="lv">2 · Te escriben</span><h4>Teléfono y WhatsApp</h4><p>Es por donde entra la consulta. Todavía no se registra de dónde vino cada una ni cuántas terminan en venta.</p><span class="st mid">Funciona · sin medir</span></div>
+      <div class="fs"><span class="lv">3 · Te eligen</span><h4>La visita con muestras</h4><p>Tu fuerte. No depende del local: depende de vos y de las muestras que llevás.</p><span class="st ok">Funciona · no cambia</span></div>
+    </div>
+    <div class="diag2">
+      <div class="r d2"><div class="shot-ig"><img src="img/ig-perfil.jpg" alt="Perfil de Instagram de Alpa Home &amp; Deco al 10/12/2026"></div><p class="src" style="margin-top:12px">Perfil público de @alpahomedeco, relevado el 10/12/2026.</p></div>
+      <div class="finds">
+        <div class="find r d1"><div class="n">766</div><div><h4>Seguidores en Instagram</h4><p>Una base chica para que sea el canal principal de ventas. Por eso hoy escriben poco por ahí.</p></div></div>
+        <div class="find r d2"><div class="n">1,2</div><div><h4>Publicaciones por semana</h4><p>Doce entre septiembre y noviembre, con un hueco de 27 días. Al 10 de diciembre van 19 días sin publicar.</p></div></div>
+        <div class="find r d3"><div class="n">2 de 4</div><div><h4>Datos de la bio atados al local</h4><p>La dirección y el horario de atención. Además, 2 de los 10 destacados ("Nuestro local" y "Pisos Flotantes") contradicen lo que querés hacer.</p></div></div>
+        <div class="find r d4"><div class="n">0</div><div><h4>Web propia o menciones en internet</h4><p>Fuera de Instagram y de la ficha, Alpa no aparece. Todo descansa en un solo punto: Google.</p></div></div>
+        <div class="find r d5"><div class="n">0</div><div><h4>Pedidos de acción en el perfil</h4><p>No hay "pedí tu visita con muestras", ni zona de cobertura, ni reseñas, ni un "cómo trabajamos". El contenido es bueno; le falta lo que convierte una mirada en un mensaje.</p></div></div>
+      </div>
+    </div>
+    <div class="bridge r d3"><b>Lo que esto significa</b><p>El cambio no es "pasarse a Instagram". Es pasar a ser un negocio con servicio a domicilio que sigue apareciendo en Google, usa Instagram como vidriera y prueba, y cierra por WhatsApp.</p></div>
+  </div>
+  <div class="sfoot"><span>Relevado el 10/12/2026</span><span class="num">03 — Diagnóstico</span></div>
+</section>
+
+<!-- GOOGLE: EL RIESGO -->
+<section id="google" class="m-profundo" data-label="El riesgo">
+  <div class="wrap">
+    <div class="eyebrow r">El punto crítico · tu ficha de Google</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La ficha está atada a Acassuso 326. <span class="hl">Hay que mudarla</span> <span class="it">bien, no apagarla.</span></h2>
+    <p class="lead r d2">Google ubica a los negocios según la dirección verificada y la distancia a quien busca. Si cerrás el local, la ficha tiene que pasar a "negocio que visita a sus clientes". Cómo se haga define si el teléfono sigue sonando.</p>
+    <div class="esc-table r d3">
+      <table>
+        <thead><tr><th>Si al cerrar…</th><th>Qué pasa en Google</th><th>Riesgo</th></tr></thead>
+        <tbody>
+          <tr><td>Se marca la ficha como "cerrada"</td><td>Deja de aparecer y de recibir llamadas. Se pierde el canal principal.</td><td class="bad"><b>Crítico</b></td></tr>
+          <tr><td>Se oculta la dirección pero se sigue declarando el local</td><td>Google exige la ubicación real donde se opera. Se expone la ficha a una suspensión.</td><td class="bad"><b>Alto</b></td></tr>
+          <tr><td>Se pasa a una dirección lejos de zona norte</td><td>Hay que verificar de nuevo y el posicionamiento pasa a calcularse desde el nuevo punto.</td><td class="bad"><b>Alto</b></td></tr>
+          <tr><td>Se pasa a una dirección en San Isidro o cerca, oculta, con zonas de servicio</td><td>Se edita la misma ficha y se conservan las reseñas. Hay que volver a verificar y medir las semanas siguientes.</td><td class="mid"><b>Medio · el camino</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bridge r d3"><b>Por eso proponemos un orden</b><p>Primero bajamos las métricas de la ficha como punto de partida y definimos desde qué dirección vas a operar. Recién con eso hacemos el cambio, editando la ficha que ya tiene tus reseñas, y lo medimos semana a semana durante ocho semanas.</p></div>
+    <p class="src r">Fuentes: Google, Perfil de Empresa: posicionamiento local, directrices y zonas de servicio (support.google.com/business, artículos 7091, 3038177 y 9157481). La práctica de conservar la ficha existente viene de especialistas en búsqueda local (Whitespark, 2023); Google no la garantiza por escrito.</p>
+  </div>
+  <div class="sfoot"><span>Perfil de Empresa de Google</span><span class="num">04 — El riesgo</span></div>
+</section>
+
+<!-- MERCADO -->
+<section id="mercado" class="m-papel" data-label="Mercado">
+  <div class="wrap">
+    <div class="eyebrow r">Mercado y competencia · zona norte</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">La gente busca cortinas en Google. <span class="hl">Y ahí</span> <span class="it">ya te están esperando.</span></h2>
+    <div class="understood" style="margin-top:36px">
+      <div class="u r d1"><div class="k" style="color:var(--violeta)">18.100</div><h4>Búsquedas por mes de "cortinerías"</h4><p>En todo el país. Es la búsqueda de quien quiere un lugar donde comprar, no un producto suelto.</p></div>
+      <div class="u r d2"><div class="k" style="color:var(--violeta)">8.100</div><h4>Búsquedas por mes de "cortinas roller"</h4><p>Más 720 de "cortinas de tela" y 590 de "cortinas a medida": tus dos líneas.</p></div>
+      <div class="u r d3"><div class="k" style="color:var(--violeta)">USD 0,2–0,8</div><h4>Lo que cuesta un clic en esas búsquedas</h4><p>Es poco para un producto a medida, de ticket alto. Google, bien segmentado a zona norte, es el canal más eficiente para empezar.</p></div>
+    </div>
+    <p class="src r">Fuente: Semrush, base Argentina, consultado el 10/12/2026. Volumen mensual promedio a nivel país: la parte que corresponde a zona norte se mide con las primeras campañas.</p>
+    <div class="needs" style="margin-top:34px">
+      <div class="need r d1"><div class="said"><b>Roller Motion · Martínez</b>16.300 seguidores. Visita y medición sin cargo en 24 a 72 horas, fabricación en 7 a 10 días hábiles, garantía de 5 años y cotizador en la web.</div><div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ans"><b>Qué significa para Alpa</b><strong>Es la vara con la que te van a comparar.</strong> Tu perfil tiene que decir lo mismo con la misma claridad: cuándo vas, cuánto tarda y qué garantía das.</div></div>
+      <div class="need r d2"><div class="said"><b>Casa Roller · CABA, Rosario y Neuquén</b>47.400 seguidores. Una página por barrio para aparecer en Google ("cortinas roller en San Isidro"), descuentos y cuotas.</div><div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ans"><b>Qué significa para Alpa</b><strong>No conviene pelear por precio.</strong> Conviene pelear por lo que una cadena no puede dar: el dueño que va a tu casa, mide e instala.</div></div>
+      <div class="need r d3"><div class="said"><b>Esteve Atelier · sin local</b>Showroom a domicilio con cita en San Isidro, Vicente López, Nordelta, Escobar y Pilar. No publica precios.</div><div class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div><div class="ans"><b>Qué significa para Alpa</b><strong>El modelo sin local ya funciona en la zona.</strong> Es exactamente lo que querés hacer. La diferencia la va a marcar quién lo comunica mejor.</div></div>
+    </div>
+    <div class="reading r d3" style="margin-top:34px">
+      <span class="tag">El hueco</span>
+      <div><h3>El dueño que mide e instala, con las reseñas a la vista.</h3><p>Entre los once competidores que relevamos en zona norte, los grandes compiten con descuentos, cuotas y volumen. Lo que una cadena no puede ofrecer es que la misma persona que asesora con las muestras sea la que mide e instala. Eso, más tus 5 estrellas en Google, es el argumento.</p></div>
+    </div>
+    <p class="src r">Relevamiento de webs e Instagram de 11 cortinerías de zona norte y online, 10/12/2026. Contexto: según CAME, el rubro bazar, decoración y textiles para el hogar acumula −7,5% en 2026, mientras las ventas online de comercios con local crecieron 7,5% en noviembre. Comprar cortinas se puede postergar: la comunicación tiene que dar razones para no esperar.</p>
+  </div>
+  <div class="sfoot"><span>Relevado el 10/12/2026</span><span class="num">05 — Mercado</span></div>
+</section>
+
+<!-- LA IDEA -->
+<section id="idea" class="m-violeta" data-label="La idea">
+  <div class="ghost" aria-hidden="true">Casa</div>
+  <div class="wrap">
+    <div class="eyebrow r">La idea</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Primero el motor. <span class="hl">Después</span> <span class="it">la persiana.</span></h2>
+    <p class="lead r d2">Armamos y medimos lo que reemplaza al local mientras el local sigue abierto. Cuando los números muestran que las consultas llegan igual, hacés el cambio con datos y no a ciegas. Y lo contamos como lo que es: el showroom no cierra, va a cada casa.</p>
+    <div class="pillars">
+      <div class="card r d2"><div class="ph"><img src="img/alpa-verticales.jpg" alt="Cortinas verticales instaladas por Alpa en una cocina" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Google que te encuentra</h3><p>Ficha cuidada y lista para el cambio, plan de reseñas y anuncios en Google para quien busca cortinas roller y de tela en zona norte.</p></div>
+      <div class="card r d3"><div class="ph"><img src="img/alpa-paneles.jpg" alt="Panel oriental instalado por Alpa frente a un ventanal" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></div><h3>Instagram que convence</h3><p>Trabajos reales, antes y después, telas, cómo trabajás y lo que dicen tus clientes. La vidriera que el cliente mira antes de escribirte.</p></div>
+      <div class="card r d4"><div class="ph"><img src="img/alpa-antes.jpg" alt="Ambiente antes de instalar cortinas, publicado por Alpa" loading="lazy"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.4A8.5 8.5 0 1 1 21 12z"/></svg></div><h3>WhatsApp que cierra, medido</h3><p>Cada consulta anotada con su origen y su resultado. A los 90 días sabés de dónde vienen tus ventas y cuánto te cuesta cada una.</p></div>
+    </div>
+    <p class="src r" style="color:var(--w-60)">Fotos: trabajos publicados por Alpa Home &amp; Deco en su Instagram.</p>
+  </div>
+  <div class="sfoot"><span>Idea rectora</span><span class="num">06 — La idea</span></div>
+</section>
+
+<!-- CRONOGRAMA -->
+<section id="cronograma" class="m-negro" data-label="Transición">
+  <div class="wrap">
+    <div class="eyebrow r">Plan de transición · 90 días</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres meses para decidir <span class="hl">con números</span> <span class="it">y no con miedo.</span></h2>
+    <div class="stages">
+      <div class="stage r d1"><span class="when">Diciembre</span><h3>Decidir</h3><p>Leés la propuesta, armás tu plan y nos pasás accesos a la ficha de Google e Instagram.</p><div class="gate"><b>Para avanzar</b>Las métricas de los últimos 6 meses de la ficha.</div></div>
+      <div class="stage r d2"><span class="when">Enero · con el local abierto</span><h3>Preparar</h3><p>Bio y destacados nuevos, plantillas, primeros contenidos, planilla de consultas y anuncios en Google funcionando.</p><div class="gate"><b>Para avanzar</b>Cada consulta anotada con su origen desde el día 1.</div></div>
+      <div class="stage r d3"><span class="when">Febrero y marzo</span><h3>Medir</h3><p>Vemos cuántas consultas llegan por Google, por anuncios, por Instagram y por el local. Definís desde dónde vas a operar.</p><div class="gate"><b>Para decidir</b>Si las consultas que no vienen del local alcanzan para cerrarlo.</div></div>
+      <div class="stage r d4"><span class="when">Desde abril</span><h3>Cambiar</h3><p>Cierre del local, ficha editada a "visita a domicilio" con zonas de servicio y el aviso a tus clientes: el showroom va a tu casa.</p><div class="gate"><b>Durante 8 semanas</b>Llamadas y mensajes medidos cada semana.</div></div>
+    </div>
+    <p class="src r">El cierre del local lo decidís vos. Nuestra recomendación es alinear la salida del alquiler con el final del tercer mes, para no pagar el local y la transición a la vez más de lo necesario.</p>
+  </div>
+  <div class="sfoot"><span>Enero a abril de 2027</span><span class="num">07 — Transición</span></div>
+</section>
+
+<!-- REDES -->
+<section id="redes" class="m-profundo" data-label="Redes">
+  <div class="wrap">
+    <div class="eyebrow r">Instagram y Facebook · qué publicamos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Menos inspiración. <span class="hl">Más trabajos</span> <span class="it">tuyos.</span></h2>
+    <p class="lead r d2">El formato que ya usás (el ambiente con la cortina instalada) es el correcto. Le sumamos lo que hace que alguien te escriba: prueba, proceso y un pedido claro.</p>
+    <div class="ejes four">
+      <div class="eje r d1"><img src="img/alpa-verticales.jpg" alt="Trabajo de Alpa" loading="lazy"><div class="tx"><span class="pill aq when">Trabajos</span><h3>Antes y después</h3><p>Casas reales de zona norte, con el barrio y el sistema que se eligió.</p></div></div>
+      <div class="eje r d2"><img src="img/alpa-tela.jpg" alt="Cortinas de tela en un living" loading="lazy"><div class="tx"><span class="pill vc when">Producto</span><h3>Roller y tela</h3><p>Telas, texturas, black-out o sunscreen, y cuál conviene en cada ambiente.</p></div></div>
+      <div class="eje r d3"><img src="img/alpa-paneles.jpg" alt="Instalación de Alpa" loading="lazy"><div class="tx"><span class="pill vp when">Proceso</span><h3>Cómo trabajás</h3><p>Consulta, visita con muestras, presupuesto, fabricación e instalación.</p></div></div>
+      <div class="eje r d4"><img src="img/alpa-living.jpg" alt="Living con cortinas de tela" loading="lazy"><div class="tx"><span class="pill aq when">Clientes</span><h3>Lo que dicen</h3><p>Tus reseñas de Google llevadas a Instagram, con permiso del cliente.</p></div></div>
+    </div>
+    <div class="audit" style="margin-top:34px">
+      <div class="checks r d2">
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Bio nueva</h4><p>Visita con muestras a domicilio, zona que cubrís y "pedí tu visita" con link al WhatsApp. Sin dirección ni horario de local.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Destacados ordenados</h4><p>Reseñas, Cómo trabajamos, Roller, Telas, Trabajos y Zona. Sale "Pisos Flotantes"; "Nuestro local" se reemplaza cuando cierres.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Ritmo que no se corta</h4><p>Tres publicaciones por semana, todas las semanas, con la grilla del mes aprobada antes de que empiece.</p></div>
+        <div class="chk"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Vos seguís vendiendo</h4><p>Respondemos comentarios y derivamos los mensajes a tu WhatsApp. La venta y la visita siguen siendo tuyas.</p></div>
+      </div>
+      <div class="r d3">
+        <div class="loop-photo"><img src="img/alpa-roller.jpg" alt="Roller instalado por Alpa" loading="lazy"></div>
+        <div class="loop">
+          <div class="stp"><b>1</b><div><h4>Mandás fotos y videos</h4><p>De cada instalación, desde el celular, a una carpeta compartida.</p></div></div>
+          <div class="stp"><b>2</b><div><h4>Una vez por mes, vamos</h4><p>Si sumás la jornada, grabamos dos o tres instalaciones con calidad de marca.</p></div></div>
+          <div class="stp"><b>3</b><div><h4>Editamos y publicamos</h4><p>Reels, carruseles e historias con tu marca, listos para aprobar.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Instagram y Facebook</span><span class="num">08 — Redes</span></div>
+</section>
+
+<!-- PAUTA -->
+<section id="pauta" class="m-negro" data-label="Pauta">
+  <div class="wrap">
+    <div class="eyebrow r">Pauta · Google primero</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Pagar por aparecer <span class="hl">donde ya</span> <span class="it">te buscan.</span></h2>
+    <p class="lead r d2">Antes de pagar para que te vean en Instagram, conviene pagar para aparecer cuando alguien de zona norte busca "cortinas roller" o "cortinería". Es gente que ya decidió comprar. Meta se suma en una segunda etapa, con datos.</p>
+    <div class="esc-table r d3">
+      <table>
+        <thead><tr><th>Nivel de pauta</th><th>Inversión en medios / mes</th><th>Qué hace</th><th>Gestión Popcorn / mes</th></tr></thead>
+        <tbody>
+          <tr><td>Google · búsqueda local</td><td><b>$1.200.000</b></td><td>Anuncios en Google para búsquedas de cortinas roller, de tela y cortinerías en San Isidro, Vicente López, Tigre y alrededores, con llamada y WhatsApp como destino</td><td>$1.153.000</td></tr>
+          <tr><td>Google + Instagram</td><td><b>$2.000.000</b></td><td>Lo anterior, más anuncios en Instagram y Facebook con tus trabajos para vecinos de zona norte que se mudan o renuevan, y remarketing a quien ya te visitó</td><td>$1.650.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src r">La gestión es un fee fijo más el 15% de la inversión en medios. La inversión la pagás vos directamente a Google y Meta, + impuestos y percepciones (gran parte es crédito fiscal si facturás con IVA). La gestión nunca supera la inversión.</p>
+  </div>
+  <div class="sfoot"><span>Google Ads y Meta Ads</span><span class="num">09 — Pauta</span></div>
+</section>
+
+<!-- LO QUE NO COBRAMOS -->
+<section id="consejos" class="m-papel" data-label="Sin cargo">
+  <div class="wrap">
+    <div class="eyebrow r">Lo que te recomendamos aunque no lo cobremos</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Algunas cosas <span class="hl">las hacés vos</span> <span class="it">y valen más que cualquier anuncio.</span></h2>
+    <div class="nocobra">
+      <div class="nc r d1"><span class="tag">Hacé esto</span><h3>Desde esta semana</h3><ul>
+        <li><b>Pedí una reseña después de cada instalación</b>, por WhatsApp, con el link directo a tu ficha. Es lo que más mueve tu posición en Google y no cuesta nada.</li>
+        <li><b>Anotá cada consulta</b>: de dónde vino y si terminó en venta. Te dejamos la planilla armada.</li>
+        <li><b>Mandá fotos de cada trabajo</b> terminado, aunque sean del celular.</li>
+        <li><b>Definí desde dónde vas a operar</b> sin local: es el dato que decide cómo se cambia la ficha.</li>
+      </ul></div>
+      <div class="nc stop r d2"><span class="tag">Dejá de hacer esto</span><h3>Antes de cerrar</h3><ul>
+        <li><b>No marques nunca la ficha de Google como cerrada.</b> Se edita, no se apaga.</li>
+        <li><b>No cierres el local antes de tener 8 semanas de datos</b> de dónde llegan tus consultas.</li>
+        <li><b>No pagues anuncios en Instagram para "reemplazar el local"</b> antes de ordenar Google: hoy Instagram no es el canal que vende.</li>
+        <li><b>Sacá los pisos flotantes</b> de la bio, los destacados y las publicaciones: confunden lo que vendés.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Recomendaciones sin cargo</span><span class="num">10 — Sin cargo</span></div>
+</section>
+
+<!-- CASOS -->
+<section id="casos" class="m-negro" data-label="Experiencia">
+  <div class="ghost" aria-hidden="true">Casos</div>
+  <div class="wrap">
+    <div class="eyebrow r">Experiencia</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Marcas de producto y servicios <span class="hl">que ya confían</span> <span class="it">en Popcorn.</span></h2>
+    <div class="works" style="margin-top:36px">
+      <div class="work r">
+        <div><span class="tag">Servicios · Redes y anuncios</span><h3>Transpack</h3><p>Línea gráfica de redes y anuncios para una empresa de mudanzas: piezas que explican un servicio a domicilio de forma simple y que se leen en un segundo.</p></div>
+        <div class="shots"><img src="img/transpack-post1.jpg" alt="Pieza de Transpack" loading="lazy"><img src="img/transpack-post2.jpg" alt="Pieza de Transpack" loading="lazy"><img src="img/transpack-post3.jpg" alt="Pieza de Transpack" loading="lazy"></div>
+      </div>
+    </div>
+    <div class="casos">
+      <div class="caso r">
+        <a class="reel" href="https://www.youtube.com/watch?v=JR5h0oaR02k&amp;list=PLzcpuXtX6jpzTR0vkFy3nmwVI_-3dGGUQ" target="_blank" rel="noopener" aria-label="Ver en YouTube: Kanji"><img class="poster" src="img/yt-kanji.jpg" alt="Kanji" onerror="this.remove()"><span class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="word"><small>Testimonio</small>Kanji</span></a>
+        <h3>Kanji · Electrodomésticos</h3><p>Una marca de producto para el hogar con la que trabajamos estrategia, contenido, comunidad e influencers. En la cápsula, el cliente cuenta cómo es el trabajo con el equipo.</p><div class="caso-tags"><span class="chip">Contenido de producto</span><span class="chip">Hogar</span></div>
+      </div>
+      <div class="caso r">
+        <div class="reel" style="cursor:default"><img class="poster" src="img/popcorn-equipo.jpg" alt="Equipo de Popcorn" loading="lazy"><span class="word"><small>Quiénes somos</small>Popcorn</span></div>
+        <h3>Un equipo, no un freelancer</h3><p>Project manager, diseño, contenido, edición y Paid Media trabajando sobre tu cuenta. Si alguien se toma vacaciones, tu Instagram no se corta.</p><div class="caso-tags"><span class="chip">15+ años</span><span class="chip">360°</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Clientes que nos eligen</span><span class="num">11 — Experiencia</span></div>
+</section>
+
+<!-- INVERSIÓN -->
+<section id="inversion" class="m-papel" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Inversión · armá tu plan</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres formas de arrancar. <span class="it">Y todo se puede combinar.</span></h2>
+    <p class="lead r d2">Tocá un escenario para ver qué incluye, o armá tu combinación servicio por servicio. El resumen del final se actualiza con cada elección.</p>
+
+    <div class="caminos r d3" id="caminos">
+      <button type="button" class="camino" data-set="R1,G1">
+        <span class="tag">Escenario 1</span><h4>Ordenar y medir</h4><p>Lo mínimo para preparar el cambio: redes con ritmo y Google trayendo consultas.</p>
+        <ul><li>Gestión de Instagram y Facebook</li><li>Google búsqueda local: $1.200.000 en medios</li><li>Puesta en marcha de redes, ficha y pauta</li></ul>
+        <div class="tot"><div class="big"><span>Por mes</span><b>$2.827.000</b></div><div><span>Medios (a Google)</span><b>$1.200.000</b></div><div><span>Pago único, anticipado</span><b>$2.322.000</b></div></div>
+        <span class="go">Ver este escenario →</span>
+      </button>
+      <button type="button" class="camino" data-set="R1,J1,T1,G1">
+        <span class="pill aq rec">Recomendado</span>
+        <span class="tag">Escenario 2</span><h4>Transición acompañada</h4><p>Todo lo anterior, más material propio cada mes y nuestro acompañamiento en la decisión de cerrar.</p>
+        <ul><li>Todo el escenario 1</li><li>Jornada mensual en tus instalaciones</li><li>Acompañamiento de la transición (3 meses)</li></ul>
+        <div class="tot"><div class="big"><span>Por mes</span><b>$4.668.000</b></div><div><span>Medios (a Google)</span><b>$1.200.000</b></div><div><span>Pago único, anticipado</span><b>$2.322.000</b></div></div>
+        <span class="go">Ver este escenario →</span>
+      </button>
+      <button type="button" class="camino" data-set="R1,J1,T1,G2">
+        <span class="tag">Escenario 3</span><h4>Transición y crecimiento</h4><p>El escenario 2 con pauta también en Instagram y Facebook, para sumar consultas mientras cambiás.</p>
+        <ul><li>Todo el escenario 2</li><li>Google + Instagram: $2.000.000 en medios</li></ul>
+        <div class="tot"><div class="big"><span>Por mes</span><b>$5.165.000</b></div><div><span>Medios (Google y Meta)</span><b>$2.000.000</b></div><div><span>Pago único, anticipado</span><b>$2.322.000</b></div></div>
+        <span class="go">Ver este escenario →</span>
+      </button>
+    </div>
+
+    <div class="subt r">1. Servicios mensuales<small>Se abonan por mes, por adelantado. Elegí los que necesitás.</small></div>
+    <div class="mods tres r d2">
+      <div class="mod" data-k="R1" data-mod="Gestión de Instagram y Facebook" data-freq="mes" data-price="1674000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">R1 · Redes</span><h4>Gestión de Instagram y Facebook</h4>
+        <ul><li><b>12 publicaciones por mes en el feed</b>: 4 reels editados con tus trabajos y 8 carruseles o placas (producto, proceso, reseñas).</li><li><b>20 historias por mes</b>, cinco por semana.</li><li>Social media manager que define la estrategia de cada mes y project manager a cargo de tu cuenta.</li><li>Grilla mensual aprobada antes de que empiece el mes.</li><li>Respuesta a comentarios y derivación de los mensajes a tu WhatsApp, en el día hábil.</li><li>Bio y destacados al día con el modelo a domicilio.</li><li>Reporte mensual con lectura y recomendaciones.</li></ul>
+        <div class="mp">$1.674.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-k="J1" data-mod="Jornada mensual en instalaciones" data-freq="mes" data-price="1107000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">J1 · Producción</span><h4>Jornada mensual en instalaciones</h4>
+        <ul><li>Medio día por mes en zona norte, coordinado con vos.</li><li>Content creator y asistente visitan <b>2 o 3 instalaciones</b>, con permiso de tus clientes.</li><li><b>30 a 40 fotos y 8 videos cortos</b> editados, para los reels, el feed y las historias.</li><li>Guion previo de qué grabar en cada casa.</li><li>Antes y después cuando la instalación lo permite.</li></ul>
+        <div class="mp">$1.107.000<small>por mes + IVA</small></div></div>
+      <div class="mod" data-k="T1" data-mod="Acompañamiento de la transición (3 meses)" data-freq="mes" data-price="734000" role="checkbox" aria-checked="false" tabindex="0"><span class="cb"></span><span class="tag">T1 · Por 3 meses</span><h4>Acompañamiento de la transición</h4>
+        <ul><li>Dos reuniones por mes con vos para leer los números y decidir.</li><li>Tablero de consultas por origen (Google, anuncios, Instagram, local, recomendación) y cuántas se cierran.</li><li>Plan del cambio de la ficha de Google: cuándo y cómo, y seguimiento semanal 8 semanas después.</li><li>Mensaje para tus clientes anunciando el nuevo modelo.</li><li>Termina al tercer mes. Si querés seguir, se renueva.</li></ul>
+        <div class="mp">$734.000<small>por mes + IVA, durante 3 meses</small></div></div>
+    </div>
+
+    <div class="subt r">2. Pauta · elegí un nivel de inversión<small>La gestión es un fee fijo más el 15% de la inversión en medios. La inversión la pagás vos directamente a las plataformas.</small></div>
+    <div class="pps dos r d3" id="pps">
+      <div class="pp" data-k="G1" data-plan="Pauta Google búsqueda local" data-fee="973000" data-medios="1200000" role="radio" aria-checked="false" tabindex="0"><span class="rb"></span><span class="pill aq rec">Para arrancar</span><span class="name">Nivel 1 · Google</span><h3>Aparecer cuando te buscan</h3><p>Anuncios en Google para cortinas roller, de tela y cortinerías en zona norte, con llamada y WhatsApp como destino. Optimización semanal y medición de cada consulta.</p>
+        <div class="medios">Inversión en medios por mes<b>$1.200.000</b></div>
+        <div class="fee"><div class="ln"><span>Fee de gestión</span><b>$973.000</b></div><div class="ln"><span>15% de los medios</span><b>$180.000</b></div><div class="tt"><span>Gestión por mes + IVA</span><b>$1.153.000</b></div></div></div>
+      <div class="pp" data-k="G2" data-plan="Pauta Google + Instagram" data-fee="1350000" data-medios="2000000" role="radio" aria-checked="false" tabindex="0"><span class="rb"></span><span class="name">Nivel 2 · Google y Meta</span><h3>Sumar Instagram y Facebook</h3><p>Todo el nivel 1, más anuncios con tus trabajos para vecinos de zona norte y remarketing a quien ya vio tu perfil.</p>
+        <div class="medios">Inversión en medios por mes<b>$2.000.000</b></div>
+        <div class="fee"><div class="ln"><span>Fee de gestión</span><b>$1.350.000</b></div><div class="ln"><span>15% de los medios</span><b>$300.000</b></div><div class="tt"><span>Gestión por mes + IVA</span><b>$1.650.000</b></div></div></div>
+    </div>
+    <button type="button" class="clear" id="clearPauta">Sin pauta por ahora</button>
+
+    <div class="subt r">3. Pagos únicos<small>Se suman solos según lo que elijas. Se pagan una vez: 100% anticipado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días.</small></div>
+    <div class="mods r d2">
+      <div class="mod auto" data-k="AR" data-auto="1" data-mod="Puesta en marcha de redes, WhatsApp y ficha de Google" data-freq="uni" data-price="1441000" data-price2="1486000" role="checkbox" aria-checked="false" aria-disabled="true" tabindex="0"><span class="cb"></span><span class="tag">AR · Se suma con cualquier servicio</span><h4>Puesta en marcha de redes, WhatsApp y Google</h4>
+        <ul><li>Bio, destacados y portadas nuevas para el modelo a domicilio.</li><li>Plantillas de marca para publicaciones e historias.</li><li>Ficha de Google revisada: categorías, fotos, servicios, zonas y métricas de base.</li><li>WhatsApp Business: catálogo de roller y tela, respuestas rápidas y mensaje para pedir reseñas.</li><li>Planilla para anotar cada consulta con su origen.</li></ul>
+        <div class="note">Se agrega solo al elegir cualquier servicio.</div>
+        <div class="mp">$1.441.000<small>100% anticipado · o $1.486.000 en 50/50 · + IVA</small></div></div>
+      <div class="mod auto" data-k="AP" data-auto="1" data-mod="Puesta en marcha de la pauta" data-freq="uni" data-price="881000" data-price2="909000" role="checkbox" aria-checked="false" aria-disabled="true" tabindex="0"><span class="cb"></span><span class="tag">AP · Se suma con la pauta</span><h4>Puesta en marcha de la pauta</h4>
+        <ul><li>Cuentas de Google Ads (y Meta, si elegís el nivel 2) configuradas a tu nombre.</li><li>Palabras clave, zonas y horarios definidos para zona norte.</li><li>Medición de llamadas y clics al WhatsApp.</li><li>Primeros anuncios y piezas.</li></ul>
+        <div class="note">Se agrega solo al elegir un nivel de pauta.</div>
+        <div class="mp">$881.000<small>100% anticipado · o $909.000 en 50/50 · + IVA</small></div></div>
+    </div>
+
+    <div class="resumen r d3" id="resumen">
+      <div class="rs-head"><span class="tag">Tu plan</span><p id="rsEmpty">Todavía no elegiste nada. Empezá por un escenario o armá tu combinación.</p></div>
+      <div class="rs-cols" id="rsCols" hidden>
+        <div class="rs-col"><h5>Cada mes · honorarios</h5><ul id="rsMes"></ul><div class="rs-tot"><span>Total mensual</span><b id="tMes">$0</b><small>+ IVA</small></div></div>
+        <div class="rs-col medios-col" id="colMed"><h5>Cada mes · inversión en medios</h5><ul id="rsMed"></ul><div class="rs-tot"><span>Se paga a las plataformas</span><b id="tMed">$0</b><small>+ impuestos</small></div></div>
+        <div class="rs-col"><h5>Pagos únicos</h5><ul id="rsUni"></ul><div class="rs-tot"><span>Total 100% anticipado</span><b id="tUni">$0</b><small id="tUniD">+ IVA</small></div></div>
+      </div>
+      <a class="btn" id="mailBtn" href="#" aria-disabled="true">Quiero avanzar con este plan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="fine r">Todos los valores son en pesos, + IVA, a valores de diciembre de 2026, y se actualizan por IPC cada tres meses. Los servicios mensuales se abonan por adelantado y al valor completo: el descuento por pago anticipado aplica solo a los pagos únicos, que pueden abonarse 100% por adelantado (valor preferencial) o 50% al inicio y 50% al finalizar o a los 30 días de iniciado, lo que ocurra primero. El acompañamiento de la transición dura tres meses. La gestión de pauta se compone de un fee fijo más el 15% de la inversión en medios; la inversión la paga Alpa Home &amp; Deco directamente a cada plataforma, + impuestos y percepciones. Propuesta válida hasta el 20/12/2026.</p>
+  </div>
+  <div class="sfoot"><span>Escenarios, servicios y pagos</span><span class="num">12 — Inversión</span></div>
+</section>
+
+<!-- ALCANCE -->
+<section id="alcance" class="m-profundo" data-label="Alcance">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1">Qué incluye y qué <span class="hl">no incluye.</span></h2>
+    <div class="scope">
+      <div class="panel good r d2">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>Incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Los servicios que elijas, con el detalle de cada tarjeta.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Un equipo con project manager, diseño, contenido, edición y Paid Media.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Grilla mensual aprobada por vos antes de que empiece el mes.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12l4 4 10-10"/></svg>Reporte mensual con recomendaciones para el mes siguiente.</li>
+        </ul>
+      </div>
+      <div class="panel warn r d3">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>No incluye</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La inversión en medios, que se paga a cada plataforma.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>La respuesta a las consultas de WhatsApp, los presupuestos y las visitas: los hacés vos.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Una página o un sitio web propio.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Rodajes con equipo profesional o drone, y TikTok.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Asesoramiento legal o inmobiliario sobre el cierre del local.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dual">
+      <div class="who r d3"><h4><span></span>Alpa aporta</h4><ul><li>Accesos a la ficha de Google, Instagram, Facebook y WhatsApp Business</li><li>Fotos y videos de cada instalación, desde el celular</li><li>La planilla de consultas al día</li><li>Aprobación de la grilla antes de cada mes y de las piezas en 48 horas</li><li>La dirección desde la que vas a operar sin local</li></ul></div>
+      <div class="who r d4"><h4><span style="background:var(--aqua-deep)"></span>Popcorn aporta</h4><ul><li>Una persona de contacto que conoce tu cuenta</li><li>Respuesta en el día hábil</li><li>Las plantillas, la grilla y los guiones de cada jornada</li><li>Reportes con lectura y propuestas, aunque no nos las pidas</li></ul></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">13 — Alcance</span></div>
+</section>
+
+<!-- PRÓXIMOS PASOS -->
+<section id="pasos" class="m-papel" data-label="Próximos pasos">
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1">Cómo <span class="hl">arrancamos.</span></h2>
+    <div class="steps">
+      <div class="step r d1"><div class="k">01</div><h4>Armás tu plan</h4><p>Elegís un escenario o tu combinación y nos la mandás con el botón de la sección de inversión.</p></div>
+      <div class="step r d2"><div class="k">02</div><h4>Nos pasás tres datos</h4><p>Acceso a la ficha de Google, cuántas reseñas tiene y desde dónde pensás operar sin local.</p></div>
+      <div class="step r d3"><div class="k">03</div><h4>Arranque en enero</h4><p>Accesos, carpeta compartida y la planilla de consultas funcionando desde el primer día.</p></div>
+      <div class="step r d4"><div class="k">04</div><h4>Primer mes</h4><p>Perfil renovado, primeras publicaciones y Google trayendo consultas, con el local todavía abierto.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proceso simple, sin fricción</span><span class="num">14 — Próximos pasos</span></div>
+</section>
+
+<!-- CIERRE -->
+<section id="cierre" class="m-negro" data-label="Cierre">
+  <div class="close-bg" aria-hidden="true"><img src="img/alpa-living.jpg" alt="" loading="lazy"></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Siguiente paso</div>
+    <h2 class="close-title r d1">Tu servicio ya convence en cada casa.<br>Hagamos que <span class="hl" style="white-space:nowrap">te sigan encontrando.</span></h2>
+    <p class="lead r d2" style="margin:26px auto 0;text-align:center">Arranquemos en enero con el local abierto, midamos tres meses y cerremos cuando los números lo digan.</p>
+    <div class="r d3" style="margin-top:34px"><a class="btn" id="mailBtn2" href="#inversion">Quiero avanzar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="sign r d4">
+      <img src="img/logo-popcorn-blanco.png" alt="Popcorn">
+      <div>Florencia Grigolatto · Gerente General</div>
+      <div class="contact"><span class="pill ln">florencia@somospopcorn.com</span><span class="pill ln">somospopcorn.com</span></div>
+      <div style="font-size:12px;color:var(--w-45)">Propuesta válida hasta el 20/12/2026 · Valores + IVA</div>
+    </div>
+  </div>
+  <svg class="curva" style="left:-80px;bottom:-60px;width:460px" viewBox="0 0 500 300" fill="none" aria-hidden="true"><path d="M10 280 C 140 80, 300 40, 490 60" stroke="#580D9F" stroke-width="26" stroke-linecap="round"/></svg>
+  <div class="sfoot"><span>Popcorn · Marketing &amp; Comunicación</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+const act=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));dots.classList.toggle('on-light',e.target.classList.contains('m-papel'));}}),{threshold:.5});
+sections.forEach(s=>act.observe(s));
+
+/* plan armable: escenarios + mensuales + pauta + pagos únicos + resumen + mailto */
+const TO='florencia@somospopcorn.com';
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const mods=[...document.querySelectorAll('.mod')],pps=[...document.querySelectorAll('.pp')],caminos=[...document.querySelectorAll('.camino')];
+const AR=mods.find(m=>m.dataset.k==='AR'),AP=mods.find(m=>m.dataset.k==='AP');
+const setSel=(el,on)=>{el.classList.toggle('sel',on);el.setAttribute('aria-checked',on);};
+function li(t,v){return '<li><span>'+esc(t)+'</span><b>'+fmt(v)+'</b></li>';}
+function refresh(){
+  const P=pps.find(p=>p.classList.contains('sel'));
+  const anyMod=mods.some(m=>!m.dataset.auto&&m.classList.contains('sel'));
+  setSel(AR,!!P||anyMod);
+  setSel(AP,!!P);
+  const uni=[],mes=[],med=[];let uni2=0;
+  mods.filter(m=>m.classList.contains('sel')).forEach(m=>{
+    const v=+m.dataset.price;
+    if(m.dataset.freq==='mes')mes.push([m.dataset.mod,v]);
+    else{uni.push([m.dataset.mod,v]);uni2+=+m.dataset.price2;}
+  });
+  if(P){const f=+P.dataset.fee,md=+P.dataset.medios;mes.push([P.dataset.plan+' (fee + 15% de medios)',f+md*.15]);med.push([P.dataset.k==='G1'?'Google':'Google y Meta',md]);}
+  const sum=a=>a.reduce((s,x)=>s+x[1],0);
+  const any=uni.length||mes.length;
+  document.getElementById('rsEmpty').hidden=!!any;
+  document.getElementById('rsCols').hidden=!any;
+  document.getElementById('colMed').hidden=!med.length;
+  document.getElementById('rsMes').innerHTML=mes.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin servicios mensuales</span></li>';
+  document.getElementById('rsMed').innerHTML=med.map(x=>li(x[0],x[1])).join('');
+  document.getElementById('rsUni').innerHTML=uni.map(x=>li(x[0],x[1])).join('')||'<li><span>Sin pagos únicos</span></li>';
+  document.getElementById('tMes').textContent=fmt(sum(mes));
+  document.getElementById('tMed').textContent=fmt(sum(med));
+  document.getElementById('tUni').textContent=fmt(sum(uni));
+  document.getElementById('tUniD').textContent='+ IVA · o '+fmt(uni2)+' en 50/50';
+  const camSel=caminos.find(c=>c.classList.contains('on'));
+  const btn=document.getElementById('mailBtn');btn.setAttribute('aria-disabled',any?'false':'true');
+  const lines=[];
+  if(mes.length)lines.push('Servicios mensuales:',...mes.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total mensual: '+fmt(sum(mes))+' + IVA','');
+  if(med.length)lines.push('Inversión en medios (se paga a las plataformas): '+fmt(sum(med))+' por mes','');
+  if(uni.length)lines.push('Pagos únicos (100% anticipado):',...uni.map(x=>'• '+x[0]+': '+fmt(x[1])),'Total: '+fmt(sum(uni))+' + IVA (o '+fmt(uni2)+' en 50/50)','');
+  const subject='Alpa Home & Deco × Popcorn · '+(camSel?camSel.querySelector('h4').textContent:'Transición a un modelo sin local');
+  const body='Hola Florencia,\n\nVi la propuesta y quiero avanzar con esta combinación:\n\n'+lines.join('\n')+'\nCoordinemos los próximos pasos.\n\nSaludos,\nPablo';
+  const href='mailto:'+TO+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  btn.href=any?href:'#';document.getElementById('mailBtn2').href=any?href:'#inversion';
+}
+function clearCam(){caminos.forEach(c=>c.classList.remove('on'));}
+pps.forEach(p=>{const pick=()=>{const on=!p.classList.contains('sel');pps.forEach(q=>setSel(q,false));setSel(p,on);clearCam();refresh();};
+  p.addEventListener('click',pick);p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick();}});});
+document.getElementById('clearPauta').addEventListener('click',()=>{pps.forEach(q=>setSel(q,false));clearCam();refresh();});
+mods.forEach(m=>{const tg=()=>{if(m.dataset.auto)return;setSel(m,!m.classList.contains('sel'));clearCam();refresh();};
+  m.addEventListener('click',tg);m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg();}});});
+caminos.forEach(c=>c.addEventListener('click',()=>{
+  const ks=c.dataset.set.split(',');
+  mods.forEach(m=>{if(!m.dataset.auto)setSel(m,ks.includes(m.dataset.k));});
+  pps.forEach(p=>setSel(p,ks.includes(p.dataset.k)));
+  caminos.forEach(x=>x.classList.toggle('on',x===c));
+  refresh();
+}));
+refresh();
+</script>
+</body>
+</html>
