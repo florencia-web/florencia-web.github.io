@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Tesla × Popcorn · Redes 2027: Diagnóstico Tesla por dentro</title>
+<meta name="claude:search" content="Propuesta de Popcorn para Diagnóstico Tesla: diagnóstico de redes sociales, comparación con la competencia y plan de restyling para 2027. Página editorial en violeta y aqua, con fotos de las sedes, tablas de datos, hoja de ruta y una sección para elegir adicionales y pedir la inversión por correo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta canónica Popcorn — brand.json (tokens del sitio) + piezas 2026 */
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-claro:#A262E5;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.55}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(1100px 700px at 80% -10%,rgba(162,98,229,.35),transparent 60%),linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta) 45%,var(--violeta-grad-2) 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display)}
+em,i{font-style:normal}
+b,strong{font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* topbar, progreso, dots */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:20px 38px;transition:background .4s var(--ease),padding .4s var(--ease)}
+.topbar.scrolled{background:rgba(42,4,84,.78);backdrop-filter:blur(14px);padding:12px 38px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.brand-tag{font-family:var(--font-text);font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua)}
+.logo-pic{height:28px;width:auto;display:block}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:11px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);transform:scale(1.35)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--font-text);font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--white);background:var(--violeta-900);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .25s}
+.dots a:hover span{opacity:1}
+
+/* secciones */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 38px 100px;overflow:hidden}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.sfoot{position:absolute;left:38px;right:38px;bottom:30px;z-index:3;display:flex;justify-content:space-between;gap:16px;font-family:var(--font-text);font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--font-text);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:24px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.h-xl{font-weight:800;font-size:clamp(2.6rem,6.4vw,5.2rem);line-height:.98;letter-spacing:-.025em}
+.h-lg{font-weight:800;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.02;letter-spacing:-.02em}
+.h-md{font-weight:700;font-size:clamp(1.35rem,2.3vw,1.9rem);line-height:1.12}
+.hl{background:var(--aqua);color:var(--tinta);padding:0 .14em;border-radius:.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.rem{color:var(--aqua);font-style:italic;font-weight:700}
+.lead{font-size:clamp(1.04rem,1.45vw,1.22rem);color:var(--w-80);max-width:760px;line-height:1.65}
+.muted{color:var(--w-65)}
+.src{font-size:.8rem;color:var(--w-45);margin-top:26px;max-width:900px;line-height:1.5}
+.new{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-text);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--aqua);color:var(--tinta);padding:4px 10px;border-radius:999px;vertical-align:middle}
+.ghost{position:absolute;top:-.12em;left:-.04em;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,19vw,17rem);line-height:.9;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;z-index:1}
+.rombos{position:absolute;right:-40px;top:22%;width:260px;height:260px;opacity:.18;z-index:1;background-image:linear-gradient(45deg,rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(-45deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:36px 36px;-webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+.curva{position:absolute;z-index:1;pointer-events:none}
+
+/* reveal */
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* grillas y cards */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:28px;transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua-line);background:rgba(255,255,255,.07)}
+.card .ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(116,250,227,.12);border:1px solid var(--aqua-line);color:var(--aqua);margin-bottom:18px}
+.card .ico svg{width:23px;height:23px}
+.card h3{font-size:1.16rem;font-weight:700;margin-bottom:8px;line-height:1.25}
+.card p{color:var(--w-65);font-size:.95rem;line-height:1.6}
+.card .k{font-family:var(--font-text);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);display:block;margin-bottom:10px}
+.card .fig{font-family:var(--font-display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--aqua-bright);margin-bottom:10px;display:block}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;border-top:1px solid var(--line-soft);padding-top:34px;margin-top:44px}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,4vw,3.1rem);color:var(--aqua-bright);line-height:1}
+.stat .l{font-family:var(--font-text);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--white);margin-top:10px}
+.stat p{font-size:.86rem;color:var(--w-65);margin-top:6px;line-height:1.5}
+
+/* fotos */
+.media{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line-soft);background:var(--violeta-900)}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.media.tint::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,rgba(71,0,130,.35),rgba(42,4,84,.15) 60%,rgba(116,250,227,.08))}
+.media .cap{position:absolute;left:14px;bottom:14px;z-index:2;font-family:var(--font-text);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--violeta-900);color:var(--aqua);padding:6px 12px;border-radius:999px}
+.bg-photo{position:absolute;inset:0;z-index:0}
+.bg-photo img{width:100%;height:100%;object-fit:cover}
+.bg-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(71,0,130,.96) 30%,rgba(85,0,143,.72) 62%,rgba(85,0,143,.45))}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+
+/* pills (cápsulas) */
+.pillstack{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pillstack .pill:nth-child(2){margin-left:1.4em}.pillstack .pill:nth-child(3){margin-left:.5em}.pillstack .pill:nth-child(4){margin-left:2.2em}
+.pill{display:inline-block;border-radius:999px;padding:.32em .9em;font-family:var(--font-display);font-weight:800;font-size:clamp(1.3rem,2.6vw,2.1rem);line-height:1.15}
+.p-deep{background:var(--violeta-900);color:var(--white)}
+.p-aqua{background:var(--aqua);color:var(--violeta)}
+.p-claro{background:var(--violeta-claro);color:var(--white)}
+.p-line{background:var(--white);color:var(--violeta);border:2px solid var(--violeta)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{font-family:var(--font-text);font-weight:500;font-size:.92rem;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--w-80)}
+
+/* modos */
+.m-papel{background:var(--papel);color:var(--tinta)}
+.m-papel .eyebrow{color:var(--violeta)}
+.m-papel .eyebrow::before{background:var(--violeta)}
+.m-papel .lead,.m-papel .muted{color:#3a3a40}
+.m-papel .sfoot{color:#6b6b73}
+.m-papel .sfoot .num{color:var(--violeta)}
+.m-papel .card{background:var(--white);border-color:#e1e2dc}
+.m-papel .card:hover{border-color:var(--violeta-claro);background:var(--white)}
+.m-papel .card p{color:#45454c}
+.m-papel .card .k{color:var(--violeta)}
+.m-papel .card .ico{background:rgba(88,13,159,.08);border-color:rgba(88,13,159,.25);color:var(--violeta)}
+.m-papel .src{color:#6b6b73}
+.m-negro{background:var(--negro)}
+.m-negro::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 500px at 85% 10%,rgba(88,13,159,.35),transparent 60%);z-index:0}
+.m-deep{background:var(--violeta-900)}
+
+/* tablas */
+.tbl-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line-soft);background:var(--card)}
+table.tbl{width:100%;border-collapse:collapse;min-width:720px}
+.tbl th{font-family:var(--font-text);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);text-align:left;padding:15px 18px;border-bottom:1px solid var(--line-soft);white-space:nowrap}
+.tbl th.n,.tbl td.n{text-align:right;font-variant-numeric:tabular-nums}
+.tbl td{padding:15px 18px;font-size:.93rem;color:var(--w-80);border-bottom:1px solid var(--line-soft);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.who{font-family:var(--font-display);font-weight:700;color:var(--white);white-space:nowrap}
+.tbl tr.me td{background:rgba(116,250,227,.08)}
+.tbl tr.me td.who{color:var(--aqua)}
+.tbl .alert{color:var(--aqua-bright);font-weight:700}
+.m-papel .tbl-wrap{background:var(--white);border-color:#e1e2dc}
+.m-papel .tbl th{color:var(--violeta);border-color:#e6e7e1}
+.m-papel .tbl td{color:#2e2e33;border-color:#ecede7}
+.m-papel .tbl td.who{color:var(--tinta)}
+.m-papel .tbl td.hoy{color:#6b6b73}
+.m-papel .tbl td.prop{color:var(--tinta);font-weight:500}
+
+/* barras comparativas */
+.bars{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.bar-row{display:grid;grid-template-columns:170px minmax(0,1fr) 70px;gap:14px;align-items:center}
+.bar-row .bn{font-family:var(--font-display);font-weight:700;font-size:.95rem}
+.bar-row .bt{height:14px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar-row .bf{height:100%;border-radius:999px;background:var(--violeta-claro);width:0;transition:width 1.2s var(--ease)}
+.bar-row.me .bf{background:var(--aqua)}
+.bar-row .bv{font-family:var(--font-display);font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.bar-row.me .bn,.bar-row.me .bv{color:var(--aqua)}
+.bar-title{font-family:var(--font-text);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);margin-bottom:14px}
+
+/* foda */
+.foda{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.foda .q{border-radius:20px;padding:26px 28px;background:var(--white);border:1px solid #e1e2dc}
+.foda .q h3{font-size:1.1rem;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.foda .q h3 span{display:inline-block;border-radius:999px;padding:4px 12px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;font-family:var(--font-text)}
+.foda .q ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foda .q li{font-size:.94rem;color:#35353b;padding-left:18px;position:relative;line-height:1.5}
+.foda .q li::before{content:'';position:absolute;left:0;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--violeta-claro)}
+.foda .q li.add::before{background:var(--aqua-deep)}
+.foda .q li.add b{color:var(--violeta)}
+
+/* caminos */
+.phase{position:relative;border:1px solid var(--line-soft);border-radius:22px;padding:32px 28px;background:var(--card);transition:all .4s var(--ease)}
+.phase:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.phase .pn{font-family:var(--font-display);font-weight:800;font-size:3rem;color:rgba(116,250,227,.35);position:absolute;top:16px;right:22px;line-height:1}
+.phase .gp{font-family:var(--font-text);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);display:block;margin-bottom:12px}
+.phase h3{font-size:1.4rem;margin-bottom:12px;line-height:1.15}
+.phase p{color:var(--w-65);font-size:.95rem;line-height:1.6}
+.phase .ef{margin-top:20px;padding-top:16px;border-top:1px solid var(--line-soft);font-size:.86rem;color:var(--w-80)}
+.phase.hi{background:linear-gradient(160deg,rgba(116,250,227,.16),rgba(42,4,84,.4));border:1.5px solid var(--aqua)}
+.phase .tagrec{position:absolute;top:-12px;left:24px;background:var(--aqua);color:var(--tinta);font-family:var(--font-text);font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+
+/* grilla mensual */
+.mix{display:grid;grid-template-columns:3fr 3fr 1fr 1fr;gap:12px;margin-top:30px}
+.mix .blk{border-radius:18px;padding:22px 20px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.mix .blk .nn{font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1}
+.mix .blk h4{font-size:1.05rem;margin:6px 0 8px}
+.mix .blk p{font-size:.86rem;line-height:1.5;opacity:.85}
+.b1{background:var(--aqua);color:var(--violeta-900)}
+.b2{background:var(--violeta-claro);color:var(--white)}
+.b3{background:var(--white);color:var(--violeta)}
+.b4{background:var(--violeta-900);color:var(--white);border:1px solid var(--line)}
+
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.tl::before{content:'';position:absolute;left:0;right:0;top:22px;height:2px;background:linear-gradient(90deg,var(--aqua),rgba(116,250,227,.1))}
+.tl .it{position:relative;padding-top:58px}
+.tl .it .dt{position:absolute;top:10px;left:0;width:26px;height:26px;border-radius:50%;background:var(--violeta-900);border:2px solid var(--aqua);display:flex;align-items:center;justify-content:center}
+.tl .it .dt::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua)}
+.tl .it .ph{font-family:var(--font-text);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);margin-bottom:6px}
+.tl .it h3{font-size:1.15rem;margin-bottom:10px}
+.tl .it ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.tl .it li{font-size:.9rem;color:var(--w-80);line-height:1.45;padding-left:14px;position:relative}
+.tl .it li::before{content:'–';position:absolute;left:0;color:var(--w-45)}
+.tl .it li.add{color:var(--aqua)}
+.tl .it li.add::before{content:'+';color:var(--aqua)}
+
+/* hallazgos nuevos */
+.hall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hall .card .tagn{position:absolute;top:22px;right:22px;font-family:var(--font-display);font-weight:800;font-size:1.6rem;color:rgba(116,250,227,.35)}
+.hall .card .act{margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft);font-size:.86rem;color:var(--aqua)}
+
+/* feed vs feed */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.vs .media{aspect-ratio:auto}
+.vs .media img{height:auto}
+.vs h3{font-size:1.15rem;margin:16px 0 6px}
+.vs p{color:var(--w-65);font-size:.93rem}
+
+/* strip de clips */
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:40px}
+.strip .media{aspect-ratio:3/4;border-radius:16px}
+
+/* inversión */
+.inv{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:start}
+.opt{display:flex;gap:16px;align-items:flex-start;padding:20px;border-radius:18px;border:1.5px solid #e1e2dc;background:var(--white);cursor:pointer;transition:all .25s var(--ease);margin-bottom:12px;color:var(--tinta)}
+.opt:hover{border-color:var(--violeta-claro);transform:translateY(-3px)}
+.opt:focus-visible{outline:3px solid var(--violeta-claro);outline-offset:2px}
+.opt .chk{flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #9b9ba3;display:flex;align-items:center;justify-content:center;margin-top:2px;transition:all .2s}
+.opt .chk svg{width:13px;height:13px;color:var(--tinta);opacity:0}
+.opt.on{border-color:var(--violeta);background:#f6f0fd}
+.opt.on .chk{background:var(--aqua);border-color:var(--aqua)}
+.opt.on .chk svg{opacity:1}
+.opt h4{font-size:1.04rem;margin-bottom:4px}
+.opt p{font-size:.88rem;color:#45454c;line-height:1.5}
+.opt .tp{display:inline-block;margin-top:8px;font-family:var(--font-text);font-weight:700;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--violeta);background:rgba(88,13,159,.08);padding:4px 10px;border-radius:999px}
+.free{border-radius:20px;background:var(--violeta);color:var(--white);padding:30px}
+.free h3{font-size:1.2rem;margin-bottom:14px}
+.free ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.free li{display:flex;gap:10px;font-size:.93rem;color:var(--w-80);line-height:1.5}
+.free li svg{flex:none;width:18px;height:18px;color:var(--aqua);margin-top:3px}
+.cond{margin-top:18px;font-size:.84rem;color:#55555c;line-height:1.6}
+.cta-go{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:17px 34px;border-radius:999px;font-family:var(--font-text);font-weight:700;font-size:1rem;color:var(--tinta);background:var(--aqua);text-decoration:none;transition:transform .25s}
+.cta-go:hover{transform:translateY(-3px)}
+.cta-go svg{width:20px;height:20px}
+#pickTxt{margin-top:16px;font-size:.9rem;color:var(--violeta);font-weight:500;min-height:1.3em}
+.mailtxt{margin-top:8px;font-size:.84rem;color:#55555c}
+
+/* decisiones / cierre */
+.dec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.dec .card .nn{font-family:var(--font-display);font-weight:800;font-size:2.4rem;color:var(--aqua);line-height:1;margin-bottom:14px;display:block}
+.keep{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.keep span.l{font-family:var(--font-text);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);margin-right:6px}
+.badge-top{position:absolute;top:0;left:50%;transform:translateX(-50%);background:var(--white);border-radius:0 0 34px 34px;padding:26px 30px 22px;z-index:3}
+.badge-top img{height:64px;width:auto;display:block}
+.meta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:46px;padding-top:26px;border-top:1px solid var(--line)}
+.meta div span{display:block;font-family:var(--font-text);font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--aqua);margin-bottom:5px}
+.meta div{font-size:.93rem;color:var(--w-80);line-height:1.4}
+
+@media(max-width:960px){
+  section{padding:104px 22px 92px;min-height:auto}
+  #hero{min-height:100vh}
+  .sfoot{left:22px;right:22px;font-size:9.5px}
+  .sfoot span:first-child{display:none}
+  .dots{display:none}
+  .topbar,.topbar.scrolled{padding:14px 22px}
+  .topbar .brand-tag{display:none}
+  .split,.inv{grid-template-columns:1fr;gap:30px}
+  .g2,.g3,.g4,.hall,.dec,.vs,.foda{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mix{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr;gap:4px}
+  .tl::before{left:12px;right:auto;top:10px;bottom:10px;width:2px;height:auto;background:linear-gradient(180deg,var(--aqua),rgba(116,250,227,.1))}
+  .tl .it{padding:0 0 26px 48px}
+  .tl .it .dt{top:0}
+  .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar-row{grid-template-columns:110px minmax(0,1fr) 56px;gap:10px}
+  .rombos{display:none}
+  .tbl td{white-space:nowrap}
+  table.tbl.stack{min-width:0}
+  .stack thead{display:none}
+  .stack tr{display:grid;padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+  .stack td{display:block;border:0!important;padding:3px 0;white-space:normal}
+  .stack td:not(.who)::before{content:attr(data-l);display:block;font-family:var(--font-text);font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);margin-top:6px}
+  .m-papel .stack td:not(.who)::before{color:var(--violeta)}
+  .m-papel .stack tr{border-color:#ecede7}
+}
+
+/* agenda */
+section.short{min-height:auto;padding-top:96px;padding-bottom:96px}
+.agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:34px}
+.agenda .card .nn{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--violeta);line-height:1;display:block;margin-bottom:12px}
+/* placas de cartelería */
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:10px solid #1b1b1f;box-shadow:0 18px 40px rgba(0,0,0,.35);background:#0f3b66}
+.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .lbl{position:absolute;top:10px;left:10px;font-family:var(--font-text);font-weight:700;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--violeta-900);color:var(--aqua);padding:5px 10px;border-radius:999px;z-index:3}
+.scr-new{background:#0d4f7c;display:flex;align-items:center;justify-content:space-between;padding:6% 7%;gap:6%}
+.scr-new .bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.scr-new::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(13,47,79,.92) 35%,rgba(13,79,124,.55));z-index:1}
+.scr-new .big{position:relative;z-index:2;font-family:var(--font-display);font-weight:800;color:#fff;font-size:clamp(1.1rem,2.4vw,2rem);line-height:1.05;max-width:12ch}
+.scr-new .qrw{flex:none;width:24%;position:relative;z-index:2}
+.scr-new .qr{width:100%;aspect-ratio:1;background:#fff;border-radius:8px;padding:6%;display:grid;grid-template-columns:repeat(5,1fr);gap:6%}
+.scr-new .qr i{background:#0d2f4f;border-radius:1px}
+.scr-new .qr i:nth-child(3n){background:transparent}
+.scr-new .qrl{font-family:var(--font-text);font-size:clamp(.55rem,.9vw,.75rem);color:#d8f7f1;margin-top:8px;text-align:center}
+.scr-q{background:linear-gradient(135deg,#0d4f7c,#0f3b66);display:flex;flex-direction:column;justify-content:center;padding:7%}
+.scr-q small{font-family:var(--font-text);font-weight:700;font-size:clamp(.55rem,.9vw,.75rem);letter-spacing:.16em;text-transform:uppercase;color:#7fe3c6}
+.scr-q b{font-family:var(--font-display);font-weight:800;color:#fff;font-size:clamp(1rem,2vw,1.6rem);line-height:1.1;margin-top:8px;display:block}
+.screens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.rule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.rule .card .fig{font-size:1.8rem}
+@media(max-width:960px){.agenda{grid-template-columns:1fr 1fr}.screens,.rule{grid-template-columns:1fr}}
+@media print{
+  html,body{background:none}
+  body::before,body::after{display:none}
+  .topbar,.dots,.progress{display:none!important}
+  section{min-height:auto!important;break-before:page;break-inside:auto;padding:70px 56px 80px}
+  section#hero{break-before:auto;min-height:760px!important}
+  section:not(.m-papel):not(.m-negro):not(.m-deep){background:linear-gradient(160deg,#470082 0%,#580D9F 45%,#55008F 100%)}
+  .r{opacity:1!important;transform:none!important}
+  .card,.phase,.opt,.media,.tbl-wrap,.q,.blk,.screen,.it{break-inside:avoid}
+  .card:hover,.phase:hover{transform:none}
+  .ghost{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Diagnóstico y restyling de redes 2027 · Diagnóstico Tesla</div>
+  <img class="logo-pic" src="img/logo-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots" aria-label="Secciones"></nav>
+
+<!-- ============ HERO ============ -->
+<section id="hero" data-label="Inicio">
+  <div class="bg-photo"><img src="img/recepcion.jpg" alt="Recepción de Diagnóstico Tesla con pacientes y personal de admisión"></div>
+  <div class="rombos"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Propuesta · Diciembre 2026 · Confidencial</div>
+    <h1 class="h-xl r d1" style="max-width:15ch">Redes 2027: de explicar estudios a mostrar <span class="hl">Diagnóstico Tesla por dentro</span></h1>
+    <p class="lead r d2" style="margin-top:28px;max-width:640px">La cuenta de Diagnóstico Tesla tiene una audiencia que ya viene a sacar turno: 21 clics al enlace cada 100 personas alcanzadas. El problema es que llega a muy poca gente. Esta propuesta busca ampliar ese alcance sin perder esa intención.</p>
+    <div class="meta r d3">
+      <div><span>Preparada para</span>Mijal y Enrique · Diagnóstico Tesla</div>
+      <div><span>Por</span>Popcorn</div>
+      <div><span>Fecha</span>16 de diciembre de 2026</div>
+      <div><span>Válida hasta</span>26 de diciembre de 2026</div>
+      <div><span>Responsable</span>Paula · Project Manager</div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Diagnóstico Tesla × Popcorn</span><span class="num">00 — Inicio</span></div>
+</section>
+
+
+<!-- ============ AGENDA ============ -->
+<section id="agenda" data-label="Qué vamos a ver" class="m-papel short">
+  <div class="wrap">
+    <div class="eyebrow r">Qué vamos a ver</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cinco partes, <span class="hl">decisiones</span> al final</h2>
+    <div class="agenda r d2">
+      <div class="card"><span class="nn">01</span><h3>Dónde estamos</h3><p>El servicio, los números y lo que nos dicen.</p></div>
+      <div class="card"><span class="nn">02</span><h3>La categoría</h3><p>Qué hacen DIM, Trinidad y los referentes, con datos directos.</p></div>
+      <div class="card"><span class="nn">03</span><h3>FODA e idea</h3><p>Dónde está la oportunidad de Diagnóstico Tesla.</p></div>
+      <div class="card"><span class="nn">04</span><h3>Qué cambia</h3><p>Restyling de redes y ajustes de cartelería.</p></div>
+      <div class="card"><span class="nn">05</span><h3>Cómo seguimos</h3><p>Hoja de ruta, medición y decisiones.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Reunión con Mijal y Enrique</span><span class="num">Agenda</span></div>
+</section>
+
+<!-- ============ 01 DÓNDE ESTAMOS ============ -->
+<section id="servicio" data-label="Dónde estamos" class="m-papel">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow r">01 · Dónde estamos</div>
+      <h2 class="h-lg r d1">Hoy trabajamos dos canales con <span class="hl">objetivos distintos</span></h2>
+      <div class="grid g2 r d2" style="margin-top:34px">
+        <div class="card">
+          <span class="fig" style="color:var(--violeta)">8</span>
+          <span class="k">Redes · Instagram y Facebook</span>
+          <p>Contenidos por mes: 5 piezas gráficas y 3 microvideos, con réplica en historias y atención de consultas los días hábiles. Su función es que la gente de Zona Oeste entienda los estudios, confíe en Diagnóstico Tesla y saque turno.</p>
+        </div>
+        <div class="card">
+          <span class="fig" style="color:var(--violeta)">8</span>
+          <span class="k">Cartelería digital · sedes</span>
+          <p>Cambios por mes: 4 institucionales y 4 de entretenimiento, con el diseño renovado que está en las pantallas desde mayo de 2026. Su función es acompañar al paciente y hacer más corta la espera.</p>
+        </div>
+      </div>
+      <p class="lead r d3" style="margin-top:28px;font-size:1rem">Esta propuesta se concentra en redes. En cartelería no proponemos otro rediseño, sino cuatro ajustes sobre el sistema que ya funciona.</p>
+    </div>
+    <div class="media r d2" style="aspect-ratio:16/10">
+      <img src="img/sede-moron.jpg" alt="Fachada de la sede principal de Diagnóstico Tesla, Buen Viaje 548, Morón">
+      <span class="cap">Sede Morón · Buen Viaje 548</span>
+    </div>
+  </div>
+  <div class="sfoot"><span>Servicio actual: redes y cartelería</span><span class="num">01 — Dónde estamos</span></div>
+</section>
+
+<!-- ============ 02 NÚMEROS ============ -->
+<section id="numeros" data-label="Los números">
+  <div class="ghost" aria-hidden="true">alcance</div>
+  <div class="wrap">
+    <div class="eyebrow r">02 · Lo que dicen los números</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Por cada 100 personas que ven el contenido, hay <span class="hl">21 clics</span> al enlace</h2>
+    <p class="lead r d2" style="margin-top:22px">La gente que sigue a Diagnóstico Tesla no viene a entretenerse: viene a resolver un estudio. La intención está. Lo que falta es llegar a más personas.</p>
+    <div class="stats r d3">
+      <div class="stat"><div class="v">10.258</div><div class="l">Seguidores en Instagram</div><p>Julio 2026. Eran 8.763 en enero: unos 250 nuevos por mes.</p></div>
+      <div class="stat"><div class="v">2.587</div><div class="l">Cuentas alcanzadas</div><p>Instagram, noviembre. Entre 1.850 y 2.600 por mes desde agosto.</p></div>
+      <div class="stat"><div class="v">541</div><div class="l">Clics al enlace</div><p>Noviembre. Tercer mes seguido en alza: 474, 490, 541.</p></div>
+      <div class="stat"><div class="v">10.853</div><div class="l">Seguidores en Facebook</div><p>Enero 2026. Canal estable, con interacción baja.</p></div>
+    </div>
+    <p class="src r d4">Fuente: reportes mensuales de Popcorn (enero, julio y agosto a noviembre de 2026). Desde agosto la medición aísla el orgánico, por eso no se compara con meses anteriores.</p>
+  </div>
+  <div class="sfoot"><span>Intención alta, alcance bajo</span><span class="num">02 — Números</span></div>
+</section>
+
+<!-- ============ 03 QUÉ FUNCIONA ============ -->
+<section id="funciona" data-label="Qué funciona y qué no" class="m-negro">
+  <div class="wrap">
+    <div class="eyebrow r">03 · Qué funciona y qué no</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Funciona lo <span class="hl">propio y concreto</span>. Rinde poco lo que <span class="rem">cualquier centro podría publicar.</span></h2>
+    <div class="grid g2" style="margin-top:40px;gap:28px">
+      <div class="r d2">
+        <div class="bar-title" style="color:var(--aqua)">Qué está funcionando</div>
+        <div class="grid" style="gap:14px">
+          <div class="card"><span class="k">Divulgación de un estudio concreto</span><p>Espirometría llegó a 579 cuentas y endoscopía a 483 en octubre. La biopsia mamaria fue la pieza más compartida de noviembre.</p></div>
+          <div class="card"><span class="k">Novedades reales del centro</span><p>Las tres mejores piezas de agosto fueron un equipo nuevo, una prestación ampliada y una sede que suma servicio.</p></div>
+          <div class="card"><span class="k">Video con equipos y personal propio</span><p>El reel de noviembre llegó a 617 cuentas; el carrusel promedio, a 236.</p></div>
+          <div class="card"><span class="k">Llamados claros a la acción</span><p>Cerrar con turno, WhatsApp o Portal mueve el indicador que más importa: el clic al enlace sube tres meses seguidos.</p></div>
+        </div>
+      </div>
+      <div class="r d3">
+        <div class="bar-title">Qué no está funcionando</div>
+        <div class="grid" style="gap:14px">
+          <div class="card"><span class="k" style="color:var(--violeta-claro)">Efemérides genéricas</span><p>Noviembre se apoyó en días mundiales y los guardados cayeron de 11 a 3.</p></div>
+          <div class="card"><span class="k" style="color:var(--violeta-claro)">Foto de banco de imágenes</span><p>Casi todas las piezas muestran médicos, pacientes y equipos que no son de Diagnóstico Tesla. Se ve prolijo, pero intercambiable.</p></div>
+          <div class="card"><span class="k" style="color:var(--violeta-claro)">Mucho texto, ritmo lento</span><p>Portadas con dos o tres renglones y videos pausados: la idea principal tarda en aparecer.</p></div>
+          <div class="card"><span class="k" style="color:var(--violeta-claro)">Video suelto en Facebook</span><p>Entre 96 y 132 cuentas alcanzadas por video. Y casi no usamos las historias para conversar.</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="src r">Fuente: reportes mensuales de Popcorn (julio a noviembre de 2026) y revisión del feed de octubre a diciembre de 2026.</p>
+  </div>
+  <div class="sfoot"><span>Lo real rinde más que lo genérico</span><span class="num">03 — Diagnóstico</span></div>
+</section>
+
+<!-- ============ 04 FEED VS FEED ============ -->
+<section id="feed" data-label="Feed contra feed">
+  <div class="wrap">
+    <div class="eyebrow r">04 · El feed hoy</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Si se tapa el logo, el feed podría ser de <span class="hl">cualquier centro</span></h2>
+    <div class="vs" style="margin-top:40px">
+      <div class="r d2">
+        <div class="media"><img src="img/feed-tesla.jpg" alt="Diez publicaciones recientes del Instagram de Diagnóstico Tesla"></div>
+        <h3>Diagnóstico Tesla · 11 mil seguidores</h3>
+        <p>Más información y temas concretos, pero con fotos de banco, títulos largos y mucha efeméride: Día del Médico, de la Soberanía, de la Diabetes, del Oncólogo.</p>
+      </div>
+      <div class="r d3">
+        <div class="media"><img src="img/feed-dim.jpg" alt="Diez publicaciones recientes del Instagram de DIM Centros de Salud"></div>
+        <h3>DIM · 53 mil seguidores</h3>
+        <p>Una sola plantilla y una frase corta: se reconoce al instante. Pero las personas son genéricas, con aspecto de imagen generada, y no se ve nada propio de DIM.</p>
+      </div>
+    </div>
+    <p class="lead r d4" style="margin-top:30px;font-size:1rem"><b style="color:var(--aqua)">Qué se conserva:</b> la paleta azul y verde, los recuadros de título y las tres unidades de marca (Diagnóstico, Laboratorio, Prevención). <b style="color:var(--aqua)">Qué cambia:</b> la foto de banco como protagonista, el título largo en la portada y el peso de las efemérides.</p>
+  </div>
+  <div class="sfoot"><span>Capturas de las publicaciones más recientes de cada perfil, diciembre 2026</span><span class="num">04 — Feed</span></div>
+</section>
+
+<!-- ============ 05 CATEGORÍA CON DATOS DIRECTOS ============ -->
+<section id="categoria" data-label="La categoría" class="m-deep">
+  <div class="wrap">
+    <div class="eyebrow r">05 · La categoría, con datos directos <span class="new" style="margin-left:6px">Nuevo</span></div>
+    <h2 class="h-lg r d1" style="max-width:24ch">En Facebook la distancia es más grande: DIM tiene <span class="hl">12 veces</span> los seguidores de Diagnóstico Tesla</h2>
+    <div class="grid g2 r d2" style="margin-top:40px;gap:40px">
+      <div>
+        <div class="bar-title">Seguidores en Instagram</div>
+        <div class="bars" data-bars>
+          <div class="bar-row"><span class="bn">Centro Rossi</span><div class="bt"><div class="bf" data-w="100"></div></div><span class="bv">78 mil</span></div>
+          <div class="bar-row"><span class="bn">Diagnóstico Maipú</span><div class="bt"><div class="bf" data-w="96"></div></div><span class="bv">75 mil</span></div>
+          <div class="bar-row"><span class="bn">DIM</span><div class="bt"><div class="bf" data-w="68"></div></div><span class="bv">53 mil</span></div>
+          <div class="bar-row me"><span class="bn">Diagnóstico Tesla</span><div class="bt"><div class="bf" data-w="14"></div></div><span class="bv">11 mil</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="bar-title">Seguidores en Facebook</div>
+        <div class="bars" data-bars>
+          <div class="bar-row"><span class="bn">DIM</span><div class="bt"><div class="bf" data-w="100"></div></div><span class="bv">127 mil</span></div>
+          <div class="bar-row"><span class="bn">Centro Rossi</span><div class="bt"><div class="bf" data-w="57"></div></div><span class="bv">73 mil</span></div>
+          <div class="bar-row"><span class="bn">Diagnóstico Maipú</span><div class="bt"><div class="bf" data-w="50"></div></div><span class="bv">63 mil</span></div>
+          <div class="bar-row me"><span class="bn">Diagnóstico Tesla</span><div class="bt"><div class="bf" data-w="8"></div></div><span class="bv">10 mil</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="tbl-wrap r d3" style="margin-top:40px">
+      <table class="tbl">
+        <thead><tr><th>Cuenta</th><th>Zona</th><th class="n">Instagram</th><th class="n">Publicaciones</th><th class="n">Cuentas que sigue</th><th class="n">Facebook</th><th>Ritmo</th><th>Imagen y formatos</th><th>Pauta en Meta</th></tr></thead>
+        <tbody>
+          <tr class="me"><td class="who">Diagnóstico Tesla</td><td>Zona Oeste · 5 sedes</td><td class="n">11 mil</td><td class="n">804</td><td class="n alert">3.467</td><td class="n">10 mil</td><td>2 por semana</td><td>Banco de imágenes, mucho texto, casi sin reels</td><td>No se observa</td></tr>
+          <tr><td class="who">DIM Centros de Salud</td><td>Zona Oeste · Ramos Mejía</td><td class="n">53 mil</td><td class="n">2.079</td><td class="n">2.253</td><td class="n">127 mil</td><td>1 por día</td><td>Plantilla única, imágenes genéricas; reels y placas</td><td>Sí: «¿Te indicaron una resonancia…?»</td></tr>
+          <tr><td class="who">Diagnóstico Maipú</td><td>Zona Norte y CABA</td><td class="n">75 mil</td><td class="n">1.858</td><td class="n">806</td><td class="n">63 mil</td><td>Alto</td><td>Médicos propios en cámara, creadores de contenido</td><td>Sí, unos 25 anuncios por necesidad</td></tr>
+          <tr><td class="who">Centro Rossi</td><td>CABA y Zona Norte</td><td class="n">78 mil</td><td class="n">5.618</td><td class="n">3.231</td><td class="n">73 mil</td><td>1 a 2 por día</td><td>Fotos reales, eventos, alianzas y su app</td><td>Sí, lanzamientos de servicios</td></tr>
+          <tr><td class="who">Galeno / Trinidad</td><td>Red sanatorial · sede Ramos Mejía</td><td class="n">54,7 mil</td><td class="n">Sin dato</td><td class="n">Sin dato</td><td class="n">Sin dato</td><td>Sin dato</td><td>Recorridos por las sedes y tecnología, en reels</td><td>Sin dato</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3 r d4" style="margin-top:22px">
+      <div class="card"><span class="k">Facebook pesa más de lo que creíamos</span><p>El diagnóstico lo trataba como un canal de réplica. Para el público de Zona Oeste, y frente a DIM, es un canal a trabajar con piezas propias.</p></div>
+      <div class="card"><span class="k">Maipú y Rossi son referencia, no competencia</span><p>Atienden Zona Norte y CABA. Sirven para ver formatos, pero el que compite por el mismo paciente es DIM.</p></div>
+      <div class="card"><span class="k">Falta un competidor directo: TC Haedo</span><p>Tiene sedes en Merlo (Bolívar 560, a dos cuadras de Diagnóstico Tesla Merlo), Haedo, Ramos Mejía, Ciudadela y General Rodríguez. No encontramos un Instagram activo: hay espacio para ganarle la conversación.</p></div>
+    </div>
+    <p class="src r">Fuente: perfiles públicos de Instagram y Facebook relevados el 16/12/2026 (cifras redondeadas por las plataformas). Ritmo, imagen, pauta y datos de Galeno / Trinidad: relevo de perfiles y de la Biblioteca de anuncios de Meta del 14/12/2026. Ubicación de TC Haedo: fichas públicas de Doctoralia.</p>
+  </div>
+  <div class="sfoot"><span>Datos directos de los perfiles públicos</span><span class="num">05 — Categoría</span></div>
+</section>
+
+<!-- ============ 06 DIM Y CINCO IDEAS ============ -->
+<section id="ideas" data-label="Qué tomamos" class="m-papel">
+  <div class="wrap">
+    <div class="eyebrow r">06 · Qué tomamos de la categoría</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">De DIM tomamos <span class="hl">la lógica</span>, no la estética</h2>
+    <p class="lead r d2" style="margin-top:20px"><b>Por qué lo miramos:</b> es el competidor directo. Está en Zona Oeste, tiene casi cinco veces la comunidad de Diagnóstico Tesla en Instagram, publica todos los días y pauta por estudio. Le habla a la misma persona que nosotros.</p>
+    <p class="lead r d2" style="margin-top:14px"><b>Qué tomamos:</b> una sola idea por portada, que se lea en dos segundos, y hablarle a quien ya tiene la orden médica: «¿Te indicaron una resonancia?». Diagnóstico Tesla ya lo probó con la endoscopía. <b>Dónde nos diferenciamos:</b> en lo real. DIM muestra personas que podrían ser de cualquier lugar; Diagnóstico Tesla puede mostrar sus sedes, sus equipos y su gente.</p>
+    <div class="grid g3 r d3" style="margin-top:36px">
+      <div class="card"><span class="k">De DIM</span><h3>«¿Te indicaron una…?»</h3><p>Hablarle a quien ya tiene la orden, pero con caras reales.</p></div>
+      <div class="card"><span class="k">De Galeno</span><h3>Recorrido por sede</h3><p>Cómo se llega, dónde se espera y qué se hace ahí.</p></div>
+      <div class="card"><span class="k">De Maipú</span><h3>Bajar el miedo</h3><p>«¿Te da ansiedad la resonancia?», con profesionales propios.</p></div>
+      <div class="card"><span class="k">De Fleni</span><h3>«X o Y: ¿qué cambia?»</h3><p>Mamografía o tomosíntesis. Es lo que más se guarda.</p></div>
+      <div class="card"><span class="k">De Quirónsalud</span><h3>Series fijas</h3><p>Dos o tres secciones con nombre propio, también en destacadas.</p></div>
+      <div class="card" style="background:var(--violeta);border-color:var(--violeta)"><span class="k" style="color:var(--aqua)">Lo que no copiamos</span><h3 style="color:#fff">Sorteos sin relación</h3><p style="color:var(--w-80)">Dispersan una cuenta que hoy convierte bien.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>El objetivo no es parecernos a DIM: es que nadie dude de que es Diagnóstico Tesla</span><span class="num">06 — Referentes</span></div>
+</section>
+
+
+<!-- ============ ESTUDIOS META ============ -->
+<section id="estudios" data-label="Qué funciona en Meta" class="m-deep">
+  <div class="wrap">
+    <div class="eyebrow r">07 · Qué está funcionando en Meta</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Lo que dicen los <span class="hl">estudios de 2026</span></h2>
+    <div class="grid g3 r d2" style="margin-top:40px">
+      <div class="card"><span class="fig">9×</span><p>más guardados tienen los carruseles que una placa simple.</p></div>
+      <div class="card"><span class="fig">1,36×</span><p>más alcance logran los reels que el carrusel: llegan a quien no te sigue.</p></div>
+      <div class="card"><span class="fig">−22%</span><p>de alcance perdió la placa simple en un año.</p></div>
+      <div class="card"><span class="fig">46%</span><p>quiere ver al personal de primera línea de una marca, no solo a la marca.</p></div>
+      <div class="card"><span class="fig">+88%</span><p>respuestas en historias en un año, con alcance estable.</p></div>
+      <div class="card"><span class="fig">+37%</span><p>más comentarios cuando el texto cierra con una pregunta.</p></div>
+    </div>
+    <p class="src r">Fuentes: Metricool, estudio de Instagram 2026; Buffer, formatos 2026; Sprout Social, tendencias 2026. Son promedios globales de todas las industrias: sirven como dirección, no como meta.</p>
+  </div>
+  <div class="sfoot"><span>Promedios globales, no metas</span><span class="num">07 — Estudios</span></div>
+</section>
+
+<!-- ============ 07 HALLAZGOS NUEVOS ============ -->
+<section id="hallazgos" data-label="Fuera del feed" class="m-negro">
+  <div class="wrap">
+    <div class="eyebrow r">08 · Lo que encontramos fuera del feed <span class="new" style="margin-left:6px">Nuevo</span></div>
+    <h2 class="h-lg r d1" style="max-width:24ch">El clic que logramos en redes <span class="hl">se pierde</span> en el camino al turno</h2>
+    <p class="lead r d2" style="margin-top:20px">Revisamos lo que pasa después del clic: el enlace de la biografía, el perfil, el sitio y las fichas públicas. Ahí hay arreglos rápidos que no dependen del restyling y que hacen posible medir lo que importa.</p>
+    <div class="hall" style="margin-top:38px">
+      <div class="card r d2"><span class="tagn">1</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3>El enlace de la bio no deja medir</h3>
+        <p>Es un Hipolink sin parámetros de seguimiento. Lleva al Portal por http, repite el botón de WhatsApp Laboratorio y no tiene Laboratorio ni Prevención.</p>
+        <div class="act">Dentro del plan · se resuelve en enero</div></div>
+      <div class="card r d3"><span class="tagn">2</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M17 8h5M19.5 5.5v5"/></svg></div>
+        <h3>Diagnóstico Tesla sigue a 3.467 cuentas</h3>
+        <p>Es casi un tercio de sus seguidores. Maipú sigue a 806 y DIM a 2.253 con cinco veces más comunidad. Le resta peso al perfil y suele venir de una etapa de «seguir para que te sigan».</p>
+        <div class="act">Dentro del plan · limpieza gradual</div></div>
+      <div class="card r d4"><span class="tagn">3</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.5v.01"/></svg></div>
+        <h3>El sitio tiene un error médico</h3>
+        <p>La sección «Qué es» explica la Medicina Nuclear por el magnetismo, que es el principio de la resonancia. Las redes mandan 541 clics por mes a ese sitio.</p>
+        <div class="act">Se lo avisamos al equipo de Diagnóstico Tesla</div></div>
+      <div class="card r d2"><span class="tagn">4</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h5"/></svg></div>
+        <h3>Blog y Novedades, vacíos</h3>
+        <p>Las novedades del centro son el contenido que mejor rinde en redes, y en el sitio no tienen dónde vivir. También hay textos de plantilla sin reemplazar y sedes de San Justo y Moreno con el título «Morón».</p>
+        <div class="act">Adicional a evaluar</div></div>
+      <div class="card r d3"><span class="tagn">5</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <h3>Fichas duplicadas en directorios</h3>
+        <p>En Doctoralia aparecen «Diagnóstico Tesla» y «Centro de Diagnóstico Tesla» como fichas separadas, con números distintos para la misma sede de Moreno (Pagano 2662 y 2666).</p>
+        <div class="act">Refuerza el Perfil de Google por sede</div></div>
+      <div class="card r d4"><span class="tagn">6</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a6 6 0 0 0 12 0V3"/><path d="M12 15v3a3 3 0 0 0 6 0v-1"/><circle cx="18" cy="15" r="2"/></svg></div>
+        <h3>Los médicos derivantes no aparecen</h3>
+        <p>Diagnóstico Tesla tiene un portal para derivantes y una página de LinkedIn, pero las redes le hablan solo al paciente. En diagnóstico por imágenes, el médico decide buena parte de dónde se hace el estudio.</p>
+        <div class="act">Adicional a evaluar</div></div>
+    </div>
+    <p class="src r">Fuente: revisión de diagnosticotesla.com, del enlace de la biografía de Instagram y de fichas públicas de Doctoralia, 16/12/2026.</p>
+  </div>
+  <div class="sfoot"><span>Del clic al turno</span><span class="num">08 — Hallazgos</span></div>
+</section>
+
+<!-- ============ 08 FODA ============ -->
+<section id="foda" data-label="FODA" class="m-papel">
+  <div class="wrap">
+    <div class="eyebrow r">09 · FODA de la comunicación en redes</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Dónde está parada <span class="hl">Diagnóstico Tesla</span></h2>
+    <div class="foda r d2" style="margin-top:36px">
+      <div class="q"><h3><span style="background:var(--aqua);color:var(--tinta)">Fortalezas</span></h3><ul>
+        <li>32 años y una marca reconocida en Zona Oeste.</li>
+        <li>Alta complejidad real: PET/CT desde 2004, tomosíntesis.</li>
+        <li>Audiencia con intención: 21 clics cada 100 alcanzados.</li>
+        <li>Sistema visual ordenado y 146 clips propios.</li>
+        <li class="add"><b>Más de 160 coberturas y certificación IRAM-ISO 9001</b>, dos argumentos que hoy casi no se usan.</li></ul></div>
+      <div class="q"><h3><span style="background:var(--violeta-claro);color:#fff">Debilidades</span></h3><ul>
+        <li>Feed de banco de imágenes: no se ven ni sedes ni personas.</li>
+        <li>Pocos reels y muchas efemérides.</li>
+        <li>Alcance bajo: unas 2.500 cuentas por mes.</li>
+        <li>No medimos cuántos clics terminan en turno.</li>
+        <li class="add"><b>Enlace de la bio sin seguimiento</b> y un sitio con errores al que llegan esos clics.</li></ul></div>
+      <div class="q"><h3><span style="background:var(--violeta);color:#fff">Oportunidades</span></h3><ul>
+        <li>Ser lo real frente a las imágenes genéricas de DIM.</li>
+        <li>Reels y contenido para mandar por mensaje.</li>
+        <li>Historias para conversar y búsquedas locales.</li>
+        <li>Las novedades del centro como contenido.</li>
+        <li class="add"><b>TC Haedo, competidor directo, casi sin presencia en redes.</b></li>
+        <li class="add"><b>Los médicos derivantes</b> como segundo público.</li></ul></div>
+      <div class="q"><h3><span style="background:var(--tinta);color:#fff">Amenazas</span></h3><ul>
+        <li>DIM y Maipú pautan por estudio y captan la búsqueda.</li>
+        <li>Competidores con 5 a 7 veces más comunidad en Instagram.</li>
+        <li>La placa simple pierde alcance año a año.</li>
+        <li>El público castiga lo genérico.</li>
+        <li class="add"><b>En Facebook, DIM tiene 12 veces la comunidad de Diagnóstico Tesla.</b></li></ul></div>
+    </div>
+    <p class="src r">Los puntos con marca verde son los que sumamos a la versión anterior de este diagnóstico.</p>
+  </div>
+  <div class="sfoot"><span>FODA de la comunicación, no del negocio</span><span class="num">09 — FODA</span></div>
+</section>
+
+<!-- ============ 09 LA IDEA ============ -->
+<section id="idea" data-label="La idea">
+  <div class="ghost" aria-hidden="true">por dentro</div>
+  <svg class="curva" style="right:-60px;bottom:-40px;width:520px;height:360px" viewBox="0 0 520 360" fill="none"><path d="M40 340C120 180 260 120 380 160S520 120 540 20" stroke="#fff" stroke-width="34" stroke-linecap="round" opacity=".9"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r">10 · La idea del restyling</div>
+    <div class="pillstack r d1">
+      <span class="pill p-line">Dejar de mostrar</span>
+      <span class="pill p-deep">una clínica genérica</span>
+      <span class="pill p-aqua">y mostrar Diagnóstico Tesla</span>
+      <span class="pill p-claro">por dentro.</span>
+    </div>
+    <p class="lead r d2" style="margin-top:30px;max-width:680px">Sus equipos, sus sedes, su gente y las preguntas reales de sus pacientes. La tecnología no es el mensaje: el mensaje es qué le resuelve esa tecnología a una persona de Zona Oeste.</p>
+    <div class="chips r d3"><span class="chip">Lo real antes que el banco de imágenes</span><span class="chip">Una idea por portada</span><span class="chip">Respuestas, no definiciones</span><span class="chip">Video corto con gente de Diagnóstico Tesla</span></div>
+  </div>
+  <div class="sfoot"><span>Material propio como protagonista</span><span class="num">10 — Idea</span></div>
+</section>
+
+<!-- ============ 10 TRES CAMINOS ============ -->
+<section id="caminos" data-label="Tres caminos" class="m-deep">
+  <div class="wrap">
+    <div class="eyebrow r">11 · Tres caminos posibles</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Proponemos <span class="hl">evolucionar</span>, no empezar de cero</h2>
+    <div class="grid g3" style="margin-top:44px">
+      <div class="phase r d2"><span class="pn">1</span><span class="gp">Ajuste</span><h3>Mismo diseño, otro criterio</h3><p>Portadas con menos texto, efemérides a historias, cierre con acción en cada pieza e historias con preguntas y encuestas.</p><div class="ef">Esfuerzo bajo · impacto acotado</div></div>
+      <div class="phase hi r d3"><span class="tagrec">Recomendado</span><span class="pn">2</span><span class="gp">Evolución</span><h3>Mismo ADN, otra imagen</h3><p>Se mantienen logo, paleta y tipografía. Cambian la jerarquía, la foto y el ritmo: material propio como protagonista, una idea grande por portada y reels con equipos y personal de Diagnóstico Tesla.</p><div class="ef">Esfuerzo medio · impacto alto</div></div>
+      <div class="phase r d4"><span class="pn">3</span><span class="gp">Salto</span><h3>Nueva línea editorial</h3><p>Voceros médicos fijos frente a cámara, series de video propias y una línea gráfica nueva para redes.</p><div class="ef">Esfuerzo alto, con más producción · impacto alto, con más riesgo</div></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Evolución con piloto en febrero</span><span class="num">11 — Caminos</span></div>
+</section>
+
+<!-- ============ 11 QUÉ CAMBIA ============ -->
+<section id="cambios" data-label="Qué cambia" class="m-papel">
+  <div class="wrap">
+    <div class="eyebrow r">12 · Qué cambia en redes</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Seis cambios concretos y los <span class="hl">mismos 8 contenidos</span>, mejor repartidos</h2>
+    <div class="tbl-wrap r d2" style="margin-top:34px">
+      <table class="tbl stack">
+        <thead><tr><th>Tema</th><th>Hoy</th><th>Propuesta 2027</th></tr></thead>
+        <tbody>
+          <tr><td class="who">Imagen</td><td class="hoy">Foto de banco en casi todas las piezas.</td><td class="prop">Foto y video propios como protagonistas; el banco queda como apoyo.</td></tr>
+          <tr><td class="who">Portada</td><td class="hoy">Título de 2 o 3 renglones en recuadro.</td><td class="prop">Una sola idea, en grande, que se entienda en dos segundos.</td></tr>
+          <tr><td class="who">Enfoque</td><td class="hoy">Qué es un estudio.</td><td class="prop">Preguntas reales: cuándo se pide, cómo es, cuánto dura, qué hay que llevar.</td></tr>
+          <tr><td class="who">Video</td><td class="hoy">Lento, con placas de texto.</td><td class="prop">Reels de 15 a 30 segundos: equipos, recorrido del paciente y personal.</td></tr>
+          <tr><td class="who">Efemérides</td><td class="hoy">Pieza de feed con alto peso en la grilla.</td><td class="prop">Solo si se ligan a un estudio de Diagnóstico Tesla. El resto, a historias.</td></tr>
+          <tr><td class="who">Historias</td><td class="hoy">Réplica del feed.</td><td class="prop">Conversación: encuestas, preguntas, mitos y verdades, destacadas ordenadas.</td></tr>
+          <tr><td class="who">Facebook <span class="new" style="margin-left:4px">Nuevo</span></td><td class="hoy">Réplica de Instagram.</td><td class="prop">Mismos 8 contenidos, con texto propio para Facebook y los reels subidos de forma nativa. Sin piezas extra.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="mix r d3">
+      <div class="blk b1"><span class="nn">3</span><div><h4>Reels cortos</h4><p>Uno de «Diagnóstico Tesla por dentro», uno de «cómo es hacerse…» y uno que responde una pregunta frecuente.</p></div></div>
+      <div class="blk b2"><span class="nn">3</span><div><h4>Carruseles de divulgación</h4><p>Una pregunta real en la portada y un cierre con turno, WhatsApp o Portal.</p></div></div>
+      <div class="blk b3" style="border:1px solid #e1e2dc"><span class="nn">1</span><div><h4>Novedad</h4><p>Equipo, prestación, horario o sede.</p></div></div>
+      <div class="blk b4"><span class="nn">1</span><div><h4>Confianza</h4><p>Trayectoria, ISO, PET/CT desde 2004.</p></div></div>
+    </div>
+    <p class="src r">Entra en el plan actual: los 3 microvideos pasan a ser reels con material propio y las 5 piezas gráficas se reparten entre divulgación, novedad y confianza.</p>
+  </div>
+  <div class="sfoot"><span>Mismo volumen contratado</span><span class="num">12 — Cambios</span></div>
+</section>
+
+<!-- ============ 12 HISTORIAS Y CARTELERÍA ============ -->
+<section id="historias" data-label="Historias">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow r">13 · Historias y destacadas</div>
+      <h2 class="h-lg r d1">Usar las historias para <span class="hl">conversar</span>, no para repetir</h2>
+      <div class="grid r d2" style="gap:14px;margin-top:30px">
+        <div class="card"><span class="k">Preguntas y encuestas</span><p>«¿Sabías que el laboratorio es sin turno?» Sí o no. Una por semana, con la respuesta al día siguiente.</p></div>
+        <div class="card"><span class="k">Mitos y verdades</span><p>«La resonancia duele: ¿mito o verdad?». Se arma con los temas de los carruseles del mes.</p></div>
+        <div class="card"><span class="k">Destacadas ordenadas</span><p>Turnos, Laboratorio, Sedes, Preparaciones, Portal y Novedades. Las visitas al perfil rondan las 1.300 por mes: es la vidriera de quien ya está buscando turno.</p></div>
+      </div>
+    </div>
+    <div class="r d3">
+      <div class="media tint" style="aspect-ratio:16/10"><img src="img/sede-medicina-nuclear.jpg" alt="Anexo de Medicina Nuclear de Diagnóstico Tesla en Morón"><span class="cap">Anexo Medicina Nuclear · Morón</span></div>
+      <div class="bar-title" style="margin-top:26px">Destacadas propuestas</div>
+      <div class="chips" style="margin-top:0"><span class="chip">Turnos</span><span class="chip">Laboratorio</span><span class="chip">Sedes</span><span class="chip">Preparaciones</span><span class="chip">Portal</span><span class="chip">Novedades</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Historias y destacadas</span><span class="num">13 — Formatos</span></div>
+</section>
+
+
+<!-- ============ CARTELERÍA ============ -->
+<section id="carteleria" data-label="Cartelería digital" class="m-papel">
+  <div class="wrap">
+    <div class="eyebrow r">14 · Cartelería digital · pantallas de las sedes</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">El diseño se queda: <span class="hl">ajustamos la lectura</span></h2>
+    <p class="lead r d2" style="margin-top:20px">Hoy hacemos 8 cambios por mes en las pantallas de las sedes: 4 contenidos institucionales y 4 de entretenimiento, con el diseño renovado que arrancamos a fines de 2025 y que está al aire desde mayo de 2026. Ese refresh ordena bien las estructuras, así que no proponemos rediseñar: proponemos cuatro ajustes.</p>
+    <div class="screens r d3" style="margin-top:34px">
+      <div><div class="screen"><span class="lbl">Hoy</span><img src="img/placa-actual.jpg" alt="Placa actual de las pantallas: Realizá tu estudio de espinograma en Diagnóstico Tesla"></div><p class="muted" style="margin-top:12px;font-size:.92rem">Placa actual, formato horizontal 16:9. Frase de tres renglones en un recuadro: a 3 o 4 metros cuesta leerla.</p></div>
+      <div><div class="screen scr-new"><img class="bgimg" src="img/sede-moron.jpg" alt=""><span class="lbl">Propuesta</span><div class="big">Espinograma, sin vueltas.</div><div class="qrw"><div class="qr"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="qrl">Turno en el Portal</div></div></div><p class="muted" style="margin-top:12px;font-size:.92rem">Mismo sistema: una frase, letra más grande, foto real de la sede de fondo y QR al Portal en la placa de cierre. Maqueta ilustrativa.</p></div>
+    </div>
+    <div class="grid g4 r d4" style="margin-top:30px">
+      <div class="card"><span class="k">1 · Menos texto por pantalla</span><p>Una frase por placa y una letra más grande, para leer a 3 o 4 metros.</p></div>
+      <div class="card"><span class="k">2 · Imágenes reales</span><p>Clips de la jornada en «Quiénes somos» y «Estudios y tecnología».</p></div>
+      <div class="card"><span class="k">3 · Entretenimiento que se juegue</span><p>Trivias, «¿sabías que…?» con la respuesta en la placa siguiente y datos curiosos de salud.</p></div>
+      <div class="card"><span class="k">4 · QR al Portal de Pacientes</span><p>En las placas de cierre. Con un enlace de seguimiento propio, sabemos cuántos turnos salen de la sala de espera.</p></div>
+    </div>
+    <div class="screens r d4" style="margin-top:30px">
+      <div><div class="screen scr-q"><span class="lbl">Placa 1 · pregunta</span><small>¿Sabías que…?</small><b>El laboratorio de Diagnóstico Tesla atiende sin turno previo.</b></div></div>
+      <div><div class="screen scr-q" style="background:linear-gradient(135deg,#1c8a7a,#0d4f7c)"><span class="lbl">Placa 2 · respuesta</span><small>Verdadero</small><b>Lunes a viernes de 8 a 20 y sábados de 8 a 13.</b></div></div>
+    </div>
+    <h3 class="h-md r" style="margin-top:46px">Tamaño de letra según la distancia <span class="new">Nuevo</span></h3>
+    <div class="rule r">
+      <div class="card"><span class="fig" style="color:var(--violeta)">3 m</span><p>Letra de unos 2,5 cm de alto como mínimo para que el titular se lea sin esfuerzo.</p></div>
+      <div class="card"><span class="fig" style="color:var(--violeta)">4 m</span><p>Letra de unos 3,3 cm de alto. Una frase de 5 a 7 palabras entra cómoda en una placa 16:9.</p></div>
+      <div class="card"><span class="fig" style="color:var(--violeta)">?″</span><p>Nos falta el tamaño en pulgadas de cada pantalla y la distancia a los asientos, sede por sede. Con eso fijamos el cuerpo mínimo de la plantilla.</p></div>
+    </div>
+    <p class="src r">Criterio de lectura: regla práctica de cartelería de alrededor de 2,5 cm de altura de letra por cada 3 m de distancia. Los horarios de la placa de ejemplo son los que publica el sitio de Diagnóstico Tesla para sus sedes; antes de usarla hay que confirmar los del laboratorio.</p>
+  </div>
+  <div class="sfoot"><span>No cambia el diseño: cambia la lectura</span><span class="num">14 — Cartelería</span></div>
+</section>
+
+<!-- ============ JORNADA ============ -->
+<section id="jornada" data-label="Jornada trimestral">
+  <div class="wrap">
+    <div class="eyebrow r">15 · Propuesta adicional</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Jornada <span class="hl">«Diagnóstico Tesla por dentro»</span>, una vez por trimestre</h2>
+    <div class="strip r d4">
+      <div class="media"><img src="img/jornada-pasillo.jpg" alt="Pasillo interno de una sede de Diagnóstico Tesla"></div>
+      <div class="media"><img src="img/jornada-administracion.jpg" alt="Puesto de administración de Diagnóstico Tesla"></div>
+      <div class="media"><img src="img/jornada-senaletica.jpg" alt="Señalética interna de Diagnóstico Tesla"></div>
+      <div class="media"><img src="img/jornada-informe.jpg" alt="Monitor con imágenes de un estudio"></div>
+      <div class="media"><img src="img/jornada-fachada.jpg" alt="Fachada de una sede de Diagnóstico Tesla"></div>
+      <div class="media"><img src="img/jornada-equipo.jpg" alt="Profesional de Diagnóstico Tesla en su puesto"></div>
+    </div>
+    <p class="src r">Cuadros de la jornada de grabación del 18/11/2025: 146 clips que todavía alimentan redes y cartelería.</p>
+    <div class="grid g3 r d4" style="margin-top:26px">
+      <div class="card"><span class="k">Cómo es</span><p>Una realizadora con celular, 2 a 3 horas, una sede por vez. Equipos, recorrido del paciente, personal y fachada.</p></div>
+      <div class="card"><span class="k">Qué deja</span><p>Material propio para tres meses de reels y portadas, y clips nuevos para las pantallas de las sedes.</p></div>
+      <div class="card"><span class="k">Por qué trimestral</span><p>En un año se recorren cuatro sedes y el banco nunca envejece. Se suma al servicio actual y se cotiza aparte.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Material propio para redes y pantallas</span><span class="num">15 — Jornada</span></div>
+</section>
+
+<!-- ============ OPORTUNIDADES ============ -->
+<section id="oportunidades" data-label="Otras oportunidades" class="m-deep">
+  <div class="wrap">
+    <div class="eyebrow r">16 · Otras oportunidades</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Tres cosas más que suman <span class="hl">sin cambiar el modelo</span></h2>
+    <div class="grid g3 r d2" style="margin-top:40px">
+      <div class="card"><span class="k">Dentro del plan</span><h3>Medir del clic al turno</h3><p>Hoy vemos 541 clics, pero no cuántos terminan en turno. Un enlace con seguimiento y un registro simple en WhatsApp y la central lo resuelven.</p><p style="margin-top:12px;color:var(--aqua)">Necesitamos: una persona de Diagnóstico Tesla que registre el origen del turno.</p></div>
+      <div class="card"><span class="k">Adicional</span><h3>Perfil de Google de cada sede</h3><p>Es lo que ve quien busca «centro de diagnóstico cerca». Fotos reales, horarios al día, publicaciones y respuesta a reseñas.</p><p style="margin-top:12px;color:var(--aqua)">Alcance: se suma al servicio actual y se cotiza aparte.</p></div>
+      <div class="card"><span class="k">Adicional, dentro de la jornada</span><h3>Un profesional por trimestre</h3><p>Un médico o técnico responde tres preguntas frecuentes frente a cámara. Es el formato que más confianza genera en salud.</p><p style="margin-top:12px;color:var(--aqua)">Necesitamos: disponibilidad de 20 minutos.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Suman sin cambiar el modelo</span><span class="num">16 — Oportunidades</span></div>
+</section>
+
+<!-- ============ 13 HOJA DE RUTA ============ -->
+<section id="ruta" data-label="Hoja de ruta" class="m-negro">
+  <div class="wrap">
+    <div class="eyebrow r">17 · Hoja de ruta</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Un primer trimestre para <span class="hl">probar y medir</span></h2>
+    <div class="tl r d2">
+      <div class="it"><span class="dt"></span><div class="ph">Enero</div><h3>Ajustes dentro del plan</h3><ul>
+        <li>Portadas con una idea y efemérides a historias.</li><li>Cierre con acción en todas las piezas.</li><li>Destacadas ordenadas.</li>
+        <li class="add">Enlace de la bio propio, con seguimiento por botón.</li><li class="add">Empieza la limpieza de cuentas seguidas.</li><li class="add">Lista de errores del sitio para el equipo de Diagnóstico Tesla.</li></ul></div>
+      <div class="it"><span class="dt"></span><div class="ph">Febrero</div><h3>Piloto visual</h3><ul>
+        <li>Un mes completo con la nueva imagen y el material de la jornada 2025.</li><li>Validamos con Mijal pieza por pieza.</li><li class="add">Facebook con texto propio y reels nativos.</li></ul></div>
+      <div class="it"><span class="dt"></span><div class="ph">Marzo</div><h3>Primera jornada</h3><ul>
+        <li>Si se aprueba, grabamos en una sede para renovar el banco de reels y pantallas.</li><li class="add">Sugerimos empezar por Merlo, donde TC Haedo está a dos cuadras.</li></ul></div>
+      <div class="it"><span class="dt"></span><div class="ph">Abril</div><h3>Revisión</h3><ul>
+        <li>Comparamos el trimestre contra octubre y noviembre.</li><li>Decidimos si se consolida.</li><li class="add">Primer dato de turnos que llegan desde redes.</li></ul></div>
+    </div>
+    <p class="lead r d3" style="margin-top:40px;font-size:1rem">Ningún cambio queda fijo antes de ver números: si el piloto no mejora los indicadores, volvemos atrás. <span style="color:var(--aqua)">Lo marcado con + es lo que sumamos al plan original.</span></p>
+  </div>
+  <div class="sfoot"><span>Enero a abril de 2027</span><span class="num">17 — Hoja de ruta</span></div>
+</section>
+
+<!-- ============ 14 MEDICIÓN ============ -->
+<section id="medicion" data-label="Cómo medimos" class="m-deep">
+  <div class="wrap">
+    <div class="eyebrow r">18 · Cómo medimos si funcionó</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Seis indicadores, con su <span class="hl">punto de partida</span></h2>
+    <div class="tbl-wrap r d2" style="margin-top:34px">
+      <table class="tbl stack">
+        <thead><tr><th>Indicador</th><th>Hoy</th><th>Meta del trimestre</th><th>Por qué importa</th></tr></thead>
+        <tbody>
+          <tr><td class="who">Clics al enlace</td><td>541 por mes</td><td>Más de 541 sostenido</td><td>Es la señal de intención</td></tr>
+          <tr><td class="who">Clics que llegan a turno</td><td>Sin medir</td><td>Primer dato registrado</td><td>Lo que le importa al negocio</td></tr>
+          <tr><td class="who">Alcance de cada reel</td><td>617 el mejor</td><td>600 o más por reel</td><td>Llegar a quien no sigue</td></tr>
+          <tr><td class="who">Guardados por mes</td><td>3 (11 en octubre)</td><td>11 o más</td><td>Contenido que sirve</td></tr>
+          <tr><td class="who">Alcance mensual</td><td>2.587 cuentas</td><td>Crecer frente a noviembre</td><td>Que Diagnóstico Tesla circule</td></tr>
+          <tr class="me"><td class="who">Clics por botón de la bio <span class="new" style="margin-left:4px">Nuevo</span></td><td>Sin medir</td><td>Línea de base en enero</td><td>Saber si la gente busca turno, WhatsApp, Laboratorio o sedes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="src r">Punto de partida: reportes de Popcorn de octubre y noviembre de 2026, Instagram. Las metas se ajustan al cierre del piloto.</p>
+  </div>
+  <div class="sfoot"><span>Medimos turnos, no solo alcance</span><span class="num">18 — Medición</span></div>
+</section>
+
+<!-- ============ 15 ADICIONALES ============ -->
+<section id="adicionales" data-label="Adicionales" class="m-papel">
+  <div class="wrap">
+    <div class="eyebrow r">19 · Qué suma y qué se cotiza aparte</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Elegí los adicionales y te <span class="hl">enviamos la inversión</span></h2>
+    <div class="inv" style="margin-top:36px">
+      <div class="r d2">
+        <div class="opt" role="checkbox" aria-checked="false" tabindex="0" data-name="Jornada «Diagnóstico Tesla por dentro» trimestral">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><h4>Jornada «Diagnóstico Tesla por dentro», una vez por trimestre</h4><p>Una realizadora con celular, 2 a 3 horas, una sede por vez. Deja material para tres meses de reels y portadas, y clips nuevos para las pantallas. Incluye un profesional que responde tres preguntas frente a cámara (20 minutos).</p><span class="tp">Adicional · trimestral</span></div>
+        </div>
+        <div class="opt" role="checkbox" aria-checked="false" tabindex="0" data-name="Perfil de Google de cada sede">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><h4>Perfil de Google de cada sede</h4><p>Lo que ve quien busca «centro de diagnóstico cerca». Fotos reales, horarios al día, publicaciones, respuesta a reseñas y unificación de fichas duplicadas en directorios.</p><span class="tp">Adicional · mensual</span></div>
+        </div>
+        <div class="opt" role="checkbox" aria-checked="false" tabindex="0" data-name="Puesta al día del sitio (correcciones y sección Novedades)">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><h4>Puesta al día del sitio <span class="new">Nuevo</span></h4><p>Corrección de textos y títulos de sedes, y activar Novedades con lo que ya producimos para redes, para que el clic llegue a un sitio a la altura.</p><span class="tp">Adicional · por única vez</span></div>
+        </div>
+        <div class="opt" role="checkbox" aria-checked="false" tabindex="0" data-name="Línea para médicos derivantes en LinkedIn">
+          <span class="chk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <div><h4>Línea para médicos derivantes <span class="new">Nuevo</span></h4><p>Contenido en LinkedIn sobre equipos, novedades y el Portal de derivantes. Proponemos empezar con una charla para entender cómo llegan hoy las derivaciones.</p><span class="tp">Adicional · a evaluar</span></div>
+        </div>
+        <a class="cta-go" id="ctaGo" href="#">Solicitar inversión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div id="pickTxt"></div>
+        <div class="mailtxt">El botón abre un correo a <b id="mailShow"></b> con lo que elegiste.</div>
+      </div>
+      <div class="r d3">
+        <div class="free">
+          <h3>Dentro del plan actual, sin costo adicional</h3>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Restyling con el camino Evolución y piloto en febrero.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Grilla nueva con los mismos 8 contenidos y Facebook con texto propio.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Enlace de la bio con seguimiento por botón.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Limpieza gradual de las cuentas seguidas.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Registro del origen del turno, con una persona de Diagnóstico Tesla.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Los cuatro ajustes de cartelería.</li>
+          </ul>
+        </div>
+        <p class="cond">Los adicionales se suman al servicio actual y se cotizan aparte. Condiciones habituales de Popcorn: anticipo del 50% y saldo a 30 días, o pago adelantado con 5% de descuento. Propuesta válida hasta el 26 de diciembre de 2026.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Valores a solicitud</span><span class="num">19 — Adicionales</span></div>
+</section>
+
+<!-- ============ 16 DECISIONES Y CIERRE ============ -->
+<section id="cierre" data-label="Decisiones" class="m-negro">
+  <div class="badge-top"><img src="img/logo-vertical-negro.png" alt="Popcorn"></div>
+  <div class="wrap" style="padding-top:60px">
+    <div class="eyebrow r">20 · Lo que necesitamos de ustedes</div>
+    <h2 class="h-lg r d1" style="max-width:22ch">Cuatro decisiones para <span class="hl">arrancar en enero</span></h2>
+    <div class="dec">
+      <div class="card r d2"><span class="nn">1</span><h3>¿Qué camino tomamos?</h3><p>Recomendamos la Evolución, con un piloto en febrero que validamos pieza por pieza.</p></div>
+      <div class="card r d3"><span class="nn">2</span><h3>¿Sumamos la jornada trimestral?</h3><p>Primera fecha en marzo, en la sede que elijan, con autorización para mostrar personal y espacios.</p></div>
+      <div class="card r d4"><span class="nn">3</span><h3>¿Quién registra el origen del turno?</h3><p>Una persona de Diagnóstico Tesla que anote cuántos turnos llegan desde redes.</p></div>
+      <div class="card r d5"><span class="nn">4</span><h3>¿Quién recibe los cambios del sitio? <span class="new">Nuevo</span></h3><p>Necesitamos a alguien del lado de Diagnóstico Tesla para corregir el texto de Medicina Nuclear y los demás errores del sitio.</p></div>
+    </div>
+    <div class="keep r d5"><span class="l">Lo que no cambia</span><span class="chip">El volumen contratado</span><span class="chip">La identidad de marca</span><span class="chip">El diseño de la cartelería</span></div>
+    <p class="lead r d6" style="margin-top:44px"><span class="rem">Lo que ya funciona, ampliado; lo genérico, reemplazado por Diagnóstico Tesla.</span></p>
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing, Comunicación &amp; Performance</span><span class="num">somospopcorn.com</span></div>
+</section>
+
+<script>
+{
+const MAIL_TO='paula@somospopcorn.com';
+const MAIL_CC='florencia@somospopcorn.com';
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';topbar.classList.toggle('scrolled',scrollY>40);};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const sections=[...document.querySelectorAll('section')];
+const dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;const sp=document.createElement('span');sp.textContent=s.dataset.label||s.id;a.appendChild(sp);dots.appendChild(a);});
+const dotEls=[...dots.children];
+
+const revealObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revealObs.unobserve(e.target);}});},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>revealObs.observe(el));
+
+const barObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.bf').forEach(b=>{b.style.width=b.dataset.w+'%';});barObs.unobserve(e.target);}});},{threshold:.3});
+document.querySelectorAll('[data-bars]').forEach(el=>barObs.observe(el));
+
+const activeObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));}});},{threshold:.45});
+sections.forEach(s=>activeObs.observe(s));
+
+document.querySelectorAll('table.stack').forEach(t=>{const hs=[...t.querySelectorAll('thead th')].map(h=>h.textContent);t.querySelectorAll('tbody tr').forEach(r=>[...r.cells].forEach((c,i)=>c.dataset.l=hs[i]||''));});
+const opts=[...document.querySelectorAll('.opt')];
+const cta=document.getElementById('ctaGo'),pickTxt=document.getElementById('pickTxt');
+document.getElementById('mailShow').textContent=MAIL_TO;
+const build=()=>{
+  const sel=opts.filter(o=>o.classList.contains('on')).map(o=>o.dataset.name);
+  let body='Hola Paula, vimos la propuesta de redes 2027 para Diagnóstico Tesla.';
+  if(sel.length){body+='\n\nQueremos conocer la inversión de:\n'+sel.map(s=>'• '+s).join('\n');}
+  else{body+='\n\nQueremos conversar los próximos pasos.';}
+  body+='\n\nCamino elegido: Evolución (recomendado) / Ajuste / Salto — tachar lo que no corresponda.\n\nGracias.';
+  const subject='Diagnóstico Tesla · Redes 2027'+(sel.length?' · Solicitud de inversión':'');
+  cta.href='mailto:'+MAIL_TO+'?cc='+MAIL_CC+'&subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  pickTxt.textContent=sel.length?('Elegiste: '+sel.join(' + ')):'Tocá las opciones para incluirlas en el correo.';
+};
+opts.forEach(o=>{
+  const t=()=>{o.classList.toggle('on');o.setAttribute('aria-checked',o.classList.contains('on'));build();};
+  o.addEventListener('click',t);
+  o.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t();}});
+});
+build();
+}
+</script>
+</body>
+</html>
