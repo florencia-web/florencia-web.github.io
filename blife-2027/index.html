@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestión de comunicación digital 2027 · B-Life · Popcorn</title>
+<link rel="icon" type="image/png" href="img/logo-blife-isotipo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,700;0,800;1,700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   POPCORN · Propuesta B-Life · Gestión 2027
+   Identidad: marca/identidad-popcorn.md (paleta canónica + Public Sans / Space Grotesk)
+   ============================================================ */
+:root{
+  --violeta:#580D9F;
+  --violeta-grad-1:#470082;
+  --violeta-grad-2:#55008F;
+  --violeta-900:#2A0454;
+  --violeta-950:#1A032F;
+  --aqua:#74FAE3;
+  --aqua-bright:#00FDE2;
+  --aqua-deep:#0BB6A2;
+  --papel:#F2F4EF;
+  --tinta:#121212;
+  --gris-tinta:#1F2124;
+  --negro:#121216;
+  --gris:#646563;
+  --linea-clara:#DBDDD8;
+  --white:#FFFFFF;
+  --w-80:rgba(255,255,255,.80);
+  --w-65:rgba(255,255,255,.65);
+  --w-45:rgba(255,255,255,.45);
+  --card:rgba(255,255,255,.045);
+  --line:rgba(255,255,255,.14);
+  --line-soft:rgba(255,255,255,.08);
+  --aqua-line:rgba(116,250,227,.35);
+  --maxw:1180px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  --font-display:'Public Sans', Inter, system-ui, sans-serif;
+  --font-text:'Space Grotesk', 'DM Sans', system-ui, sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--violeta);color:var(--white);font-family:var(--font-text);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+body::after{content:'';position:fixed;inset:0;z-index:200;pointer-events:none;opacity:.45;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E")}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800}
+em,i{font-style:normal}
+img{max-width:100%}
+a{color:inherit}
+
+/* ---------- firma: resaltador aqua + remate en itálica ---------- */
+.hl{background:linear-gradient(transparent 9%,var(--aqua) 9%,var(--aqua) 95%,transparent 95%);color:var(--tinta);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+:is(h1,h2,h3):has(.hl){line-height:1.16!important}
+.rem{font-style:italic;color:var(--aqua);font-weight:700}
+.papel .rem{color:var(--violeta)}
+
+/* ---------- topbar / progreso / dots ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;align-items:center;justify-content:space-between;padding:18px 38px;transition:background .4s var(--ease),padding .4s var(--ease)}
+.topbar.scrolled{background:rgba(26,3,47,.82);backdrop-filter:blur(14px);padding:11px 38px;box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.brand-tag{font-weight:500;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--w-65);display:flex;align-items:center;gap:9px}
+.brand-tag .dot{width:7px;height:7px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.logo-img{display:block;height:28px;width:auto}
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--aqua);z-index:100}
+.dots{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;gap:11px}
+.dots a{position:relative;width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.3);border:1px solid rgba(18,18,18,.15);transition:all .3s var(--ease)}
+.dots a.active{background:var(--aqua);transform:scale(1.35)}
+.dots a span{position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);white-space:nowrap;font-size:10.5px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--white);background:var(--violeta-950);padding:5px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:all .25s var(--ease)}
+.dots a:hover span{opacity:1;transform:translateY(-50%) translateX(0)}
+
+/* ---------- secciones y modos ---------- */
+section{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:118px 38px 96px;overflow:hidden}
+.violeta{background:linear-gradient(160deg,var(--violeta-grad-1) 0%,var(--violeta-grad-2) 55%,var(--violeta) 100%)}
+.negro{background:radial-gradient(900px 600px at 85% 0%,rgba(88,13,159,.28),transparent 60%),var(--negro)}
+.papel{background:var(--papel);color:var(--tinta)}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;position:relative;z-index:2}
+.sfoot{position:absolute;left:38px;right:38px;bottom:28px;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:10px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--w-45)}
+.sfoot .num{color:var(--aqua)}
+.papel .sfoot{color:var(--gris)}
+.papel .sfoot .num{color:var(--violeta)}
+
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--aqua);margin-bottom:22px}
+.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua);box-shadow:0 0 12px var(--aqua)}
+.papel .eyebrow{color:var(--violeta)}
+.papel .eyebrow::before{box-shadow:none;background:var(--violeta)}
+.h-xl{font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1;letter-spacing:-.03em}
+.h-lg{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.04;letter-spacing:-.02em}
+.h-md{font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.12;letter-spacing:-.01em}
+.lead{font-size:clamp(1.02rem,1.45vw,1.22rem);color:var(--w-80);max-width:760px;line-height:1.62}
+.papel .lead{color:#3a3b39}
+.muted{color:var(--w-65)}
+.papel .muted{color:var(--gris)}
+b.s{color:var(--white);font-weight:700}
+.papel b.s{color:var(--tinta)}
+
+/* ---------- recursos gráficos del sistema ---------- */
+.ghost{position:absolute;top:-.12em;left:-.04em;z-index:0;font-family:var(--font-display);font-weight:800;font-size:clamp(7rem,20vw,19rem);line-height:.85;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.10);white-space:nowrap;pointer-events:none;user-select:none}
+.papel .ghost{-webkit-text-stroke:2px rgba(88,13,159,.09)}
+.rombos{position:absolute;width:300px;height:300px;z-index:0;pointer-events:none;opacity:.5;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,rgba(255,255,255,.16) 0 1px,transparent 1px 34px);
+  -webkit-mask-image:radial-gradient(circle at 100% 50%,#000 20%,transparent 70%);mask-image:radial-gradient(circle at 100% 50%,#000 20%,transparent 70%)}
+.papel .rombos{background-image:repeating-linear-gradient(45deg,rgba(88,13,159,.16) 0 1px,transparent 1px 34px),repeating-linear-gradient(-45deg,rgba(88,13,159,.16) 0 1px,transparent 1px 34px)}
+.curva{position:absolute;z-index:1;pointer-events:none}
+.pillstack{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.pillstack span{display:inline-block;border-radius:999px;padding:.32em .95em;font-family:var(--font-display);font-weight:800;font-size:clamp(1rem,1.6vw,1.3rem);line-height:1.15}
+.pillstack .p1{background:var(--violeta-900);color:var(--white)}
+.pillstack .p2{background:var(--aqua);color:var(--violeta-900);margin-left:28px}
+.pillstack .p3{background:var(--white);color:var(--violeta);border:2px solid var(--violeta);margin-left:10px}
+.arrow-pill{display:inline-flex;align-items:center;justify-content:center;width:52px;height:30px;border-radius:999px;border:1.5px solid var(--aqua);color:var(--aqua)}
+.arrow-pill svg{width:18px;height:18px}
+
+/* ---------- reveal ---------- */
+.r{opacity:0;transform:translateY(30px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.r.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}.d6{transition-delay:.48s}
+
+/* ---------- grillas y cards ---------- */
+.grid{display:grid;gap:20px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line-soft);border-radius:20px;padding:28px;transition:transform .4s var(--ease),border-color .4s var(--ease),background .4s var(--ease);position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--aqua-line);background:rgba(255,255,255,.07)}
+.papel .card{background:var(--white);border:1px solid var(--linea-clara)}
+.papel .card:hover{border-color:var(--aqua-deep);background:var(--white)}
+.ico{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:rgba(116,250,227,.12);border:1px solid var(--aqua-line);color:var(--aqua);margin-bottom:18px;flex:none}
+.ico svg{width:23px;height:23px}
+.papel .ico{background:var(--violeta);border-color:var(--violeta);color:var(--aqua)}
+.card h3{font-size:1.16rem;margin-bottom:8px;line-height:1.2}
+.card p{color:var(--w-65);font-size:.94rem;line-height:1.56}
+.papel .card p{color:#4a4b49}
+.knum{font-weight:700;font-size:12px;color:var(--aqua);letter-spacing:.14em;display:block;margin-bottom:12px}
+.papel .knum{color:var(--violeta)}
+
+.stats{display:flex;flex-wrap:wrap;gap:14px 56px;border-top:1px solid var(--line-soft);padding-top:30px;margin-top:40px}
+.stat .v{font-family:var(--font-display);font-weight:800;font-size:clamp(2rem,4vw,3rem);color:var(--aqua);line-height:1}
+.stat .l{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--w-65);margin-top:8px;max-width:22ch}
+
+.photo{position:relative;overflow:hidden;border-radius:26px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo.ov::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(42,4,84,.72),rgba(71,0,130,.10) 55%,transparent)}
+.pcap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:22px 24px;font-weight:500;font-size:.92rem;color:var(--white)}
+.chip{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--tinta);background:var(--aqua);padding:6px 13px;border-radius:999px}
+.chip.v{background:var(--violeta-900);color:var(--aqua)}
+.chip.o{background:transparent;color:var(--aqua);border:1px solid var(--aqua-line)}
+.papel .chip.o{color:var(--violeta);border-color:var(--violeta)}
+
+/* ---------- HERO ---------- */
+#hero{padding-top:130px}
+#hero .ghost{top:auto;bottom:-.18em;left:auto;right:-.05em}
+#hero .rombos{right:0;top:12%}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero-title{font-size:clamp(2.6rem,5.6vw,4.7rem);line-height:1.02;letter-spacing:-.035em}
+.hero-sub{margin-top:26px;font-size:clamp(1rem,1.4vw,1.18rem);color:var(--w-80);max-width:560px;line-height:1.62}
+.tags{margin-top:30px;display:flex;flex-wrap:wrap;gap:9px}
+.tag{font-weight:500;font-size:13px;color:var(--w-80);border:1px solid var(--line);padding:8px 16px;border-radius:100px;background:rgba(255,255,255,.04)}
+.hero-photo{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(26,3,47,.55)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(42,4,84,.6),transparent 45%)}
+.float-caps{position:absolute;inset:0;z-index:3;pointer-events:none}
+.float-caps span{position:absolute;font-weight:700;font-size:12px;letter-spacing:.06em;padding:8px 14px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.fc1{top:20px;right:20px;background:var(--aqua);color:var(--violeta-900)}
+.fc2{top:72px;right:46px;background:var(--violeta-900);color:var(--aqua)}
+.fc3{top:124px;right:16px;background:var(--white);color:var(--violeta)}
+.hp-chip{position:absolute;left:18px;bottom:18px;z-index:4;display:flex;align-items:center;gap:11px;background:rgba(26,3,47,.6);backdrop-filter:blur(8px);border:1px solid var(--line-soft);border-radius:100px;padding:8px 16px 8px 8px}
+.hp-chip .b{width:36px;height:36px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.hp-chip .b img{width:22px;height:22px;object-fit:contain}
+.hp-chip .t{font-weight:700;font-size:.84rem;line-height:1.15}
+.hp-chip .t span{display:block;font-weight:500;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua);margin-top:2px}
+.meta-band{margin-top:54px;display:grid;grid-template-columns:repeat(5,auto);gap:18px 36px;justify-content:start;border-top:1px solid var(--line);padding-top:24px}
+.meta-band .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--aqua);font-weight:500;margin-bottom:4px}
+.meta-band .v{font-size:.92rem;font-weight:500;color:var(--white)}
+.meta-band .v small{display:block;color:var(--w-65);font-size:.8rem;font-weight:400}
+
+/* ---------- logowall ---------- */
+.logowall{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:16px}
+.logobox{background:var(--white);border-radius:16px;height:96px;display:flex;align-items:center;justify-content:center;padding:20px;transition:transform .4s var(--ease)}
+.logobox:hover{transform:translateY(-5px)}
+.logobox img{max-width:100%;max-height:100%;object-fit:contain}
+.logobox .fb{font-family:var(--font-display);font-weight:800;color:var(--violeta);font-size:.95rem;text-align:center}
+
+/* ---------- líneas (entendemos) ---------- */
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.line{position:relative;border-radius:22px;overflow:hidden;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;transition:transform .4s var(--ease)}
+.line:hover{transform:translateY(-6px)}
+.line>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.line::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(26,3,47,.94) 10%,rgba(42,4,84,.5) 55%,rgba(42,4,84,.05))}
+.line .lc{position:relative;z-index:2;padding:22px;color:var(--white)}
+.line .llogo{height:64px;width:auto;margin-bottom:14px;display:block}
+.line h3{font-size:1.18rem;line-height:1.15;margin-bottom:6px}
+.line p{font-size:.86rem;color:var(--w-80);line-height:1.45}
+
+/* ---------- qué cambia ---------- */
+.change{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:42px}
+.change .card{display:flex;gap:18px;align-items:flex-start}
+.change .card .ico{margin-bottom:0}
+.brandnote{margin-top:22px;display:flex;align-items:center;gap:16px;border:1px solid var(--aqua-line);border-radius:999px;padding:14px 24px;font-size:.95rem;color:var(--w-80)}
+.brandnote b{color:var(--aqua)}
+
+/* ---------- flujo ---------- */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:44px;position:relative}
+.flow::before{content:'';position:absolute;top:27px;left:6%;right:6%;height:2px;background:linear-gradient(90deg,var(--aqua),rgba(116,250,227,.15))}
+.fstep{position:relative;text-align:left}
+.fstep .fn{width:54px;height:54px;border-radius:50%;background:var(--violeta-900);border:2px solid var(--aqua);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;color:var(--aqua);font-size:1rem;position:relative;z-index:2;margin-bottom:16px}
+.fstep.who-b .fn{background:var(--aqua);color:var(--violeta-900)}
+.fstep h4{font-size:1rem;line-height:1.18;margin-bottom:6px}
+.fstep p{font-size:.82rem;color:var(--w-65);line-height:1.45}
+.fstep .who{display:inline-block;margin-top:10px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--aqua);border:1px solid var(--aqua-line);padding:3px 9px;border-radius:999px}
+.fstep.who-b .who{background:var(--aqua);color:var(--violeta-900);border-color:var(--aqua)}
+.flexbox{margin-top:46px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:rgba(26,3,47,.45);border:1px solid var(--aqua-line);border-radius:24px;padding:26px 30px}
+.flexbox h4{font-size:1.15rem;margin-bottom:6px}
+.flexbox p{color:var(--w-80);font-size:.95rem}
+
+/* ---------- alcance por línea ---------- */
+.scope{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px}
+.sc{background:var(--white);border:1px solid var(--linea-clara);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.sc:hover{transform:translateY(-6px);border-color:var(--aqua-deep)}
+.sc-top{position:relative;height:150px}
+.sc-top img.bg{width:100%;height:100%;object-fit:cover}
+.sc-top::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(42,4,84,.55),transparent 70%)}
+.sc-top .llogo{position:absolute;left:18px;bottom:14px;height:58px;z-index:2}
+.sc-top .chip{position:absolute;right:14px;top:14px;z-index:2}
+.sc-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.sc-body h3{font-size:1.2rem;line-height:1.15;color:var(--tinta)}
+.sc-body .sub{font-size:.8rem;color:var(--gris);margin-top:3px;letter-spacing:.02em}
+.vol{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px;padding:16px 0;border-top:1px solid var(--linea-clara);border-bottom:1px solid var(--linea-clara)}
+.vol .n{font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:.9;color:var(--violeta)}
+.vol .t{font-size:.86rem;color:#3a3b39;line-height:1.35}
+.vol .t b{color:var(--tinta)}
+.checks{list-style:none;display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:.88rem;line-height:1.42;color:#3a3b39}
+.checks li svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--aqua-deep)}
+.checks li.x svg{color:var(--gris)}
+.dark-checks li{color:var(--w-80)}
+.dark-checks li svg{color:var(--aqua)}
+.common{margin-top:26px;background:var(--violeta);color:var(--white);border-radius:24px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.common h4{font-size:1.1rem;max-width:14ch;line-height:1.15}
+.common .cl{display:flex;flex-wrap:wrap;gap:8px}
+.common .cl span{font-size:.84rem;font-weight:500;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px}
+
+/* ---------- LinkedIn + IG ---------- */
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:42px}
+.ch-card{background:rgba(26,3,47,.42);border:1px solid var(--line);border-radius:26px;padding:30px;display:flex;flex-direction:column;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.ch-card:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.ch-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.ch-head h3{font-size:1.35rem}
+.ch-card>p{color:var(--w-80);font-size:.95rem;line-height:1.55}
+.mock{margin-top:22px;background:var(--white);color:var(--tinta);border-radius:18px;padding:16px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.mock .mh{display:flex;align-items:center;gap:10px}
+.mock .av{width:38px;height:38px;border-radius:50%;background:var(--papel);display:flex;align-items:center;justify-content:center;border:1px solid var(--linea-clara);flex:none}
+.mock .av img{width:24px;height:24px;object-fit:contain}
+.mock .mn{font-weight:700;font-size:.85rem;line-height:1.15}
+.mock .mn small{display:block;font-weight:400;color:var(--gris);font-size:.72rem}
+.mock .mt{font-size:.82rem;color:#3a3b39;margin:12px 0;line-height:1.45}
+.mock .mimg{height:120px;border-radius:12px;overflow:hidden}
+.mock .mimg img{width:100%;height:100%;object-fit:cover}
+.ig-links{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.ig-links span{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:500;background:var(--papel);border-radius:999px;padding:6px 12px 6px 6px}
+.ig-links span img{height:22px;width:auto}
+.ig-links span i{width:22px;height:22px;border-radius:50%;background:var(--violeta);display:inline-flex;align-items:center;justify-content:center}
+.ig-links span i svg{width:12px;height:12px;color:var(--aqua)}
+.ig-bio{font-size:.78rem;color:#3a3b39;margin-top:10px}
+.ig-stories{display:flex;gap:10px;margin-top:12px}
+.ig-stories div{width:46px;height:46px;border-radius:50%;padding:2px;background:linear-gradient(135deg,var(--violeta),var(--aqua))}
+.ig-stories div img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid #fff;background:#fff}
+
+/* ---------- eventos y web ---------- */
+.ew{display:grid;grid-template-columns:.95fr 1.05fr;gap:22px;margin-top:42px}
+.ev-card,.web-card{background:var(--card);border:1px solid var(--line-soft);border-radius:26px;padding:30px;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.ev-card:hover,.web-card:hover{transform:translateY(-6px);border-color:var(--aqua-line)}
+.ev-item{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line-soft)}
+.ev-item:first-of-type{border-top:none;padding-top:4px}
+.ev-date{flex:none;width:72px;height:72px;border-radius:18px;background:var(--aqua);color:var(--violeta-900);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;line-height:1}
+.ev-date small{font-family:var(--font-text);font-size:9px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.ev-date.alt{background:var(--violeta-900);color:var(--aqua);border:1px solid var(--aqua-line)}
+.ev-item h4{font-size:1.06rem;margin-bottom:4px}
+.ev-item p{font-size:.88rem;color:var(--w-65)}
+.ev-pieces{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ev-pieces span{font-size:.76rem;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:var(--w-80)}
+.browser{border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 22px 46px rgba(0,0,0,.35);margin-bottom:22px}
+.browser .bar{height:30px;background:#e9ebe6;display:flex;align-items:center;gap:6px;padding:0 12px}
+.browser .bar i{width:9px;height:9px;border-radius:50%;background:#c9cbc6}
+.browser .bar span{margin-left:10px;flex:1;height:16px;border-radius:999px;background:#fff;font-size:10px;color:var(--gris);display:flex;align-items:center;padding-left:10px}
+.browser .scr{position:relative;height:190px}
+.browser .scr img{width:100%;height:100%;object-fit:cover}
+.browser .scr .nav{position:absolute;top:0;left:0;right:0;height:34px;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.browser .scr .nav img{height:14px;width:auto}
+.browser .scr .nav em{display:flex;gap:10px}
+.browser .scr .nav em b{width:34px;height:5px;border-radius:3px;background:#cfd1cc;display:block}
+.web-card h3{font-size:1.3rem;margin-bottom:8px}
+.web-card>p{color:var(--w-80);font-size:.95rem}
+.req{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:rgba(116,250,227,.08);border:1px solid var(--aqua-line);border-radius:16px;padding:14px 16px;font-size:.86rem;color:var(--w-80)}
+.req svg{width:20px;height:20px;color:var(--aqua);flex:none;margin-top:1px}
+
+/* ---------- incluye / no incluye ---------- */
+.inout{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
+.io{border-radius:26px;padding:32px}
+.io.yes{background:var(--white);border:1px solid var(--linea-clara)}
+.io.no{background:var(--tinta);color:var(--white)}
+.io h3{font-size:1.3rem;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.io h3 .dotc{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.io.yes h3 .dotc{background:var(--aqua);color:var(--violeta-900)}
+.io.no h3 .dotc{background:transparent;border:1.5px solid var(--w-45);color:var(--w-65)}
+.io h3 .dotc svg{width:16px;height:16px}
+.io .iosub{font-size:.88rem;color:var(--gris);margin-bottom:12px}
+.io.no .iosub{color:var(--w-65)}
+.io .checks li{padding:10px 0;border-top:1px solid var(--linea-clara)}
+.io.no .checks li{border-top-color:rgba(255,255,255,.1);color:var(--w-80)}
+.io.no .checks li svg{color:var(--w-45)}
+.io .checks li b{color:inherit;font-weight:700}
+
+/* ---------- equipo ---------- */
+.team-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:center;margin-top:10px}
+.team-photo{border-radius:28px;overflow:hidden;aspect-ratio:1/1.05;position:relative}
+.team-photo img{width:100%;height:100%;object-fit:cover}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.role{background:rgba(26,3,47,.4);border:1px solid var(--line-soft);border-radius:18px;padding:20px;transition:transform .4s var(--ease),border-color .4s var(--ease)}
+.role:hover{transform:translateY(-5px);border-color:var(--aqua-line)}
+.role.lead-role{grid-column:span 2;background:linear-gradient(140deg,rgba(116,250,227,.14),rgba(26,3,47,.4));border-color:var(--aqua-line)}
+.role h4{font-size:1.02rem;margin-bottom:5px;display:flex;align-items:center;gap:10px}
+.role h4 svg{width:19px;height:19px;color:var(--aqua);flex:none}
+.role p{font-size:.85rem;color:var(--w-65);line-height:1.45}
+.rhythm{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rh{border-top:2px solid var(--aqua);padding-top:14px}
+.rh .k{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:700}
+.rh h4{font-size:1rem;margin:6px 0 4px}
+.rh p{font-size:.84rem;color:var(--w-65)}
+
+/* ---------- cronograma ---------- */
+.tl{position:relative;margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tl::before{content:'';position:absolute;top:21px;left:0;right:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--violeta),var(--aqua-deep))}
+.ts{position:relative;padding-top:58px}
+.ts::before{content:'';position:absolute;top:10px;left:0;width:25px;height:25px;border-radius:50%;background:var(--white);border:5px solid var(--violeta)}
+.ts.feat::before{background:var(--aqua);border-color:var(--violeta)}
+.ts .when{display:inline-block;font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--white);background:var(--violeta);padding:5px 12px;border-radius:999px;margin-bottom:12px}
+.ts h4{font-size:1.14rem;line-height:1.18;margin-bottom:8px;color:var(--tinta)}
+.ts p{font-size:.88rem;color:#4a4b49;line-height:1.5}
+.ts .tags2{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.ts .tags2 span{font-size:.74rem;font-weight:500;border:1px solid var(--linea-clara);background:var(--white);border-radius:999px;padding:4px 10px;color:#3a3b39}
+.tl-note{margin-top:40px;display:flex;align-items:center;gap:14px;font-size:.92rem;color:#3a3b39}
+
+/* ---------- inversión ---------- */
+.inv{display:grid;grid-template-columns:1.32fr .68fr;gap:30px;align-items:start;margin-top:40px}
+.grp-h{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin:8px 0 14px}
+.grp-h h3{font-size:1.15rem}
+.grp-h span{font-size:.78rem;color:var(--w-65)}
+.grp{margin-bottom:30px}
+.opt{display:flex;align-items:center;gap:18px;background:rgba(26,3,47,.42);border:1px solid var(--line);border-radius:18px;padding:18px 22px;cursor:pointer;transition:all .25s var(--ease);user-select:none;margin-bottom:10px;width:100%;text-align:left;color:inherit;font:inherit}
+.opt:hover{border-color:var(--aqua-line);background:rgba(26,3,47,.6)}
+.opt:focus-visible{outline:2px solid var(--aqua);outline-offset:2px}
+.opt .box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--w-45);display:flex;align-items:center;justify-content:center;flex:none;color:transparent;transition:all .2s}
+.opt .box.round{border-radius:50%}
+.opt .box svg{width:15px;height:15px}
+.opt.on{border-color:var(--aqua);background:rgba(116,250,227,.10)}
+.opt.on .box{background:var(--aqua);border-color:var(--aqua);color:var(--violeta-900)}
+.opt .oi{flex:1;min-width:0}
+.opt .oi h4{font-size:1rem;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.opt .oi p{font-size:.83rem;color:var(--w-65);margin-top:4px;line-height:1.42}
+.tagm{font-family:var(--font-text);font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--aqua);border:1px solid var(--aqua-line);padding:3px 8px;border-radius:999px}
+.opt .op{flex:none;text-align:right;font-family:var(--font-display);font-weight:800;font-size:1.12rem;white-space:nowrap}
+.opt .op small{display:block;font-family:var(--font-text);font-weight:500;font-size:.72rem;color:var(--w-65)}
+.choice{border:1px dashed var(--line);border-radius:22px;padding:16px 16px 6px;margin-bottom:10px}
+.choice-h{display:flex;align-items:center;gap:12px;margin:0 4px 12px}
+.choice-h img{height:34px;width:auto}
+.choice-h h4{font-size:1rem}
+.choice-h p{font-size:.78rem;color:var(--w-65)}
+.choice .opt{background:rgba(26,3,47,.3)}
+.prices2{flex:none;display:grid;grid-template-columns:auto auto;gap:4px 14px;text-align:right;align-items:center}
+.prices2 .pl{font-size:.7rem;color:var(--w-65);text-align:left}
+.prices2 .pv{font-family:var(--font-display);font-weight:800;font-size:1.02rem;white-space:nowrap}
+.prices2 .pref{display:inline-block;font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;background:var(--aqua);color:var(--violeta-900);padding:2px 7px;border-radius:999px;margin-left:4px;vertical-align:1px}
+.panel{background:var(--white);color:var(--tinta);border-radius:26px;padding:28px;position:sticky;top:86px;box-shadow:0 30px 60px rgba(26,3,47,.45)}
+.panel .ph{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--violeta);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.panel .ph::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--aqua-deep)}
+.empty{font-size:.9rem;color:#4a4b49;line-height:1.5;background:var(--papel);border-radius:14px;padding:16px}
+.empty b{color:var(--violeta)}
+.sumblk{margin-bottom:16px}
+.sumblk .sh{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gris);margin-bottom:8px}
+.srow{display:flex;justify-content:space-between;gap:12px;font-size:.84rem;padding:5px 0;color:#3a3b39}
+.srow span:last-child{font-weight:700;color:var(--tinta);white-space:nowrap}
+.stot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-top:1px solid var(--linea-clara);padding-top:12px;margin-top:6px}
+.stot .tl2{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta)}
+.stot .tv{font-family:var(--font-display);font-weight:800;font-size:1.55rem;white-space:nowrap}
+.stot.small .tv{font-size:1.05rem;color:#3a3b39}
+.stot.small{border-top:none;padding-top:4px;margin-top:0}
+.cta{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;width:100%;font-weight:700;font-size:.98rem;color:var(--violeta-900);background:var(--aqua);border-radius:100px;padding:15px 24px;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s var(--ease);box-shadow:0 12px 26px rgba(11,182,162,.3)}
+.cta:hover{transform:translateY(-3px)}
+.cta svg{width:18px;height:18px}
+.cta.dis{background:var(--papel);color:var(--gris);box-shadow:none}
+.notes{margin-top:16px;display:flex;flex-direction:column;gap:6px;font-size:.76rem;color:var(--gris);line-height:1.42}
+.notes b{color:var(--tinta)}
+.valid{margin-top:12px;display:flex;align-items:center;gap:9px;font-size:.8rem;font-weight:500;background:var(--papel);border-radius:12px;padding:10px 13px}
+.valid svg{width:17px;height:17px;color:var(--violeta);flex:none}
+.payrules{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.payrules div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.82rem;color:var(--w-80)}
+.payrules b{display:block;color:var(--aqua);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px}
+
+/* ---------- casos ---------- */
+.case-block{margin-top:50px}
+.case-block .chh{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}
+.case-block .chh h3{font-size:clamp(1.25rem,2.1vw,1.6rem)}
+.case-block .cdesc{font-size:.98rem;color:var(--w-65);line-height:1.6;max-width:780px;margin-bottom:22px}
+.case-block .cdesc b{color:#fff}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.screen{background:var(--gris-tinta);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.4);position:relative}
+.screen .pn{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden}
+.screen .pn img{width:100%;height:100%;object-fit:cover;display:block}
+.live{position:absolute;top:10px;right:10px;z-index:5;display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.5);padding:4px 10px;border-radius:999px;font-size:9.5px;letter-spacing:1.5px;text-transform:uppercase;font-weight:700}
+.live::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua)}
+.play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:4;width:52px;height:52px;border-radius:50%;background:rgba(88,13,159,.55);border:1.5px solid var(--aqua);display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .3s var(--ease)}
+.case a:hover .play{transform:translate(-50%,-50%) scale(1.12)}
+.play svg{width:20px;height:20px;margin-left:3px}
+.case .meta{padding:13px 4px 0}
+.case .ctag{display:inline-block;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--aqua);border:1px solid var(--aqua-line);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.case h4{font-size:1.04rem;margin-bottom:4px;line-height:1.18}
+.case p{font-size:.85rem;color:var(--w-65);line-height:1.45}
+.case .vlink{display:inline-flex;align-items:center;gap:6px;margin-top:9px;font-weight:700;font-size:.8rem;color:var(--aqua)}
+.case .vlink svg{width:14px;height:14px}
+.case a{text-decoration:none;color:inherit}
+.metrics{display:flex;flex-wrap:wrap;align-items:center;gap:18px 48px;background:var(--violeta);border-radius:20px;padding:24px 30px;margin-top:22px}
+.metrics .ml{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--w-80);max-width:10ch;line-height:1.3}
+.metrics .num{font-family:var(--font-display);font-weight:800;font-size:clamp(1.8rem,3.4vw,2.6rem);color:var(--aqua);line-height:1}
+.metrics .lbl{font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--w-80);margin-top:6px}
+.case-note{display:flex;flex-direction:column;justify-content:center;background:var(--violeta);border-radius:16px;padding:24px}
+.case-note h4{font-size:1.1rem;margin-bottom:8px}
+.case-note p{font-size:.9rem;color:var(--w-80);line-height:1.55}
+
+/* ---------- próximos pasos ---------- */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:42px}
+.st{background:var(--white);border:1px solid var(--linea-clara);border-radius:22px;padding:26px 22px;transition:transform .4s var(--ease),border-color .4s var(--ease);position:relative}
+.st:hover{transform:translateY(-6px);border-color:var(--aqua-deep)}
+.st .sn{font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;color:var(--violeta);margin-bottom:14px}
+.st .sw{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--violeta-900);background:var(--aqua);padding:4px 10px;border-radius:999px;margin-bottom:12px}
+.st h4{font-size:1.08rem;line-height:1.2;margin-bottom:8px;color:var(--tinta)}
+.st p{font-size:.88rem;color:#4a4b49;line-height:1.5}
+
+/* ---------- cierre ---------- */
+#cierre{text-align:center;align-items:center;padding-top:150px}
+#cierre .bgimg{position:absolute;inset:0;z-index:0}
+#cierre .bgimg img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+#cierre .bgimg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(71,0,130,.88),rgba(85,0,143,.78) 50%,rgba(42,4,84,.94))}
+#cierre .wrap{display:flex;flex-direction:column;align-items:center}
+.badge-top{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;background:var(--white);border-radius:0 0 34px 34px;padding:22px 26px 18px}
+.badge-top img{height:62px;width:auto;display:block}
+.close-title{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.08;letter-spacing:-.025em;max-width:22ch}
+.cta-btn{display:inline-flex;align-items:center;gap:11px;font-weight:700;font-size:1.04rem;color:var(--violeta-900);background:var(--aqua);border-radius:100px;padding:17px 34px;text-decoration:none;box-shadow:0 12px 32px rgba(0,0,0,.25);transition:transform .35s var(--ease)}
+.cta-btn:hover{transform:translateY(-3px)}
+.cta-btn svg{width:19px;height:19px}
+.contact-card{margin-top:34px;display:flex;gap:36px;flex-wrap:wrap;justify-content:center;border-top:1px solid var(--line);padding-top:26px}
+.contact-card .ci{text-align:left}
+.contact-card .l{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--aqua);font-weight:500;margin-bottom:4px}
+.contact-card .v{font-size:.98rem;font-weight:500}
+.close-logo{height:34px;margin-top:34px}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .flow{grid-template-columns:repeat(3,1fr);row-gap:30px}
+  .flow::before{display:none}
+  .meta-band{grid-template-columns:repeat(3,auto)}
+}
+@media(max-width:980px){
+  section{padding:104px 22px 88px}
+  .sfoot{left:22px;right:22px}
+  .dots{display:none}
+  .topbar{padding:14px 22px}.topbar.scrolled{padding:10px 22px}
+  .topbar .brand-tag{display:none}
+  .hero-grid,.split,.inv,.team-split,.ew,.dual,.inout{grid-template-columns:1fr;gap:30px}
+  .g2,.g3,.g4,.lines,.scope,.change,.cases,.steps4{grid-template-columns:1fr}
+  .cases .case{grid-column:auto!important}
+  .tl-note{flex-wrap:wrap}
+  .tl-note .pillstack span{white-space:nowrap}
+  .tl{grid-template-columns:1fr 1fr;row-gap:30px}
+  .tl::before{display:none}
+  .logowall{grid-template-columns:repeat(3,1fr)}
+  .panel{position:static}
+  .common{grid-template-columns:1fr;gap:14px}
+  .common h4{max-width:none}
+  .rhythm{grid-template-columns:1fr}
+  .hero-photo{aspect-ratio:4/3}
+}
+@media(max-width:600px){
+  .flow{grid-template-columns:1fr 1fr}
+  .tl{grid-template-columns:1fr}
+  .roles{grid-template-columns:1fr}.role.lead-role{grid-column:span 1}
+  .logowall{grid-template-columns:repeat(2,1fr)}
+  .meta-band{grid-template-columns:1fr 1fr}
+  .opt{flex-wrap:wrap;padding:16px}
+  .opt .oi{flex-basis:calc(100% - 46px)}
+  .opt .op{margin-left:44px;text-align:left}
+  .prices2{margin-left:44px;width:calc(100% - 44px);grid-template-columns:1fr auto}
+  .prices2 .pv{text-align:right}
+  .flexbox{grid-template-columns:1fr}
+  .payrules{grid-template-columns:1fr}
+  .brandnote{border-radius:20px}
+  .stats{gap:20px 30px}
+  .vol .n{font-size:2.5rem}
+  .badge-top img{height:50px}
+  .ghost{font-size:7rem}
+}
+@media print{
+  .dots,.progress,.topbar{display:none!important}
+  .r{opacity:1!important;transform:none!important}
+  section{min-height:auto;break-inside:avoid}
+  .panel{position:static}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<header class="topbar" id="topbar">
+  <div class="brand-tag"><span class="dot"></span>Propuesta · B-Life × Popcorn · 2027</div>
+  <img class="logo-img" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+</header>
+<nav class="dots" id="dots" aria-label="Secciones"></nav>
+
+<!-- ============ 01 · HERO ============ -->
+<section id="hero" class="violeta" data-label="Inicio">
+  <div class="ghost" aria-hidden="true">2027</div>
+  <div class="rombos" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow r">Propuesta comercial · Gestión digital 2027</div>
+        <h1 class="hero-title r d1">Tres líneas.<br><span class="hl">Una sola voz</span><br><span class="rem">con respaldo médico.</span></h1>
+        <p class="hero-sub r d2">Desde 2027, B-Life centraliza en una sola agencia la comunicación digital de sus tres líneas terapéuticas. Proponemos un circuito de trabajo que ordena los pedidos, protege el rigor de cada contenido y le da a cada unidad de negocio una presencia constante, sin sumarle carga al área de marketing.</p>
+        <div class="tags r d3">
+          <span class="tag">Gastro Alergia</span><span class="tag">Errores Congénitos</span><span class="tag">Terapia Cetogénica</span><span class="tag">LinkedIn</span><span class="tag">Eventos</span><span class="tag">Web</span>
+        </div>
+      </div>
+      <div class="r d2">
+        <div class="hero-photo">
+          <img src="img/hero-blife.jpg" alt="Cajas de B-Life listas para despacho en el depósito">
+          <div class="float-caps" aria-hidden="true"><span class="fc1">Planificar</span><span class="fc2">Validar</span><span class="fc3">Publicar</span></div>
+          <div class="hp-chip"><span class="b"><img src="img/logo-blife-isotipo.png" alt=""></span><span class="t">B-Life<span>Especialistas en Nutrición Clínica</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="meta-band r d4">
+      <div><div class="l">Preparada para</div><div class="v">B-Life<small>Área de Marketing</small></div></div>
+      <div><div class="l">Por</div><div class="v">Popcorn<small>Marketing y comunicación</small></div></div>
+      <div><div class="l">Fecha</div><div class="v">21 de diciembre de 2026</div></div>
+      <div><div class="l">Válida hasta</div><div class="v">31/12/2026</div></div>
+      <div><div class="l">Responsable</div><div class="v">Florencia Grigolatto<small>Gerente General · florencia@somospopcorn.com</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 · QUIÉNES SOMOS ============ -->
+<section id="popcorn" class="negro" data-label="Quiénes somos">
+  <div class="rombos" aria-hidden="true" style="right:0;top:0"></div>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow r">Quiénes somos</div>
+        <h2 class="h-lg r d1" style="max-width:16ch">No vendemos publicaciones. Acompañamos el <span class="rem">crecimiento.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">Popcorn es una agencia de marketing, comunicación y creatividad con mirada de negocio y <b class="s">especialización en salud</b>. Trabajamos con instituciones médicas, laboratorios y empresas de diagnóstico, integrando estrategia, contenido, diseño, audiovisual y desarrollo web en un mismo equipo.</p>
+        <p class="lead r d3" style="margin-top:16px">Entendemos los códigos de un mercado regulado: comunicar salud exige rigor científico, sensibilidad humana y una mirada estratégica. Es exactamente el terreno donde más aportamos.</p>
+      </div>
+      <div class="r d2">
+        <div class="grid g2" style="gap:14px">
+          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M8 8h8M8 16h5"/></svg></div><h3>Contenido y redes</h3><p>Planificación, copy, diseño, edición y publicación.</p></div>
+          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Comunicación en salud</h3><p>Institucional, científica y para profesionales.</p></div>
+          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Web y tecnología</h3><p>Sitios, UX/UI, automatización e IA aplicada.</p></div>
+          <div class="card"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></div><h3>Audiovisual</h3><p>Edición de video, reels educativos y pantallas.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="stats r d3">
+      <div class="stat"><div class="v">+20</div><div class="l">Profesionales en un equipo multidisciplinario</div></div>
+      <div class="stat"><div class="v">+8</div><div class="l">Instituciones de salud que confían en Popcorn</div></div>
+      <div class="stat"><div class="v">360°</div><div class="l">Estrategia · contenido · digital · audiovisual</div></div>
+    </div>
+    <p class="r d4" style="margin-top:38px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.74rem;color:var(--aqua)">Instituciones de salud que trabajan con nosotros</p>
+    <div class="logowall r d4">
+      <div class="logobox"><img src="img/logo-swiss.png" alt="Swiss Medical" onerror="this.outerHTML='<span class=fb>Swiss Medical</span>'"></div>
+      <div class="logobox"><img src="img/logo-austral.png" alt="Hospital Universitario Austral" onerror="this.outerHTML='<span class=fb>Hospital Austral</span>'"></div>
+      <div class="logobox"><img src="img/logo-fleni.png" alt="FLENI" onerror="this.outerHTML='<span class=fb>FLENI</span>'"></div>
+      <div class="logobox"><img src="img/logo-centralab.png" alt="CentraLab" onerror="this.outerHTML='<span class=fb>CentraLab</span>'"></div>
+      <div class="logobox"><img src="img/logo-tesla.png" alt="Diagnóstico Tesla" onerror="this.outerHTML='<span class=fb>Diagnóstico Tesla</span>'"></div>
+    </div>
+    <p class="muted r d5" style="margin-top:16px;font-size:.9rem;max-width:760px">Además: Laboratorio Rapela, ManLab, Centro Médico Integral Fitz Roy, CETAC Juncal, Método Benozzi y Consulmed, entre otros. Una trayectoria construida dentro del sector salud.</p>
+  </div>
+  <div class="sfoot"><span>Agencia con mirada de negocio y foco en salud</span><span class="num">01 — Popcorn</span></div>
+</section>
+
+<!-- ============ 03 · ENTENDEMOS A B-LIFE ============ -->
+<section id="contexto" class="papel" data-label="Entendemos a B-Life">
+  <div class="ghost" aria-hidden="true">B-Life</div>
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <div class="eyebrow r">Entendemos a B-Life</div>
+        <h2 class="h-lg r d1" style="max-width:17ch">Una compañía esencial, que comunica <span class="hl">con cuidado.</span></h2>
+        <p class="lead r d2" style="margin-top:20px">B-Life es un <b class="s">laboratorio de nutrición clínica</b> especializado en fórmulas y soluciones para tratamientos de alta complejidad, con un objetivo claro: que ningún tratamiento se vea afectado por falta del soporte nutricional adecuado. Con más de 27 años de experiencia, no solo provee productos: acompaña, asesora y contiene a lo largo de todo el proceso terapéutico.</p>
+        <p class="lead r d3" style="margin-top:16px">Sus productos son de <b class="s">venta bajo indicación médica</b>, así que las campañas tradicionales no tienen lugar. El camino es la educación, la difusión con respaldo profesional y la confianza de pacientes, familias y equipos de salud.</p>
+      </div>
+      <div class="r d2">
+        <div class="photo ov" style="aspect-ratio:4/3"><img src="img/blife-equipo.jpg" alt="Equipo de B-Life" style="object-position:center 30%"><div class="pcap">+27 años acompañando a pacientes, familias y profesionales</div></div>
+      </div>
+    </div>
+    <div class="lines r d3">
+      <div class="line">
+        <img src="img/linea-gastro.jpg" alt="Gastro Alergia · APLV" style="object-position:60% 50%">
+        <div class="lc"><img class="llogo" src="img/logo-linea-aplv.png" alt="Línea Alergia a la proteína de la leche de vaca"><h3>Gastro Alergia · APLV</h3><p>Fórmulas a base de aminoácidos para lactantes con alergia a la proteína de la leche de vaca.</p></div>
+      </div>
+      <div class="line">
+        <img src="img/linea-metabolicas.jpg" alt="Errores Congénitos · ECM" style="object-position:55% 50%">
+        <div class="lc"><img class="llogo" src="img/logo-linea-ecm.png" alt="Línea Errores congénitos del metabolismo"><h3>Errores Congénitos · ECM</h3><p>Fórmulas y alimentos hipoproteicos para PKU, MSUD, acidemias y otras enfermedades poco frecuentes.</p></div>
+      </div>
+      <div class="line">
+        <img src="img/linea-cetogenica.jpg" alt="Terapia Cetogénica" style="object-position:55% 50%">
+        <div class="lc"><img class="llogo" src="img/logo-linea-cetogenica.png" alt="Línea Terapia Cetogénica"><h3>Terapia Cetogénica</h3><p>Tratamiento nutricional de la epilepsia refractaria y otras patologías, en todas las etapas de la vida.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Popcorn nunca propone antes de entender</span><span class="num">02 — Contexto</span></div>
+</section>
+
+<!-- ============ 04 · QUÉ CAMBIA EN 2027 ============ -->
+<section id="cambio" class="negro" data-label="Qué cambia en 2027">
+  <svg class="curva" viewBox="0 0 600 300" style="right:-60px;bottom:-40px;width:560px" aria-hidden="true"><path d="M20 290 C 180 120, 360 330, 590 60" fill="none" stroke="#580D9F" stroke-width="34" stroke-linecap="round"/></svg>
+  <div class="wrap">
+    <div class="eyebrow r">Qué cambia en 2027</div>
+    <h2 class="h-lg r d1" style="max-width:19ch">Una agencia, <span class="hl">un circuito</span>, tres líneas.</h2>
+    <p class="lead r d2" style="margin-top:18px">El cambio no es solo de proveedor: es de método. Por eso conviene definir desde el primer día quién pide, quién produce, quién valida y por dónde pasa cada contenido.</p>
+    <div class="change">
+      <div class="card r d2"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="12" cy="20" r="2"/><path d="M6.2 7.2l3.6 3M17.8 7.2l-3.6 3M12 15v3"/></svg></div><div><span class="knum">01 · Centralización</span><h3>Las tres líneas, con el mismo estándar</h3><p>Una sola agencia para Gastro Alergia, Errores Congénitos y Terapia Cetogénica. Cada línea mantiene su voz y su público, pero todas responden a la misma calidad, al mismo sistema de marca y al mismo calendario.</p></div></div>
+      <div class="card r d3"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h10M7 7l3-3M7 7l3 3M17 17H7M17 17l-3-3M17 17l-3 3"/></svg></div><div><span class="knum">02 · Un interlocutor de cada lado</span><h3>El área de marketing de B-Life coordina; nuestro PM ejecuta</h3><p>El área de marketing actúa como project manager del lado de B-Life y canaliza los pedidos de las unidades de negocio. Nuestro PM trabaja solo con esa persona: nunca hay contacto directo con colaboradores externos de B-Life. Un solo canal, nada se pierde.</p></div></div>
+      <div class="card r d4"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3M8 17h6"/></svg></div><div><span class="knum">03 · Meta Business desde cero</span><h3>Hoy todo se sube a mano</h3><p>No hay Meta Business ni página de Facebook vinculada. En enero lo armamos: cuentas a nombre de B-Life, accesos ordenados, programación de publicaciones y métricas confiables desde el primer mes.</p></div></div>
+      <div class="card r d5"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 8v4M12 15h.01"/></svg></div><div><span class="knum">04 · Comentarios con protocolo</span><h3>Quien tiene la información clínica, responde</h3><p>Los comentarios de pacientes y familias tocan temas sensibles. Por criterio, no los moderamos: los derivamos al sector del laboratorio que corresponde, con un protocolo acordado en el start up.</p></div></div>
+    </div>
+    <div class="brandnote r d5"><span class="arrow-pill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Trabajamos sobre el <b>Sistema de Marca B-Life</b>: firmas por línea, paleta, tipografías, plantillas y el registro de cada canal. Lo aplicamos en cada pieza, sin reinventarlo, y cada publicación pasa por su checklist.</span></div>
+  </div>
+  <div class="sfoot"><span>Primero el circuito, después el contenido</span><span class="num">03 — 2027</span></div>
+</section>
+
+<!-- ============ 05 · CÓMO TRABAJAMOS ============ -->
+<section id="metodo" class="violeta" data-label="Cómo trabajamos">
+  <div class="rombos" aria-hidden="true" style="right:0;bottom:0"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Cómo trabajamos</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">De la planificación al reporte, <span class="rem">en seis pasos.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Cada mes empieza con un plan y termina con números. En el medio, el circuito que define el Sistema de Marca B-Life (pedido, brief, producción, revisión, aprobación y publicación), con un dueño para cada paso.</p>
+    <div class="flow r d3">
+      <div class="fstep"><div class="fn">01</div><h4>Planificación mensual</h4><p>Grilla por línea con efemérides, eventos y qué material hace falta.</p><span class="who">Popcorn</span></div>
+      <div class="fstep who-b"><div class="fn">02</div><h4>Pedido de material</h4><p>Siempre a través del área de marketing de B-Life.</p><span class="who">B-Life</span></div>
+      <div class="fstep"><div class="fn">03</div><h4>Copy, diseño y edición</h4><p>Sobre el sistema de marca, con el registro de cada canal, y revisado con su checklist.</p><span class="who">Popcorn</span></div>
+      <div class="fstep who-b"><div class="fn">04</div><h4>Validación y aprobación</h4><p>El médico de cada línea valida lo técnico; marketing aprueba. Quién firma, lo definimos juntos en el start up.</p><span class="who">B-Life</span></div>
+      <div class="fstep"><div class="fn">05</div><h4>Publicación</h4><p>Programación, historias y control de cada salida.</p><span class="who">Popcorn</span></div>
+      <div class="fstep"><div class="fn">06</div><h4>Reporte y reunión</h4><p>Métricas, aprendizajes y el plan del mes siguiente.</p><span class="who">Popcorn</span></div>
+    </div>
+    <div class="flexbox r d4">
+      <div class="ico" style="margin:0;width:56px;height:56px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></div>
+      <div><h4>Volúmenes por línea, con margen para lo que pasa en el mes</h4><p>Los contenidos se cotizan por línea, pero el área de marketing puede reasignarlos entre líneas según los eventos y las efemérides de cada mes, sin costo adicional mientras no sea sistemático.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Cada paso tiene dueño</span><span class="num">04 — Método</span></div>
+</section>
+
+<!-- ============ 06 · ALCANCE POR LÍNEA ============ -->
+<section id="alcance" class="papel" data-label="Alcance por línea">
+  <div class="rombos" aria-hidden="true" style="right:0;top:0"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Alcance por línea</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Cada línea, con su público y <span class="hl">sus reglas.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">No es lo mismo hablarle a la familia de un lactante con APLV que a un adulto en terapia cetogénica. El volumen y el tipo de contenido de cada línea salen de esa diferencia.</p>
+    <div class="scope">
+      <article class="sc r d2">
+        <div class="sc-top"><img class="bg" src="img/linea-gastro.jpg" alt="Gastro Alergia" style="object-position:62% 50%"><img class="llogo" src="img/logo-linea-aplv.png" alt="APLV"><span class="chip">Sale en febrero</span></div>
+        <div class="sc-body">
+          <h3>Gastro Alergia</h3><div class="sub">Alergia a la Proteína de Leche de Vaca · APLV</div>
+          <div class="vol"><span class="n">8</span><span class="t"><b>posteos por mes</b> (2 por semana) + 8 historias</span></div>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Contenido educativo y de valor para familias.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Línea de menores de 1 año: no se promocionan productos.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Fotografía real de banco, elegida con criterio de marca. Nunca imágenes generadas con IA.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Aprobación del área de marketing antes de publicar.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Publicación y programación a cargo de Popcorn.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sc r d3">
+        <div class="sc-top"><img class="bg" src="img/material-metabolicas.jpg" alt="Errores Congénitos" style="object-position:50% 50%"><img class="llogo" src="img/logo-linea-ecm.png" alt="ECM"><span class="chip">Sale en febrero</span></div>
+        <div class="sc-body">
+          <h3>Errores Congénitos del Metabolismo</h3><div class="sub">ECM · PKU, MSUD, acidemias y otras enfermedades poco frecuentes</div>
+          <div class="vol"><span class="n">12</span><span class="t"><b>contenidos por mes</b>: 4 videos + 8 fijos o carruseles, más historias</span></div>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>El material en crudo (fotos, videos y recetas) lo produce el equipo de contenido propio de B-Life.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Nosotros planificamos qué material hace falta, escribimos el copy, diseñamos, editamos y reportamos.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Un médico de la línea valida el contenido técnico.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Dos modalidades de publicación: la hace Popcorn o el equipo de B-Life (ver inversión).</li>
+          </ul>
+        </div>
+      </article>
+      <article class="sc r d4">
+        <div class="sc-top"><img class="bg" src="img/linea-cetogenica.jpg" alt="Terapia Cetogénica" style="object-position:55% 50%"><img class="llogo" src="img/logo-linea-cetogenica.png" alt="Terapia Cetogénica"><span class="chip v">Al cerrar la transición</span></div>
+        <div class="sc-body">
+          <h3>Terapia Cetogénica</h3><div class="sub">Todas las etapas de la vida</div>
+          <div class="vol"><span class="n">8</span><span class="t"><b>contenidos por mes</b>: hasta 2 reels con material existente + 6 fijos o carruseles, más historias</span></div>
+          <ul class="checks">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Reels editados a partir del material que B-Life ya tiene.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Un médico de la línea valida el contenido técnico.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Se suma al cerrar la transición con su proveedor actual, sin cortar la continuidad de la cuenta.</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Publicación y programación a cargo de Popcorn.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="common r d4">
+      <h4>En las tres líneas, todos los meses</h4>
+      <div class="cl"><span>Planificación mensual</span><span>Copy y diseño sobre el sistema de marca</span><span>Checklist del sistema antes de publicar</span><span>Historias</span><span>Derivación de comentarios por protocolo</span><span>Reporte mensual</span><span>Reunión de seguimiento</span></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>El volumen sale del público, no al revés</span><span class="num">05 — Alcance</span></div>
+</section>
+
+<!-- ============ 07 · LINKEDIN + INSTAGRAM INSTITUCIONAL ============ -->
+<section id="institucional" class="violeta" data-label="LinkedIn e Instagram">
+  <div class="ghost" aria-hidden="true">B-Life</div>
+  <div class="wrap">
+    <div class="eyebrow r">La marca madre</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Las líneas hablan con pacientes. <span class="hl" style="white-space:nowrap">B-Life</span> habla con el sector.</h2>
+    <p class="lead r d2" style="margin-top:18px">Además de las cuentas de cada línea, la marca institucional necesita su propio espacio: uno para médicos, nutricionistas, instituciones y futuros talentos, y, como opción, otro que ordene la presencia de B-Life en Instagram.</p>
+    <div class="dual">
+      <div class="ch-card r d2">
+        <div class="ch-head"><h3>LinkedIn institucional</h3><span class="chip">Desde enero</span></div>
+        <p>Un canal que hoy no existe y que el sistema de marca define como el institucional: otro público, otro registro y otros objetivos que Instagram. Trayectoria, evidencia y formación de equipos, sin venta directa. Arranca con contenido institucional, <b class="s">2 posteos por mes</b>, y de a poco suma marca empleadora.</p>
+        <ul class="checks dark-checks" style="margin-top:14px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Página de empresa armada en el start up.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Trayectoria, presencia en congresos y aporte al sector.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Marca empleadora, a medida que la cuenta crece.</li>
+        </ul>
+        <div class="mock">
+          <div class="mh"><span class="av"><img src="img/logo-blife-isotipo.png" alt=""></span><span class="mn">B-Life · Especialistas en Nutrición Clínica<small>Página de empresa · LinkedIn</small></span></div>
+          <div class="mt">Más de 27 años acompañando a pacientes con patologías complejas y a los equipos de salud que los tratan.</div>
+          <div class="mimg"><img src="img/blife-equipo.jpg" alt="Equipo B-Life" style="object-position:center 30%"></div>
+        </div>
+      </div>
+      <div class="ch-card r d3">
+        <div class="ch-head"><h3>Instagram institucional</h3><span class="chip o">Opcional</span></div>
+        <p>Unifica la marca B-Life y funciona como puerta de entrada: con un link en la bio, deriva a la cuenta de cada línea y a la web. Si se suma, el canal institucional pasa a <b class="s">4 contenidos por mes publicados en las dos redes</b>: la misma idea, con el copy y el formato que pide cada una, más historias que derivan a cada línea.</p>
+        <ul class="checks dark-checks" style="margin-top:14px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Se suma a LinkedIn: no se contrata solo.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Ordena la presencia de marca por encima de las líneas.</li>
+        </ul>
+        <div class="mock">
+          <div class="mh"><span class="av"><img src="img/logo-blife-isotipo.png" alt=""></span><span class="mn">blife<small>Especialistas en Nutrición Clínica</small></span></div>
+          <div class="ig-stories"><div><img src="img/linea-gastro.jpg" alt=""></div><div><img src="img/linea-metabolicas.jpg" alt=""></div><div><img src="img/linea-cetogenica.jpg" alt=""></div><div><img src="img/hero-blife.jpg" alt=""></div></div>
+          <div class="ig-bio">Link en bio</div>
+          <div class="ig-links">
+            <span><i style="background:#75CDF5"><img src="img/b-blanca.svg" alt="" style="height:10px;width:auto"></i>Gastro Alergia</span>
+            <span><i style="background:#FFA133"><img src="img/b-blanca.svg" alt="" style="height:10px;width:auto"></i>Errores Congénitos</span>
+            <span><i style="background:#8894F8"><img src="img/b-blanca.svg" alt="" style="height:10px;width:auto"></i>Terapia Cetogénica</span>
+            <span><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></i>Sitio web B-Life</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Una estrategia por canal</span><span class="num">06 — Institucional</span></div>
+</section>
+
+<!-- ============ 08 · EVENTOS Y WEB ============ -->
+<section id="eventosweb" class="negro" data-label="Eventos y web">
+  <div class="rombos" aria-hidden="true" style="right:0;top:0"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Proyectos puntuales 2027</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Lo que ya está en el calendario, <span class="rem">resuelto de antemano.</span></h2>
+    <div class="ew">
+      <div class="ev-card r d2">
+        <div class="photo ov" style="height:180px;margin-bottom:22px;border-radius:18px"><img src="img/eventos.jpg" alt="Equipo de B-Life con gorra institucional" style="object-position:70% 40%"><div class="pcap"><span class="chip">Eventos fijos</span></div></div>
+        <div class="ev-item"><div class="ev-date"><small>Mar</small>2027</div><div><h4>Convención anual</h4><p>El evento interno de mayor peso del año: sus piezas, con el sistema de marca y el mismo mensaje que B-Life sostiene hacia afuera.</p><div class="ev-pieces"><span>Programa</span><span>Invitación</span><span>Credencial</span></div></div></div>
+        <div class="ev-item"><div class="ev-date alt"><small>Evento</small>Salta</div><div><h4>Evento en Salta</h4><p>Invitación diseñada para el evento.</p><div class="ev-pieces"><span>Invitación</span></div></div></div>
+      </div>
+      <div class="web-card r d3">
+        <div class="browser">
+          <div class="bar"><i></i><i></i><i></i><span>blife.com.ar</span></div>
+          <div class="scr"><img src="img/web-home.jpg" alt="Referencia visual para la home de B-Life"><div class="nav"><img src="img/logo-blife-isotipo.png" alt=""><em><b></b><b></b><b></b><b></b></em></div></div>
+        </div>
+        <span class="chip" style="margin-bottom:12px">Primer semestre 2027</span>
+        <h3 style="margin-top:12px">Rediseño de la web institucional</h3>
+        <p>Una web informativa, sobria y clara, que ordene las líneas y le hable tanto a familias como a profesionales.</p>
+        <ul class="checks dark-checks" style="margin-top:14px">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Home + hasta 6 subpáginas + Contacto.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Diseño UX/UI, versión mobile y SEO básico.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg>Formularios y capacitación al equipo para cargar contenido.</li>
+        </ul>
+        <div class="req"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b class="s">Para arrancar:</b> B-Life consigue los accesos al hosting y al dominio actuales. No incluye hosting, dominio ni soporte.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Proyectos de pago único</span><span class="num">07 — Eventos y web</span></div>
+</section>
+
+<!-- ============ 09 · INCLUYE / NO INCLUYE ============ -->
+<section id="incluye" class="papel" data-label="Incluye / No incluye">
+  <div class="wrap">
+    <div class="eyebrow r">Alcance</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Qué hacemos y qué <span class="hl">no.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Dejarlo escrito desde el principio ordena el trabajo de los dos lados y evita malentendidos.</p>
+    <div class="inout">
+      <div class="io yes r d2">
+        <h3><span class="dotc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>Incluye</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Planificación mensual</b> por línea, con efemérides y eventos.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Copy, diseño y edición</b> sobre el Sistema de Marca B-Life y sus plantillas, con el checklist antes de publicar.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Publicación y programación</b> de posteos e historias (en Errores Congénitos, según la modalidad elegida).</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Derivación de comentarios</b> al sector del laboratorio que corresponde.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Reporte mensual y reunión de seguimiento</b>, con material para presentar a gerencia.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M20 6L9 17l-5-5"/></svg><span><b>Reasignación de contenidos</b> entre líneas según el mes, mientras no sea sistemática.</span></li>
+        </ul>
+      </div>
+      <div class="io no r d3">
+        <h3><span class="dotc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M6 6l12 12M18 6L6 18"/></svg></span>No incluye</h3>
+        <ul class="checks">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Moderación de comentarios</b> ni respuestas a pacientes: se derivan por protocolo.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Producción de fotos y videos en crudo:</b> los aporta B-Life.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Validación médica:</b> la hace el profesional de cada línea.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Pauta</b> o inversión en medios.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Hosting, dominio y soporte</b> de la web.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Impresión</b> de las piezas de eventos.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 12h12"/></svg><span><b>Cambios al sistema de marca</b> ni a sus plantillas modelo: trabajamos sobre lo aprobado.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Transparencia comercial</span><span class="num">08 — Alcance</span></div>
+</section>
+
+<!-- ============ 10 · EQUIPO ============ -->
+<section id="equipo" class="violeta" data-label="Equipo">
+  <div class="wrap">
+    <div class="eyebrow r">Equipo asignado</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Un equipo dedicado, con <span class="hl">un solo interlocutor.</span></h2>
+    <div class="team-split" style="margin-top:36px">
+      <div class="team-photo r d2"><img src="img/popcorn-equipo.jpg" alt="Equipo de Popcorn trabajando en la oficina"></div>
+      <div class="r d3">
+        <div class="roles">
+          <div class="role lead-role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>Project Manager · estratega de cuenta</h4><p>El único interlocutor del área de marketing de B-Life. Define la estrategia por línea, ordena el calendario, consolida pedidos y responde por los resultados.</p></div>
+          <div class="role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Asistente de cuenta</h4><p>Seguimiento de entregas de material, aprobaciones y cronograma.</p></div>
+          <div class="role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>Diseño</h4><p>Piezas fijas y carruseles sobre el sistema de marca.</p></div>
+          <div class="role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Edición</h4><p>Videos y reels a partir del material de B-Life.</p></div>
+          <div class="role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L18.5 9.5a2.1 2.1 0 0 0-3-3L5 17v3z"/></svg>Content creator</h4><p>Ideas, guiones y copy con el tono de cada línea.</p></div>
+          <div class="role"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Community manager</h4><p>Publicación, métricas y reportes.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="rhythm r d4">
+      <div class="rh"><span class="k">Cada mes</span><h4>Reporte mensual</h4><p>Resultados por línea y por red, qué aprendimos y qué ajustamos.</p></div>
+      <div class="rh"><span class="k">Cada mes</span><h4>Reunión de seguimiento</h4><p>Con el área de marketing, y con material listo para presentar a los gerentes.</p></div>
+      <div class="rh"><span class="k">Cada trimestre</span><h4>Presencia en B-Life</h4><p>Una reunión presencial trimestral, si la piden.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Roles, no nombres: el equipo es de la cuenta</span><span class="num">09 — Equipo</span></div>
+</section>
+
+<!-- ============ 11 · CRONOGRAMA ============ -->
+<section id="cronograma" class="papel" data-label="Cronograma">
+  <div class="ghost" aria-hidden="true">2027</div>
+  <div class="wrap">
+    <div class="eyebrow r">Cronograma</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Enero ordena. <span class="hl">Febrero sale.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Un arranque escalonado: primero la base técnica y la estrategia, después las líneas al aire, una por una.</p>
+    <div class="tl r d3">
+      <div class="ts feat"><span class="when">Enero</span><h4>Start up + LinkedIn</h4><p>Meta Business, cuentas y página de empresa en LinkedIn. Estrategia y objetivos por línea para presentar a gerentes. LinkedIn empieza a publicar.</p><div class="tags2"><span>Meta Business</span><span>Estrategia</span><span>LinkedIn</span></div></div>
+      <div class="ts"><span class="when">Febrero</span><h4>Gastro Alergia y Errores Congénitos al aire</h4><p>Primer mes de gestión de las dos líneas, con el circuito de pedidos y aprobaciones funcionando.</p><div class="tags2"><span>APLV</span><span>ECM</span></div></div>
+      <div class="ts"><span class="when">Marzo</span><h4>Convención anual + Cetogénica</h4><p>Programa, invitación y credencial de la convención. Se suma Terapia Cetogénica al cerrar la transición con su proveedor actual.</p><div class="tags2"><span>Convención</span><span>Cetogénica</span></div></div>
+      <div class="ts"><span class="when">Primer semestre</span><h4>Rediseño web</h4><p>Arranca cuando B-Life tenga los accesos al hosting y al dominio actuales.</p><div class="tags2"><span>Web institucional</span></div></div>
+    </div>
+    <div class="tl-note r d4"><span class="pillstack"><span class="p1">Evento en Salta</span></span><span>La invitación se produce según la fecha que confirme B-Life.</span></div>
+  </div>
+  <div class="sfoot"><span>Un arranque escalonado</span><span class="num">10 — Cronograma</span></div>
+</section>
+
+<!-- ============ 12 · INVERSIÓN ============ -->
+<section id="inversion" class="violeta" data-label="Inversión">
+  <div class="wrap">
+    <div class="eyebrow r">Inversión</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Armá la combinación que <span class="hl">necesita B-Life.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">Nada viene preseleccionado. Elegí las líneas, la opción institucional y los proyectos puntuales: el resumen se arma solo y nos lo podés enviar con un clic.</p>
+
+    <div class="inv">
+      <div class="r d2" id="invList">
+        <div class="grp">
+          <div class="grp-h"><h3>Gestión mensual de redes · por línea</h3><span>Valor por mes</span></div>
+          <button type="button" class="opt" data-id="gastro" data-type="month" data-amount="1089000" data-name="Gestión Gastro Alergia (APLV)">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Gestión Gastro Alergia · APLV <span class="tagm">Mensual</span></h4><p>8 posteos (2 por semana) + 8 historias. Contenido educativo, sin producto, con fotografía real de banco.</p></span>
+            <span class="op">$1.089.000<small>por mes</small></span>
+          </button>
+          <div class="choice">
+            <div class="choice-h"><img src="img/logo-linea-ecm.png" alt=""><div><h4>Gestión Errores Congénitos · ECM</h4><p>12 contenidos (4 videos + 8 fijos o carruseles) + historias. Elegí una modalidad de publicación.</p></div></div>
+            <button type="button" class="opt" data-group="ecm" data-id="ecm-a" data-type="month" data-amount="1593000" data-name="Gestión Errores Congénitos (ECM) · Publica Popcorn">
+              <span class="box round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span class="oi"><h4>Publica Popcorn <span class="tagm">Mensual</span></h4><p>Incluye la publicación completa: programación, historias subidas desde el celular con música y stickers, control de cada publicación y seguimiento de las entregas de material.</p></span>
+              <span class="op">$1.593.000<small>por mes</small></span>
+            </button>
+            <button type="button" class="opt" data-group="ecm" data-id="ecm-b" data-type="month" data-amount="1327000" data-name="Gestión Errores Congénitos (ECM) · Publica el equipo de B-Life">
+              <span class="box round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span class="oi"><h4>Publica el equipo de B-Life <span class="tagm">Mensual</span></h4><p>El mismo contenido, entregado aprobado y listo para subir. Nosotros supervisamos la publicación y reportamos.</p></span>
+              <span class="op">$1.327.000<small>por mes</small></span>
+            </button>
+          </div>
+          <button type="button" class="opt" data-id="ceto" data-type="month" data-amount="1107000" data-name="Gestión Terapia Cetogénica">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Gestión Terapia Cetogénica <span class="tagm">Mensual</span></h4><p>8 contenidos (hasta 2 reels con material existente + 6 fijos o carruseles) + historias.</p></span>
+            <span class="op">$1.107.000<small>por mes</small></span>
+          </button>
+        </div>
+
+        <div class="grp">
+          <div class="grp-h"><h3>Marca institucional</h3><span>Elegí una opción</span></div>
+          <div class="choice">
+            <button type="button" class="opt" data-group="inst" data-id="li" data-type="month" data-amount="507000" data-name="LinkedIn institucional">
+              <span class="box round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span class="oi"><h4>LinkedIn institucional <span class="tagm">Mensual</span></h4><p>2 posteos por mes, con estrategia propia para el canal profesional.</p></span>
+              <span class="op">$507.000<small>por mes</small></span>
+            </button>
+            <button type="button" class="opt" data-group="inst" data-id="li-ig" data-type="month" data-amount="869000" data-name="LinkedIn + Instagram institucional">
+              <span class="box round"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <span class="oi"><h4>LinkedIn + Instagram institucional <span class="tagm">Opcional</span></h4><p>4 contenidos por mes publicados en las dos redes: la misma idea, adaptada al registro y al formato de cada una. En Instagram, historias que derivan a cada línea y link en bio.</p></span>
+              <span class="op">$869.000<small>por mes</small></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grp">
+          <div class="grp-h"><h3>Proyectos puntuales · pago único</h3><span>Dos formas de pago</span></div>
+          <button type="button" class="opt" data-id="startup" data-type="once" data-amount="1222000" data-amount2="1260000" data-name="Start up de redes (enero)">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Start up de redes · enero <span class="tagm">Pago único</span></h4><p>Meta Business, cuentas, página de empresa en LinkedIn y estrategia con objetivos por línea para presentar a gerentes.</p></span>
+            <span class="prices2"><span class="pl">100% anticipado<span class="pref">Valor preferencial</span></span><span class="pv">$1.222.000</span><span class="pl">50% + 50%</span><span class="pv">$1.260.000</span></span>
+          </button>
+          <button type="button" class="opt" data-id="convencion" data-type="once" data-amount="554000" data-amount2="571000" data-name="Convención anual (programa, invitación, credencial)">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Convención anual · marzo <span class="tagm">Pago único</span></h4><p>Programa, invitación y credencial.</p></span>
+            <span class="prices2"><span class="pl">100% anticipado<span class="pref">Valor preferencial</span></span><span class="pv">$554.000</span><span class="pl">50% + 50%</span><span class="pv">$571.000</span></span>
+          </button>
+          <button type="button" class="opt" data-id="salta" data-type="once" data-amount="185000" data-amount2="190000" data-name="Invitación evento Salta">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Invitación evento Salta <span class="tagm">Pago único</span></h4><p>Diseño de la invitación del evento.</p></span>
+            <span class="prices2"><span class="pl">100% anticipado<span class="pref">Valor preferencial</span></span><span class="pv">$185.000</span><span class="pl">50% + 50%</span><span class="pv">$190.000</span></span>
+          </button>
+          <button type="button" class="opt" data-id="web" data-type="once" data-amount="2190000" data-amount2="2258000" data-name="Rediseño web institucional">
+            <span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <span class="oi"><h4>Rediseño web institucional <span class="tagm">Pago único</span></h4><p>Home + hasta 6 subpáginas + Contacto, UX/UI, mobile, SEO básico, formularios y capacitación. No incluye hosting, dominio ni soporte.</p></span>
+            <span class="prices2"><span class="pl">100% anticipado<span class="pref">Valor preferencial</span></span><span class="pv">$2.190.000</span><span class="pl">50% + 50%</span><span class="pv">$2.258.000</span></span>
+          </button>
+          <div class="payrules">
+            <div><b>Servicios mensuales</b>Valor completo, 100% por adelantado. El descuento por pago anticipado no aplica.</div>
+            <div><b>Proyectos de pago único</b>100% anticipado (valor preferencial) o 50% al inicio + 50% al finalizar o a los 30 días.</div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel r d3" aria-live="polite">
+        <div class="ph">Tu selección</div>
+        <div id="sumBody"></div>
+        <a class="cta dis" id="cta" href="#">Enviar mi selección <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="notes">
+          <span><b>Valores sin IVA.</b></span>
+          <span>Honorarios a valores de diciembre 2026, se actualizan por IPC cada 3 meses.</span>
+          <span>No incluye inversión en medios (pauta).</span>
+        </div>
+        <div class="valid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Válida por 10 días: hasta el 31 de diciembre de 2026.</div>
+      </aside>
+    </div>
+  </div>
+  <div class="sfoot"><span>Armable por línea y por proyecto</span><span class="num">11 — Inversión</span></div>
+</section>
+
+<!-- ============ 13 · CASOS DE ÉXITO ============ -->
+<section id="casos" class="negro" data-label="Casos de éxito">
+  <div class="wrap">
+    <div class="eyebrow r">Casos de éxito en salud</div>
+    <h2 class="h-lg r d1" style="max-width:18ch">No solo lo decimos. Lo <span class="hl">acompañamos.</span></h2>
+    <p class="lead r d2" style="margin-top:18px">A nuestros clientes de salud no les entregamos piezas sueltas: los acompañamos de forma integral, de la estrategia a la ejecución. Estos son casos reales, con resultados concretos y trabajo que hoy está al aire.</p>
+
+    <div class="case-block r d2">
+      <div class="chh"><h3>CentraLab · Campañas barriales</h3><span class="chip">Acompañamiento integral</span></div>
+      <p class="cdesc">Acompañamos a CentraLab de punta a punta: diseñamos una serie de piezas cortas para redes sociales <b>pensadas barrio por barrio</b>, hablando el idioma de cada comunidad. El resultado fue una marca más cercana, reconocible y propia de cada zona.</p>
+      <div class="cases">
+        <div class="case"><a href="https://youtube.com/shorts/31L4Wf1pcfA" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-cl-31l4wf1pcfa.jpg" alt="CentraLab · Pieza 1"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Reel · Redes</span><h4>Cercanía de barrio</h4><p>Contenido reconocible para los vecinos de cada zona.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+        <div class="case"><a href="https://youtube.com/shorts/CnBzdITFOp4" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-cl-cnbzditfop4.jpg" alt="CentraLab · Pieza 2"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Reel · Redes</span><h4>Identidad local</h4><p>Cada barrio, su propia historia y su gente.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+        <div class="case"><a href="https://youtube.com/shorts/wB9tAxPDCYY" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-cl-wb9taxpdcyy.jpg" alt="CentraLab · Pieza 3"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Reel · Redes</span><h4>Marca de la comunidad</h4><p>Un público que reconoce a CentraLab como propio.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+      </div>
+      <div class="metrics">
+        <div class="ml">Resultados medibles</div>
+        <div><div class="num">+30%</div><div class="lbl">Seguidores mensuales</div></div>
+        <div><div class="num">+40%</div><div class="lbl">Tasa de interacción</div></div>
+        <div><div class="num">+350%</div><div class="lbl">Alcance</div></div>
+      </div>
+    </div>
+
+    <div class="case-block r d2">
+      <div class="chh"><h3>Swiss Medical · Cartelería digital</h3><span class="chip">Pantallas en salas de espera</span></div>
+      <p class="cdesc">Desarrollamos y gestionamos el <b>canal de pantallas</b> de Swiss Medical: contenidos institucionales, servicios y experiencia, renovados mes a mes en sus salas de espera.</p>
+      <div class="cases">
+        <div class="case"><a href="https://youtu.be/NhgpqMjBu0I" target="_blank" rel="noopener"><div class="screen"><div class="pn"><span class="live">On air</span><img src="img/caso-swiss-club.jpg" alt="Swiss Medical · Club de beneficios"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Audiovisual</span><h4>Club de beneficios</h4><p>Programa para socios, con identidad de marca.</p><span class="vlink">Ver video <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+        <div class="case"><div class="screen"><div class="pn"><span class="live">On air</span><img src="img/caso-swiss-servicios.jpg" alt="Swiss Medical · Servicios digitales"></div></div><div class="meta"><span class="ctag">Servicios</span><h4>Servicios digitales</h4><p>Consultas por videollamada, sin salir de casa.</p></div></div>
+        <div class="case"><div class="screen"><div class="pn"><span class="live">On air</span><img src="img/caso-swiss-tips.jpg" alt="Swiss Medical · Tips de salud"></div></div><div class="meta"><span class="ctag">Prevención</span><h4>Tips de salud</h4><p>Contenido de cuidado que aporta valor en la espera.</p></div></div>
+      </div>
+    </div>
+
+    <div class="case-block r d2">
+      <div class="chh"><h3>Hospital Universitario Austral · Pantallas</h3><span class="chip">Cápsulas de prevención</span></div>
+      <p class="cdesc">Producimos cápsulas de prevención y concientización para las pantallas del Hospital Universitario Austral: mensajes claros, directos y fáciles de recordar para cada paciente.</p>
+      <div class="cases">
+        <div class="case"><a href="https://drive.google.com/file/d/1B3oB07tPWFSd4e9E_egr4Q25TK5vshuq/view?usp=drive_link" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-austral-1.jpg" alt="Austral · Dolor en el pecho"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Prevención</span><h4>Dolor en el pecho</h4><p>Cápsula de prevención con un mensaje directo.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+        <div class="case"><a href="https://drive.google.com/file/d/1CcDc782d0z9Tq3P9ddYFIa6kiKY6-nmt/view?usp=drive_link" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-austral-2.jpg" alt="Austral · Día mundial del cáncer de próstata"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Concientización</span><h4>Día mundial · próstata</h4><p>El calendario sanitario, al servicio de la prevención.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+        <div class="case"><a href="https://drive.google.com/file/d/1SqnYbOASYJJDvqYz2zbAwh6_qQiC1z9o/view?usp=drive_link" target="_blank" rel="noopener"><div class="screen"><div class="pn"><img src="img/caso-austral-3.jpg" alt="Austral · Cuidar tu piel"><div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div></div></div><div class="meta"><span class="ctag">Bienestar</span><h4>Cuidar tu piel</h4><p>Consejos de cuidado en un formato cercano y visual.</p><span class="vlink">Ver pieza <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></span></div></a></div>
+      </div>
+    </div>
+
+    <div class="case-block r d2">
+      <div class="chh"><h3>CETAC Juncal · Comunicación médica</h3><span class="chip">Acompañamiento estratégico</span></div>
+      <p class="cdesc">Acompañamos a CETAC Juncal en su comunicación institucional y en su <b>campaña de derivantes</b>: una estrategia pensada para hablarle a los profesionales que derivan pacientes, con el rigor y la sobriedad que exige el sector.</p>
+      <div class="cases">
+        <div class="case" style="grid-column:span 2"><div class="screen"><div class="pn"><img src="img/caso-cetac-hero.jpg" alt="CETAC Juncal · Centro de tratamiento"></div></div><div class="meta"><span class="ctag">Institucional · Derivantes</span><h4>Estrategia de comunicación para derivantes</h4><p>Posicionamiento institucional y mensajes dirigidos a la red de profesionales que derivan pacientes, con tecnología y calidad médica como ejes.</p></div></div>
+        <div class="case-note"><h4>El mismo estándar, para B-Life</h4><p>Estrategia, contenido y producción para instituciones de salud exigentes. Es exactamente lo que proponemos para la gestión 2027 de B-Life.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Trabajo real, al aire, en instituciones de salud</span><span class="num">12 — Casos</span></div>
+</section>
+
+<!-- ============ 14 · PRÓXIMOS PASOS ============ -->
+<section id="pasos" class="papel" data-label="Próximos pasos">
+  <div class="rombos" aria-hidden="true" style="right:0;bottom:0"></div>
+  <div class="wrap">
+    <div class="eyebrow r">Próximos pasos</div>
+    <h2 class="h-lg r d1" style="max-width:20ch">Para salir al aire en febrero, <span class="hl">decidimos en diciembre.</span></h2>
+    <div class="steps4">
+      <div class="st r d2"><div class="sn">01</div><span class="sw">Diciembre</span><h4>Aprobación interna</h4><p>B-Life arma su selección en esta propuesta y nos la envía con el botón de la sección de inversión.</p></div>
+      <div class="st r d3"><div class="sn">02</div><span class="sw">Antes del kickoff</span><h4>Conocer al equipo</h4><p>Una reunión para presentar al equipo asignado y acordar el circuito de pedidos y aprobaciones.</p></div>
+      <div class="st r d4"><div class="sn">03</div><span class="sw">1.ª semana de enero</span><h4>Kickoff</h4><p>Accesos, calendario del primer trimestre, protocolo de comentarios y referentes médicos por línea.</p></div>
+      <div class="st r d5"><div class="sn">04</div><span class="sw">Enero</span><h4>Start up</h4><p>Meta Business, cuentas, página de empresa en LinkedIn y estrategia por línea para presentar a gerentes.</p></div>
+    </div>
+  </div>
+  <div class="sfoot"><span>Sin fricción, con fechas</span><span class="num">13 — Próximos pasos</span></div>
+</section>
+
+<!-- ============ 15 · CIERRE ============ -->
+<section id="cierre" data-label="Cierre">
+  <div class="bgimg" aria-hidden="true"><img src="img/familias.jpg" alt=""></div>
+  <div class="badge-top"><img src="img/logo-popcorn-vertical-negro.png" alt="Popcorn"></div>
+  <div class="wrap">
+    <div class="eyebrow r" style="justify-content:center">Para cerrar</div>
+    <h2 class="close-title r d1">Que cada línea tenga voz propia, y que todas suenen a <span class="hl" style="white-space:nowrap">B-Life.</span></h2>
+    <p class="lead r d2" style="margin:24px auto 0;text-align:center;max-width:700px">Detrás de cada contenido hay una familia que busca información confiable. Ordenemos juntos el circuito para que esa información llegue a tiempo, con rigor y con el tono correcto.</p>
+    <div class="r d3" style="margin-top:36px"><a class="cta-btn" id="ctaFinal" href="mailto:florencia@somospopcorn.com">Quiero avanzar con la propuesta <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="contact-card r d4">
+      <div class="ci"><div class="l">Responsable</div><div class="v">Florencia Grigolatto · Gerente General</div></div>
+      <div class="ci"><div class="l">Contacto</div><div class="v">florencia@somospopcorn.com</div></div>
+      <div class="ci"><div class="l">Web</div><div class="v">somospopcorn.com</div></div>
+      <div class="ci"><div class="l">Validez</div><div class="v">Hasta el 31/12/2026</div></div>
+    </div>
+    <img class="close-logo r d5" src="img/logo-popcorn-blanco.png" alt="Popcorn">
+  </div>
+  <div class="sfoot"><span>Popcorn · Marketing y comunicación</span><span class="num">Propuesta B-Life · 2027</span></div>
+</section>
+
+<script>
+/* progreso + topbar */
+const prog=document.getElementById('prog'),topbar=document.getElementById('topbar');
+function onScroll(){const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(scrollY/h*100)+'%';topbar.classList.toggle('scrolled',scrollY>40);}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* dots */
+const sections=[...document.querySelectorAll('section')],dots=document.getElementById('dots');
+sections.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+(s.dataset.label||s.id)+'</span>';dots.appendChild(a);});
+const dotEls=[...dots.children];
+const activeIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=sections.indexOf(e.target);dotEls.forEach((d,k)=>d.classList.toggle('active',k===i));}}),{threshold:.35});
+sections.forEach(s=>activeIO.observe(s));
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.r').forEach(el=>io.observe(el));
+
+/* ===== inversión armable ===== */
+const EMAIL='florencia@somospopcorn.com';
+const SUBJECT='B-Life · Selección de servicios 2027';
+const opts=[...document.querySelectorAll('#invList .opt')];
+const sumBody=document.getElementById('sumBody'),cta=document.getElementById('cta');
+const fmt=n=>'$'+n.toLocaleString('es-AR');
+opts.forEach(o=>{
+  o.setAttribute('aria-pressed','false');
+  o.addEventListener('click',()=>{
+    const g=o.dataset.group,was=o.classList.contains('on');
+    if(g){opts.filter(x=>x.dataset.group===g).forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false');});}
+    if(!was){o.classList.add('on');o.setAttribute('aria-pressed','true');}
+    else if(!g){o.classList.remove('on');o.setAttribute('aria-pressed','false');}
+    render();
+  });
+});
+function render(){
+  const sel=opts.filter(o=>o.classList.contains('on'));
+  const mens=sel.filter(o=>o.dataset.type==='month'),unic=sel.filter(o=>o.dataset.type==='once');
+  const tm=mens.reduce((a,o)=>a+ +o.dataset.amount,0);
+  const t5=unic.reduce((a,o)=>a+ +o.dataset.amount2,0),ta=unic.reduce((a,o)=>a+ +o.dataset.amount,0);
+  if(!sel.length){
+    sumBody.innerHTML='<div class="empty">Todavía no elegiste servicios. Empezá por las líneas que salen al aire en febrero: <b>Gastro Alergia</b> y <b>Errores Congénitos</b> (en Errores Congénitos, elegí quién publica). Después sumá la opción institucional y los proyectos puntuales.</div>';
+    cta.classList.add('dis');cta.href='#inversion';return;
+  }
+  let h='';
+  if(mens.length){
+    h+='<div class="sumblk"><div class="sh">Mensual</div>'+mens.map(o=>'<div class="srow"><span>'+o.dataset.name+'</span><span>'+fmt(+o.dataset.amount)+'</span></div>').join('')+
+       '<div class="stot"><span class="tl2">Total por mes</span><span class="tv">'+fmt(tm)+'</span></div></div>';
+  }
+  if(unic.length){
+    h+='<div class="sumblk"><div class="sh">Pago único</div>'+unic.map(o=>'<div class="srow"><span>'+o.dataset.name+'</span><span>'+fmt(+o.dataset.amount2)+'</span></div>').join('')+
+       '<div class="stot"><span class="tl2">Total en dos pagos (50/50)</span><span class="tv">'+fmt(t5)+'</span></div>'+
+       '<div class="stot small"><span class="tl2">Con pago 100% anticipado</span><span class="tv">'+fmt(ta)+'</span></div></div>';
+  }
+  sumBody.innerHTML=h;
+  let b='Hola Florencia,\n\nRevisamos la propuesta de gestión 2027 y esta es nuestra selección:\n';
+  if(mens.length){b+='\nSERVICIOS MENSUALES\n'+mens.map(o=>'- '+o.dataset.name+': '+fmt(+o.dataset.amount)+' por mes').join('\n')+'\nTotal mensual: '+fmt(tm)+' + IVA\n';}
+  if(unic.length){b+='\nPROYECTOS DE PAGO ÚNICO\n'+unic.map(o=>'- '+o.dataset.name+': '+fmt(+o.dataset.amount2)+' en dos pagos (50/50) · '+fmt(+o.dataset.amount)+' con pago 100% anticipado').join('\n')+'\nTotal pago único: '+fmt(t5)+' en dos pagos (50/50) · '+fmt(ta)+' con pago 100% anticipado (+ IVA)\n';}
+  b+='\nValores sin IVA, a valores de diciembre 2026.\n\n¿Coordinamos una reunión para conocer al equipo y definir el kickoff?\n\nGracias.';
+  cta.classList.remove('dis');
+  cta.href='mailto:'+EMAIL+'?subject='+encodeURIComponent(SUBJECT)+'&body='+encodeURIComponent(b.replace(/\n/g,'\r\n'));
+}
+render();
+cta.addEventListener('click',e=>{if(cta.classList.contains('dis')){e.preventDefault();document.getElementById('invList').scrollIntoView({behavior:'smooth',block:'start'});}});
+document.getElementById('ctaFinal').href='mailto:'+EMAIL+'?subject='+encodeURIComponent('B-Life · Avancemos con la propuesta 2027')+'&body='+encodeURIComponent('Hola Florencia,\r\n\r\nRevisamos la propuesta de gestión 2027 para B-Life y queremos avanzar.\r\n\r\n¿Coordinamos una reunión para conocer al equipo y definir el kickoff?\r\n\r\nGracias.');
+</script>
+</body>
+</html>
